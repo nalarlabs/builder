@@ -1,6 +1,6 @@
 # Design System (v0, from the reference style)
 
-Source: the Notion-style reference on refero.design that our landing page uses. Mood: **warm, tactile, editorial, calm, playful without being decorative.**
+Source: the Notion-style reference on refero.design that our landing page uses. The full original is in `reference/DESIGN.md`. **This file is the source of truth**: where the two differ, follow this file (see "Resolved conflicts" at the bottom). Mood: **warm, tactile, editorial, calm, playful without being decorative.**
 
 > ⚠️ Brand note: we borrow the *style principles*, not Notion's brand. Do not use Notion's logo, name, proprietary fonts (NotionInter, Lyon Text) or character illustrations. Use the open substitutes below and our own brand mark.
 
@@ -50,6 +50,13 @@ This system applies to **our product UI** (the editor, dashboard and marketing s
 - **Card:** white, radius 12, padding 24, hairline border.
 - **Inputs:** (not in the reference; define them in Phase 2) radius 8, hairline border, 36px tall, primary-colored focus ring.
 
+- **Hero highlight pill (signature device):** wraps one key word in a headline. Peach `#f6d5b8`, Marigold or Coral fill, black text, radius 9999, padding 8×24. Use once per hero, never in the editor UI.
+- **Muted nav link:** 54% black, padding 12×16, darkens to full black on hover, no underline.
+- **Sticky top bar (64px):** the only bar with a shadow: `0 0.7px 1.462px rgba(0,0,0,0.015), 0 3px 9px rgba(0,0,0,0.03)`.
+
+## Surfaces (bottom to top)
+0. Canvas `#f6f5f4` → 1. White card `#ffffff` → 2. Accent card (accent fill) → 3. Dark card `#02093a` with white text. Never put a warm surface on a white page.
+
 ## Motion
 - 200ms ease for hover, focus and panel transitions.
 - Springy motion only for celebratory moments (first publish, onboarding complete).
@@ -57,3 +64,12 @@ This system applies to **our product UI** (the editor, dashboard and marketing s
 ## Do / Don't
 - ✅ Warm canvas page, white cards. One blue primary action per screen. Flat fills.
 - ❌ No gradients, no shadows on content cards, no rectangle radius above 12, no second chromatic button color, no all-black text.
+
+## Resolved conflicts in `reference/DESIGN.md`
+The reference contradicts itself in a few places. These are the decisions:
+1. **Primary button radius:** its example prompt #4 uses a full pill (9999px), but its component spec and Do-list say 8px. **Use 8px.** Pills are only for tags and the hero highlight.
+2. **Fonts:** its CSS variables name `NotionInter` and `Lyon Text`, which are proprietary. **Use Inter and Source Serif 4.** Also, its Lyon Text fallback stack lists sans-serif fonts. The serif needs a serif fallback: `'Source Serif 4', Georgia, serif`.
+3. **Midnight Ink `#02093a`:** described there as a "violet wash", but it is a deep navy. **Use it only for dark contrast cards**, not as a background wash.
+4. **Subheading line-height:** the reference says 1.0, which clips descenders across multiple lines. **Use 1.4.**
+5. **Peach `#f6d5b8`:** used in its hero pill but missing from its palette. **Added** as the hero highlight pill color above.
+6. **Imagery (illustrated character marks, squiggles):** this is Notion's brand identity. **Do not copy it.** Our own illustration style is decided in Phase 2.

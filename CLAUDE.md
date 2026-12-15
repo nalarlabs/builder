@@ -24,7 +24,7 @@ Design the web builder so that omnichannel and sales can plug in later (product 
 6. **Speed.** The editor responds instantly, and published stores load fast on mid-range Android phones on 4G.
 
 ## Reference material
-- Design style: `docs/design-system.md`, adapted from a Notion-style reference: warm, calm, editorial.
+- Design style: `docs/design-system.md` is the source of truth. It's adapted from the full Notion-style reference in `reference/DESIGN.md`: warm, calm, editorial.
 - Landing page (made by our team): `reference/landing-page/` or `<PASTE LANDING PAGE URL OR FIGMA LINK HERE>`
 - Research and specs Claude produces: `docs/research/`, `docs/product/`, `docs/design/`
 
