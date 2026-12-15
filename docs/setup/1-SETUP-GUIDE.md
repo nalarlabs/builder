@@ -23,7 +23,7 @@ node -v && git --version && gh --version
 
 ## Step 1: Create the project folder
 
-1. Create a folder for the project, e.g. `~/Projects/webbuilder`.
+1. Create a folder for the project, e.g. `~/Documents/nalar/webbuilder`.
 2. Copy **everything inside `starter-kit/`** into that folder, including the hidden `.claude/` folder and the `.mcp.json` file. In Finder, press `Cmd + Shift + .` to show hidden files.
 3. Ask your friend for the **landing page** and put it in the project:
    - If it's code, copy it to `reference/landing-page/`.
@@ -32,7 +32,7 @@ node -v && git --version && gh --version
 4. Turn the folder into a git repository:
 
 ```bash
-cd ~/Projects/webbuilder && git init && git add -A && git commit -m "Starter kit"
+cd ~/Documents/nalar/webbuilder && git init && git add -A && git commit -m "Starter kit"
 ```
 
 5. In the Claude desktop app, start a **new Code session** and choose this folder.
