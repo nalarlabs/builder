@@ -1,7 +1,9 @@
 # Web Builder: Project Memory
 
 ## What we are building
-A **website builder for small and medium business (SMB) owners**, mostly in Indonesia, who sell on marketplaces (Shopee, Tokopedia/TikTok Shop, Lazada and similar) and want their **own online store** because marketplace platform fees keep rising.
+A **website builder for small and medium business (SMB) owners in Southeast Asia (SEA)** who sell on marketplaces (Shopee, Lazada, TikTok Shop, Tokopedia and similar) and want their **own online store** because marketplace platform fees keep rising.
+
+**Market status: hypothesis, not fact.** We believe the problem exists across SEA (Indonesia, Vietnam, Malaysia, Thailand, the Philippines, Singapore…), but this must be **validated by research**. Phase 1 picks the **beachhead country** (or countries) based on evidence. Until then, don't assume any single country.
 
 This is product 1 of 3 from our company:
 1. **Web builder**: current focus
@@ -20,11 +22,12 @@ Design the web builder so that omnichannel and sales can plug in later (product 
 2. **True WYSIWYG.** What the owner sees in the editor is exactly what the customer sees on the live site, on desktop and mobile.
 3. **Hard to break.** Every choice from the design system looks good together. Guardrails over freedom: no ugly color combinations, no broken layouts.
 4. **Shopify's structure + Figma's feel.** Shopify-style sections and blocks (header, hero, product grid…) with Figma-style direct manipulation: click to select, drag to reorder, edit text in place, a clear layers panel, and an inspector on the right.
-5. **Indonesian-first.** Bahasa Indonesia UI, plus English. IDR currency, local payments and shipping later.
+5. **SEA-ready from day 1.** Multi-language UI (English plus the beachhead country's language; architected for more), multi-currency, local payment methods per country, and a mobile-first checkout. The beachhead market gets the deepest localization first.
 6. **Speed.** The editor responds instantly, and published stores load fast on mid-range Android phones on 4G.
 
 ## Reference material
 - Design style: `docs/design-system.md` is the source of truth. It's adapted from the full Notion-style reference in `reference/DESIGN.md`: warm, calm, editorial.
+- Store template visual references: `reference/styles/*.md` (style files from refero.design, added over time). Each becomes a **store template / theme preset**, inspired by the style, never a copy of the brand (no logos, brand names, proprietary fonts, or signature illustrations).
 - Landing page (made by our team): `reference/landing-page/` or `<PASTE LANDING PAGE URL OR FIGMA LINK HERE>`
 - Research and specs Claude produces: `docs/research/`, `docs/product/`, `docs/design/`
 
