@@ -24,6 +24,14 @@ Work through the phases in order. **At the end of each phase, stop. Summarize wh
 - Use the installed skills where they fit: Product Management (`competitive-brief`, `synthesize-research`, `write-spec`), Design (`design-system`, `design-critique`, `ux-copy`, `accessibility-review`), `frontend-design`, Engineering (`architecture`, `system-design`, `testing-strategy`), and `feature-dev` for building features.
 - Save each document as soon as its research is done, rather than all at the end. Commit after each document.
 
+## Model & usage budget (important: we have usage limits)
+- **You (the main session) are the planner and decision-maker.** Spend your effort on judgment: the plan, the beachhead scorecard, build vs open source, and the checkpoint decisions. Do not do bulk web reading yourself.
+- **Subagents do the reading.** The project subagents run on Sonnet. When you spawn other agents for reading-heavy or mechanical work (web sweeps, extracting pricing tables, link checks, formatting), use `model: sonnet`, or `haiku` for purely mechanical work, with low/medium effort. Use the top model for a subagent only when the task needs real judgment.
+- **Keep fan-out small:** at most about 6 agents running at a time. One agent per topic or per pair of countries, not one per question.
+- **Cap the research:** about 10-15 good sources per topic is enough. Record gaps instead of searching endlessly.
+- **Notes first, documents second:** each research agent writes its raw findings to `docs/research/notes/<topic>.md`. The final documents are written only from those notes, and each writer reads only its own notes. The saved workflow `phase1-synthesis` does exactly this.
+- **Resume, don't restart:** if files already exist in `docs/research/notes/` or `docs/research/`, check what is complete and continue from there. Never redo finished research.
+
 ---
 
 ### PHASE 1: Research → `docs/research/`
