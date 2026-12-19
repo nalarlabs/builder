@@ -160,6 +160,8 @@ Scope is for one beachhead, Thai + English, with the data model ready for Indone
 
 Each decision lists the options and our recommendation. Approve, change or reject each one.
 
+> **Approved 2026-12-19, with one change.** Decision 1 was changed from Thailand alone to **Thailand and Indonesia together**, because our team can serve both (`market.md` 5e). We build one shared product with a country pack per market and run 15 interviews in each country (`interview-kit.md`). Decisions 2–4 were approved as recommended, extended to Indonesia: Midtrans or DOKU Personal plus QRIS and COD, WhatsApp chat, and pricing in IDR. The full record is in the CLAUDE.md "Decisions log". The human follow-ups are in `team-actions.md`.
+
 ### Decision 1: Beachhead country
 
 | Option | When it is right | Recommendation |

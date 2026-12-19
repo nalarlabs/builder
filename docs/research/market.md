@@ -287,6 +287,7 @@ The founders should fill this in. It can change the pick because the top four ar
 | …has a Thai co-founder or Thai seller network | Thailand ease_of_entry 2.5 → 3.5: 3.525 → 3.675 | Thailand's lead widens |
 | …is based in Vietnam | Vietnam ease_of_entry 2.5 → 3.5: 3.325 → 3.475 | Still behind Thailand; Vietnam needs stronger pull evidence too |
 | …has no link to any of the six | No change | Thailand stays primary |
+| **Our team (filled in 2026-12-19, Checkpoint 1)**: can serve both Thailand and Indonesia (language, seller contacts and local knowledge in both) | Thailand ease_of_entry 2.5 → 3.5: 3.525 → 3.675. Indonesia ease_of_entry 3 → 4: 3.425 → 3.575 | **Thailand and Indonesia together** as a joint beachhead: one shared product with a country pack per market. 15 interviews per country in Phase 2 (`interview-kit.md`); each country is judged separately against the 7d thresholds |
 
 Why this matters more than a decimal point: language fluency, a seller network for interviews and pilots, and knowing local payment and tax rules cut months off learning. In a crowded, low-price market, speed of learning is the main advantage a small team has.
 
