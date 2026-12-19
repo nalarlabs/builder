@@ -4,6 +4,7 @@ export const meta = {
   whenToUse: 'After the Phase 1 research notes exist in docs/research/notes/. Safe to re-run: documents that are already finished are skipped.',
   phases: [
     { title: 'Synthesize', detail: 'one writer per document, reading only its own notes' },
+    { title: 'Fact-check', detail: 'opt-in: Sonnet checks the claims that drive decisions' },
     { title: 'Summary', detail: 'one top-model agent reads only the finished documents' },
   ],
 }
@@ -16,6 +17,9 @@ export const meta = {
 // - New web searches are capped. The notes are the research; this is synthesis.
 //
 // Optional args: { only: ['payments', 'competitors'] } to run just some documents.
+// Fact-checks are opt-in only (they never run by default):
+//   { only: ['factcheck-market', 'factcheck-tech', ...] }
+// They run at the same time as the writers, and always before the summary.
 
 const N = 'docs/research/notes/'
 const DOCS = [
@@ -81,17 +85,32 @@ const writePersonas = () => agent(
   { label: 'personas', phase: 'Synthesize', model: 'sonnet', effort: 'medium', schema: RESULT },
 )
 
-phase('Synthesize')
-// Personas depends only on market.md, so it chains right after market without waiting for the rest.
-const results = await pipeline(
-  selected,
-  d => writeDoc(d),
-  (r, d) => (d.key === 'market' && runPersonas)
-    ? writePersonas().then(p => [r, p])
-    : [r],
+const FACTCHECKS = [
+  { key: 'factcheck-market', doc: 'docs/research/market.md', focus: 'the country scorecard inputs (fee changes, own-store shares, market sizes, payment shares, survey figures) and every number in "Bottom line" and "Beachhead recommendation"' },
+  { key: 'factcheck-tech', doc: 'docs/research/tech-options.md', focus: 'framework facts (license, activity, versions) and the hosting price inputs behind the 100 / 1,000 / 10,000-store cost table' },
+].filter(f => only && only.includes(f.key))
+
+const factCheck = f => agent(
+  `Fact-check ${f.doc}. Do not rewrite the document. Focus only on the claims that drive decisions: ${f.focus}. Check at most 40 claims. For each one, open the cited source (or the matching note in docs/research/notes/) and confirm the number, date and wording. If a claim is wrong, correct it in place and keep the citation. If a correction changes a score, a ranking or a recommendation, update that part too and say so clearly. Append a "## Fact-check log" section listing each claim checked: OK / corrected (old → new) / unverifiable. Do not touch docs/research/notes/. Do not commit.`,
+  { label: f.key, phase: 'Fact-check', model: 'sonnet', effort: 'medium', schema: RESULT },
 )
+
+phase('Synthesize')
+// Writers and fact-checkers touch different files, so they run at the same time.
+// Personas depends only on market.md, so it chains right after market without waiting for the rest.
+const [results, checks] = await Promise.all([
+  pipeline(
+    selected,
+    d => writeDoc(d),
+    (r, d) => (d.key === 'market' && runPersonas)
+      ? writePersonas().then(p => [r, p])
+      : [r],
+  ),
+  pipeline(FACTCHECKS, f => factCheck(f)),
+])
 const docs = results.filter(Boolean).flat().filter(Boolean)
 if (only && runPersonas && !selected.some(d => d.key === 'market')) docs.push(await writePersonas())
+docs.push(...checks.filter(Boolean))
 log(`${docs.length} documents ready: ${docs.map(r => r.path + (r.skipped ? ' (skipped)' : '')).join(', ')}`)
 
 let summary = null
