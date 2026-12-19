@@ -1,28 +1,30 @@
 # Personas and jobs-to-be-done
 
-Phase 1 deliverable 5 of 7 (kickoff prompt, section 5). Written 2026-12-19 for the founders. Beachhead: **Thailand**, as recommended in `docs/research/market.md` (section 6). Next countries: Indonesia, then Malaysia.
+Phase 1 deliverable 5 of 7 (kickoff prompt, section 5). Written 2026-12-19 for the founders. Beachhead: **Thailand and Indonesia together** (approved at Checkpoint 1, 2026-12-19; `market.md` section 6 had recommended Thailand alone, and the founders changed it because the team can serve both; see CLAUDE.md Decisions log). One shared product with a country pack per market. Later: Malaysia.
 
 How to read this document:
 - **Fact** = a number or event from a source. Sources are tagged `[TH#]`, `[ID#]`, `[MY#]` (numbers from the country notes in `docs/research/notes/`), `[M#]` (numbers from `market.md`), and `[UX R#]` (recommendations in `editor-ux.md`). Full URLs and dates are in the Sources section.
 - **Interpretation** = our reading of the facts. **Estimate** = arithmetic with assumptions shown. **unverified** = the researcher could not open a primary or reputable source.
-- **These personas are composites built from desk research. No seller has been interviewed.** Names are fictional labels. Every behavior that is not cited is a hypothesis to test in the 15 Thai seller interviews planned in `market.md` section 7.
+- **These personas are composites built from desk research. No seller has been interviewed.** Names are fictional labels. Every behavior that is not cited is a hypothesis to test in the 15 seller interviews per country (Thailand and Indonesia) planned for Phase 2 (`market.md` section 7, `interview-kit.md`).
 
 ---
 
 ## 1. Bottom line
 
-1. **Three personas, ranked by fit.** (A) Ploy, the repeat-purchase brand owner. (B) Ning, the chat-first LINE seller. (C) Khun Pete, the growing marketplace operator who is above the fee-relief cap. A and B are the best fit; C is the best payer but the weakest fit for a design-led editor. Fit ranking comes from the segment analysis in `market.md` section 4d [M4d].
-2. **All three share one job: add a channel they own next to the marketplace, not leave it.** The evidence supports "own channel for buyers who already message me", not "migrate off Shopee". Thai sellers diversify to TikTok Shop and LINE, and we found no quantified evidence of small sellers moving to own websites [TH note Q4, Q18].
+1. **Five personas across two countries.** Thailand: (A) Ploy, the repeat-purchase brand owner; (B) Ning, the chat-first LINE seller; (C) Khun Pete, the growing operator above the fee-relief cap. Indonesia (section 5b, shorter): (D) Sekar, the own-label brand owner; (E) Bu Rina, the WhatsApp and COD seller. A, B, D and E are the primary users; C is the best payer but the weakest fit for a design-led editor. Fit ranking comes from the segment analysis in `market.md` section 4d [M4d].
+2. **All personas share one job: add a channel they own next to the marketplace, not leave it.** The evidence supports "own channel for buyers who already message me", not "migrate off Shopee". Thai sellers diversify to TikTok Shop and LINE, and we found no quantified evidence of small sellers moving to own websites [TH note Q4, Q18].
 3. **The fee motive is real and large, but it is the reason to look, not the reason to stay.** Estimate: on a ฿300 order, mandatory marketplace fees are about 15% during the rollback and about 19-21% at the August 2026 peak, against about 1.65% plus VAT for a PromptPay payment [TH21]. The saving only exists when the buyer is already known; paid traffic to a new site is expensive [M223].
 4. **Their top fears are "I'll break it", "it's too technical", and "buyers won't trust it".** The editor research backs the first two with documented failure points (mobile layouts that drift, changes that cannot be undone) [UX §4]. Trust is mainly about payment and chat, not about website polish (Interpretation).
-5. **Success is a first order, not a published site.** For every persona the success moment is an order that arrives through LINE with a PromptPay payment and no marketplace fee. Publishing in under 15 minutes is a means to that (the 15-minute target is a kickoff-prompt example, not a researched figure).
-6. **Timing is the strongest hook.** Thailand's fee rollback runs from 1 December 2026 to 31 May 2027 and the regulator's freeze ends 27 February 2027 [TH1][TH11]. Sellers who just had six months of lower fees will feel the snap-back.
-7. **Indonesia changes the channel and the device; Malaysia changes the language and the price.** Indonesia is WhatsApp, COD and phone-first. Malaysia is WhatsApp order forms, English-friendly and desktop-heavy (section 6).
-8. **Biggest gaps:** seller devices (phone or laptop) are unknown in all three countries; willingness to pay has no survey anywhere; and Shopee catalog import feasibility was not researched for this document.
+5. **Success is a first order, not a published site.** For every persona the success moment is an order that arrives through the local chat app (LINE in Thailand, WhatsApp in Indonesia) with a local payment (PromptPay, QRIS or COD) and no marketplace fee. Publishing in under 15 minutes is a means to that (the 15-minute target is a kickoff-prompt example, not a researched figure).
+6. **Timing is the strongest hook in Thailand.** Thailand's fee rollback runs from 1 December 2026 to 31 May 2027 and the regulator's freeze ends 27 February 2027 [TH1][TH11]. Sellers who just had six months of lower fees will feel the snap-back. Indonesia has no such cliff: its 50% service-fee discount for verified micro and small sellers started 25 Oct 2026 and has no announced end date in our notes [ID24], which lowers urgency for micro sellers and raises the weight of the repeat-buyer argument (Interpretation).
+7. **Indonesia changes the channel, the payment and the price anchor; Malaysia (later) changes the language.** Indonesia is WhatsApp, COD and QRIS, phone-first, with price anchors about a third of Thai ones. Malaysia is WhatsApp order forms, English-friendly and desktop-heavy (section 6).
+8. **Biggest gaps:** seller devices (phone or laptop) are unknown in all countries; willingness to pay has no survey anywhere; and Shopee catalog import feasibility was not researched for this document.
 
 ---
 
 ## 2. Who we are designing for, and who we are not
+
+The tables in this section are Thailand. Indonesian facts are in section 5b and in the section 6a table.
 
 **Market facts that frame the personas (Thailand)**
 
@@ -43,9 +45,9 @@ The ETDA channel split covers all firm sizes and eight industries, not small pro
 
 | Segment | Fit for our product | Persona |
 |---|---|---|
-| Brands with repeat-purchase products (beauty, skincare, supplements, fashion basics) | High | A: Ploy |
-| Chat-first sellers with repeat buyers (LINE, Facebook) | High for a chat-order store, low for a classic website | B: Ning |
-| Growing sellers above fee exemptions | Medium | C: Khun Pete |
+| Brands with repeat-purchase products (beauty, skincare, supplements, fashion basics) | High | A: Ploy (TH), D: Sekar (ID) |
+| Chat-first sellers with repeat buyers (LINE, Facebook) | High for a chat-order store, low for a classic website | B: Ning (TH), E: Bu Rina (ID) |
+| Growing sellers above fee exemptions | Medium | C: Khun Pete (TH only) |
 | Micro and casual sellers | Low: protected by relief, low order values, many quit instead | Not a persona |
 | TikTok and live sellers | Low: checkout happens in the app | Not a persona |
 
@@ -53,7 +55,7 @@ We do not design for the last two. That is a choice to revisit after interviews,
 
 ---
 
-## 3. Persona A: Ploy, the repeat-purchase brand owner
+## 3. Persona A (Thailand): Ploy, the repeat-purchase brand owner
 
 **One line:** "I made my own brand. The marketplace owns my customers, and now it takes a quarter of every sale."
 
@@ -96,7 +98,7 @@ We do not design for the last two. That is a choice to revisit after interviews,
 
 ---
 
-## 4. Persona B: Ning, the chat-first LINE seller
+## 4. Persona B (Thailand): Ning, the chat-first LINE seller
 
 **One line:** "My customers already talk to me on LINE. I just want it to stop being copy and paste."
 
@@ -140,7 +142,7 @@ We do not design for the last two. That is a choice to revisit after interviews,
 
 ---
 
-## 5. Persona C: Khun Pete, the growing marketplace operator
+## 5. Persona C (Thailand): Khun Pete, the growing marketplace operator
 
 **One line:** "I'm over the cap, so I got no relief. I need a channel with no per-order fees and sync with what I already run."
 
@@ -183,13 +185,73 @@ We do not design for the last two. That is a choice to revisit after interviews,
 
 ---
 
+## 5b. Indonesian personas D and E (shorter)
+
+Sources: `notes/country-id.md` [ID#], `notes/payments-methods-id-ph.md` [PM-S#], `notes/competitors-id.md` [CI-S#]. Scope note: the country note rates Indonesia "MODERATE". Small sellers diversify mostly to WhatsApp, live selling and offline, and own sites are mainly a brand move [ID note F]. The winning wedge is "own your repeat customers", not "leave Shopee". Both personas below are composites; no seller has been interviewed.
+
+### Persona D: Sekar, the own-label brand owner
+
+**One line:** "Every month the marketplace takes a bigger cut. I want my own link for the buyers who already know my brand."
+
+| | |
+|---|---|
+| Profile (Interpretation, composite) | Own-label fashion or beauty. Sells on TikTok Shop, Tokopedia and Shopee, promotes on Instagram. Owner plus a few helpers. Phone-first; laptop use for photos and catalog is **unverified** [ID note C9] |
+| Fee exposure | An opt-in fashion seller on Shopee gives up about 21% before ads and about 26% with ads, against roughly 12-14% in 2023 (Estimate by the country researcher, Rp100k order) [ID note A2]. TikTok Shop beauty is about 26-28% before ads [ID note A2][ID7] |
+| Evidence she exists | Fashion brands M231 and Mayoutfit steer buyers to official sites with discounts [ID17][ID15] |
+| Tools today | Local checkout and landing-page tools at Rp75k-499k a month [ID44][ID45]; Scalev has a free plan [ID47]; none is design-led (Interpretation) [ID note E17] |
+
+**Jobs to be done**
+- D1. When a repeat buyer wants my product again, I want them to order from my own store so I keep the margin and their contact [ID17].
+- D2. When someone sees my brand on TikTok or Instagram, I want one link that looks like my brand, not a marketplace listing (Interpretation).
+- D3. When a buyer pays, I want QRIS or a virtual account that confirms itself, so I stop checking transfers by hand [PM-S46].
+- D4. When platforms change fees again, I want sales that do not depend on one rule [ID15][ID16].
+
+**Fears**
+- "It will look cheap next to my brand" (Interpretation).
+- "Buyers trust Shopee and its vouchers, not my site" [ID18].
+- "I will do the work and get no traffic" (Interpretation; same traffic risk as Ploy [M223]).
+
+**Success moments**
+1. She sees three designs of her own products in minutes and checks them on her phone.
+2. A repeat buyer pays by QRIS from her Instagram or WhatsApp link, with no marketplace fee. Estimate: QRIS through a gateway costs about 0.7%, against the 21-26% above [ID40][ID note A2].
+3. She compares one month of marketplace statements with the same orders on her own store (idea from `market.md` 7c [M7c]).
+
+### Persona E: Bu Rina, the WhatsApp and COD seller
+
+**One line:** "My customers already ask me on WhatsApp. I want orders to stop being typed by hand, and COD to stop coming back."
+
+| | |
+|---|---|
+| Profile (Interpretation, composite) | Reseller or small maker (clothes, food, home goods). Solo or family. Marketplace for volume, WhatsApp groups and Instagram for regulars. Most customers still order by WhatsApp or phone, as a Palembang fruit seller says [ID26]. Phone is her only tool (Interpretation; **unverified**) |
+| Payment and risk | Small online businesses mostly take cash or COD: about 75% (BPS 2024, via GoodStats) [PM-S44]. A logistics aggregator reports about a quarter of its COD orders involve prank or non-serious buyers (vendor claim, no method given) [PM-S49]. A failed COD costs about Rp5,000 each way [ID14] |
+| Fee exposure | A Mojok essay describes about Rp2,000 left on a Rp20,000 item after fees; she stays because Shopee has the buyers and vouchers [ID18]. She may qualify for the 50% service-fee discount, and some sellers have not heard of it [ID24][ID26] |
+| Price anchor | Berdu from Rp75k (about US$4), OrderOnline from Rp149k (about US$8). Hard to charge US$15 or more [ID44][ID45] |
+
+**Jobs to be done**
+- E1. When a regular asks "what is new?", I want to send one catalog link instead of many photos (Interpretation, same as B1).
+- E2. When someone orders, I want the cart to reach my WhatsApp as one clean message with name, address and total (Interpretation).
+- E3. When a buyer chooses COD, I want to reconfirm the order on WhatsApp first, to cut fake orders [PM-S49].
+- E4. When I ship, I want a courier and COD label without retyping the address; Biteship and KiriminAja offer this by API [ID50][ID51].
+
+**Fears**
+- "It is ribet (complicated)" [ID26].
+- "A stranger's site will not get paid or trusted"; buyers default to marketplace trust, and COD, QRIS and WhatsApp contact are the trust builders [ID note D12].
+- "Another monthly bill": local tools are free or cheap, and per-order models are common [ID note C10].
+
+**Success moments**
+1. Her first catalog link opens on her own phone and shows photos and prices.
+2. An order arrives in WhatsApp fully filled in, and a COD order is reconfirmed before she ships.
+3. A QRIS payment confirms itself without a screenshot (QRIS is 0% MDR for micro merchants up to Rp500k at the licensed provider; a gateway charges about 0.7%) [ID38][ID40][PM-S7]. Whether a seller can keep the 0% route with automatic confirmation is **unverified** [PM note, QRIS section].
+
+---
+
 ## 6. How the personas differ in the next countries
 
-Fit rankings are from `market.md` [M5, M6]. If the founders turn out to be based in Indonesia or Malaysia, that country becomes primary and the matching column below becomes the main design brief (`market.md` 5e).
+Thailand and Indonesia are now the joint beachhead. Fit rankings are from `market.md` [M5, M6]. Malaysia stays a later market and is shown for planning only; Vietnam, the Philippines and Singapore stay out of scope. The Indonesian column is the main design brief for personas D and E (section 5b).
 
 ### 6a. Country comparison table
 
-| Dimension | Thailand (beachhead) | Indonesia | Malaysia |
+| Dimension | Thailand (beachhead 1) | Indonesia (beachhead 2) | Malaysia (later) |
 |---|---|---|---|
 | Main chat channel | LINE, 56M monthly users [TH15] | WhatsApp; 95.33% of e-commerce businesses sell through instant messaging (BPS 2023) [M4] | WhatsApp plus order forms and sales pages (OnPay 72,023 users, Orderla 21,000+ merchants, both vendor claims) [MY51][MY50] |
 | Language | Thai UI and Thai typography are mandatory (EF rank 107) [TH25] | Bahasa Indonesia mandatory (EF 469, rank 73) [ID37] | English usable (EF rank 23); Malay first for micro-sellers; Simplified Chinese soon after (researcher recommendation) [MY43][MY51] |
@@ -202,27 +264,27 @@ Fit rankings are from `market.md` [M5, M6]. If the founders turn out to be based
 
 ### 6b. What changes for each persona
 
-| Persona | Indonesia | Malaysia |
+| Persona | Indonesia (see 5b) | Malaysia (later) |
 |---|---|---|
-| **A: Brand owner** | Same job. Brands already push buyers to own sites [ID17]. Needs Bahasa templates, QRIS and COD at checkout. The 50% fee discount may lower urgency for micro and small brands [ID24] | Same job but in English or Malay. Buyers pay by FPX or DuitNow QR. Willing to pay more: growing brands already pay RM139-259 [MY48][MY47] |
-| **B: Chat-first seller** | Becomes the largest persona: a WhatsApp seller with COD. Chat-order store fits; checkout must hand off to WhatsApp and book a courier with COD (Biteship, KiriminAja) [ID50][ID51]. Price anchor is the lowest, so this persona is hard to monetize at US$15+ [ID44][ID45] | Closest to an Orderla or OnPay user. "Order form plus WhatsApp" is already a habit and they pay RM30-100 a month [MY50][MY51]. The new product must beat an order form, not a catalog site |
+| **A: Brand owner** | Now persona D (Sekar). Same job. Brands already push buyers to own sites [ID17]. Needs Bahasa templates, QRIS and COD at checkout. The 50% fee discount may lower urgency for micro and small brands [ID24] | Same job but in English or Malay. Buyers pay by FPX or DuitNow QR. Willing to pay more: growing brands already pay RM139-259 [MY48][MY47] |
+| **B: Chat-first seller** | Now persona E (Bu Rina). Likely the largest persona: a WhatsApp seller with COD. Chat-order store fits; checkout must hand off to WhatsApp and book a courier with COD (Biteship, KiriminAja) [ID50][ID51]. Price anchor is the lowest, so this persona is hard to monetize at US$15+ [ID44][ID45] | Closest to an Orderla or OnPay user. "Order form plus WhatsApp" is already a habit and they pay RM30-100 a month [MY50][MY51]. The new product must beat an order form, not a catalog site |
 | **C: Growing operator** | Likely larger group in absolute terms because of market size (US$85B in 2026 estimate [ID33]). Watch the 0.5% income-tax withholding that started 1 Oct 2026 (individuals up to Rp500M can opt out) [ID28] | The 100-orders-a-month line from the RM0.50 waiver is the natural definition of this persona [MY8]. EasyStore and Shopify already serve them [MY47][MY48] |
 
 ### 6c. Implications for product architecture (Interpretation)
 
-- **Locale is a data decision, not a translation.** Chat channel (LINE or WhatsApp), payment methods and courier aggregators differ by country, so the checkout and "contact" blocks need to be country-driven from day 1 (CLAUDE.md principle 5).
-- **Phone editing matters most in Indonesia** and probably Thailand. Malaysia is likelier to use a laptop. The editor-UX plan (content edits, reorder and hide on phone) fits all three [UX §6].
-- **Pricing will differ by persona and country.** Indonesian anchors are about a third of Thai ones. No survey backs any price (gap).
+- **Locale is a data decision, not a translation.** Chat channel (LINE in Thailand, WhatsApp in Indonesia), payment methods (PromptPay in Thailand; QRIS, virtual accounts and COD in Indonesia) and courier aggregators differ by country. That is the "country pack": checkout and "contact" blocks are country-driven from day 1 (CLAUDE.md principle 5).
+- **Phone editing matters most in Indonesia** and probably Thailand. Malaysia (later) is likelier to use a laptop. The editor-UX plan (content edits, reorder and hide on phone) fits all three [UX §6].
+- **Pricing will differ by persona and country.** Indonesian anchors are about a third of Thai ones, so one flat price needs a separate THB and IDR price point and a free tier. No survey backs any price (gap).
 
-Not covered in this document: Vietnam, the Philippines and Singapore. `market.md` recommends not entering them now [M6].
+Not covered in this document: Vietnam, the Philippines and Singapore (not in scope now). `market.md` recommends not entering them now [M6].
 
 ---
 
 ## 7. How to use these personas
 
-1. **PRD and roadmap.** Use A and B as the primary users of v1; keep C as a secondary persona and watch for omnichannel pull.
-2. **Interviews.** Add three persona questions to the `market.md` 7a guide: where do you take repeat orders today, what happens when someone orders in LINE, and what stops you from trusting a new store link. Decision thresholds already exist: fewer than 4 of 15 sellers with 10% or more of orders off-marketplace, or fewer than 3 of 15 paying 390 baht or more for tools, should change the beachhead [M6].
-3. **Phase 2 prototype tests.** Run the editor tasks from `editor-ux.md` with 5-8 sellers per beachhead country, recruiting at least two Ning-type and two Ploy-type owners.
+1. **PRD and roadmap.** Use A, B, D and E as the primary users of v1; keep C as a secondary persona and watch for omnichannel pull.
+2. **Interviews.** Add three persona questions to the `market.md` 7a guide: where do you take repeat orders today, what happens when someone orders in LINE, and what stops you from trusting a new store link. Decision thresholds already exist and apply per country (15 interviews each): fewer than 4 of 15 sellers with 10% or more of orders off-marketplace, or fewer than 3 of 15 paying 390 baht or more for tools, should change the beachhead [M6].
+3. **Phase 2 prototype tests.** Run the editor tasks from `editor-ux.md` with 5-8 sellers per beachhead country, recruiting at least two chat-first (Ning or Bu Rina type) and two brand-owner (Ploy or Sekar type) owners in each.
 
 ---
 
@@ -230,10 +292,12 @@ Not covered in this document: Vietnam, the Philippines and Singapore. `market.md
 
 | Gap | Why it matters |
 |---|---|
-| No seller interviews | All persona behaviors beyond the cited facts are hypotheses |
-| No Thai data on seller devices (phone or laptop) | Decides the phone editor's priority [UX §6] |
+| No seller interviews (15 per country planned) | All persona behaviors beyond the cited facts are hypotheses |
+| No Thai or Indonesian data on seller devices (phone or laptop) | Decides the phone editor's priority [UX §6] |
 | No quantified small-seller move to own websites in any country [M4a] | Core thesis risk; personas are built for "channel next to the marketplace" |
-| Willingness to pay: only price lists, no survey [M3c] | Pricing for Ning in particular |
+| Willingness to pay: only price lists, no survey [M3c] | Pricing for Ning and Bu Rina in particular |
+| Whether an individual can use DOKU Personal or Midtrans with auto-confirmed QRIS and virtual accounts (DOKU Personal is reported to accept individuals, with limits before verification [PAY GI-S12]; Midtrans individual sign-up is **unverified**) | Could block Bu Rina's checkout |
+| Share of Indonesian small sellers who use COD vs transfer vs QRIS (BPS 2024 proxy only [PM-S44]) | Sets how much COD risk control the MVP needs |
 | Whether an individual (no company) can open a PromptPay or card gateway account in Thailand | Could block Ning's checkout [TH note Q13] |
 | Shopee catalog import feasibility | Success moment A1 depends on it; not researched in this document |
 | Thailand's count of persona C-type operators | No size estimate |
@@ -277,7 +341,10 @@ Source numbers keep the numbering of the note they come from.
 - [TH note S6] Marketing Oops, LINE VOOM Thailand shutdown 28 Sep 2026 (snippet only). https://www.marketingoops.com/news/line-voom-thailand-shutdown/
 
 **Indonesia, `notes/country-id.md` (researched 2026-12-15)**
+- [ID7] CNBC Indonesia, 18 May 2026. https://www.cnbcindonesia.com/tech/20260518132932-37-735586/komisi-tiktok-shop-naik-potongan-ke-penjual-bisa-naik-16-kali-lipat
 - [ID14] Katadata, 13 May 2026. https://katadata.co.id/amp/digital/e-commerce/6a0448d937533/biaya-di-marketplace-bisa-tembus-30-seller-umkm-keluhkan-margin-kian-tipis
+- [ID15] Beritasatu, 15 May 2026. https://www.beritasatu.com/ekonomi/2994234/seller-ramai-ramai-kabur-aja-dulu-dari-marketplace-ngaku-tercekik
+- [ID16] Beritasatu, 17 May 2026. https://www.beritasatu.com/ekonomi/2994737/seller-mulai-tinggalkan-marketplace-potongan-biaya-dinilai-mencekik
 - [ID17] digitalMamaID, 22 May 2026. https://digitalmama.id/2026/05/biaya-admin-marketplace-naik-banyak-brand-mulai-pindah-ke-website-sendiri/
 - [ID18] Mojok Terminal, 26 Jun 2025. https://mojok.co/terminal/seller-shopee-frustrasi-dengan-tekanan-biaya-admin-yang-mencekik/amp/
 - [ID24] ANTARA, 16 Oct 2026. https://www.antaranews.com/berita/5792173/umkm-dapat-potongan-biaya-marketplace-50-persen-mulai-25-oktober
@@ -290,9 +357,18 @@ Source numbers keep the numbering of the note they come from.
 - [ID41] Shopify Indonesia pricing, accessed 2026-12-15. https://www.shopify.com/id/pricing
 - [ID44] Berdu pricing, accessed 2026-12-15. https://berdu.id/harga
 - [ID45] OrderOnline.id pricing, accessed 2026-12-15. https://orderonline.id/harga
+- [ID47] Scalev, accessed 2026-12-15. https://scalev.id/
 - [ID50] Biteship, accessed 2026-12-15. https://biteship.com/id
 - [ID51] KiriminAja, accessed 2026-12-15. https://kiriminaja.com/
-- [ID note C9, D15] same note, sections C9 and D15 (interpretation and unverified items)
+- [ID note A2, C9, C10, D12, E17, F] same note, sections A2 (take-rate estimate), C9 (devices), C10 (tool prices), D12 (trust), E17 (competitors), F (verdict)
+
+**Indonesia payments, `notes/payments-methods-id-ph.md` (researched 2026-12-16) and `payments.md`**
+- [PM-S7] Bank Indonesia, QRIS MDR, 13 Oct 2026. https://www.bi.go.id/id/publikasi/ruang-media/cerita-bi/Pages/mdr-QRIS.aspx
+- [PM-S44] GoodStats, 13 Dec 2025, citing BPS Statistik E-Commerce 2024. https://data.goodstats.id/statistic/metode-pembayaran-tunai-dominasi-transaksi-e-commerce-2024-smjEM
+- [PM-S46] JPNN, 11 Jun 2026 (GoPay Merchant "Tagih via QRIS"). https://www.jpnn.com/news/gopay-merchant-hadirkan-fitur-tagih-via-qris-penjual-kini-makin-praktis-terima-pembayaran
+- [PM-S49] Metro TV News, 5 Sep 2025 (Lincah.id COD claim). https://www.metrotvnews.com/read/NgxCDwpR-90-transaksi-di-pakai-sistem-cod-tapi-banyak-yang-iseng
+- [PAY GI-S12] DOKU docs, business account activation, accessed 2026-12-16 (as cited in `payments.md`). https://docs.doku.com/get-started/activate-business/business-account
+- [PM note, QRIS section] `notes/payments-methods-id-ph.md`, QRIS and own-merchant-account discussion.
 
 **Malaysia, `notes/country-my.md` (researched 2026-12-15)**
 - [MY8] Lowyat.NET, 17 Jul 2025. https://www.lowyat.net/2025/359809/shopee-no-platform-support-fee-for-sellers-with-fewer-than-100-orders-a-month/
