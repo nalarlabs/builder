@@ -71,7 +71,7 @@ Sizes are whole-package minified + gzip from Bundlephobia, no tree-shaking, so t
 |---|---|---|---|---|---|---|---|
 | Drag and drop | **dnd-kit** (new @dnd-kit/react) | MIT | 17,942 [1] | @dnd-kit/react 0.5.4, 2026-12-12 (pre-1.0); classic @dnd-kit/core 6.3.1, 2024-12-05 [2] | 119 (whole monorepo) [1] | 33.5 kB (react) vs 14.2 kB (classic core) [35] | Pointer, touch and keyboard sensors; ARIA and live regions built in [29]. Puck uses it [2]. Inside an iframe: unverified |
 | Drag and drop (alt) | Pragmatic drag and drop | Apache-2.0 | 12,809 [1] | 4.0.1, 2026-12-11 [2] | 108 [1] | About 4.7 kB core (README claim) [30] | Uses native HTML5 drag: long-press on Chrome Android; Firefox Android unsupported (unverified) [31][32]. No outside PRs [30] |
-| Inline rich text | **Tiptap 3** | MIT core; paid cloud features $49–999/month annual [33] | 39,311 [1] | 3.35.2, 2026-12-07 [2] | 628 [1] | 37 kB core + 9 kB react, plus prosemirror-view 56.6 kB [35] | JSON/HTML output is easy to render on the server. Puck uses it [2] |
+| Inline rich text | **Tiptap 3** | MIT core; paid cloud features $49–999/month annual [33] | 39,311 [1] | 3.35.2, 2026-12-07 [2] | about 1,360 (corrected; see fact-check log) [1] | 37 kB core + 9 kB react, plus prosemirror-view 56.6 kB [35] | JSON/HTML output is easy to render on the server. Puck uses it [2] |
 | Inline rich text (alt) | Lexical | MIT | 24,099 [1] | 0.54.0, 2026-12-02 (pre-1.0) [2] | 751 [1] | 72 kB [35] | Meta-backed; breaking changes labeled per release (unverified) [40] |
 | Editor state | **Zustand 5** | MIT | 59,127 [1] | 5.1.0, 2026-11-06 [2] | 27 [1] | 0.5 kB [35] | Mature; Puck uses it [2] |
 | Undo/redo, change log | **Immer patches** | MIT | 28,997 [1] | 11.2.14, 2026-11-29 [2] | 134 [1] | 7.2 kB [35] | Docs name undo/redo and sending incremental updates to a server as use cases [38] |
@@ -154,7 +154,7 @@ Weighted total = sum of (score × weight) ÷ 5, so the maximum is 100.
 |---|---|---|
 | Next.js | **Kept** for the editor and dashboard. For the storefront: kept for now, but the JavaScript size must be measured against Astro. | [56][80][93] |
 | Supabase | **Kept** for Postgres in Singapore. **Avoid** its image transformations ($5 per 1,000 origin images) [51]. **Replace** Supabase Auth with Better Auth if WhatsApp OTP without Twilio matters, which it does in Indonesia [62][67]. | [51][62][67] |
-| Vercel | **Kept** for the editor and an early storefront. Under 1,000 stores the whole stack costs under $1,000/month (Estimate) [93]. At 10,000 stores the storefront passes the top Flat Rate tier (150M requests), and bandwidth and requests then cost about $5,950/month (Estimate) [44][45][93]. Move the storefront before then. | [44][45][93] |
+| Vercel | **Kept** for the editor and an early storefront. Under 1,000 stores the whole stack costs under $1,000/month (Estimate) [93]. The storefront passes the top Flat Rate tier (150M requests) from about 2,000 stores at our traffic assumption; at 10,000 stores bandwidth and requests then cost about $5,950/month (Estimate) [44][45][93]. Move the storefront before then. | [44][45][93] |
 
 ---
 
@@ -266,7 +266,7 @@ Prices: Workers [58], R2 [59], Cloudflare for SaaS [57], Supabase [51], Resend [
 - **Facts behind the gap:** Vercel's top Flat Rate tier is 150M requests [44]; on-the-fly image services charge per transformation: Vercel $0.0605/1K in sin1 [45], Cloudflare Images $0.50/1K [60], Supabase $5 per 1,000 origin images [51]. Cloudflare charges no egress on Workers and R2 [58][59].
 - **Image approaches at 10,000 stores (Estimate):** Supabase transforms about $10,000; Cloudflare Images about $5,000; Vercel about $1,200; pre-generated into R2 under $100 [93].
 - **Sensitivity (Estimate):** at 1,000 page views per store instead of 5,000, 10,000 stores cost about $3,300 on H1 and about $1,620 on H2 [93].
-- **Interpretation:** under 1,000 stores, both cost under $1,000/month, so developer speed matters more. Two choices are cheap now and expensive later: pre-generate images at upload, and keep the storefront portable. Above about 3,000–5,000 stores, move the storefront to Cloudflare or negotiate Vercel Enterprise (price not public) [93].
+- **Interpretation:** under 1,000 stores, both cost under $1,000/month, so developer speed matters more. Two choices are cheap now and expensive later: pre-generate images at upload, and keep the storefront portable. At the assumed 5,000 page views per store, the 150M-request top tier is reached at about 2,000 stores (150M ÷ 75,000 requests per store); the trigger is monthly CDN requests, not store count, so with 1,000 views per store it is about 10,000 stores. Move the storefront to Cloudflare or negotiate Vercel Enterprise (price not public) before that point [44][93]. (Corrected in the fact-check: this said 3,000–5,000 stores, which is later than the cliff under our own assumptions.)
 - **Not included:** OTP messages, payment fees, Supabase PITR ($100/month per 7 days) [51], monitoring, 12-month log retention for Vietnam [88], support tools, taxes. The AWS self-hosted option was not priced (AWS pages not fetched) [93].
 
 ### 7.5 Phone login cost (separate from hosting)
@@ -276,7 +276,7 @@ Prices: Workers [58], R2 [59], Cloudflare for SaaS [57], Supabase [51], Resend [
 | Twilio SMS per message | $0.4414 | $0.3389 | $0.2852 | $0.241 | $0.0305 | [67] |
 | WhatsApp authentication per message (rate card from 2026-10-01) | $0.025 | $0.014 | $0.0113 (rest of APAC) | $0.0113 (rest of APAC) | $0.0113 (rest of APAC) | [69] |
 
-Twilio Verify adds $0.05 per successful verification [68]. Local senders: Semaphore (Philippines) PHP 0.56 per text [82]; VerifyNow (Indonesia) from Rp 690 per OTP (unverified) [83]. **Estimate:** 60,000 OTP logins a month in Indonesia cost about $29,500 by Twilio SMS vs about $1,500 by WhatsApp [93]. Meta's rate card from 2027-01-01 was not checked [93].
+Twilio Verify adds $0.05 per successful verification [68]. Local senders: Semaphore (Philippines) PHP 0.56 per text [82]; VerifyNow (Indonesia) from Rp 690 per OTP (unverified) [83]. **Estimate:** 60,000 OTP logins a month in Indonesia cost about $29,500 by Twilio Verify over SMS ($0.4414 + $0.05 each; SMS alone is about $26,500) vs about $1,500 by WhatsApp [93]. Meta's rate card from 2027-01-01 was not read in [93]; Meta's pricing page (updated 2026-12-15) says the USD rate card from that date lowers rates for Indonesia, but the figures are in a spreadsheet we did not open [69].
 
 ---
 
@@ -306,7 +306,7 @@ Regions available if we must move: AWS Jakarta, Malaysia and Thailand regions an
 | Drag inside an iframe canvas and touch drag on phones fail | Medium / high | Unverified today [92]. Test on a real mid-range Android phone in the spike. Puck 0.23 rebuilt canvas drag on @dnd-kit/react, which suggests it works [6]. |
 | Next.js storefront exceeds the JavaScript budget | Medium / high | Measure in the spike; fall back to Astro islands or a minimal renderer for the storefront. Enforce the budget in CI with Lighthouse mobile throttling [93]. |
 | OpenNext on Workers lags Next.js features | Medium / medium | Keep the storefront free of Vercel-only APIs; test tag revalidation on Workers in the spike [93]. |
-| Vercel bandwidth cliff above 150M requests [44] | High at scale / medium | Monitor monthly requests; move the storefront to Cloudflare before 3,000–5,000 stores (Estimate) [93]. |
+| Vercel bandwidth cliff above 150M requests [44] | High at scale / medium | Monitor monthly requests; move the storefront to Cloudflare before monthly CDN requests reach 150M, about 2,000 stores at the assumed traffic (Estimate) [93]. |
 | On-the-fly image costs | High / high | Pre-generate variants at upload into R2 from day 1 [93]. |
 | SMS pumping and OTP cost | Medium / high | WhatsApp first; CAPTCHA, per-number and per-IP limits, country allow-list; long sessions [93]. |
 | Vietnam local-hosting trigger | Low for offshore, unclear onshore / high | Per-store region field; portable Postgres + S3-compatible storage; 12-month logs; local lawyer [72][88]. |
@@ -449,3 +449,72 @@ Regions available if we must move: AWS Jakarta, Malaysia and Thailand regions an
 - [96] `docs/research/editor-ux.md`: editor UX research, 2026-12-16.
 
 **Gaps carried forward:** Puck funding; measured JS of a Puck page vs a path-C page vs Astro; dnd-kit inside an iframe and touch on real phones; AWS, Supabase XL and Cloudflare Hyperdrive prices; Vietnam onshore storage rule (needs a local lawyer); Meta's 2027-01-01 WhatsApp rate card; Singapore PDPA; real traffic per store [92][93].
+
+---
+
+## 12. Fact-check log
+
+**Checked:** 2026-12-19, 40 claims (some rows group several related numbers). **Method:** each number was compared with the research notes [92][93] and, where the source is a public page or API, re-read live: the GitHub and npm APIs, the Vercel, Cloudflare, Supabase, Resend, AWS SES, Twilio and Grapes Studio pricing pages, and Meta's WhatsApp pricing page. GitHub commit counts were re-run with an end date of 2026-12-16 so they are comparable with the original collection date. Star counts and "latest" versions have drifted by a few units since 2026-12-16 (for example Puck 13,882 stars, Plasmic loader 2.0.39, Payload 3.97.0); that is time passing, not an error, and the document's "collected 2026-12-16" label stands.
+
+**Result:** 34 OK (row 9 with a part we could not re-read), 3 corrected (rows 18, 38, 40), 3 unverifiable (rows 3, 19, 39). No score, ranking or recommendation changed; the row 40 correction moves the advice on when to leave Vercel earlier (see below).
+
+### Framework facts
+
+| # | Claim | Result |
+|---|---|---|
+| 1 | Puck: MIT, 13,866 stars, 243 commits since 2026-06-16, @puckeditor/core 0.24.3 on 2026-12-14 | OK (live: 243 commits to 12-16; MIT; 0.24.3 on 12-14) |
+| 2 | Puck 0.24.3 depends on @dnd-kit/react pinned 0.4.0, Tiptap 3, Zustand 5 | OK (npm manifest: @dnd-kit/react 0.4.0, @tiptap/* ^3.30.4, zustand ^5.0.3) |
+| 3 | Puck stored XSS in rich text fixed in 0.24.3 (GHSA-39mc-c4jc-8q4q) | Unverifiable (advisory not returned by the GitHub API; rests on the Puck blog [6]) |
+| 4 | GrapesJS core: BSD-3, 26,525 stars, 60 commits, 0.23.9 on 2026-11-03; 5,483 contributions for the main author vs 70 for the next person | OK (npm BSD-3-Clause; commits 60; contributors artf 5,483 and xQwexx 70; a bot has 72, which the document correctly excludes) |
+| 5 | Grapes Studio SDK 1.3.0 (2026-11-25), proprietary; Startup $200/month for 20,000 sessions | OK (npm "SEE LICENSE IN LICENSE.md"; pricing page: Startup $200, 20,000 sessions, $20 per extra 1,000) |
+| 6 | Craft.js: MIT, 8,768 stars, 0.2.12 on 2025-02-14, 0 commits | OK |
+| 7 | Plasmic: 7,202 stars, 794 commits, loader-nextjs 2.0.37 on 2026-12-14 | OK (2.0.37 published 2026-12-14; newer 2.0.39 exists from 12-19) |
+| 8 | Webstudio: AGPL-3.0, 9,241 stars, 372 commits, sdk 0.316.0 on 2026-12-07 | OK (npm AGPL-3.0-or-later; 0.316.0 on 12-07) |
+| 9 | Builder.io: SDKs MIT, @builder.io/react 9.4.17 on 2026-12-09, 8,897 stars, 165 commits; $24-40 per user per month | OK for versions and counts. Pricing unverifiable live (page is script-rendered); matches note [93]'s reading |
+| 10 | Easyblocks: AGPL on GitHub vs ISC on npm, 1.0.10 on 2024-07-24, 0 commits | OK |
+| 11 | Onlook: Apache-2.0, 28,340 stars, 198 commits | OK (198 to 12-15) |
+| 12 | Payload: MIT, 46,284 stars, 1,075 commits, 3.96.0 on 2026-12-10 | OK |
+| 13 | TinaCMS: Apache-2.0, 13,905 stars, 3.15.2 on 2026-11-09 | OK (commit count 380 is consistent with 389 live on 12-19) |
+| 14 | Silex AGPL-3.0, 3,061 stars, 156 commits; Makeswift MIT runtime, 249 stars, 158 commits, 0.29.3 on 2026-11-10; Reka.js 807 stars, 0.1.31 on 2025-01-16 | OK |
+| 15 | Gutenberg: GPL-2.0-or-later, 11,805 stars, block-editor 20.3.0 on 2026-12-16 | OK |
+| 16 | dnd-kit: MIT, 17,942 stars, 119 commits, @dnd-kit/react 0.5.4 on 2026-12-12, core 6.3.1 on 2024-12-05 | OK |
+| 17 | Pragmatic drag and drop: Apache-2.0, 12,809 stars, 108 commits, 4.0.1 on 2026-12-11 | OK |
+| 18 | Tiptap: MIT core, 39,311 stars, 3.35.2 on 2026-12-07; **628 commits** | **Corrected:** 628 → about 1,360. The GitHub API returns 1,360 commits on main from 2026-06-16 to 2026-12-16 (1,338 to 12-15). Stars, version and date are OK. Still "very active"; no score changes |
+| 19 | Tiptap paid features $49-999 per month | Unverifiable live (script-rendered pricing page); left as is, cited to [33] |
+| 20 | Lexical: MIT, 24,099 stars, 751 commits, 0.54.0 on 2026-12-02 | OK (24,102 stars, 756 commits at 12-16 on meta/lexical) |
+| 21 | Zustand 59,127 stars, 5.1.0 on 2026-11-06, 27 commits; zundo 903 stars, 2.3.0 on 2024-11-17, 0 commits | OK |
+| 22 | Immer: 28,997 stars, 134 commits, 11.2.14 on 2026-11-29 | OK (11.2.15 was published 2026-12-16, after the table's snapshot) |
+| 23 | Zod 4.6.7 on 2026-10-12, 379 commits; Valibot 1.6.0 on 2026-12-04; Yjs 13.6.33 on 2026-09-23, 92 commits | OK |
+| 24 | react-dnd last release 2022-04-19; @hello-pangea/dnd 18.0.1 on 2025-02-09 | OK |
+| 25 | Next.js 144,040 stars and 393,442,388 monthly downloads; next-intl 43,111,571; Paraglide 5,954,306 | OK (npm downloads for 2026-11-15..12-14 match exactly; Next.js stars now 144,066) |
+| 26 | OpenNext adapter v1.21.0 on 2026-12-11, 10,946,437 monthly downloads | OK (1.21.0 on 12-11; downloads match; latest is now 1.21.2) |
+
+### Hosting price inputs
+
+| # | Claim | Result |
+|---|---|---|
+| 27 | Vercel Flat Rate tiers: $20 for 10M requests, $300 for 150M (also $100 for 50M); beyond the top tier all usage is on-demand | OK (Vercel docs, updated 2026-12-16: "transitions you to on-demand pricing for all usage", which is how the 10,000-store column is built) |
+| 28 | Vercel sin1 on-demand: $2.60 per 1M requests, $0.16 per GB, image transformation $0.0605 per 1K, ISR writes $5.20 and reads $0.52 per 1M | OK (page last updated 2026-09-14). Not modelled: a separate "CDN Requests - Additional CPU Duration" line at $0.39 per hour; small, direction is upward |
+| 29 | Vercel Pro seat $20; no per-domain fee; soft limit 100,000 domains per project | OK (limits page: soft limit 100,000 on Pro) |
+| 30 | Cloudflare Workers Paid: $5 base, 10M requests and 30M CPU-ms included, then $0.30 per 1M requests and $0.02 per 1M CPU-ms | OK |
+| 31 | R2: $0.0185 per GB-month, Class A $4.50 and Class B $0.36 per 1M, 10 GB / 1M / 10M free, no egress fee | OK (old $0.015 rate kept to 2027-03-15 for earlier subscribers, as in [93]) |
+| 32 | Cloudflare for SaaS: 100 hostnames included, then $0.10 each | OK (same on Free, Pro and Business; max 50,000 hostnames, above our 3,000) |
+| 33 | Supabase Pro: $25, $10 compute credit, 8 GB disk then $0.125/GB, 250 GB egress then $0.09/GB, 100 GB storage then $0.0213/GB, images $5 per 1,000 origin images, custom domain $10, PITR $100, Medium $60, Large $110 | OK |
+| 34 | Resend: Pro $20 for 50k, Pro $35 for 100k + $0.90 per 1K, Scale $825 for 1.5M + $0.52 per 1K; SES $0.10 per 1,000 | OK (the $125 and $1,085 cells are the cheapest valid plan; SES also charges $0.12 per GB of attachments, not modelled) |
+| 35 | Cloudflare Images $0.50 per 1,000 unique transformations, 5,000 free; image cost at 10,000 stores: Vercel about $1,200, Cloudflare about $5,000, Supabase about $10,000 | OK (10M x $0.0605/1K + $416 writes + about $166 reads = $1,187; 10M - 5K at $0.50/1K = $5,000; 2M origin images x $5/1K = $10,000) |
+| 36 | H1 totals $129 / $706 / $9,001 and with SES $111 / $601 / $8,116 | OK (every line recomputed from the prices above; the 1,000-store total is $706.5) |
+| 37 | H2 totals $60 / $242 / $1,664 and with SES $42 / $137 / $779; sensitivity at 1,000 views per store about $3,300 (H1) and $1,620 (H2) | OK (all lines recomputed; H2 sensitivity recomputes to about $1,630, within "about") |
+| 38 | Twilio SMS per message: ID $0.4414, MY $0.3389, VN $0.2852, PH $0.241, TH $0.0305; Verify +$0.05; 60,000 OTPs cost about $29,500 vs $1,500 | OK for prices. **Corrected** wording: the $29,500 is Twilio Verify over SMS ($0.4914 each); SMS alone is about $26,500 |
+
+### Other
+
+| # | Claim | Result |
+|---|---|---|
+| 39 | WhatsApp authentication rates ($0.025 Indonesia, $0.014 Malaysia, $0.0113 rest of Asia Pacific, effective 2026-10-01) | Unverifiable this pass: Meta publishes the rate card as a spreadsheet, which we did not download. The page confirms the 2026-10-01 rate card, that Indonesia and Malaysia are named markets and that the other three countries sit in "Rest of Asia Pacific". New: the page (updated 2026-12-15) says the USD rate card from 2027-01-01 lowers Indonesia's rates |
+| 40 | "Move the storefront before 3,000-5,000 stores" (section 7.4 and the risk table) | **Corrected:** 3,000-5,000 → about 2,000 stores at the assumed 5,000 views per store. 150M requests ÷ (5,000 views x 15 requests) = 2,000 stores. The trigger is monthly CDN requests, not store count. Section 5.1 reworded to match |
+
+### Effect of the corrections
+
+- **Scores and ranking:** unchanged. The Tiptap correction only makes an "active" library look more active.
+- **Recommendation:** unchanged (path C; Vercel first, portable storefront, move to Cloudflare Workers). The timing advice is now earlier: at our own traffic assumption the Vercel cliff arrives at about 2,000 stores, not 3,000-5,000. At 1,000 stores the stack still costs about $706 per month, so the first 1,000 stores are unaffected. The traffic assumption remains the weakest input, so the pilot-merchant check in section 9 matters more.
+- **Not checked (outside the decision inputs or not reachable):** Puck blog release history, the legal and data-residency rows (section 8), Cloudflare edge city counts, AWS region facts, and Bundlephobia sizes.

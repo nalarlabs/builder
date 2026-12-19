@@ -15,7 +15,7 @@ How to read this document:
 1. **The thesis is weak as stated.** The fee half is strongly supported: for a small fashion seller on Shopee, the illustrative take rate rose roughly 1.4x (Philippines) to 5x (Vietnam, core fees) since 2023–2024 (Estimates, table 3a-2) [1][2]. The "so they move to their own stores" half is not: in none of the six countries did we find data showing small sellers moving to their own websites. They raise prices, lobby, quit, or shift to TikTok Shop, chat apps and live selling. In Indonesia only 1.77% of e-commerce businesses sell through their own website, down from 2.09% [3][4].
 2. **Per country:** Indonesia, Vietnam, Thailand and Malaysia are **moderate** (real pain, some own-channel pull, crowded tools). The Philippines and Singapore are **weak** (own-store counts flat in the Philippines; own stores in Singapore exist but are not fee-driven).
 3. **Reframed thesis the evidence does support:** fee pain makes sellers want a cheap channel they own *next to* the marketplace, mainly to serve buyers who already message them and buy again. The product that fits is a good-looking store that also works as a chat-order link (LINE, WhatsApp, Zalo), with local QR payments and courier booking built in, for brands and repeat-purchase sellers. Sell it as "your own channel next to Shopee", not "leave Shopee".
-4. **Beachhead: Thailand, by a narrow margin.** It scores 3.53 of 5 on our base weights, first of six, and stays first or second under four of five alternative weightings. Reasons: the best-documented fee pain (the regulator counts 10 Shopee fee rises since 2022) [5], the strongest own-channel signal (own website or app carried 23.6% of operators' online sales in 2023) [6], prepaid payments (cash on delivery only 7.9%) [6], and a fee rollback that ends 31 May 2027, around when we could launch [7]. The lead over Indonesia is only 0.10, and Thai is the hardest UI language in the set. **Next: Indonesia** (largest market, chat-first) **and Malaysia** (easiest entry, higher willingness to pay). If the founders are based in Indonesia or Malaysia, that country becomes primary instead (section 5e). Either way, run the 15 seller interviews in section 7 before building.
+4. **Beachhead: Thailand, by a narrow margin.** It scores 3.53 of 5 on our base weights, first of six, and stays first or second under four of five alternative weightings. Reasons: the best-documented fee pain (the regulator counts 10 Shopee fee rises since 2022) [5], the strongest own-channel signal (own website or app carried 23.6% of operators' online sales in 2023, all industries and firm sizes, not small sellers) [6], prepaid payments (cash on delivery only 7.9%) [6], and a fee rollback that ends 31 May 2027, around when we could launch [7]. The lead over Indonesia is only 0.10, and Thai is the hardest UI language in the set. **Next: Indonesia** (largest market, chat-first) **and Malaysia** (easiest entry, higher willingness to pay). If the founders are based in Indonesia or Malaysia, that country becomes primary instead (section 5e). Either way, run the 15 seller interviews in section 7 before building.
 
 ---
 
@@ -151,7 +151,7 @@ Willingness to pay: no country has a survey of seller software spend. All WTP ev
 | Indonesia | **High** on count and price; medium on store quality | Mayar 149,969+ businesses [107]; Scalev 100K+ sellers [106]; Mekari Desty 35K–55K businesses [184]; majoo 45,000+ merchants [185]; Berdu from Rp75k [126] | Desty Store, Jubelio Store, Scalev Free, PosAja (state-owned, free) [186][187][188] | Rp445k (US$24.13) [129] | Guardrailed visual editor; phone editing; flat price with no % take; WhatsApp + COD + QRIS in one checkout |
 | Vietnam | **High** | KiotViet 300K+; Sapo 230K+; Pancake 260K+; Haravan 60K+; LadiPage 800K+ [189][190][191][192][193] | Webcake, LadiPage Starter, MISA eShop for small households [136][193][194] | US$25 monthly / US$19 annual [195] | Website at the entry tier; good design without paid themes (US$46–112) [196] |
 | Malaysia | **High** | EasyStore RM249 (US$59.58) [140]; SiteGiant from RM125 [197]; Shoppego RM99 [198]; OnPay; Orderla [87] | HitPay store, Take App Basic, Orderla Basic, BigSeller ERP [199][200][201] | RM99 (US$23.69) [139] | Design quality at a micro-seller price; marketplace import at the entry tier |
-| Thailand | **Medium-high** | LnwShop 911,313 shops claimed, ฿242–890 [141][115]; Page365 350,000+ [116]; MakeWebEasy 100,000+ [202]; Tellsell, a new LINE-first store builder [142] | LINE MyShop: free, 3% payment fee [203] | ฿790 (US$23.26) [144] | A self-serve, good-looking, LINE- and PromptPay-native store (LnwShop's free plan needs staff activation) [141] |
+| Thailand | **Medium-high** | LnwShop 911,313 shops claimed, ฿242–890 [141][115]; Page365 350,000+ [116]; MakeWebEasy 100,000+ [202]; Tellsell, a new LINE-first store builder [142] | LINE MyShop: free, 3.21% payment fee [203] | ฿790 (US$23.26) [144] | A self-serve, good-looking, LINE- and PromptPay-native store (LnwShop's free plan needs staff activation) [141] |
 | Philippines | **Medium** | Prosperna from US$29 [204]; EasyStore PH ₱2,499 [205]; PayMongo Storefront ₱349 [118] | HitPay store, Take App Basic, GoGo Xpress storefront [206][119] | ₱1,550 (US$24.25); no Shopify Payments [149][207] | GCash, Maya, QR Ph, COD and courier booking in one place; Filipino admin UI |
 | Singapore | **High (small market)** | Shopify 17,984 stores [101]; Shopline S$39 [208]; HitPay; Take App | HitPay store, Take App Basic, Shopify S$0 "Agentic" plan [209][151] | S$39 (US$30.00) [151] | UX quality, not availability |
 
@@ -271,7 +271,7 @@ Weights listed in criterion order: pain / own_store_pull / size / willingness_to
 Single-score checks on the base weights:
 - If Indonesia's own_store_pull stays at the researcher's 3, Indonesia ties Thailand at 3.525.
 - If Thailand's rollback is extended or fees are capped by law (pain drops to 3.5), Thailand falls to 3.30, below Indonesia and Malaysia.
-- If interviews show Thai own-channel pull is weaker (own_store_pull 2.5), Thailand falls to 3.33, fourth.
+- If interviews show Thai own-channel pull is weaker (own_store_pull 2.5), Thailand falls to 3.33, joint third with Vietnam, behind Indonesia and Malaysia.
 - If Thai willingness to pay proves low (2), Thailand falls to 3.38, below Indonesia and Malaysia.
 
 **Does the top pick hold?** Partly. Thailand is the only country in the top two under every weighting except ease-of-entry-heavy, where it is third. Indonesia wins only when size dominates. Malaysia and Singapore win only when ease of entry or proven demand dominate, and Singapore is too small to be a beachhead on its own (US$9B) [150]. Thailand is the most robust choice, but not a dominant one.
@@ -298,7 +298,7 @@ Why this matters more than a decimal point: language fluency, a seller network f
 
 Reasons, tied to the scorecard:
 1. **Pain (5, H).** The best-documented fee pain in SEA: 10 Shopee rises since 2022 counted by the regulator [5], three in 2026 alone [44][45][46], and 96% of 500+ surveyed operators naming fees their top problem [72].
-2. **Own-store pull (3.5, M).** The highest recorded own-channel share in the set (23.6% of operators' online sales via own website or app) [6], Shopify +30% and WooCommerce +11%, the only country where both grew [103][104], and a LINE-based chat-commerce habit (LINE: 56M monthly users) [117].
+2. **Own-store pull (3.5, M).** The highest recorded own-channel share in the set (23.6% of operators' online sales via own website or app) [6], Shopify +30% and WooCommerce +11%, and Singapore is the only other country where both grew (Shopify +12%, WooCommerce +3%) [103][104], and a LINE-based chat-commerce habit (LINE: 56M monthly users) [117].
 3. **Enablers (4, M).** Buyers already pay by transfer: COD is only 7.92% of B2C payments [6]. PromptPay costs 1.65% through Omise [172]. Couriers have an aggregator API [173].
 4. **Timing.** The fee freeze ends 27 Feb 2027 and the rollback ends 31 May 2027 [5][7]. Sellers who just had six months of lower fees will feel the snap-back. A product launched mid-2027 meets that moment.
 5. **Size and willingness to pay (4 and 3).** A US$33B market growing 22% [91], with sellers used to paying ฿390–890 a month for tools [141][142].
@@ -317,8 +317,8 @@ Not now: Vietnam (crowded with cheap local suites and the hardest entry; revisit
 
 | If we find… | Then… |
 |---|---|
-| Fewer than 4 of 15 interviewed Thai sellers took 10% or more of last month's orders outside marketplaces (chat, link, website) | Thai own_store_pull is lower than scored (drop to 2.5 → Thailand ranks 4th). Run the Indonesia kit (7e) before choosing |
-| Fewer than 3 of 15 Thai sellers pay ฿390 a month or more for any seller software today | Willingness to pay is lower than scored (drop to 2 → Thailand ranks 4th). Choose between Indonesia and Malaysia on founder-market fit |
+| Fewer than 4 of 15 interviewed Thai sellers took 10% or more of last month's orders outside marketplaces (chat, link, website) | Thai own_store_pull is lower than scored (drop to 2.5 → Thailand ranks joint 3rd with Vietnam, behind Indonesia and Malaysia). Run the Indonesia kit (7e) before choosing |
+| Fewer than 3 of 15 Thai sellers pay ฿390 a month or more for any seller software today | Willingness to pay is lower than scored (drop to 2 → Thailand ranks 3rd, 3.38, behind Indonesia and Malaysia). Choose between Indonesia and Malaysia on founder-market fit |
 | Thailand extends the rollback past 31 May 2027 or passes a law capping fees | Pain drops (to 3.5 → Thailand ranks 4th). Switch primary to Indonesia |
 | 5 or more of 15 Thai sellers already use LINE MyShop, Tellsell or LnwShop and would not switch | Competition room is lower than scored. Re-test the design advantage with prototypes before committing |
 | Indonesia's comparison interviews (7e) show at least 1.5x Thailand's rate on both the off-marketplace and the paying-for-tools measures | Switch primary to Indonesia |
@@ -759,3 +759,50 @@ One consolidated list. Each entry is copied from the research note that cited it
 230. Pattaya Mail, "Thailand secures six-month fee cuts for SMEs…", 2 Nov 2026. https://www.pattayamail.com/?p=570521 (notes: country-th.md [34])
 231. LnwShop, FAQ on LINE, https://page.line.me/LnwShop/faq/1585841175114324. Undated. (notes: competitors-vn-th.md [S30])
 232. Content Shifu, "Marketplace vs owned website", 23 Apr 2026 (cites MarketingOops 2025). https://contentshifu.com/blog/marketplace-vs-owned-website-ecommerce/ (notes: country-th.md [32])
+
+---
+
+## Fact-check log
+
+Checked 2026-12-19 against the matching notes in `docs/research/notes/` (the notes record the sources opened by the researchers; no source URL was re-opened in this pass, so "OK" means "matches the note that cites the source"). Scorecard arithmetic was recomputed from the tables in 5a and 5c. The recommendation (Thailand primary, then Indonesia and Malaysia) and all scores and rankings in 5c and 5d are unchanged. Three ranking statements in 5d and section 6 were corrected (see below); none changes the pick.
+
+| # | Claim | Result |
+|---|---|---|
+| 1 | Bottom line: Indonesia own-website share 1.77%, down from 2.09% [3][4] | OK (thesis-skeptic.md) |
+| 2 | Indonesia: 95.33% messaging, 33.29% social, 4.4M e-commerce businesses (2024) | OK |
+| 3 | Thailand: regulator counts 10 Shopee increases since 2022 (+433%), 7 at Lazada (+367%) [5] | OK (country-th.md) |
+| 4 | Thailand: own website or app 23.6% of operators' online sales; marketplaces 24.58%; social 22.25%; n=3,440; COD 7.92%; banking 68.12% [6] | OK. Wording corrected: the Bottom line now says the 23.6% covers all industries and firm sizes, as the note and section 4c already did |
+| 5 | Thailand: rollback 1 Dec 2026 – 31 May 2027, ~1.2M small sellers (1.02M individuals); freeze 27 Aug 2026 – 27 Feb 2027 [5][7] | OK |
+| 6 | Thailand: Shopee raised fees 7 Apr, 1 Jun, 4 Aug 2026; non-Mall max 13.38% → 14.98% | OK |
+| 7 | Thailand: 96% of 500+ operators name fees top problem; 22–40% take rate; 2.3% average net profit; ~8–9K in one Facebook group [72] | OK |
+| 8 | Thailand: GMV US$33B (2025), +22%, ~US$59B by 2030; video sellers 850K (+175%) | OK |
+| 9 | Thailand: LINE 56M monthly users | OK |
+| 10 | Thailand: EF score 406, rank #107; PromptPay 1.65% via Omise; SHIPPOP 11 carriers, COD from 2% | OK |
+| 11 | Thailand: Shopee commission 2.14% → 4.28% (Apr 2023); headline take 10% → 13% (Jul 2024) | OK (first is snippet only, already flagged unverified) |
+| 12 | Thailand tool prices: LnwShop ฿242–890, Tellsell ฿390–1,490, Page365 from ฿799, Shopify ฿790; LnwShop 911,313 and Page365 350,000+ shops claimed | OK |
+| 13 | Thailand: LINE MyShop payment fee "3%" | **Corrected: 3% → 3.21%** (note cites 3.21%, no GP). Competition table, row 3e. No score change |
+| 14 | Thailand/Shopify/WooCommerce: Shopify +30%, WooCommerce +11% (4,529 / 9,136) | OK |
+| 15 | Section 6, own-store pull: Thailand is "the only country where both [Shopify and WooCommerce] grew" | **Corrected:** Singapore also had both grow (Shopify +12%, WooCommerce +3%). Reworded. Thailand's own_store_pull score of 3.5 rests mainly on the 23.6% figure and is unchanged |
+| 16 | Indonesia: Lazada Cat A 6% → 8% (Sep 2024); Tokopedia cap 6.5% → 10%; Shopee Rp1,250 per order (Jul 2025); dynamic commission cap Rp40k, beauty 4% → 7%, cap Rp650k (May 2026) | OK (country-id.md) |
+| 17 | Indonesia: ~21% take before ads, ~26% with ads (Estimate), sellers keep ~70% vs 92%; 25–30% total deductions | OK |
+| 18 | Indonesia: 50% service-fee discount live 25 Oct 2026; Permendag 19/2026; 0.5% income tax withheld from 1 Oct 2026 | OK |
+| 19 | Indonesia: GMV US$73B (2025, +18%), US$85B (2026, +16%), ~38% of SEA-6; ~800K video sellers (+75%); EF 469 #73 | OK |
+| 20 | Indonesia: Scalev 100K+, Mayar 149,969, KiriminAja 500K+; QRIS 0% to Rp500k; Midtrans QRIS 0.7%; Shopify Rp445k; Berdu Rp75k | OK |
+| 21 | Vietnam: core fees ~4% → ~19.5% (~5x); transaction fee → 6%; 70% of small sellers did not understand fees | OK (country-vn.md) |
+| 22 | Vietnam: shops with orders −20.25% (~165,000) in 2024; Shopee sellers −32% to ~210,000; 613,800 in H1 2026 (+14%); ~48k left, prices +33% | OK |
+| 23 | Vietnam: VECOM survey of 5,000+ enterprises: 46% own website, 52% social, 26% marketplaces | OK, with the skeptic note's caveat that 52% and 26% came from search results; the 46% is confirmed by a second edition |
+| 24 | Vietnam: GMV US$25B (+17%, e-Conomy) vs ~US$31B B2C (+25.5%, ministry); top-4 marketplaces +44.1% H1 2026; Sapo 15k-seller survey 28/23/21% | OK |
+| 25 | Malaysia: Shopee commission 2% → 2.5–4% (Jan 2023); transaction fee 2.0% → 3.5% (Aug 2024); RM0.50 fee (Jul 2025); fee waived under 100 orders; petition 844 signatures; Take rate 6.36% → 19.98–23.22% | OK (country-my.md; note records an unresolved conflict on Shopee's 2026 transaction fee, 3.5% vs 2.16%) |
+| 26 | Malaysia: OnPay 72,023 users, Orderla 21,000+; population 36.1M, 98% online; EF 574 #23; Shopify/WooCommerce 9,369 / 18,183 | OK |
+| 27 | Philippines: ₱5 fee, growth fee 1–1.5%, take 10.3–11.8% → ~14.7–20.8% (1.4–1.8x); GMV US$24B (2025), US$28B (2026, +15%); 475K video sellers (+90%); Shopify +3%, WooCommerce −4% | OK (country-ph.md) |
+| 28 | Singapore: take 5.8% → 15.7–17.4% (2.7–3.4x); TikTok Shop 10.36–11.45% vs Lazada 14.17%; GMV US$9B (2024), three-platform GMV +4%; Lazada −23%, Shopee +10%, TikTok +24%; ~36,200 stores; 80K video sellers | OK (country-sg.md) |
+| 29 | Region: top three platforms 98.8% of SEA platform e-commerce (2025); content commerce 20% → 32% of GMV | OK |
+| 30 | Method and 5a: every number in Bottom line and Beachhead recommendation not listed above (Lummo ~US$147M, Mall shops ~2% of sellers and 30%+ of revenue, toy-seller ~20% ad spend, ~10% parcel-card response) | OK against thesis-skeptic.md |
+| 31 | Scorecard totals (5c): TH 3.525, ID 3.425, MY 3.400, VN 3.325, SG 3.300, PH 3.075; lead over Indonesia 0.10; top four within 0.20 | OK (recomputed from weights 15/20/15/15/10/10/15) |
+| 32 | Sensitivity table (5d): all five alternative weightings, ranks and totals; "first or second under four of five"; "only country in top two under every weighting except ease-of-entry-heavy" | OK (recomputed) |
+| 33 | 5d single-score checks: Indonesia own_store_pull 3 → ties at 3.525; Thai pain 3.5 → 3.30; Thai own_store_pull 2.5 → 3.33; Thai willingness 2 → 3.38 | Totals OK. Rank wording in the own_store_pull check corrected: **"fourth" → "joint third with Vietnam"** (3.325 each, behind Indonesia 3.425 and Malaysia 3.400) |
+| 34 | 5e founder-market-fit totals (ID 3.575, MY 3.550, TH 3.675, VN 3.475; one ease_of_entry point = 0.15) | OK |
+| 35 | Section 6 triggers: "willingness to pay drops to 2 → Thailand ranks 4th" | **Corrected: 4th → 3rd** (3.375, behind Indonesia 3.425 and Malaysia 3.400, ahead of Vietnam). The "own_store_pull 2.5" trigger was corrected the same way (joint 3rd, not 4th). The "pain 3.5" trigger (3.30, 4th, level with Singapore) is OK. The advice attached to each trigger is unchanged |
+| 36 | Indonesia licence frozen by government in 2025 (section 4b); Thailand Foreign Business Act and other compliance items; MSME counts (ID 64–65M, MY 1.1M, TH 3.2M) | Unverifiable here: the notes mark these unverified or cite background knowledge. Left as written, already labeled unverified |
+
+Summary: 36 claim groups checked (at most 40). 4 corrected (items 13, 15, 33 and 35; item 4 was a wording clarification), 1 unverifiable group (item 36), rest OK. No score, total, ranking in 5c/5d or recommendation changed.
