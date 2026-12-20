@@ -1,0 +1,18 @@
+.start { min-height: 100%; }
+.start-head { height: 56px; display: flex; align-items: center; gap: 10px; padding: 0 24px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.start-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--color-ink); color: #fff; display: grid; place-items: center; font-weight: 700; }
+.start-body { max-width: 1080px; margin: 0 auto; padding: 56px 24px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; align-items: start; }
+.start-intro { grid-row: span 2; display: flex; flex-direction: column; gap: 20px; align-items: flex-start; padding-right: 24px; }
+.start-intro h1 { font-size: 40px; line-height: 1.2; font-weight: 600; letter-spacing: -1px; margin: 0; }
+.start-intro:lang(th) h1, :lang(th) .start-intro h1 { letter-spacing: 0; line-height: 1.4; }
+.start-intro p { font-size: 16px; line-height: 1.6; margin: 0; max-width: 46ch; }
+.start-steps ol { list-style: none; margin: 12px 0 0; padding: 0; display: flex; flex-direction: column; }
+.start-step { width: 100%; display: flex; gap: 12px; align-items: center; padding: 10px 8px; background: none; border: none; border-radius: 8px; text-align: left; cursor: pointer; font-size: 14px; }
+.start-step:hover { background: rgba(0,0,0,0.04); }
+.start-num { width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary-tint); color: var(--color-primary); font-size: 12px; font-weight: 600; display: grid; place-items: center; flex: none; }
+.start-demo { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+@media (max-width: 800px) {
+  .start-body { grid-template-columns: 1fr; padding: 32px 16px; }
+  .start-intro { grid-row: auto; padding: 0; }
+  .start-intro h1 { font-size: 30px; }
+}

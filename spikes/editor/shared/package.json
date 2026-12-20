@@ -1,0 +1,13 @@
+{
+  "name": "@spike/shared",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./css": "./src/css.ts"
+  },
+  "scripts": { "images": "node scripts/gen-images.mjs", "check": "tsx src/check.ts" },
+  "dependencies": { "zod": "^4.0.0", "react": "^19.0.0", "react-dom": "^19.0.0" },
+  "devDependencies": { "sharp": "^0.34.0", "tsx": "^4.19.0" }
+}

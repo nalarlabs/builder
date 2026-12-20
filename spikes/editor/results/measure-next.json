@@ -1,0 +1,66 @@
+{
+  "label": "next",
+  "before_scroll": {
+    "js": {
+      "raw": 350955,
+      "gz": 101790,
+      "br": 86365,
+      "files": 4
+    },
+    "totalGz": 319396,
+    "totalBr": 303172,
+    "imgCount": 10,
+    "htmlGz": 5000,
+    "htmlBr": 4201,
+    "cssRequests": 0,
+    "totalRaw": 587441
+  },
+  "after_scroll_all_lazy_images": {
+    "js": {
+      "raw": 350955,
+      "gz": 101790,
+      "br": 86365,
+      "files": 4
+    },
+    "totalGz": 319396,
+    "totalBr": 303172,
+    "imgCount": 10,
+    "htmlGz": 5000,
+    "htmlBr": 4201,
+    "cssRequests": 0,
+    "totalRaw": 587441
+  },
+  "lcp": {
+    "t": 64,
+    "url": "http://localhost:3100/img/hero.webp",
+    "size": 138546,
+    "imageBytes": 121112
+  },
+  "jsFiles": [
+    {
+      "f": "main-app-f1effa541aa96241.js",
+      "raw": 557,
+      "gz": 226,
+      "br": 201
+    },
+    {
+      "f": "webpack-078f6dfb37dff419.js",
+      "raw": 3310,
+      "gz": 1652,
+      "br": 1460
+    },
+    {
+      "f": "131-633a88e3bb581d3b.js",
+      "raw": 174071,
+      "gz": 45672,
+      "br": 38010
+    },
+    {
+      "f": "c7879cf7-b5ab1053c1d9a2e7.js",
+      "raw": 173017,
+      "gz": 54240,
+      "br": 46694
+    }
+  ],
+  "windowMarkers": "__next_f"
+}

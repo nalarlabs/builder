@@ -1,0 +1,42 @@
+{
+ "label": "next",
+ "url": "http://localhost:3100/",
+ "runs": [
+  {
+   "score": 97,
+   "lcpMs": 2630,
+   "tbtMs": 2,
+   "fcpMs": 639,
+   "cls": 0,
+   "totalBytes": 327166,
+   "jsBytesTransferred": 103973
+  },
+  {
+   "score": 97,
+   "lcpMs": 2630,
+   "tbtMs": 0,
+   "fcpMs": 610,
+   "cls": 0,
+   "totalBytes": 327166,
+   "jsBytesTransferred": 103973
+  },
+  {
+   "score": 97,
+   "lcpMs": 2628,
+   "tbtMs": 0,
+   "fcpMs": 633,
+   "cls": 0,
+   "totalBytes": 327166,
+   "jsBytesTransferred": 103973
+  }
+ ],
+ "median": {
+  "score": 97,
+  "lcpMs": 2630,
+  "tbtMs": 0,
+  "fcpMs": 633,
+  "cls": 0,
+  "totalBytes": 327166,
+  "jsBytesTransferred": 103973
+ }
+}

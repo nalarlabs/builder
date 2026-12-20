@@ -1,0 +1,42 @@
+{
+ "label": "astro",
+ "url": "http://127.0.0.1:3200/",
+ "runs": [
+  {
+   "score": 99,
+   "lcpMs": 1955,
+   "tbtMs": 0,
+   "fcpMs": 627,
+   "cls": 0,
+   "totalBytes": 220145,
+   "jsBytesTransferred": 0
+  },
+  {
+   "score": 99,
+   "lcpMs": 1955,
+   "tbtMs": 0,
+   "fcpMs": 613,
+   "cls": 0,
+   "totalBytes": 220145,
+   "jsBytesTransferred": 0
+  },
+  {
+   "score": 99,
+   "lcpMs": 1953,
+   "tbtMs": 0,
+   "fcpMs": 604,
+   "cls": 0,
+   "totalBytes": 220145,
+   "jsBytesTransferred": 0
+  }
+ ],
+ "median": {
+  "score": 99,
+  "lcpMs": 1955,
+  "tbtMs": 0,
+  "fcpMs": 613,
+  "cls": 0,
+  "totalBytes": 220145,
+  "jsBytesTransferred": 0
+ }
+}

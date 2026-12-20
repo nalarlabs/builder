@@ -1,0 +1,41 @@
+{
+  "label": "astro",
+  "before_scroll": {
+    "js": {
+      "raw": 0,
+      "gz": 0,
+      "br": 0,
+      "files": 0
+    },
+    "totalGz": 215281,
+    "totalBr": 214815,
+    "imgCount": 10,
+    "htmlGz": 2675,
+    "htmlBr": 2209,
+    "cssRequests": 0,
+    "totalRaw": 220898
+  },
+  "after_scroll_all_lazy_images": {
+    "js": {
+      "raw": 0,
+      "gz": 0,
+      "br": 0,
+      "files": 0
+    },
+    "totalGz": 215281,
+    "totalBr": 214815,
+    "imgCount": 10,
+    "htmlGz": 2675,
+    "htmlBr": 2209,
+    "cssRequests": 0,
+    "totalRaw": 220898
+  },
+  "lcp": {
+    "t": 48,
+    "url": "http://127.0.0.1:3200/img/hero.webp",
+    "size": 138546,
+    "imageBytes": 121112
+  },
+  "jsFiles": [],
+  "windowMarkers": ""
+}

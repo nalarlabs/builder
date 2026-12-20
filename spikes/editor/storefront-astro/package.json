@@ -1,0 +1,12 @@
+{
+  "name": "@spike/storefront-astro",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node ../scripts/copy-img.mjs public/img",
+    "dev": "astro dev --port 3200",
+    "build": "astro build",
+    "preview": "astro preview --port 3200 --host 127.0.0.1"
+  },
+  "dependencies": { "@spike/shared": "*", "astro": "^5.0.0", "@astrojs/react": "^4.0.0", "react": "^19.0.0", "react-dom": "^19.0.0" }
+}

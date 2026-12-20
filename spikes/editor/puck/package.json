@@ -1,0 +1,19 @@
+{
+  "name": "@spike/puck",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prebuild": "node ../scripts/copy-img.mjs public/img",
+    "dev": "node ../scripts/copy-img.mjs public/img && vite --port 3400 --host 127.0.0.1",
+    "build": "node ../scripts/copy-img.mjs public/img && vite build",
+    "preview": "vite preview --port 3401 --host 127.0.0.1"
+  },
+  "dependencies": {
+    "@spike/shared": "*",
+    "@puckeditor/core": "0.24.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": { "vite": "^6.0.0", "@vitejs/plugin-react": "^4.3.0", "@types/react-dom": "^19.0.0" }
+}

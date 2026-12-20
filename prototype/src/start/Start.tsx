@@ -1,0 +1,131 @@
+// The interviewer's start screen: pick country and language, then follow the steps in order
+// or jump to any one. Not part of the product; it only exists to run interviews smoothly.
+import { useApp } from '../state/store'
+import { useT } from '../i18n'
+import { navigate } from '../lib/router'
+import { UiLanguageSelect, Segmented } from '../ui/kit'
+import type { Country, OrderingMode } from '../types'
+import './start.css'
+
+const S = {
+  en: {
+    title: 'Prototype for seller interviews',
+    lead: 'Everything here is fake: no real payments, no real messages. Pick the country, then go through the steps in order or jump to one.',
+    country: 'Country', ui: 'Screen language', thailand: 'Thailand', indonesia: 'Indonesia',
+    begin: 'Start as a new seller', steps: 'Steps', demo: 'Demo settings',
+    mode: 'Ordering mode for the buyer steps', reset: 'Reset everything', setupPay: 'Turn on demo payments and delivery',
+    payOn: 'Demo payments and delivery are on', resetDone: 'Demo reset',
+    s: ['Answer a few questions, get a store', 'Edit the store', 'Switch template', 'Add a product', 'Preview on a phone', 'Publish', 'Buy as a customer', 'See the order and checkout count'],
+    modes: { checkout_chat: 'Checkout + chat', checkout: 'Checkout only', chat: 'Chat only' },
+  },
+  th: {
+    title: 'โปรโตไทป์สำหรับสัมภาษณ์ผู้ขาย',
+    lead: 'ทุกอย่างในนี้เป็นข้อมูลสมมติ ไม่มีการจ่ายเงินหรือส่งข้อความจริง เลือกประเทศ แล้วทำตามขั้นตอน หรือข้ามไปขั้นที่ต้องการ',
+    country: 'ประเทศ', ui: 'ภาษาหน้าจอ', thailand: 'ไทย', indonesia: 'อินโดนีเซีย',
+    begin: 'เริ่มเป็นผู้ขายใหม่', steps: 'ขั้นตอน', demo: 'ตั้งค่าเดโม',
+    mode: 'วิธีสั่งซื้อสำหรับขั้นตอนลูกค้า', reset: 'เริ่มใหม่ทั้งหมด', setupPay: 'เปิดการชำระเงินและค่าส่งตัวอย่าง',
+    payOn: 'เปิดการชำระเงินและค่าส่งตัวอย่างแล้ว', resetDone: 'เริ่มเดโมใหม่แล้ว',
+    s: ['ตอบคำถามไม่กี่ข้อ ได้ร้านพร้อมใช้', 'แก้ไขร้าน', 'เปลี่ยนเทมเพลต', 'เพิ่มสินค้า', 'ดูตัวอย่างบนมือถือ', 'เผยแพร่', 'ซื้อแบบลูกค้า', 'ดูออเดอร์และจำนวนเช็กเอาต์'],
+    modes: { checkout_chat: 'ชำระเงิน + แชท', checkout: 'ชำระเงินอย่างเดียว', chat: 'แชทอย่างเดียว' },
+  },
+  id: {
+    title: 'Prototipe untuk wawancara penjual',
+    lead: 'Semua di sini data contoh: tidak ada pembayaran atau pesan sungguhan. Pilih negara, lalu ikuti langkahnya berurutan atau langsung ke salah satu.',
+    country: 'Negara', ui: 'Bahasa layar', thailand: 'Thailand', indonesia: 'Indonesia',
+    begin: 'Mulai sebagai penjual baru', steps: 'Langkah', demo: 'Pengaturan demo',
+    mode: 'Cara pesan untuk langkah pembeli', reset: 'Ulang semua', setupPay: 'Aktifkan pembayaran dan ongkir contoh',
+    payOn: 'Pembayaran dan ongkir contoh sudah aktif', resetDone: 'Demo diulang',
+    s: ['Jawab beberapa pertanyaan, dapat toko', 'Ubah toko', 'Ganti template', 'Tambah produk', 'Pratinjau di HP', 'Terbitkan', 'Belanja sebagai pembeli', 'Lihat pesanan dan jumlah checkout'],
+    modes: { checkout_chat: 'Checkout + chat', checkout: 'Checkout saja', chat: 'Chat saja' },
+  },
+}
+
+const ROUTES = ['/onboarding', '/editor', '/editor?tab=style', '/dashboard/products/new', '/preview?device=phone', '/editor?publish=1', '/shop', '/dashboard/orders']
+
+export function Start() {
+  const t = useT()
+  const ui = useApp((s) => s.uiLocale)
+  const s = S[ui]
+  const country = useApp((st) => st.country)
+  const setCountry = useApp((st) => st.setCountry)
+  const mode = useApp((st) => st.orderingMode)
+  const payments = useApp((st) => st.payments)
+  const st = useApp()
+
+  const demoReady = payments.qr && st.delivery.set && !!st.chatHandle
+
+  function setupDemo() {
+    const c = st.country
+    st.setPayments((p) => {
+      p.gateway = c === 'TH' ? 'omise' : 'midtrans'
+      p.qr = true
+      p.card = c === 'TH'
+      p.va = c === 'ID'
+      p.transfer = true
+      p.cod = true
+      p.bank = c === 'TH' ? { bank: 'Kasikorn', accountName: 'Rin Skin', accountNumber: '123-4-56789-0' } : { bank: 'BCA', accountName: 'Sekar Studio', accountNumber: '1234567890' }
+    })
+    st.setDelivery((d) => { d.set = true })
+    if (!st.chatHandle) st.setChatHandle(c === 'TH' ? '@rinskin' : '+6281234567890')
+    if (!st.live) st.publish()
+    st.toast(s.payOn)
+  }
+
+  return (
+    <main className="start">
+      <header className="start-head">
+        <span className="start-mark" aria-hidden>P</span>
+        <span className="t-title">{t('core.brand')}</span>
+        <span className="spacer" />
+        <UiLanguageSelect />
+      </header>
+      <div className="start-body">
+        <section className="start-intro">
+          <h1>{s.title}</h1>
+          <p className="t-warm">{s.lead}</p>
+          <div className="start-controls">
+            <div className="field">
+              <span className="t-label">{s.country}</span>
+              <Segmented<Country>
+                label={s.country}
+                value={country}
+                onChange={(c) => { setCountry(c); st.setUiLocale(c === 'TH' ? 'th' : 'id') }}
+                options={[{ value: 'TH', label: s.thailand }, { value: 'ID', label: s.indonesia }]}
+              />
+            </div>
+          </div>
+          <button className="btn btn-primary btn-lg" onClick={() => navigate('/onboarding')}>{s.begin}</button>
+        </section>
+
+        <section className="card start-steps" aria-labelledby="steps-h">
+          <h2 id="steps-h" className="t-title">{s.steps}</h2>
+          <ol>
+            {s.s.map((label, i) => (
+              <li key={i}>
+                <button className="start-step" onClick={() => navigate(ROUTES[i])}>
+                  <span className="start-num">{i + 1}</span>
+                  <span>{label}</span>
+                </button>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="card start-demo" aria-labelledby="demo-h">
+          <h2 id="demo-h" className="t-title">{s.demo}</h2>
+          <button className="btn btn-secondary" onClick={setupDemo} disabled={demoReady}>{demoReady ? s.payOn : s.setupPay}</button>
+          <div className="field">
+            <span className="t-label">{s.mode}</span>
+            <Segmented<OrderingMode>
+              label={s.mode}
+              value={mode}
+              onChange={(m) => st.setOrderingMode(m)}
+              options={(['checkout_chat', 'checkout', 'chat'] as OrderingMode[]).map((m) => ({ value: m, label: s.modes[m] }))}
+            />
+          </div>
+          <button className="btn btn-text" onClick={() => { st.resetDemo(); st.toast(s.resetDone) }}>{s.reset}</button>
+        </section>
+      </div>
+    </main>
+  )
+}

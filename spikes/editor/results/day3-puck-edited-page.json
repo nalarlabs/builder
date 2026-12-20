@@ -1,0 +1,140 @@
+{
+ "id": "home",
+ "title": "Home",
+ "sections": [
+  {
+   "id": "s-header",
+   "type": "header",
+   "props": {
+    "scheme": "scheme-1",
+    "variant": "logo-center",
+    "logoText": {
+     "en": "Soft Glow",
+     "th": "ซอฟต์โกลว์"
+    },
+    "nav": [
+     {
+      "label": {
+       "en": "Shop",
+       "th": "สินค้า"
+      },
+      "href": "#"
+     },
+     {
+      "label": {
+       "en": "About",
+       "th": "เกี่ยวกับเรา"
+      },
+      "href": "#"
+     },
+     {
+      "label": {
+       "en": "Contact",
+       "th": "ติดต่อ"
+      },
+      "href": "#"
+     }
+    ]
+   }
+  },
+  {
+   "id": "s-hero",
+   "type": "hero",
+   "props": {
+    "scheme": "scheme-2",
+    "variant": "split",
+    "eyebrow": {
+     "en": "New season skincare",
+     "th": "สกินแคร์ใหม่"
+    },
+    "heading": {
+     "en": "Gentle care for glowing skin",
+     "th": "ดูแลผิวอย่างอ่อนโย สวัสดีร้านใหม่น ให้ผิวโกลว์"
+    },
+    "body": {
+     "en": "Small-batch formulas, plain ingredients, and a routine you can keep. Ask us which one suits your skin.",
+     "th": "สูตรผลิตน้อยชิ้น ส่วนผสมเรียบง่าย ทำตามได้ทุกวัน ถามเราได้เลยว่าตัวไหนเหมาะกับผิวคุณ"
+    },
+    "ctaLabel": {
+     "en": "Shop the range",
+     "th": "เลือกซื้อสินค้า"
+    },
+    "ctaHref": "#shop",
+    "image": "/img/hero.webp",
+    "imageAlt": {
+     "en": "Serum bottle on a soft pink surface",
+     "th": "ขวดเซรั่มบนพื้นผิวสีชมพูอ่อน"
+    }
+   }
+  },
+  {
+   "id": "s-grid",
+   "type": "product-grid",
+   "props": {
+    "scheme": "scheme-1",
+    "variant": "grid",
+    "heading": {
+     "en": "Our bestsellers",
+     "th": "สินค้าขายดี"
+    },
+    "limit": 8
+   }
+  },
+  {
+   "id": "s-iwt",
+   "type": "image-with-text",
+   "props": {
+    "scheme": "scheme-2",
+    "variant": "image-right",
+    "heading": {
+     "en": "Made for humid weather",
+     "th": "ออกแบบมาสำหรับอากาศร้อนชื้น"
+    },
+    "body": {
+     "en": "Light textures that sink in fast. Tested on real skin in Bangkok and Jakarta summers.",
+     "th": "เนื้อบางเบา ซึมเร็ว ทดลองใช้จริงในหน้าร้อนของกรุงเทพฯ"
+    },
+    "image": "/img/story.webp",
+    "imageAlt": {
+     "en": "Cream texture close-up",
+     "th": "ภาพใกล้เนื้อครีม"
+    }
+   }
+  },
+  {
+   "id": "s-footer",
+   "type": "footer",
+   "props": {
+    "scheme": "scheme-4",
+    "variant": "centered",
+    "note": {
+     "en": "Order through LINE or checkout. Ships in 1 to 2 days.",
+     "th": "สั่งซื้อผ่าน LINE หรือชำระเงินในร้าน จัดส่งภายใน 1-2 วัน"
+    },
+    "links": [
+     {
+      "label": {
+       "en": "Shipping",
+       "th": "การจัดส่ง"
+      },
+      "href": "#"
+     },
+     {
+      "label": {
+       "en": "Returns",
+       "th": "การคืนสินค้า"
+      },
+      "href": "#"
+     },
+     {
+      "label": {
+       "en": "LINE",
+       "th": "LINE"
+      },
+      "href": "#"
+     }
+    ]
+   }
+  }
+ ]
+}

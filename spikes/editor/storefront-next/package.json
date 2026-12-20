@@ -1,0 +1,20 @@
+{
+  "name": "@spike/storefront-next",
+  "private": true,
+  "scripts": {
+    "prebuild": "node ../scripts/copy-img.mjs public/img",
+    "dev": "next dev -p 3100",
+    "build": "next build",
+    "start": "next start -p 3100"
+  },
+  "dependencies": {
+    "@spike/shared": "*",
+    "next": "^15.5.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@opennextjs/cloudflare": "^1.21.2",
+    "wrangler": "^4.176.0"
+  }
+}
