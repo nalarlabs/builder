@@ -5,8 +5,10 @@
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
-    // The app uses a hash router (#/editor), so a page refresh always loads index.html.
-    // This fallback also covers any plain path someone types by hand.
-    "not_found_handling": "single-page-application"
+    // The app uses a hash router (#/editor), so a page refresh always loads index.html
+    // and no fallback is needed. An SPA fallback would show a blank page for deep paths
+    // like /a/b, because the build uses relative asset paths (base './'), so unknown
+    // paths get a plain 404 instead.
+    "not_found_handling": "none"
   }
 }

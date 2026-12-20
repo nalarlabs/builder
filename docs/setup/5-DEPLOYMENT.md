@@ -35,9 +35,9 @@ Rule for everyone: **work on a branch, open a pull request, merge to `main`.** M
 | Non-production branch deploy command | `npx wrangler versions upload` (the default) → a preview URL per branch |
 | Production branch | `main` |
 | Build watch paths | include `prototype/*` → pushes that touch only other folders don't rebuild |
-| Files that shape hosting | `prototype/wrangler.jsonc` (serves `dist/`, falls back to `index.html`), `prototype/public/_headers` (`X-Robots-Tag: noindex`, long cache for hashed assets) |
+| Files that shape hosting | `prototype/wrangler.jsonc` (serves `dist/`; unknown paths get a 404), `prototype/public/_headers` (`X-Robots-Tag: noindex`, long cache for hashed assets) |
 
-The app uses a hash router (`/#/editor`), so refreshing any screen always works. The fallback in `wrangler.jsonc` is a safety net for hand-typed paths.
+The app uses a hash router (`/#/editor`), so refreshing any screen always works and no fallback is needed. Hand-typed paths such as `/editor` get a 404 on purpose: an SPA fallback would show a blank page for deep paths, because the build uses relative asset paths. Live check on 2026-12-20: start screen, interview step 1 and editor, at 1440 px and 390 px, in Thai and Indonesian, all survive a refresh.
 
 Who can open it: anyone with the link unless Cloudflare Access is turned on (see section 7).
 
