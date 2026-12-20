@@ -853,7 +853,16 @@ Mobile-first, one page, guest only (no shopper account). Styled by the theme (`s
 **Checkout page, top to bottom**
 1. Contact: name, phone (required, country format per `localization.md`), email (optional by default).
 2. Delivery: address form, postcode first (`localization.md` section 8); or "Pick up at the shop" if the owner offers it.
-3. Delivery option: the owner's own rates at MVP (flat rate, by area, free above an amount). Courier booking through an aggregator (SHIPPOP in TH, Biteship in ID) is should-have and does not change this page.
+3. Delivery option: the owner's own rates at MVP. Set-up (Dashboard › Settings › Delivery) asks for the shop's city first, then offers ready-made zones the owner can edit (`docs/research/shipping.md`; suggested prices are to be checked in the interviews):
+
+   | Thailand | Indonesia |
+   |---|---|
+   | A. Bangkok and vicinity (about ฿40 for 1 kg) | A. Same city (about Rp10.000) |
+   | B. Rest of Thailand (about ฿60) | B. Same island (about Rp15.000) |
+   | C. Islands and remote, optional | C. Other islands (about Rp30.000) |
+   | | D. Remote (Papua, Maluku, NTT), optional, owner sets the price |
+
+   Each zone has a price for the first kg and an optional price per extra kg. Also: "Free delivery above" (suggested ฿1,000 / Rp200.000, off by default), pick-up at the shop, and an optional COD fee (off by default). Courier booking through an aggregator (SHIPPOP in TH, Biteship in ID, KiriminAja as the Indonesian backup) is should-have and does not change this page.
 4. Payment method, only the ones the owner switched on, in this order:
 
 | Thailand | Indonesia |

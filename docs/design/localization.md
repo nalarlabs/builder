@@ -475,7 +475,7 @@ A country pack is a versioned data bundle. Adding a country should be mostly add
 | Support hours text | Thai time | WIB | |
 | Marketplace names for onboarding | Shopee, Lazada, TikTok Shop | Shopee, Tokopedia, TikTok Shop, Lazada | Used in copy such as "next to the marketplace". Check current marketplace names before launch |
 | Payment methods (seller's own account) | PromptPay QR auto-confirmed via Omise, Stripe TH or Pay Solutions; card if the gateway offers it; bank transfer + slip; COD | QRIS and virtual accounts via Midtrans or DOKU; bank transfer + slip; COD with WhatsApp reconfirmation | Decisions log 2026-12-19; partner sub-accounts at about 1,000 stores |
-| Couriers | Owner's own rates at MVP; SHIPPOP aggregator later | Owner's own rates at MVP; Biteship (or KiriminAja) aggregator later | Should-have, `summary.md` section 6 |
+| Couriers | Owner-set zones at MVP: Bangkok & vicinity / rest of Thailand / islands (optional); SHIPPOP aggregator later | Owner-set zones at MVP: same city / same island / other islands / remote (optional); Biteship (KiriminAja backup) later | `docs/research/shipping.md` |
 | Taxes (VAT display) | Later | Later | No tax features at MVP (founder decision) |
 | Plans and prices | Free / ฿390 / ฿890 / ฿1,890 a month; overage ฿3 per checkout | Free / Rp149.000 / Rp349.000 / Rp749.000 a month; overage Rp1.000 per checkout | Decisions log 2026-12-19; prices still tested in interviews |
 
