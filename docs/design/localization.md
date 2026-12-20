@@ -291,7 +291,20 @@ Rules:
 - Accept every common typing style and normalise silently. Never show "invalid format" for a leading 0.
 - Country selector defaults to the pack country, with a search list.
 - **Chat deep links.** LINE (Thailand): `https://line.me/R/ti/p/@handle` or a LINE ID. WhatsApp (Indonesia): `https://wa.me/<E.164 digits without +>?text=<encoded message>`. WhatsApp requires E.164 without "+", so the normalisation above is important. Prefill text is translatable and URL-encoded in UTF-8 (Thai text must be encoded correctly; test it on both iOS and Android).
-- Owner sign-in by WhatsApp OTP is already decided (`tech-options.md`). Verification flow text: TBD in `editor-spec.md`.
+- **Owner sign-in by phone code** (Better Auth, Decisions log 2026-12-19; `tech-options.md`): WhatsApp first, SMS fallback, email magic link as the alternative. Rules are in `docs/product/prd.md` AC-ACC-1…7 (6-digit code, 5 minutes, one use, 5 tries). Whether Thailand should be SMS first is an open question in the PRD (section 13). Verification copy (AI draft, per the AI-first decision):
+
+  | Key | en | th | id |
+  |---|---|---|---|
+  | `auth.phone.title` | Enter your phone number | กรอกเบอร์โทรศัพท์ของคุณ | Masukkan nomor HP kamu |
+  | `auth.phone.help` | We'll send you a 6-digit code. No password needed. | เราจะส่งรหัส 6 หลักให้คุณ ไม่ต้องใช้รหัสผ่าน | Kami akan kirim kode 6 digit. Tanpa kata sandi. |
+  | `auth.code.title` | Enter the code we sent by {channel} to {phone} | กรอกรหัสที่เราส่งทาง {channel} ไปที่ {phone} | Masukkan kode yang kami kirim lewat {channel} ke {phone} |
+  | `auth.code.resend` | Didn't get it? Send by SMS | ไม่ได้รับรหัส? ส่งทาง SMS | Belum terima? Kirim lewat SMS |
+  | `auth.code.wrong` | That code isn't right. Try again. | รหัสไม่ถูกต้อง ลองอีกครั้ง | Kodenya salah. Coba lagi. |
+  | `auth.code.expired` | This code has expired. We can send a new one. | รหัสนี้หมดอายุแล้ว ขอรหัสใหม่ได้ | Kode ini sudah kedaluwarsa. Kami bisa kirim yang baru. |
+  | `auth.code.locked` | Too many tries. Please wait {minutes} minutes. | ลองหลายครั้งเกินไป กรุณารอ {minutes} นาที | Terlalu banyak percobaan. Tunggu {minutes} menit ya. |
+  | `auth.email.instead` | Use email instead | ใช้อีเมลแทน | Pakai email saja |
+
+  `{channel}` is "WhatsApp" or "SMS" (never translated). `{phone}` is shown in national format (8.4).
 
 ---
 
@@ -349,7 +362,7 @@ Thai is written **without spaces between words**. Spaces mark phrases or sentenc
 | Manual breaks | Do not let owners type hard line breaks in headings. If needed, offer a zero-width space insertion in the rich-text tool under "Advanced" (U+200B). Do not insert it silently |
 | `hyphens` | Not used for Thai. For Indonesian and English, `hyphens: manual` only |
 | Counting characters | For limits (SEO titles ~60 chars) use grapheme or visual width. Thai combining marks do not add visible width, so `.length` overcounts |
-| Search | Product search (editor and later storefront) must tokenise Thai with a segmenter or use trigram/ICU matching. Database search for Thai: TBD in data spec (Postgres full-text does not segment Thai well, unverified) |
+| Search | Product search (editor and later storefront) must tokenise Thai with a segmenter or use trigram/ICU matching. Database search for Thai (decided): **trigram matching with `pg_trgm`** on a normalised copy of product names and tags, since Supabase is used as plain Postgres (Decisions log 2026-12-19) and Postgres full-text does not segment Thai well (unverified). No Postgres full-text search for Thai. Index details go in `docs/product/architecture.md` (Phase 3) |
 
 ---
 
@@ -577,11 +590,11 @@ Maintain the glossary as a file in the repo (`glossary.csv`) with columns: key t
 ### 12.4 Workflow
 
 1. Developers add keys with English text and a translator note.
-2. A translation tool (TBD in Phase 3; a spreadsheet works first) exports changed keys.
-3. A native translator (or founder who is a native speaker) translates `th` and `id`. A second native speaker reviews critical flows.
+2. **Tooling (decided, follows the AI-first decision):** no paid translation tool at MVP. The message files in the repo are the source of truth. A script finds new or changed `en` keys, drafts `th` and `id` with AI using `glossary.csv` and the translator note, and opens them for review in the same pull request. A translation management tool can be added later if outside translators join.
+3. The developer (or a founder who reads the language) checks the AI draft in the pull request for placeholders, length and obvious errors. This is a sanity check, not a native review step.
 4. **UI strings are AI-drafted** (founder decision). Fix wording from owner feedback and interview sessions; a native review pass can be added later if quality becomes a problem.
 5. **String freeze** one week before each release: no new or changed English strings. Late changes need approval. This gives time for translation and for the pseudo-localization checks.
-6. **Native-speaker review before launch** of: all editor strings in the first-run and publish journey, all system storefront strings, all templates' sample copy, legal templates (and lawyer review), emails and chat templates.
+6. **Before launch, founders read through** the first-run, publish, checkout and order-status journeys in `th` and `id` and fix what reads badly (no separate native review step, founder decision). **Legal templates are the exception:** lawyer review per country (section 14, open question 1). Template sample copy is written natively (section 5).
 7. CI checks: every key exists in `en`; unknown keys fail; every `th` and `id` key present or marked "pending"; plural forms valid; placeholders match the source.
 8. Missing `th` or `id` translations show English in the editor (fallback) and appear on a dashboard so they cannot ship unnoticed.
 

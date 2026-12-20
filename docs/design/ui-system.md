@@ -575,7 +575,7 @@ Accents (Marigold, Coral) are allowed on badges and tags only, per the base syst
 
 ## 30. Empty states
 
-**Anatomy.** Centre-aligned in the empty area: an **illustration slot** (160×120px; our own illustration style is TBD in Phase 2; until then use a simple Lucide icon, 48px, on a tinted circle, in an accent color from the base palette), a short title (18/600), one sentence, and one button.
+**Anatomy.** Centre-aligned in the empty area: an **icon** (decided for MVP: no custom illustrations, which keeps the editor calm, fast and free of art to localise; use a Lucide icon, 48px, on a tinted circle, in an accent color from the base palette. The 160×120px illustration slot is kept in the component so our own illustrations can be added later without a layout change), a short title (18/600), one sentence, and one button.
 
 | Where | Title | Line | Button |
 |---|---|---|---|
