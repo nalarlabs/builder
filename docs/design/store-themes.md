@@ -12,7 +12,7 @@ This document is about the **stores our users build**. It is not about our own p
 - Every font pair covers **Latin + Thai** (and Vietnamese for later). Thai gets its own line-height (1.7), no letter-spacing, no uppercase.
 - We have **no style files yet** (`reference/styles/` only has a README). So we made 5 original starter themes for fashion, beauty, food, home and modest fashion. We recommend **8 to 12 more style files** (section 7).
 - Switching template **never loses content**. Content and theme are stored apart (section 8).
-- Checkout, payments, pricing and billing are **TBD: depends on business model decision**. Themes only style the checkout page. They do not decide how it works.
+- Themes only **style** the cart, checkout and order status pages; what is on them is fixed in `editor-spec.md` section 17. Premium templates are a one-off purchase or included from the Pro plan.
 
 ## 2. The three layers: who controls what
 
@@ -274,7 +274,7 @@ A **variant** is a named layout of one section (an owner sees a small picture). 
 
 **More variants the renderer supports** (from `docs/design/editor-spec.md` section 7; no starter theme uses them yet, a theme may offer them): `hero.slides` (Later), `product-grid.list`, `image-with-text.image-top`, `image-with-text.two-images`, `testimonials.screenshots` (LINE/WhatsApp screenshot cards), `faq.with-contact`, `gallery.carousel`.
 
-Every theme must offer **at least 2 variants** for every section, so owners always have a choice. For the system pages (`product-page`, `collection-page`, `cart`, `checkout`, `about`, `contact`, `policy`) the theme sets style only. Layout is fixed. The `checkout` page layout is **TBD: depends on business model decision**.
+Every theme must offer **at least 2 variants** for every section, so owners always have a choice. For the system pages (`product-page`, `collection-page`, `cart`, `checkout`, `about`, `contact`, `policy`) the theme sets style only. Layout is fixed. The `checkout` and `order-status` layouts are fixed by us (`editor-spec.md` 17.2); themes style them (section 9).
 
 `chat-order-banner` text and link come from the country pack: LINE in Thailand, WhatsApp in Indonesia.
 
@@ -431,7 +431,7 @@ Test in a real browser (Playwright) at **1440px** and **390px**, with screenshot
 
 - [ ] Home page: all default sections render in order
 - [ ] Product grid: all ratios (`1:1`, `4:5`, `3:4`) look right; 2 columns on mobile
-- [ ] Product page: gallery, title, price, sale price, variants picker, chat button (checkout button: TBD)
+- [ ] Product page: gallery, title, price, sale price, variants picker, buy buttons in all three ordering modes (`editor-spec.md` 17.1)
 - [ ] Collection page and cart look consistent
 - [ ] Mobile 390px: no horizontal scroll, buttons at least 44px high, body text at least 16px
 - [ ] Contrast of **every scheme** (4 schemes): text, muted, button, link, badge, sale. Use the generated `contrast` block and a browser check
@@ -808,8 +808,15 @@ Principle: **owner content is stored apart from the theme** (editor-ux recommend
 
 ## 9. Checkout, payments, pricing, billing
 
-- Checkout layout, payment-method display, price plans and billing: **TBD: depends on business model decision.**
-- This document only defines how the checkout page is **styled** (colors, fonts, corners from the theme). It does not define what is on it.
+What is on the buying pages is fixed in `editor-spec.md` section 17. Themes control only how they look, with these locked rules:
+
+- **Scheme:** checkout and order status always use the theme's lightest scheme (`scheme-1`), whatever the owner picked for other pages. Forms must be calm and readable.
+- **Layout:** one column on phones; on desktop, form left and order summary right. No section variants.
+- **Payment QR:** always black modules on a pure white card with a quiet border, at least 240px on phones, regardless of theme colours or radius (scanability beats style).
+- **Buttons:** the main pay button uses the theme's primary button style, full width on phones, minimum 48px tall.
+- **Payment method rows:** radio rows with the method's own logo (PromptPay, QRIS, bank logos) on a neutral background; we never recolour payment logos.
+- **Status colours** (waiting, paid) come from fixed semantic colours, not the theme palette, so "Paid" is always green.
+- **Premium templates:** a template marked `premium: true` in `theme.json` can be tried by everyone; using it needs the Pro plan or a one-off purchase (฿990 / Rp349,000).
 
 ## 10. Founder decisions and open questions
 

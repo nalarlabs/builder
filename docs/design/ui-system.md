@@ -11,7 +11,7 @@ Scope: our own product UI (editor and dashboard). The stores our users build use
 - **Guardrails live in the components.** Color pickers show theme swatches first. Layouts are picture tiles. Sizes are S/M/L. Contrast warnings appear inline.
 - **Everything is reversible and visible.** Toasts have Undo, version history is a first-class panel, and Draft/Live is always shown.
 - Icons: **Lucide** (open licence). Thai UI font: **IBM Plex Sans Thai** as fallback after Inter (needs founder confirmation).
-- Anything about checkout, payments, pricing or billing UI is **TBD: depends on business model decision**.
+- Checkout, payment and plan screens follow the approved business model: buyers pay the seller directly, we charge a monthly plan priced by checkouts (section 37).
 
 ## 2. Foundations added for dense editor UI
 
@@ -694,12 +694,54 @@ Copy rules for translation: keep strings short; no sentence built from pieces; u
 - Left: "What changed" list (plain, max 8 lines, "and 3 more"), **"2 things to check"** (contrast, missing photo description, empty section) as warnings that can be opened but do not block, and the store address.
 - Right: phone preview of the page (390px frame, scaled).
 - Footer: "Cancel" (text), **Publish** (primary). After publishing: success state with the live link, "Copy link" and "Share" (WhatsApp / LINE from the country pack) and a celebratory moment (spring motion, once per store).
-- After publish, a 10-minute "Undo publish" link appears in a toast and in History.
-- Anything about plans, limits, domains billing, or payment inside this dialog: **TBD: depends on business model decision**.
+- No "Undo publish" timer (founder decision): to go back, the owner restores an earlier version in History and publishes it.
+- First publish on the Free plan: the store address line shows our subdomain with a small "Use your own domain (Starter)" text link. No upsell box, no blocking.
 
-## 37. Checkout, payments, pricing, billing UI
+## 37. Checkout, payments, plans and billing UI
 
-**TBD: depends on business model decision.** This covers the checkout page UI, payment method settings, plan and pricing screens, billing history, plan-limit prompts, and any upgrade banners. This document only reserves a place for them in the dashboard navigation ("Plan & billing") with no design.
+Rules come from `editor-spec.md` section 17 and the Decisions log (2026-12-19). Storefront checkout pages are styled by the store theme (`store-themes.md` section 9); the components below are for **our** dashboard and editor.
+
+### 37.1 Order and payment status badges
+
+Pill badges (radius 9999, 12px/500), same text on every screen:
+
+| Status | Badge | Colour |
+|---|---|---|
+| Waiting for payment | "Waiting for payment" | Amber (`--ui-warning-*`) |
+| Paid (confirmed by gateway) | "Paid" + check icon | Green (`--ui-success-*`) |
+| Slip received (transfer) | "Check slip" | Amber, with "Confirm" action in the row |
+| COD to confirm | "Confirm COD" | Amber, with "Send WhatsApp/LINE" action |
+| Shipped | "Shipped" | Neutral |
+| Cancelled / Returned | "Cancelled" / "Returned" | Neutral, struck count note "Not counted" |
+| Counted / free record | small caption "Counted" / "Free record" under the order total | Muted text |
+
+Never use red for an unpaid order: unpaid is normal, not an error.
+
+### 37.2 Payment method connect card (Settings › Payments)
+
+One card per method: icon, name ("PromptPay QR", "QRIS"), one-line explanation, status pill (Not set up · Checking · On · Needs attention), and one button. Connecting a gateway opens the provider's own sign-up or key entry in a guided panel with 3 numbered steps and a "Test with ฿1 / Rp1.000" check. Bank transfer and COD are simple switches. Copy names the trade-off plainly: "Automatic: we confirm payments for you" vs "Manual: you check the slip".
+
+### 37.3 Usage meter (dashboard home)
+
+Horizontal bar, 8px tall, radius 9999: "112 of 150 checkouts this month · resets 1 Jan". Fill uses primary blue up to 80%, amber from 80%. Above 100% the bar stays full and a line explains the cost: "38 extra · ฿114 so far (never more than ฿890)". Tapping opens the monthly statement list.
+
+### 37.4 Plan card and plan comparison
+
+Plan cards in a row (stack on phone): plan name, price per month in local currency (`localization.md` section 6), checkouts included, 3 short lines of what changes (badge, custom domain, staff, premium templates, discount codes). One primary button only on the recommended plan; others are ghost buttons. Annual toggle: "Pay yearly: 2 months free". No countdowns, no "only today" offers.
+
+### 37.5 Plan prompts (upgrade nudges)
+
+- Allowed: a small "Starter" tag on a locked item, an inline note at 80%/100% usage, one suggestion after two months over the limit.
+- Not allowed: modals that interrupt editing, blocking screens, auto-upgrades, red colour.
+- Every prompt has "Not now", and a dismissed prompt stays away for 30 days.
+
+### 37.6 Billing banner and read-only editor
+
+- Days 1–14 overdue: calm neutral banner under the top bar, "Your plan payment is due · Pay now".
+- Days 15–30: the editor shows a **read-only** banner and greys the inspector inputs (still readable); Publish is disabled with the reason in its tooltip; Preview and Share still work. Paying returns to normal without reload.
+- Invoices list: date, plan, amount, status, "Pay with PromptPay / QRIS" or "Download receipt".
+
+---
 
 ## 38. Decisions / deviations from `design-system.md`
 
@@ -725,4 +767,4 @@ Copy rules for translation: keep strings short; no sentence built from pieces; u
 7. **Keyboard shortcuts.** Are standard shortcuts enough, or do we also test the "Alt+Up/Down" order shortcut with owners?
 8. **Contrast blocking.** Should text below 3:1 be **blocked** (our proposal) or only warned? Blocking is safer but may annoy brand owners with fixed colors.
 9. **Language names in UI.** Use "Thai / Indonesian" in the owner's language only (ภาษาไทย, Bahasa Indonesia), with no flags? (We suggest no flags.)
-10. **Checkout, payment and billing UI** are not designed here yet. The business model is now approved, so this is the next update.
+10. ~~Checkout, payment and billing UI~~ **Done:** section 37, following the approved business model.

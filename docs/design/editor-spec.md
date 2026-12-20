@@ -11,7 +11,7 @@ This document says how the store editor looks and behaves: where the panels are,
 - `docs/design/store-themes.md`: the theme token schema, colour schemes, font pairs and the section variants each template offers.
 - `docs/design/localization.md`: languages, translation of owner content, currency, dates, Thai script rules.
 
-**Not in this document:** checkout, payments, pricing and billing. Where the editor touches them, this spec says **"TBD: depends on business model decision"**. The PRD (`docs/product/prd.md`) and the flows (`docs/design/flows.md`) come later.
+**Checkout, payments and plans** follow the approved business model (`CLAUDE.md` Decisions log, 2026-12-19; `docs/strategy/business-model.md`, `docs/strategy/payments-partnership.md`). Section 17 says how the store's buying flow looks and what the owner can change; payment set-up itself lives in the dashboard. The PRD (`docs/product/prd.md`) and the flows (`docs/design/flows.md`) come later.
 
 **How to read it.** "R#" and "H#" point to the recommendations and test hypotheses in `editor-ux.md` section 7. **Decision** = what we propose to build. **Test** = a choice the Phase 2 prototype test must confirm. **Later** = not in the MVP. UI labels are shown in English; Thai and Indonesian labels come from the glossary in `localization.md`.
 
@@ -69,7 +69,8 @@ Store
     ├── Product page    → (system page: layout of every product)
     ├── Collection page → (system page: layout of every collection)
     ├── Cart            → (system page)
-    ├── Checkout        → TBD: depends on business model decision
+    ├── Checkout        → (system page: style from the theme, content fixed; section 17)
+    ├── Order status    → (system page: payment QR, "waiting for payment", "paid"; section 17)
     ├── About, Contact, FAQ, Policy pages → sections → blocks
     └── Custom pages added by the owner   → sections → blocks
 ```
@@ -465,7 +466,7 @@ Common to every section (not repeated below): **Colours** (Simple), and in More 
 **Header** (`header`)
 - Purpose: logo, menu, search, cart, language switcher.
 - Layouts: Logo left, menu centre · Logo centre, menu below · Logo left, menu right (compact).
-- Items (fixed order, not reorderable): Logo, Menu, Icons (search, cart, account? **account TBD with checkout**), Language switcher (only if the store has 2+ languages), Chat button (optional).
+- Items (fixed order, not reorderable): Logo, Menu, Icons (search, cart; **no shopper accounts at MVP**: guest checkout, and shoppers reopen their order from the link sent by LINE/WhatsApp), Language switcher (only if the store has 2+ languages), Chat button (optional).
 - Simple: logo (from Style), menu (edit menu: add / reorder / rename links using the link picker; up to 7 top-level links, 1 level of sub-links), show search on/off, sticky on scroll on/off.
 - More: transparent over hero (only if the first section is a Hero with Big photo layout; text colour auto-chosen by contrast check).
 - Phone: menu collapses into a ☰ drawer automatically; logo, cart and chat button stay visible.
@@ -473,7 +474,7 @@ Common to every section (not repeated below): **Colours** (Simple), and in More 
 **Footer** (`footer`)
 - Purpose: contact, links, social, policies, payment and delivery icons.
 - Layouts: Columns · Centred simple.
-- Items: Link list (title + links, up to 4), Text (about), Contact (address, phone, LINE/WhatsApp), Social links, Newsletter sign-up? **Later**, Payment/delivery icons (TBD: depends on business model decision for which payment icons).
+- Items: Link list (title + links, up to 4), Text (about), Contact (address, phone, LINE/WhatsApp), Social links, Newsletter sign-up? **Later**, Payment and delivery icons (**automatic**: shows the methods the owner has switched on, e.g. PromptPay, QRIS, bank transfer, COD; the owner can only hide the row), "Made with" badge (Free plan only, section 17.6).
 - Simple: items, copyright line (auto year). Phone: columns stack; link lists become collapsible.
 
 ### 7.2 Page sections
@@ -490,14 +491,14 @@ Common to every section (not repeated below): **Colours** (Simple), and in More 
 - Layouts: Grid · Carousel (swipe row) · List (photo left, text right; good for food menus).
 - Content: Heading, optional text, **Products from**: a collection / hand-picked products / newest / best sellers? (**best sellers needs order data; Later**), number shown (4 / 8 / 12), "View all" button on/off.
 - Simple: content, products to show, Columns on desktop (2 / 3 / 4). Card style comes from the theme (image ratio locked per theme).
-- More: show "Add to cart" on card (TBD: depends on business model decision — chat-order stores may show "Order via LINE/WhatsApp" instead), show sale badge, show second photo on hover.
+- More: quick-buy button on card (follows the store's **ordering mode**, 17.1: "Add to cart" or "Order via LINE/WhatsApp"), show sale badge, show second photo on hover.
 - Phone: always 2 columns for Grid (1 for List); Carousel shows 1.5 cards to hint at swiping.
 
 **Featured product** (`featured-product`)
 - Purpose: one product, big, with its buy action.
 - Layouts: Photo left · Photo right · Photo gallery on top.
 - Content: the product (picker), which details to show (price, short description, variants, quantity).
-- Action button: **TBD: depends on business model decision** (Add to cart and/or Order via chat). The section reserves space for one primary and one secondary button.
+- Buy buttons follow the store's ordering mode (17.1): primary "Add to cart" / "Buy now" and secondary "Order via LINE/WhatsApp", or only one of them.
 - Phone: photos on top, swipeable; details below.
 
 **Collection list** (`collection-list`)
@@ -524,7 +525,7 @@ Common to every section (not repeated below): **Colours** (Simple), and in More 
 - Purpose: short reassurance points: delivery, returns, genuine products, payment.
 - Layouts: Icons in a row · Icons with text in a grid.
 - Items: Point (icon from a fixed icon set, short title, optional line), 2–4.
-- Payment-related points: **TBD: depends on business model decision** (wording and icons).
+- Payment points are **suggested from the owner's real settings** ("Pay by PromptPay QR", "COD available", "Pay by QRIS or virtual account"); the owner can edit the wording but the editor warns if a point names a method that is switched off.
 - Phone: 2 per row.
 
 **FAQ** (`faq`)
@@ -540,7 +541,7 @@ Common to every section (not repeated below): **Colours** (Simple), and in More 
 - Layouts: Banner with button · Card with QR code (scan to add the LINE OA / open WhatsApp chat on a laptop) · Floating button only (a round chat button on every page; this layout sets a store-wide floating button instead of a band).
 - Content: Heading, text, Chat app (LINE / WhatsApp, default from the country pack), account (LINE OA ID or WhatsApp number from Store settings), prefilled message ("Hi, I want to order…", editable, in the store language).
 - Phone: QR code layout swaps the QR for a direct button (a QR is useless on the phone that would scan it).
-- What a chat order contains (cart summary in the message) is part of the order flow: **TBD: depends on business model decision.**
+- What a chat order contains: section 17.3.
 
 **Gallery** (`gallery`)
 - Purpose: photos (Instagram feel, lookbook, shop photos).
@@ -554,10 +555,11 @@ These pages are generated for every product, collection, etc. The owner edits th
 
 | Page | Fixed part (cannot be removed) | Owner can add above / below | Settings |
 |---|---|---|---|
-| Product page (`product-page`) | Product info block: photos, title, price, variants, buy action (**buy action TBD: depends on business model decision**), description | Any page section (e.g. Trust strip, Testimonials, Product grid "You may also like") | Photo layout (Gallery left / Gallery on top / Thumbnails below), show quantity, show share-to-LINE/WhatsApp button, show marketplace link ("Also on Shopee") |
+| Product page (`product-page`) | Product info block: photos, title, price, variants, buy buttons (follow the ordering mode, 17.1), description | Any page section (e.g. Trust strip, Testimonials, Product grid "You may also like") | Photo layout (Gallery left / Gallery on top / Thumbnails below), show quantity, show share-to-LINE/WhatsApp button, show marketplace link ("Also on Shopee") |
 | Collection page (`collection-page`) | Collection title + product list with sort and filter | Sections above and below | Products per row (2/3/4 on desktop), filter on/off, sort on/off |
-| Cart (`cart`) | Cart contents | Trust strip, Text | TBD: depends on business model decision (what the cart does: checkout, chat order, or both) |
-| Checkout (`checkout`) | **TBD: depends on business model decision** | — | — |
+| Cart (`cart`) | Cart contents, subtotal, buttons per ordering mode (17.1) | Trust strip, Text | Show "Add a note" field, free-delivery progress line on/off |
+| Checkout (`checkout`) | The whole form (17.2). No sections can be added: checkout stays short and safe | — | Logo on/off, one short reassurance line, email field optional/required, order note on/off, "I agree to the terms" checkbox on/off (links to the Terms page) |
+| Order status (`order-status`) | Payment QR or instructions, status, order summary, chat button (17.2) | — | Thank-you message (one text field) |
 | About / Contact / Policy | Built from normal sections; Contact includes a Contact block (address, map link, chat, phone, opening hours) | Any section | Policy pages start from our legal templates (`localization.md`, who translates what) |
 
 The fixed part is shown in the outline with a 🔒 icon and the label "Product details (always shown)". It can be selected and styled through its own settings but not deleted or moved below the footer.
@@ -705,7 +707,7 @@ Version history
 - Restore points are created automatically: **every publish**, **before every template switch**, **before restoring** another version, **before AI changes** (Later), and **at the end of each editing session** (30 minutes without changes, or leaving the editor).
 - The owner can also "Save this version" with a name ("Before Songkran sale").
 - Clicking a restore point **previews** it on the canvas (read-only, with a banner "Viewing 12 Dec version · Restore this · Back to now"). Restore replaces the draft (one undo step; a restore point of the current draft is made first). It never touches the live site until the owner publishes.
-- Retention (proposal): keep all restore points for 30 days, then one per day for 6 months, plus every named version and the last 10 publishes forever. Free on every plan (competitors charge or hide this, `editor-ux.md` section 4). Plan limits: **TBD: depends on business model decision.**
+- Retention (proposal): keep all restore points for 30 days, then one per day for 6 months, plus every named version and the last 10 publishes forever. Free on every plan (competitors charge or hide this, `editor-ux.md` section 4). Version history is free on every plan; it is not used to sell upgrades.
 - Version history covers the editor (pages, sections, theme). Product data has its own history (Later).
 
 ### 10.5 Draft and live (Decision, R10)
@@ -726,7 +728,7 @@ Version history
    - **What changed**, in plain words, grouped by page: "Home: changed the hero photo, added FAQ (3 questions). Style: new colours." Generated from the undo log, not a raw diff.
    - **Phone preview** of the first changed page (scrollable) and a "Preview all" link.
    - **Checks** (warnings, never blocks, except where marked): sample content left; empty sections; broken links; missing translations in a store language (`localization.md`); text overflow on a 360px phone; missing alt text (soft); missing store contact for the chat button (**blocks** the Chat to order section only, with "Add your LINE ID" fix link).
-   - First publish only: store address (subdomain) confirmation and "Connect your own domain later" link. Domain plans: **TBD: depends on business model decision.**
+   - First publish only: store address (subdomain) confirmation and "Connect your own domain later" link. Custom domains come with Starter and above (17.6); on Free the link opens a short plan comparison, never a blocking screen.
 3. **Publish** → the live site updates in seconds (target: under 10 s worldwide; cache purge per store). Success state: a short celebration (springy motion is allowed here, `docs/design-system.md` Motion), the live link, "Share your store" (LINE/WhatsApp/copy/QR).
 4. **Changing your mind after publishing:** there is no special "Undo publish" and no time limit. The owner keeps editing as usual (undo still works across the publish) and publishes again, or opens Version history, restores any earlier published version and publishes it. The live site only changes when the owner presses Publish (founder decision, 2026-12-19).
 
@@ -735,7 +737,7 @@ Publishing a single page or scheduled publishing: **Later.**
 ### 10.8 One editor at a time
 
 - If the same store is open in a second tab or by a second person (helpers are common in persona A's team), the second editor opens **read-only** with a banner: "Ploy is editing on another device. View only · Take over". "Take over" saves the other session's draft, then switches control (the other side sees "You were moved to view-only").
-- Team roles and invites: Later (should match the dashboard's team model).
+- Staff invites follow the plan (17.6). Roles beyond "can edit" are Later.
 
 ### 10.9 Template switch
 
@@ -828,15 +830,93 @@ H10 (chat onboarding vs template gallery) belongs to `flows.md`.
 
 ---
 
-## 17. TBD: depends on business model decision
+## 17. Buying, payments and plans in the editor
 
-Collected here so they are easy to fill in later:
-- Checkout page layout and settings (7.3).
-- Buy actions on Featured product, Product grid cards and Product page: Add to cart, Order via chat, or both (7.2, 7.3).
-- Cart behaviour and what a chat order message contains (7.2 Chat to order, 7.3 Cart).
-- Payment icons in Footer and Trust strip (7.1, 7.2).
-- Plan limits: number of pages, sections, products, store languages, version-history retention, custom domains, "made with" badge on the free tier (10.4, 10.7).
-- Customer accounts (header account icon).
+Source: approved decisions of 2026-12-19 (`CLAUDE.md` Decisions log). In short: buyers pay **the seller directly**, through the seller's own payment account (Thailand: Omise, Stripe TH or Pay Solutions; Indonesia: Midtrans or DOKU), with bank transfer and COD as labelled fallbacks. We never hold buyer money and take no cut. We earn a **monthly plan priced by checkouts** (Free 15, Starter 150, Pro 600, Growth 2,000 a month). The flows themselves (screens step by step) go into `flows.md`; this section fixes what the store pages contain and what the owner can change.
+
+### 17.1 Ordering mode (store setting)
+
+One setting decides every buy button in the store (product grid cards, featured product, product page, cart). It is in Store settings › Ordering and also as a link from those sections' inspectors.
+
+| Mode | Buy buttons | Who it fits |
+|---|---|---|
+| **Checkout + chat** (default once a payment method is on) | Primary "Add to cart" / "Buy now"; secondary "Order via LINE" (TH) or "Pesan via WhatsApp" (ID) | Most sellers |
+| **Checkout only** | "Add to cart" / "Buy now" | Brands that want every order paid online |
+| **Chat only** (default until the owner sets up any payment) | "Order via LINE / WhatsApp" | Chat-first sellers (personas Ning, Bu Rina) |
+
+Every mode produces a real **order** in our system, so the seller gets one order list and we can count checkouts fairly (17.5).
+
+### 17.2 Checkout and order status pages (storefront, system pages)
+
+Mobile-first, one page, guest only (no shopper account). Styled by the theme (`store-themes.md` section 9); the owner cannot add sections to it.
+
+**Checkout page, top to bottom**
+1. Contact: name, phone (required, country format per `localization.md`), email (optional by default).
+2. Delivery: address form, postcode first (`localization.md` section 8); or "Pick up at the shop" if the owner offers it.
+3. Delivery option: the owner's own rates at MVP (flat rate, by area, free above an amount). Courier booking through an aggregator (SHIPPOP in TH, Biteship in ID) is should-have and does not change this page.
+4. Payment method, only the ones the owner switched on, in this order:
+
+| Thailand | Indonesia |
+|---|---|
+| **PromptPay QR**, confirmed automatically (seller's Omise / Stripe TH / Pay Solutions) | **QRIS**, confirmed automatically (seller's Midtrans / DOKU) |
+| Card, if the seller's gateway offers it | **Virtual account** (bank list from the gateway) |
+| Bank transfer + slip upload, labelled "Confirmed by the shop" | Bank transfer + slip upload, labelled "Confirmed by the shop" |
+| **COD** (cash on delivery) | **COD**, labelled "The shop will confirm by WhatsApp" |
+
+5. Discount code field (only if the store has codes; Pro plan).
+6. Order summary and total, then one primary button: "Place order" (COD, transfer) or "Pay ฿880" (QR, VA, card).
+
+**Order status page** (also the page the LINE/WhatsApp order link opens):
+- **QR payments:** a fresh, single-use QR for this order and exact amount, a 15-minute timer, and **"Save QR"** (a shopper on a phone can't scan their own screen: they save the image and open it in the bank app) plus "Pay with another app". An expired QR is never shown again; "Get a new QR" makes a new one.
+- **Status in plain words:** "Waiting for payment" → "Paid. The shop has your order" (when the gateway confirms) → shipped. Transfer: "Slip received, the shop will check it". COD: "The shop will confirm your order on WhatsApp/LINE".
+- Chat button to the shop, order number, summary, the owner's thank-you text.
+
+**What the owner can change** (editor, Checkout and Order status pages): logo on/off, one reassurance line, email optional/required, order note on/off, terms checkbox on/off, thank-you text. Colours, fonts and corners come from the theme. Everything else is fixed, because checkout must stay short, fast and trusted.
+
+**Payment set-up is not in the editor.** It lives in Dashboard › Settings › Payments (connect gateway, PromptPay ID or bank account, COD on/off). In the editor, the Checkout page shows a banner when nothing is set up: "Buyers can only order by chat until you set up payments. Set up payments →".
+
+### 17.3 Chat orders
+
+- "Order via LINE / WhatsApp" first creates an order (status "Waiting for the shop"), then opens the chat app with a prefilled message in the store language, e.g. "Hi! I'd like to order: 2 × Rose cream 50 ml (฿780). Total ฿880 incl. delivery. Order #1042: <order link>".
+- The seller replies in chat as usual. In the order list they confirm it, which sends the buyer the order link with the payment QR (or confirms COD).
+- The prefilled message text is editable in the Chat to order section (one template with fixed placeholders for items, total and link).
+
+### 17.4 Editor preview of buying pages
+
+The editor shows Cart, Checkout and Order status with a **sample cart** of the store's own products and a "Sample order" tag. The preview QR is a grey placeholder ("Shoppers see a real QR here"), never a scannable code. Test orders from Preview never count as checkouts.
+
+### 17.5 Checkouts and plan usage in the editor
+
+- A **checkout** is an order confirmed through the store, a chat-order link or our payment link: when paid (QR, VA, card), when a transfer is matched, or when a COD order is reconfirmed. Returns (capped) and cancellations within 7 days are credited back; record-only manual orders are free (`business-model.md` section 2).
+- The editor itself shows no usage meter (that's the dashboard). Exception: a slim, dismissible top-bar notice at 80% and 100% of the month's checkouts, worded plainly: "You've used 120 of 150 checkouts this month. Extra ones cost ฿3 each, never more than ฿890."
+- **We never block a checkout and never auto-upgrade.** No editor feature is locked because of usage.
+
+### 17.6 What plans change in the editor
+
+Plans differ by checkouts, not by editor features. The editor is the same on every plan, except:
+
+| Item | Free | Starter | Pro | Growth |
+|---|---|---|---|---|
+| "Made with" badge in the footer | Shown, locked (tooltip "Remove it on Starter") | Removed | Removed | Removed |
+| Custom domain (Publish dialog, Settings) | Our subdomain only | Yes | Yes | Yes |
+| Premium templates | "Try" free; "Use" needs a one-off purchase (฿990 / Rp349,000) | Same | Included | Included |
+| Staff who can edit (with the one-editor lock, 10.8) | Owner only | +1 | +3 | +10 |
+| Discount codes (checkout field) | — | — | Yes | Yes |
+| Pages, sections, products, languages, version history | Same on every plan | | | |
+
+Locked items show a small tag ("Starter") and open a short plan comparison on click. No pop-ups, no countdowns, no blocking screens.
+
+### 17.7 When the seller's own bill is late
+
+From `business-model.md` 6c. **The store always stays online and keeps taking orders.**
+
+| Days after due date | Editor |
+|---|---|
+| 1–14 | Normal, with a calm banner: "Your plan payment is due. Pay with PromptPay / QRIS →" |
+| 15–30 | **Read-only**: the owner can view, preview and share, but not edit or publish. Banner explains why and how to pay; paying unlocks the editor at once |
+| 31+ | Store moves to Free plan limits (badge back, own domain paused); the editor works again under Free |
+
+Plan payment itself (PromptPay invoice by LINE in TH, Xendit Recurring or QRIS invoice in ID) happens in the dashboard, not in the editor.
 
 ---
 
@@ -850,7 +930,7 @@ Collected here so they are easy to fill in later:
 5. **Publishing works like everything else in the editor:** there is no time-limited "Undo publish". The owner undoes or changes anything, then publishes again; any earlier published version can be restored at any time (10.7).
 
 **Defaults we applied (not discussed; tell us if you disagree)**
-- One login per store at MVP; inviting helpers comes later (10.8).
+- Staff accounts follow the plans (Starter +1, Pro +3, Growth +10; 17.6), always with the one-editor-at-a-time lock (10.8). Team roles beyond "can edit" come later.
 - The hero "Slides" layout comes after MVP (faster pages, calmer design).
 - "Also on Shopee / Lazada / TikTok Shop" links are allowed but **off by default**; the owner turns them on per store (7.2 Testimonials, 7.3 Product page).
 

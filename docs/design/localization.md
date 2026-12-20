@@ -1,6 +1,6 @@
 # Localization spec
 
-Status: draft for founder review, 2026-12-19. Scope: Thai (th), Indonesian (id), English (en) for the MVP, with a design that adds more languages later. Sibling docs: `editor-spec.md` (editor behaviour), `store-themes.md` (font pairs and theme tokens). Where this spec touches checkout, payments, pricing or billing, it says "TBD: depends on business model decision".
+Status: draft for founder review, 2026-12-19. Scope: Thai (th), Indonesian (id), English (en) for the MVP, with a design that adds more languages later. Sibling docs: `editor-spec.md` (editor behaviour), `store-themes.md` (font pairs and theme tokens). Checkout, payment and plan rules follow the approved business model (Decisions log 2026-12-19; `editor-spec.md` section 17).
 
 Sources inside the repo: `CLAUDE.md` (Decisions log), `docs/research/tech-options.md` (stack, i18n and font rows), `docs/research/personas.md` (personas A to E). Facts about Unicode, CLDR and fonts come from our own knowledge and are marked "unverified" where we are not sure. **Founder decision (2026-12-19): translations start AI-first.** Thai and Indonesian strings are drafted by AI from the English source and shipped without a separate native review step. Items marked "AI draft" are the ones to fix first when owners report awkward wording. Legal page templates are the exception we still flag: a wrong word there is a legal risk, not just a style issue.
 
@@ -14,7 +14,7 @@ Sources inside the repo: `CLAUDE.md` (Decisions log), `docs/research/tech-option
 - **One currency per store.** THB or IDR in the MVP. Money is stored as whole minor units plus a currency code. IDR never shows decimals.
 - **Thai needs special care in layout.** No spaces between words, taller line height, no letter spacing, no capital-letter styling. Every font pair must cover Thai, Latin and Vietnamese.
 - **Text grows.** Plan for +40% length. No fixed-width buttons, labels may wrap to 2 lines, and we test with fake longer strings (pseudo-localization).
-- **Country pack** bundles everything local: language, currency, chat app, address form, phone format, calendar, sample content and legal templates. Payments and couriers inside the pack are TBD: depends on business model decision.
+- **Country pack** bundles everything local: language, currency, chat app, address form, phone format, calendar, sample content and legal templates. Payments (seller's own gateway, transfer, COD), courier mode and plan prices are part of the pack too (section 11).
 
 ---
 
@@ -80,7 +80,7 @@ Rules:
 
 Recommendation: **one main language plus up to one extra language.**
 
-Why: most personas (Ploy, Ning, Sekar, Bu Rina) sell to local shoppers in one language. A second language is mostly English for tourists, expats or cross-border buyers. Two languages doubles the owner's writing work, so a hard limit keeps the editor simple. The data model must allow many languages, so lifting the limit later is only a plan setting (limit by plan: TBD: depends on business model decision).
+Why: most personas (Ploy, Ning, Sekar, Bu Rina) sell to local shoppers in one language. A second language is mostly English for tourists, expats or cross-border buyers. Two languages doubles the owner's writing work, so a hard limit keeps the editor simple. The data model must allow many languages, so lifting the limit later is only a plan setting (plans differ only by checkouts, so every plan gets the same language limit).
 
 | Item | MVP behaviour |
 |---|---|
@@ -130,7 +130,7 @@ Each field in the page schema is marked in the schema as `translatable: true` or
 | What we send | Only the text of the fields being translated. No customer data. Say this in the UI and in the privacy notice. |
 | Product names | Offer "Keep as is" because brand and product names usually should not be translated. |
 | Terms to protect | Brand name, product names, sizes, units. We pass a "do not translate" list. |
-| Provider and cost | TBD: depends on business model decision (cost per translation and plan limits). |
+| Provider and cost | Provider chosen in Phase 3 (cheapest that handles Thai well). Plans differ only by checkouts, so machine translation is **included on every plan** with a fair-use monthly limit per store (our proposal; set the number once cost per word is known). |
 | Quality warning | Show once: "Please read it. Machine translation can be wrong, especially for Thai." |
 
 Honest risk: machine translation of Thai and Indonesian marketing copy can sound stiff or wrong. The draft-and-review rule is the guard rail.
@@ -143,13 +143,13 @@ Honest risk: machine translation of Thai and Indonesian marketing copy can sound
 |---|---|---|---|
 | Editor and dashboard UI strings (buttons, menus, help, errors) | **We do** | Message files in the repo, next-intl, AI-drafted translations | en first, then th and id |
 | System storefront strings ("Add to cart", "Out of stock", "Sold out", "Search", "Menu", cart labels, 404 page, cookie notice, language switcher) | **We do** | Message files, Paraglide, compiled into the storefront | Owner can override a few (for example the button label) under "More options" |
-| Checkout labels, order messages | **We do** | TBD: depends on business model decision | Checkout flow is out of scope here |
+| Checkout labels, order status texts, chat-order message template, payment instructions ("Save QR", "Waiting for payment") | **We do** | Message files (storefront) and message templates | Owner can edit only the chat-order message and the thank-you text (`editor-spec.md` 17.2–17.3) |
 | Emails, LINE or WhatsApp message templates, notifications to owners and shoppers | **We do** | Template files per language with variables | Sent in the shopper's store language. Owner notifications in the owner's editor language |
 | Template sample copy (demo headings, product names, FAQ text in each theme) | **We do, per language** | Written natively, not translated from English. Sample products fit the country (for example local fashion, skincare, snacks) | Every template ships with th, id and en sample copy |
 | Owner content (store text, products, blog) | **Owner** | Typed in the editor. Optional AI draft per section 4.3 | We never publish owner text on their behalf |
 | Legal pages (privacy, terms, returns, shipping) | **We provide a template per country, owner edits** | Plain-language templates in th, id, en. Owner reviews and confirms | We are not a law firm. Show "This is a template, check it fits your business". Legal review of the templates by a local lawyer: needed before launch (open question) |
 | Help centre and onboarding | **We do** | Same workflow as UI strings | th and id first for the owner-facing journey |
-| Error messages from payment providers | TBD: depends on business model decision | | |
+| Error messages from payment providers (Omise, Stripe TH, Pay Solutions, Midtrans, DOKU) | **We do** | Map each provider error code to our own short, friendly message per language; never show the raw provider text to shoppers | Unknown codes fall back to "Payment didn't go through. Try again or choose another method" |
 | Product categories / taxonomy names | **We do** (suggested list), owner edits | Suggested categories in each language | Helps search and SEO |
 
 ---
@@ -175,7 +175,7 @@ Per `tech-options.md`: `Intl` formats IDR as "Rp1.234.567,50" by default, so we 
 - Format with `Intl.NumberFormat(locale, { style: "currency", currency, minimumFractionDigits, maximumFractionDigits })` or CLDR data. Do not write our own thousands-separator code.
 - **The formatting locale follows the store language, not the editor language.** A Thai store in English shows "฿1,290" and an English reader of an Indonesian store sees "Rp129.000" because IDR convention is part of the currency. Rule: group and decimal separators follow the **currency's home locale** for IDR and THB. Open question: confirm this with interviews (section 14).
 - **One currency per store at MVP.** Currency is picked at store creation from the country pack. Changing it later needs a warning because prices do not auto-convert. Multi-currency display: later (architecture keeps `currency` on every money value).
-- Rounding: round half away from zero at the minor unit when computing any derived price (for example a percentage discount). Show the rounded amount. Never show an amount the shopper cannot pay. Tax and rounding rules at checkout: TBD: depends on business model decision.
+- Rounding: round half away from zero at the minor unit when computing any derived price (for example a percentage discount). Show the rounded amount. Never show an amount the shopper cannot pay. At checkout, totals are the sum of rounded line prices plus delivery; no tax is calculated at MVP (section 6, tax wording).
 - Numerals: use Western Arabic digits (0-9) in all three languages. Do not use Thai digits (๑๒๓) in the product UI or on stores by default. `th-TH` in `Intl` uses Latin digits by default; the `th-TH-u-nu-thai` extension would switch to Thai digits (unverified; we do not use it).
 - Large numbers in the editor dashboard: use compact notation only in charts (for example "1.2 พัน" in Thai compact formatting may confuse owners). Prefer full numbers in tables.
 
@@ -189,7 +189,7 @@ Per `tech-options.md`: `Intl` formats IDR as "Rp1.234.567,50" by default, so we 
 | Free | Show "Free" translated ("ฟรี", "Gratis"), not a zero price, unless the owner prefers a zero price |
 | Out of stock | Keep the price visible, label "Out of stock" (translated), disable the button |
 | Currency symbol and number | Keep them together on one line (no break inside "฿1,290"). Use a no-break space or `white-space: nowrap` on the price |
-| Tax included/excluded wording | TBD: depends on business model decision |
+| Tax wording | No tax calculation at MVP. Prices are shown as the owner enters them, and the store setting "Prices include VAT" (TH) / "Harga sudah termasuk PPN" (ID) adds that line on product and checkout pages. VAT registration and tax invoices are the seller's own matter (our proposal; check with the lawyer before launch) |
 
 ---
 
@@ -227,7 +227,7 @@ Known risk: libraries that parse dates from the formatted string can mis-read BE
 
 ## 8. Addresses and phone numbers
 
-Checkout flow, shipping choices and courier rules are out of scope: TBD: depends on business model decision. This section defines address and phone **data and input** only, because the owner's store address (footer, contact page, invoices) and shopper contact fields also need them.
+The checkout page uses these address and phone inputs (`editor-spec.md` 17.2). At MVP, delivery options are the owner's own rates (flat, by area, free above an amount); courier booking through an aggregator (SHIPPOP in Thailand, Biteship in Indonesia) is should-have and reuses the same address data.
 
 ### 8.1 Address structure
 
@@ -474,10 +474,10 @@ A country pack is a versioned data bundle. Adding a country should be mostly add
 | Date style | BE by default for Thai text | CE | Section 7 |
 | Support hours text | Thai time | WIB | |
 | Marketplace names for onboarding | Shopee, Lazada, TikTok Shop | Shopee, Tokopedia, TikTok Shop, Lazada | Used in copy such as "next to the marketplace". Check current marketplace names before launch |
-| Payment methods | TBD: depends on business model decision | TBD: depends on business model decision | Not defined here |
-| Couriers | TBD: depends on business model decision | TBD: depends on business model decision | Not defined here |
-| Taxes (VAT display) | TBD: depends on business model decision | TBD: depends on business model decision | |
-| Plans and prices in local currency | TBD: depends on business model decision | TBD: depends on business model decision | |
+| Payment methods (seller's own account) | PromptPay QR auto-confirmed via Omise, Stripe TH or Pay Solutions; card if the gateway offers it; bank transfer + slip; COD | QRIS and virtual accounts via Midtrans or DOKU; bank transfer + slip; COD with WhatsApp reconfirmation | Decisions log 2026-12-19; partner sub-accounts at about 1,000 stores |
+| Couriers | Owner's own rates at MVP; SHIPPOP aggregator later | Owner's own rates at MVP; Biteship (or KiriminAja) aggregator later | Should-have, `summary.md` section 6 |
+| Taxes (VAT display) | "Prices include VAT" line, optional | "Harga sudah termasuk PPN" line, optional | No tax calculation at MVP |
+| Plans and prices | Free / ฿390 / ฿890 / ฿1,890 a month; overage ฿3 per checkout | Free / Rp149.000 / Rp349.000 / Rp749.000 a month; overage Rp1.000 per checkout | Decisions log 2026-12-19; prices still tested in interviews |
 
 ### 11.2 Schema sketch
 
@@ -495,8 +495,9 @@ CountryPack {
   phone: { region: "TH", dialCode: "+66" }
   fonts: { eagerSubsets: ["latin","thai"], lazySubsets: ["vietnamese"] }
   content: { sampleSetId: "sample-th-v1", legalTemplateIds: [...] }
-  payments: TBD
-  couriers: TBD
+  payments: { methods: ["promptpay_qr","card","bank_transfer_slip","cod"], gateways: ["omise","stripe_th","paysolutions"] }  // ID: ["qris","virtual_account","bank_transfer_slip","cod"], ["midtrans","doku"]
+  couriers: { mode: "owner-rates", aggregator: "shippop" }   // ID: "biteship"
+  billing: { currency: "THB", collect: "promptpay-invoice-via-line" }  // ID: "xendit-recurring"
 }
 ```
 
@@ -642,7 +643,7 @@ Not needed for the MVP (Thai, Indonesian, English are left-to-right). **Do not b
 **Still open**
 1. Legal page templates (terms, privacy, returns): AI drafts are risky here. A one-off lawyer review per country is our recommendation before launch.
 2. Words for "section" and "colour scheme": test the glossary words in the seller interviews.
-3. Machine translation for owner content at launch: yes or later? (Limits and price per plan follow the approved checkout-based tiers.)
+3. Machine translation for owner content at launch: yes or later? (Our proposal: yes, on every plan, with a fair-use limit.)
 4. Address data source for provinces, districts and postcodes, and who keeps it updated.
 5. Is WIB plus a time-zone picker enough for Indonesian sellers outside Java?
 6. When to plan the Vietnamese pack (fonts already support it).
@@ -667,9 +668,9 @@ Not needed for the MVP (Thai, Indonesian, English are left-to-right). **Do not b
 | A10 | Every theme font pair covers Latin, Thai and Vietnamese, is OFL-licensed, self-hosted in WOFF2 with unicode-range subsets |
 | A11 | Storefront font payload for the first view is within the agreed budget (target in 10.5) and storefront JS stays within the budget (about 75 KiB) with all three languages' system strings tree-shaken per page |
 | A12 | `<html lang>`, hreflang, canonical, translated meta tags and sitemap alternates are correct for two-language stores |
-| A13 | Country pack data for TH and ID loads without code changes. Payments, couriers, prices: TBD: depends on business model decision |
+| A13 | Country pack data for TH and ID (including payment methods, gateways, courier mode and plan prices) loads without code changes |
 | A14 | No hard-coded UI strings. CI fails on missing `en` keys, bad placeholders or bad plurals |
-| A15 | Native reviewers have signed off th and id for the first-run, publish and storefront system strings. String freeze was applied before release |
+| A15 | th and id strings for first-run, publish, checkout and order status exist for every key (AI-drafted, founder decision). String freeze was applied before release |
 
 ### 15.2 Manual test checklist
 
@@ -700,4 +701,4 @@ Run on a mid-range Android phone (4G throttling), an iPhone, and desktop Chrome 
 
 ### 15.3 Things this spec does not decide
 
-Checkout flow, payment methods, couriers, taxes at checkout, plan limits and pricing, invoices: TBD: depends on business model decision. Visual design of the language switcher and badges: see `ui-system.md` and `editor-spec.md`.
+Step-by-step checkout flow screens: `flows.md` (later). Payment, plan and checkout rules: `editor-spec.md` section 17. Visual design of the language switcher and badges: see `ui-system.md` and `editor-spec.md`.
