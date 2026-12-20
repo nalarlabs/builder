@@ -25,7 +25,7 @@ This document says how the store editor looks and behaves: where the panels are,
 4. **13 MVP sections**, each with 2–4 named picture layouts and a short list of block types. Header, footer and announcement bar are shared on every page.
 5. **Guardrails come from the theme**, not from the owner's taste: fixed colour schemes from a brand palette, font pairs, spacing and size presets, locked image ratios inside grids, and a contrast check that blocks unreadable text.
 6. **One layout for desktop and phone.** Sections adapt to phones by themselves. The only mobile override at launch is "Hide on phone / Hide on desktop".
-7. **A safety net the owner can trust:** every change autosaves to a draft; nothing goes live until Publish; undo works across saves and publishes; restore points are free and visual; "Undo publish" is one tap.
+7. **A safety net the owner can trust:** every change autosaves to a draft; nothing goes live until Publish; undo works across saves and publishes; restore points are free and visual; going back to an earlier published version is one restore plus Publish.
 
 ---
 
@@ -41,7 +41,7 @@ The editor lets an owner change **how the store looks and what it says**: pages,
 |---|---|---|
 | 1 | **What you see is what goes live** | The canvas renders with the storefront renderer (one shared renderer, Decisions log 2026-12-19). No "editor-only" layout. Editor chrome (outlines, "+" buttons) is drawn on a separate overlay layer, never inside the store's HTML |
 | 2 | **You can't break it** | Every choice comes from a fixed list the theme defines. If a choice would break readability, the editor prevents it and says why |
-| 3 | **Every mistake can be undone** | Undo, autosave, restore points and "Undo publish" (section 10) |
+| 3 | **Every mistake can be undone** | Undo, autosave, restore points, and republishing any earlier version (section 10) |
 | 4 | **Simple first, more on request** | Two levels only: Simple and "More options". No third level at MVP |
 | 5 | **Plain words in the owner's language** | No "block", "component", "override", "breakpoint", "padding" in the UI. See the vocabulary in 2.2 |
 
@@ -80,7 +80,7 @@ Store
 
 ### 2.2 Words the owner sees
 
-The words below are the English UI labels. The Thai and Indonesian terms are chosen in `localization.md` (glossary) and need native review. The design rule is: **name things by what the owner sees, not by how we build them.**
+The words below are the English UI labels. The Thai and Indonesian terms are chosen in `localization.md` (glossary), AI-drafted first (founder decision). The design rule is: **name things by what the owner sees, not by how we build them.**
 
 | Internal term | UI label (English) | Never show |
 |---|---|---|
@@ -420,7 +420,7 @@ Used everywhere a link is set. Options, in this order: **A page in your store**,
 | Control | Simple choices | Where defined |
 |---|---|---|
 | Template | Gallery of templates rendered with the owner's own content; "Try" previews it without applying; "Use this template" applies it as one undo step and creates a restore point | `store-themes.md` |
-| Colours | Pick a brand palette: 6–8 ready palettes per template + "Make my own" (pick a main colour and an accent; the editor generates the schemes and checks contrast) | `store-themes.md` |
+| Colours | **Simple first (like Canva):** 6–8 ready-made palettes per template, shown as swatch rows. Below them, a smaller "Make my own" link (pick a main colour and an accent; the editor generates the schemes and checks contrast). Ready-made palettes always pass contrast | `store-themes.md` |
 | Fonts | 4–6 font pairs per template, each shown as a sample with Thai and Latin text | `store-themes.md`, `localization.md` |
 | Corners | Sharp / Soft / Round | `store-themes.md` |
 | Buttons | Filled / Outline | `store-themes.md` |
@@ -433,7 +433,23 @@ Every Style change applies to the whole store at once and is one undo step.
 
 ## 7. MVP section and item catalogue
 
-The section ids match `store-themes.md`. Each theme decides which layouts it offers per section and the default; the lists below are the **full set the renderer supports**. "Items" are the block types allowed inside. "Min–max" is the number of items.
+The section ids match `store-themes.md`. Each theme decides which layouts it offers per section and the default; the lists below are the **full set the renderer supports**. Layout names below are owner-facing labels; the **canonical layout ids are in `store-themes.md` section 3.11**, mapped here:
+
+| Section | Owner label → layout id |
+|---|---|
+| Announcement bar | Single message → `static` · Rotating → `rotating` |
+| Header | Logo left → `logo-left` · Logo centre → `logo-center` · Logo above menu → `stacked` |
+| Hero | Big photo → `full-image` · Split → `split` · Text only → `centered-text` · One product → `product-spotlight` · Slides → `slides` (Later) |
+| Product grid | Grid → `grid` · Big cards → `grid-large` · Carousel → `carousel` · List → `list` |
+| Featured product | Photo beside → `side-by-side` · Photo on top → `stacked` |
+| Collection list | Tiles → `tiles` · Circles → `circles` · Text buttons → `list` |
+| Image with text | Photo left → `image-left` · Photo right → `image-right` · Text on photo → `overlay` · Photo on top → `image-top` · Two photos → `two-images` |
+| Testimonials | Cards → `cards` · Big quote → `quote-single` · Carousel → `carousel` · Chat screenshots → `screenshots` |
+| Trust strip | Icons in a row → `icons-row` · One line → `compact-bar` |
+| FAQ | List → `accordion` · Two columns → `two-column` · With contact box → `with-contact` |
+| Chat to order | Banner → `bar` · Card → `card` (QR code on laptops) · Floating button → `floating-button` |
+| Gallery | Grid → `grid` · Row → `strip` · Mosaic → `mosaic` · Carousel → `carousel` |
+| Footer | Columns → `columns` · Simple → `simple` · Centred → `centered` | "Items" are the block types allowed inside. "Min–max" is the number of items.
 
 Common to every section (not repeated below): **Colours** (Simple), and in More options: Space above / below, Show on Phone / Desktop, Anchor name. Every section is hidden on the live site if it has no visible content.
 
@@ -520,6 +536,7 @@ Common to every section (not repeated below): **Colours** (Simple), and in More 
 
 **Chat to order** (`chat-order-banner`)
 - Purpose: the main call to action for chat-first sellers: "Order on LINE" (TH) / "Pesan via WhatsApp" (ID).
+- **The floating chat button is off by default** (founder decision): the owner adds it (Floating button layout, or a "Chat button" switch in Header) and sets the LINE ID or WhatsApp number. Starter templates include a Chat to order banner on the home page because chat ordering is the core of the MVP; until the owner enters a contact it shows "Add your LINE ID / WhatsApp number" in the editor and stays hidden on the live site.
 - Layouts: Banner with button · Card with QR code (scan to add the LINE OA / open WhatsApp chat on a laptop) · Floating button only (a round chat button on every page; this layout sets a store-wide floating button instead of a band).
 - Content: Heading, text, Chat app (LINE / WhatsApp, default from the country pack), account (LINE OA ID or WhatsApp number from Store settings), prefilled message ("Hi, I want to order…", editable, in the store language).
 - Phone: QR code layout swaps the QR for a direct button (a QR is useless on the phone that would scan it).
@@ -711,7 +728,7 @@ Version history
    - **Checks** (warnings, never blocks, except where marked): sample content left; empty sections; broken links; missing translations in a store language (`localization.md`); text overflow on a 360px phone; missing alt text (soft); missing store contact for the chat button (**blocks** the Chat to order section only, with "Add your LINE ID" fix link).
    - First publish only: store address (subdomain) confirmation and "Connect your own domain later" link. Domain plans: **TBD: depends on business model decision.**
 3. **Publish** → the live site updates in seconds (target: under 10 s worldwide; cache purge per store). Success state: a short celebration (springy motion is allowed here, `docs/design-system.md` Motion), the live link, "Share your store" (LINE/WhatsApp/copy/QR).
-4. **Undo publish:** the success toast and the Version history offer "Undo publish" for 24 hours. It republishes the previous version and keeps the newer one as the draft. After 24 hours, the owner uses "Restore" on any published version.
+4. **Changing your mind after publishing:** there is no special "Undo publish" and no time limit. The owner keeps editing as usual (undo still works across the publish) and publishes again, or opens Version history, restores any earlier published version and publishes it. The live site only changes when the owner presses Publish (founder decision, 2026-12-19).
 
 Publishing a single page or scheduled publishing: **Later.**
 
@@ -803,7 +820,7 @@ H10 (chat onboarding vs template gallery) belongs to `flows.md`.
 2. An owner can select any item in at most 2 clicks/taps from the page.
 3. No control in the editor accepts a raw colour, size or pixel value, except "Make my own" palette colours, which pass the contrast check.
 4. Every section in section 7 renders correctly in every layout at 360px, 390px, 768px, 1280px and 1440px, in Thai, Indonesian and English sample content, including a 40% longer pseudo-translation.
-5. Every editor action is undoable, including template switch, restore and publish (publish via "Undo publish").
+5. Every editor action is undoable, including template switch and restore; a publish is reversed by restoring the previous published version and publishing again.
 6. Killing the network mid-edit loses no change; closing and reopening the editor restores the draft and the undo history.
 7. Nothing reaches the live site without Publish (except catalogue and settings, which say so).
 8. Phone editor: every task in the 3.4 table can be done on a 390px screen with one thumb; all touch targets ≥ 44px.
@@ -823,12 +840,20 @@ Collected here so they are easy to fill in later:
 
 ---
 
-## 18. Open questions for the founders
+## 18. Founder decisions (2026-12-19) and what is still open
 
-1. **Phone editing scope:** should owners be able to **add new sections on a phone** at launch, or only edit what's there (our proposal: edit only, add later)? Answer may come from the H11 test.
-2. **Store languages at launch:** `localization.md` proposes one main language plus at most one extra (e.g. Thai + English). Agree? (Affects the top-bar switcher and translation badges.)
-3. **Chat-order default:** should every new store get the floating LINE/WhatsApp chat button turned **on** by default? (Our proposal: yes.)
-4. **Undo publish window:** is 24 hours right, or should it be shorter (1 hour) to avoid confusion?
-5. **Helpers:** do owners need to invite a helper or freelancer to edit at MVP, or is one login per store enough?
-6. **Slides in the hero:** keep the "Slides" layout in MVP (popular with local sellers, but slower pages and weaker design) or leave it for later? (Our proposal: later.)
-7. **Marketplace links:** OK to show "Also on Shopee / Lazada / TikTok Shop" links on product pages and testimonials? It builds trust but sends buyers back to the marketplace.
+**Decided**
+1. **Phone editing at launch is edit only:** text, photos, layout and colour choices, reorder, hide, preview, publish, undo. No adding sections on a phone (3.4).
+2. **Store languages:** one main language plus at most one extra (`localization.md` section 3).
+3. **Chat button:** the floating chat button is not on by default; the owner adds it and sets their LINE ID or WhatsApp number. The Chat to order banner in starter templates stays hidden on the live site until a contact is set (7.2).
+4. **Colours, Canva-style:** ready-made palettes first; "Make my own" is a secondary choice below them (6.5).
+5. **Publishing works like everything else in the editor:** there is no time-limited "Undo publish". The owner undoes or changes anything, then publishes again; any earlier published version can be restored at any time (10.7).
+
+**Defaults we applied (not discussed; tell us if you disagree)**
+- One login per store at MVP; inviting helpers comes later (10.8).
+- The hero "Slides" layout comes after MVP (faster pages, calmer design).
+- "Also on Shopee / Lazada / TikTok Shop" links are allowed but **off by default**; the owner turns them on per store (7.2 Testimonials, 7.3 Product page).
+
+**Still open**
+- Which word owners understand for "Colours 1–4" (test H6 in the interviews).
+- Whether phone-only owners are common enough to bring "add a section on phone" forward (test H11).

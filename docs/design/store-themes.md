@@ -268,9 +268,11 @@ A **variant** is a named layout of one section (an owner sees a small picture). 
 | `testimonials` | `cards`: 3 cards. `quote-single`: one big quote. `carousel`: swipe |
 | `trust-strip` | `icons-row`: icon + short text, 3 to 4 items. `compact-bar`: one line |
 | `faq` | `accordion`: one column. `two-column`: questions left, answers right (desktop; accordion on mobile) |
-| `chat-order-banner` | `bar`: full-width strip. `card`: framed box with a short text. `floating-button`: fixed button at bottom-right, with a screen-edge safe area |
+| `chat-order-banner` | `bar`: full-width strip. `card`: framed box with a short text (shows a QR code on laptops). `floating-button`: fixed button at bottom-right, with a screen-edge safe area; never on by default, the owner adds it |
 | `gallery` | `grid`: square tiles. `strip`: one horizontal row. `mosaic`: mixed sizes (fixed pattern, no owner control) |
 | `footer` | `simple`: one block. `columns`: 3 to 4 link columns. `centered`: logo, links, social, centered |
+
+**More variants the renderer supports** (from `docs/design/editor-spec.md` section 7; no starter theme uses them yet, a theme may offer them): `hero.slides` (Later), `product-grid.list`, `image-with-text.image-top`, `image-with-text.two-images`, `testimonials.screenshots` (LINE/WhatsApp screenshot cards), `faq.with-contact`, `gallery.carousel`.
 
 Every theme must offer **at least 2 variants** for every section, so owners always have a choice. For the system pages (`product-page`, `collection-page`, `cart`, `checkout`, `about`, `contact`, `policy`) the theme sets style only. Layout is fixed. The `checkout` page layout is **TBD: depends on business model decision**.
 
@@ -809,15 +811,16 @@ Principle: **owner content is stored apart from the theme** (editor-ux recommend
 - Checkout layout, payment-method display, price plans and billing: **TBD: depends on business model decision.**
 - This document only defines how the checkout page is **styled** (colors, fonts, corners from the theme). It does not define what is on it.
 
-## 10. Open questions for the founders
+## 10. Founder decisions and open questions
 
-1. Do you agree with the 5 starter categories? In particular, is **modest fashion** worth a theme now (our evidence is weak), or should we use **mom and baby** instead?
-2. Do you want Thailand and Indonesia to see **different default templates**, or the same list in a different order?
-3. Can the owner pick **any** brand color, or only from 12 to 16 ready swatches? (We recommend swatches first, custom color under "More options".)
-4. Is it acceptable that the owner's brand color is sometimes **made darker** so text stays readable? (We think yes; the editor shows a notice.)
-5. Who will **review brand safety** on each new template, a founder or a designer?
-6. Will you supply **demo photos** for the previews (our own or licensed)? We cannot use brand photos.
-7. Which **3 local stores** (one Thai, two Indonesian, or reverse) do you like the look of, so we can match local taste? (Used as style references, not copied.)
-8. Should the 4 schemes be called "color schemes" in Thai and Indonesian? The research says test this (`editor-ux.md` R6, hypothesis H6). We need local words.
-9. Should the **chat button** be a floating button on mobile by default? It is convenient but covers content. We set it to a bar or card in all starter themes.
-10. Fonts: are you happy that we host fonts ourselves (faster, better privacy) and accept the extra work of subsetting?
+**Decided (2026-12-19)**
+- **Colours, Canva-style:** ready-made palettes first, custom colour as a secondary option. Owners' custom colours may be darkened automatically so text stays readable (the editor says so).
+- **Chat button:** the floating chat button is a feature the owner adds and configures (LINE ID / WhatsApp number); it is never on by default. Starter themes keep the chat-order banner (`bar` or `card`) on the home page, hidden on the live site until the owner sets a contact.
+- **AI-first:** brand-safety checks on new templates are done by our pipeline checklist (section 4) without a separate human review step; demo photos for previews can be AI-generated (never photos of real brands or people presented as real customers).
+
+**Still open**
+1. **Fifth starter theme:** keep `modest-elegant` (modest / Muslim fashion: hijab, gamis, a big category in Indonesia but not covered by our research) or replace it with **mom and baby**?
+2. Same default template list in Thailand and Indonesia, or a different order per country?
+3. Which 3 local stores do you like the look of (as style references, not to copy)?
+4. Local words for "colour scheme" (test in interviews).
+5. OK to host subset fonts ourselves (faster, more private, a bit more work)?

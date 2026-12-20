@@ -2,7 +2,7 @@
 
 Status: draft for founder review, 2026-12-19. Scope: Thai (th), Indonesian (id), English (en) for the MVP, with a design that adds more languages later. Sibling docs: `editor-spec.md` (editor behaviour), `store-themes.md` (font pairs and theme tokens). Where this spec touches checkout, payments, pricing or billing, it says "TBD: depends on business model decision".
 
-Sources inside the repo: `CLAUDE.md` (Decisions log), `docs/research/tech-options.md` (stack, i18n and font rows), `docs/research/personas.md` (personas A to E). Facts about Unicode, CLDR and fonts come from our own knowledge and are marked "unverified" where we are not sure. Everything marked "needs native review" must be checked by a native speaker before launch.
+Sources inside the repo: `CLAUDE.md` (Decisions log), `docs/research/tech-options.md` (stack, i18n and font rows), `docs/research/personas.md` (personas A to E). Facts about Unicode, CLDR and fonts come from our own knowledge and are marked "unverified" where we are not sure. **Founder decision (2026-12-19): translations start AI-first.** Thai and Indonesian strings are drafted by AI from the English source and shipped without a separate native review step. Items marked "AI draft" are the ones to fix first when owners report awkward wording. Legal page templates are the exception we still flag: a wrong word there is a legal risk, not just a style issue.
 
 ---
 
@@ -141,7 +141,7 @@ Honest risk: machine translation of Thai and Indonesian marketing copy can sound
 
 | Content | Who writes and translates | How | Notes |
 |---|---|---|---|
-| Editor and dashboard UI strings (buttons, menus, help, errors) | **We do** | Message files in the repo, next-intl, native review | en first, then th and id |
+| Editor and dashboard UI strings (buttons, menus, help, errors) | **We do** | Message files in the repo, next-intl, AI-drafted translations | en first, then th and id |
 | System storefront strings ("Add to cart", "Out of stock", "Sold out", "Search", "Menu", cart labels, 404 page, cookie notice, language switcher) | **We do** | Message files, Paraglide, compiled into the storefront | Owner can override a few (for example the button label) under "More options" |
 | Checkout labels, order messages | **We do** | TBD: depends on business model decision | Checkout flow is out of scope here |
 | Emails, LINE or WhatsApp message templates, notifications to owners and shoppers | **We do** | Template files per language with variables | Sent in the shopper's store language. Owner notifications in the owner's editor language |
@@ -185,7 +185,7 @@ Per `tech-options.md`: `Intl` formats IDR as "Rp1.234.567,50" by default, so we 
 |---|---|
 | Single price | `฿1,290` |
 | Compare-at price (strike-through) | Show the old price struck through, and the current price in the strong style. Screen readers: add visually hidden text "Original price" and "Sale price" (translated). Do not auto-compute "% off" labels unless the owner turns it on, and then round down to a whole percent. |
-| Price range (variants) | "From ฿990" (th: "เริ่มต้น ฿990", id: "Mulai dari Rp99.000", needs native review). Do not show "฿990 - ฿1,590" in small cards because it wraps badly in Thai and Indonesian |
+| Price range (variants) | "From ฿990" (th: "เริ่มต้น ฿990", id: "Mulai dari Rp99.000", AI draft). Do not show "฿990 - ฿1,590" in small cards because it wraps badly in Thai and Indonesian |
 | Free | Show "Free" translated ("ฟรี", "Gratis"), not a zero price, unless the owner prefers a zero price |
 | Out of stock | Keep the price visible, label "Out of stock" (translated), disable the button |
 | Currency symbol and number | Keep them together on one line (no break inside "฿1,290"). Use a no-break space or `white-space: nowrap` on the price |
@@ -202,7 +202,7 @@ Thailand officially uses the Buddhist Era (BE = CE + 543). The year 2026 CE is 2
 | Where | Recommendation |
 |---|---|
 | Editor, Thai UI, dates shown to the owner (for example "Published 19 Dec 2569") | Use `th-TH` default (BE) because that is what Thai owners expect. Always show the month name in words, which makes the year easy to read. Show a CE hint on hover |
-| Storefront, Thai store | **BE by default for Thai text** (for example blog dates "19 ธ.ค. 2569"). Owner setting under "More options": "Year style: พ.ศ. (BE) or ค.ศ. (CE)". Needs founder decision, see section 14 |
+| Storefront, Thai store | **BE by default for Thai text** (for example blog dates "19 ธ.ค. 2569"). Owner setting under "More options": "Year style: พ.ศ. (BE) or ค.ศ. (CE)". Confirmed by founders 2026-12-19. The editor and dashboard follow the same rule when the UI language is Thai |
 | Indonesian and English | Always Gregorian (CE) |
 | Order numbers, file names, exports (CSV), URLs, logs, API, database | **Always CE, ISO 8601** (`2026-12-19T10:30:00+07:00`). Never BE. This avoids a 543-year bug |
 | Date pickers | Show CE or BE according to the display rule above but store ISO CE. Test that selecting "2569" saves 2026 |
@@ -527,15 +527,15 @@ Use ICU MessageFormat for variables, plurals, select and number/date formatting.
 | Filipino (later) | `one`, `other` (with different rules, unverified) | Check |
 | Malay (later) | `other` only | |
 
-Example: `{count, plural, one {# item} other {# items}}` in English, `{count} รายการ` in Thai (needs native review), `{count} item` in Indonesian (needs native review). Use `select` for grammatical variants if needed. Never test only in English. CI tests each plural message with 0, 1, 2 and 21.
+Example: `{count, plural, one {# item} other {# items}}` in English, `{count} รายการ` in Thai (AI draft), `{count} item` in Indonesian (AI draft). Use `select` for grammatical variants if needed. Never test only in English. CI tests each plural message with 0, 1, 2 and 21.
 
 Other rules:
 
 - Numbers and dates inside messages use `{n, number}` and `{d, date, short}`, which use the active locale.
 - No emoji or symbols as the only meaning. Keep them out of message text unless the translator can change them.
-- Honorifics and politeness: Thai has polite particles (ค่ะ, ครับ) that depend on the speaker's gender. Product UI voice: neutral, no gendered particles in our system strings. Store sample copy can use them because it is written as the owner. Decide the voice in the glossary (open question). Indonesian: choose "Anda" (formal) or "kamu" (informal) for the product UI. Recommendation: "Anda" in the editor and help, brand-appropriate friendly tone in store sample copy (needs native review).
+- Honorifics and politeness: Thai has polite particles (ค่ะ, ครับ) that depend on the speaker's gender. Product UI voice: neutral, no gendered particles in our system strings. Store sample copy can use them because it is written as the owner. Decide the voice in the glossary (open question). **Indonesian (founder decision): friendly but professional, using "kamu" and "-mu"**, as on our landing page ("toko online-mu", "Cek dulu hasilnya", "Pindah saat kamu siap"). Short sentences, everyday words, no slang, no exclamation overload. **Thai:** the same friendly-professional feel in neutral polite Thai, without gendered particles in system strings.
 
-### 12.3 Glossary of key terms (draft, needs native review)
+### 12.3 Glossary of key terms (draft, AI draft)
 
 Everything here is a proposal. Founders and native speakers decide. Prefer words that owners already see in Shopee, LINE and Instagram.
 
@@ -578,7 +578,7 @@ Maintain the glossary as a file in the repo (`glossary.csv`) with columns: key t
 1. Developers add keys with English text and a translator note.
 2. A translation tool (TBD in Phase 3; a spreadsheet works first) exports changed keys.
 3. A native translator (or founder who is a native speaker) translates `th` and `id`. A second native speaker reviews critical flows.
-4. **Machine drafts for UI strings are allowed only as a first pass and must be human-reviewed** before release.
+4. **UI strings are AI-drafted** (founder decision). Fix wording from owner feedback and interview sessions; a native review pass can be added later if quality becomes a problem.
 5. **String freeze** one week before each release: no new or changed English strings. Late changes need approval. This gives time for translation and for the pseudo-localization checks.
 6. **Native-speaker review before launch** of: all editor strings in the first-run and publish journey, all system storefront strings, all templates' sample copy, legal templates (and lawyer review), emails and chat templates.
 7. CI checks: every key exists in `en`; unknown keys fail; every `th` and `id` key present or marked "pending"; plural forms valid; placeholders match the source.
@@ -626,23 +626,26 @@ Not needed for the MVP (Thai, Indonesian, English are left-to-right). **Do not b
 
 ---
 
-## 14. Open questions for the founders
+## 14. Founder decisions and open questions
 
-Short and plain. Please answer or mark "ask in interviews".
+**Decided (2026-12-19)**
+- One main store language plus at most one extra.
+- Thai dates: Buddhist year (พ.ศ.) by default for Thai text, with an owner switch; storage, exports and order IDs stay ISO (CE).
+- Tone: friendly but professional ("kamu" in Indonesian; neutral polite Thai).
+- Translations: AI-first, no separate native review step before launch.
 
-1. **Second language limit.** Is "one main language plus one extra" enough for the first release? Or do some sellers need three?
-2. **Thai year style on stores.** Should Thai stores show the Buddhist year (2569) or the Western year (2026) by default? Our recommendation is Buddhist year for Thai text, with an owner switch.
-3. **Number format on English stores.** If an Indonesian store is shown in English, should prices still use Indonesian separators (Rp129.000)? We recommend yes, because the currency decides it.
-4. **THB decimals.** Show "฿1,290" (no decimals when whole) or always "฿1,290.00"? We recommend no decimals when whole.
-5. **Who reviews Thai and Indonesian text?** Which founder or contractor is the native reviewer for each language, and is there a budget for paid review of legal templates by a local lawyer?
-6. **Words for "section", "block", "inspector".** Do sellers understand English loan words (for example "section") better than Thai or Indonesian words? Please test the glossary words in the 15 + 15 seller interviews.
-7. **Tone of voice.** Formal ("Anda") or friendly ("kamu") in Indonesian? Neutral polite style in Thai? Same question for sample store text.
-8. **Machine translation.** Do we offer it at launch? If yes, which provider, and does it cost extra? (TBD: depends on business model decision for limits and price.)
-9. **Address data.** Which official list do we use for Thai and Indonesian provinces, districts and postcodes, and who keeps it up to date?
-10. **Indonesian time zones.** Is a WIB default with a picker enough for Indonesian sellers outside Java?
-11. **English as a store language.** Should every store get English as a free extra language, or only stores that ask for it?
-12. **Vietnamese.** Which month do we plan the Vietnamese pack? Fonts will already support it. (Priority is a founders' call.)
-13. **Plan limits for languages and translation tools.** TBD: depends on business model decision.
+**Defaults we applied (tell us if you disagree)**
+- Indonesian stores shown in English keep Indonesian price separators (Rp129.000).
+- THB shows no decimals when the price is whole (฿1,290).
+- English is offered as the extra language; it is not added automatically.
+
+**Still open**
+1. Legal page templates (terms, privacy, returns): AI drafts are risky here. A one-off lawyer review per country is our recommendation before launch.
+2. Words for "section" and "colour scheme": test the glossary words in the seller interviews.
+3. Machine translation for owner content at launch: yes or later? (Limits and price per plan follow the approved checkout-based tiers.)
+4. Address data source for provinces, districts and postcodes, and who keeps it updated.
+5. Is WIB plus a time-zone picker enough for Indonesian sellers outside Java?
+6. When to plan the Vietnamese pack (fonts already support it).
 
 ---
 

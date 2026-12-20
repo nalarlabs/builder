@@ -44,7 +44,7 @@ Rules:
 | Word breaks | Thai has no spaces between words. Use `word-break: normal; overflow-wrap: anywhere` in narrow panels, and `lang="th"` so the browser breaks at word boundaries. |
 | Text growth | Design every control for labels **+50% longer than English**. Buttons grow in width up to the container, then wrap to 2 lines. Tabs scroll or use a "More" menu, never shrink below 12px. |
 | Control height | Thai tone marks need vertical room. Min control height 32px on laptop (not 28). Buttons with 2 lines grow, they do not clip. |
-| Numbers and dates | Use `Intl` formatting per locale. Thai dates may show Buddhist Era year; **show Gregorian year by default and ask founders** (open question 4). |
+| Numbers and dates | Use `Intl` formatting per locale. When the UI language is Thai, dates show the Buddhist year (พ.ศ.), following `localization.md` (founder decision 2026-12-19). |
 | Icon + label | Icons never carry meaning alone. Do not use icons with text inside them (they do not translate). |
 
 ### 2.3 Spacing in panels (dense grid)
@@ -186,7 +186,7 @@ Notes:
 - Do keep the top bar the same on every page of the editor.
 - Don't add more than 3 items on the right of the top bar before Publish; move extras into a "More" menu.
 
-**Copy notes.** "Dashboard" not "Exit". "Publish" not "Deploy" or "Go live". Needs native review in Thai and Indonesian.
+**Copy notes.** "Dashboard" not "Exit". "Publish" not "Deploy" or "Go live". Thai and Indonesian: AI draft.
 
 ## 4. Section and panel header
 
@@ -295,7 +295,7 @@ A11y: `<label for>`, `aria-describedby` for helper and error, `aria-invalid` on 
 
 **Do.** Thumbnails show the **structure**, not the real content. Max 6 tiles before "Show more". **Don't** show tiles that need a technical word to understand.
 
-**Copy.** Tile names describe what the customer sees. Translations need native review.
+**Copy.** Tile names describe what the customer sees. Translations: AI draft.
 
 ## 13. Color picker
 
@@ -318,7 +318,7 @@ A11y: `<label for>`, `aria-describedby` for helper and error, `aria-invalid` on 
 
 **Keyboard.** Swatches are a radio group (arrows). Custom area: arrow keys move the color point, Tab to hex. Esc closes.
 
-**Copy.** "Colors from your store", "Custom color", "This text may be hard to read on this background. Use a darker shade?" (needs native review).
+**Copy.** "Colors from your store", "Custom color", "This text may be hard to read on this background. Use a darker shade?" (AI draft).
 
 **Don't** show RGB/HSL sliders, opacity, or gradients at MVP.
 
@@ -441,7 +441,7 @@ A11y: canvas selection is also reachable from the Sections tab and with `Tab` in
 
 **Keyboard.** `/` or typing focuses search; arrows move across the grid; Enter adds; Esc closes. Focus trapped inside.
 
-**Copy.** Category names must match words owners use. Needs native review.
+**Copy.** Category names must match words owners use. AI draft.
 
 ## 20. Breadcrumb chip
 
@@ -502,7 +502,7 @@ A11y: canvas selection is also reachable from the Sections tab and with `Tab` in
 
 **Keyboard.** List with arrows; Enter previews; `R` restores (with confirm toast Undo).
 
-**Copy.** "Restore this version", "This is what is live now". Needs native review.
+**Copy.** "Restore this version", "This is what is live now". AI draft.
 
 ## 26. Bottom sheet (phone)
 
@@ -544,7 +544,7 @@ A11y: canvas selection is also reachable from the Sections tab and with `Tab` in
 
 **Pattern.** A one- or two-line message with an icon right under the field. Never a popup.
 
-| Level | Style | Example (English; needs native review) |
+| Level | Style | Example (English; AI draft) |
 |---|---|---|
 | Error | Red text + `alert-triangle`, red border on the field | "Please enter a name for your store." |
 | Warning | Warning text on warning bg, `alert-triangle` | "This text may be hard to read on this background. [Use a darker shade]" |
@@ -586,7 +586,7 @@ Accents (Marigold, Coral) are allowed on badges and tags only, per the base syst
 | Version history, none yet | "No earlier versions yet" | "Your changes are saved here as you work." | none |
 | Inspector, nothing selected | "Click anything on your store to edit it" | none | none |
 
-Needs native review in Thai and Indonesian. Illustrations must not copy any brand's character style.
+Thai and Indonesian: AI draft. Illustrations must not copy any brand's character style.
 
 ## 31. Loading and skeletons
 
@@ -672,7 +672,7 @@ Rules:
 | Asset, media library | "Photos" |
 | Error 500 | "Something went wrong on our side. Your work is safe." |
 
-**Examples (English). All Thai and Indonesian versions need native review; they are not written here on purpose.**
+**Examples (English). Thai and Indonesian versions are AI-drafted in the message files (founder decision: AI-first translations). Voice: friendly but professional, "kamu" in Indonesian.**
 
 | Place | English |
 |---|---|
@@ -719,10 +719,10 @@ Copy rules for translation: keep strings short; no sentence built from pieces; u
 1. **Thai UI font.** OK to use IBM Plex Sans Thai (after Inter)? Or prefer Noto Sans Thai (more neutral, larger files)?
 2. **Illustrations.** Who makes our own illustration style for empty states and onboarding? Until then we use simple icons on tinted circles.
 3. **Green and amber.** OK to add a status green (Saved, Live) and amber (Draft, warnings) to the product UI? Both are used only for status, never buttons.
-4. **Thai dates.** Show Gregorian year (2026) or Buddhist Era (2569) in version history? We suggest Gregorian with a setting later.
+4. ~~Thai dates~~ **Decided:** Buddhist year in Thai UI, per `localization.md`.
 5. **Resizable panels.** Fixed panels at MVP. Is that acceptable for owners with very small laptops (1280px)?
-6. **Phone editing scope.** Is "edit, reorder, hide, publish on phone, no adding sections" enough for launch? (Interview question for both countries.)
+6. ~~Phone editing scope~~ **Decided:** edit only on phones at launch (no adding sections).
 7. **Keyboard shortcuts.** Are standard shortcuts enough, or do we also test the "Alt+Up/Down" order shortcut with owners?
 8. **Contrast blocking.** Should text below 3:1 be **blocked** (our proposal) or only warned? Blocking is safer but may annoy brand owners with fixed colors.
 9. **Language names in UI.** Use "Thai / Indonesian" in the owner's language only (ภาษาไทย, Bahasa Indonesia), with no flags? (We suggest no flags.)
-10. **Checkout, payment and billing UI** are not designed here. They wait for the business model decision.
+10. **Checkout, payment and billing UI** are not designed here yet. The business model is now approved, so this is the next update.
