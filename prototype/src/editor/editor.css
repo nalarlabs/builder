@@ -104,7 +104,7 @@
 .cv { flex: 1; min-width: 0; overflow: auto; background: var(--color-canvas); position: relative; }
 .cv-center { display: flex; flex-direction: column; align-items: center; padding: 20px 24px 60px; min-height: 100%; }
 .cv-label { margin-bottom: 8px; }
-.cv-frame { background: #fff; border: 1px solid var(--color-border-strong); border-radius: 12px; overflow: visible; flex: none; }
+.cv-frame { box-sizing: content-box; background: #fff; border: 1px solid var(--color-border-strong); border-radius: 12px; overflow: visible; flex: none; }
 .cv-frame-phone { border-radius: 28px; border-width: 8px; border-color: #1c1b1a; } .cv-frame-bare { border: 0; border-radius: 0; }
 .ed-phone .cv-center { padding: 0; } .ed-phone .cv-frame { width: 100% !important; }
 .cv-chrome { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border-bottom: 1px solid var(--color-border); background: #faf9f8; border-radius: 12px 12px 0 0; }
@@ -197,3 +197,5 @@
 .ov-bar-phone .ov-btn span { white-space: nowrap; }
 .save { flex: none; }
 @media (max-width: 1439px) { .tb-name { max-width: 84px; } .tb-page { width: 112px; } }
+
+.cv-page-frame { border: 0; display: block; background: #fff; }

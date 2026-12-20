@@ -34,11 +34,7 @@ export function TopBar({ readOnly }: { readOnly: boolean }) {
     <header className="tb">
       <button className="btn btn-text" onClick={() => navigate('/dashboard')}><ArrowLeft size={16} /><span className="tb-hide-s">{t('editor.back')}</span></button>
       <span className="tb-name ellipsis" title={s.draft.name}>{s.draft.name}</span>
-      <select className="select tb-page" aria-label={t('editor.page')} value="home" onChange={(e) => {
-        const v = e.target.value
-        if (v === 'product') navigate(`/shop/product/${s.products[0]?.id ?? ''}?mode=preview`)
-        else if (v !== 'home') navigate(`/shop/${v}?mode=preview`)
-      }}>
+      <select className="select tb-page" aria-label={t('editor.page')} value={ui.page} onChange={(e) => { s.select({}); ui.set({ page: e.target.value as any, editing: undefined, hover: undefined }) }}>
         <optgroup label={t('editor.pages.yours')}><option value="home">{t('editor.page.home')}</option></optgroup>
         <optgroup label={t('editor.pages.store')}>
           <option value="product">{t('editor.page.product')}</option><option value="cart">{t('editor.page.cart')}</option><option value="checkout">{t('editor.page.checkout')}</option>
@@ -99,7 +95,7 @@ const TIPS = [
 export function Tips() {
   const t = useT()
   const tick = useUi((s) => s.tipsTick)
-  const blocked = useUi((s) => s.publishOpen || s.historyOpen || !!s.picker)
+  const blocked = useUi((s) => s.publishOpen || s.historyOpen || !!s.picker || s.page !== 'home')
   const [, force] = useState(0)
   const [pos, setPos] = useState<Record<string, { x: number; y: number }>>({})
   const seen: Record<string, boolean> = JSON.parse(localStorage.getItem('proseller-tips') ?? '{}')

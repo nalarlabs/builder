@@ -39,7 +39,7 @@ export function PhoneFrame({ children, fab, routeKey }: { children: ReactNode; f
   const scroller = useRef<HTMLDivElement>(null)
   useEffect(() => { scroller.current?.scrollTo(0, 0) }, [routeKey])
   const set = (m: 'phone' | 'full') => { setMode(m); localStorage.setItem('proseller-shop-frame', m) }
-  if (!wide) return <div className="shop-full">{children}{fab && <div className="shop-fab fixed">{fab}</div>}</div>
+  if (!wide || window.self !== window.top) return <div className="shop-full">{children}{fab && <div className="shop-fab fixed">{fab}</div>}</div>
   return (
     <div className={`shop-stage ${mode}`}>
       <div className="shop-toggle" role="group" aria-label={t('sf.frame')}>

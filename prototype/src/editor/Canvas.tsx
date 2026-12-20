@@ -224,12 +224,13 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
             <button className="btn btn-primary btn-sm" onClick={() => useTemplate(ui.tryThemeId!)}>{t('editor.tpl.use')}</button>
           </div>
         )}
-        {scaleLabel && <div className="cv-label t-helper">{scaleLabel}</div>}
+        {ui.page !== 'home' ? <div className="cv-label t-helper">{t('editor.pages.note')}</div> : scaleLabel && <div className="cv-label t-helper">{scaleLabel}</div>}
         <div className={'cv-frame' + (phone ? ' cv-frame-bare' : device === 'phone' ? ' cv-frame-phone' : '')} style={{ width: W * scale }}>
           {!phone && device === 'desktop' && (
             <div className="cv-chrome" aria-hidden><i /><i /><i /><span>{doc.name.toLowerCase().replace(/\s+/g, '-')}.proseller.shop</span></div>
           )}
-          <div className="cv-stage" ref={stageRef} data-tip="canvas" style={{ width: W * scale, height: h * scale }}
+          {ui.page !== 'home' && <PageFrame page={ui.page} W={W} scale={scale} productId={useApp.getState().products[0]?.id} />}
+          <div className="cv-stage" ref={stageRef} data-tip="canvas" style={{ width: W * scale, height: h * scale, display: ui.page !== 'home' ? 'none' : undefined }}
             onClickCapture={onClickCapture} onDoubleClick={onDouble} onMouseMove={onMove} onMouseLeave={() => ui.hover && ui.set({ hover: undefined })}>
             <div ref={storeRef} className="cv-store" style={{ width: W, transform: scale === 1 ? undefined : `scale(${scale})`, transformOrigin: '0 0' }}>
               <StoreHome doc={doc} width={W} ctx={{ mode: 'edit', device, go: () => {}, setText, editing: ui.editing }} />
@@ -275,6 +276,33 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
           </div>
         </div>
       </div>
+    </div>
+  )
+}
+
+/** Product, cart and checkout pages: the real buyer pages in an iframe, so the canvas shows exactly what buyers see. */
+function PageFrame({ page, W, scale, productId }: { page: string; W: number; scale: number; productId?: string }) {
+  const ref = useRef<HTMLIFrameElement>(null)
+  const [h, setH] = useState(900)
+  const src = '#/shop/' + (page === 'product' ? 'product/' + (productId ?? '') : page) + '?mode=preview'
+  useEffect(() => {
+    const f = ref.current
+    if (!f) return
+    let ro: ResizeObserver | undefined
+    const hook = () => {
+      const body = f.contentDocument?.body
+      if (!body) return
+      ro?.disconnect()
+      ro = new ResizeObserver(() => setH(Math.max(700, body.scrollHeight)))
+      ro.observe(body)
+    }
+    f.addEventListener('load', hook)
+    return () => { f.removeEventListener('load', hook); ro?.disconnect() }
+  }, [src])
+  return (
+    <div className="cv-stage" data-tip="canvas" style={{ width: W * scale, height: h * scale }}>
+      <iframe ref={ref} key={src} src={location.pathname + src} title={page} className="cv-page-frame"
+        style={{ width: W, height: h, transform: scale === 1 ? undefined : `scale(${scale})`, transformOrigin: '0 0' }} />
     </div>
   )
 }

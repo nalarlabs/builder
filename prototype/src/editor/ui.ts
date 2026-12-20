@@ -6,6 +6,7 @@ export type LeftTab = 'pages' | 'sections' | 'style'
 export interface UiState {
   hover?: { sectionId: string; itemId?: string; field?: string }
   leftTab: LeftTab
+  page: 'home' | 'product' | 'cart' | 'checkout'
   editing?: { sectionId: string; field: string; itemId?: string }
   tryThemeId?: string
   publishOpen: boolean
@@ -25,6 +26,7 @@ export interface UiState {
 let n = 0
 export const useUi = create<UiState>((set) => ({
   leftTab: 'sections',
+  page: 'home',
   publishOpen: false,
   historyOpen: false,
   addAt: null,

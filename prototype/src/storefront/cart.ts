@@ -1,6 +1,11 @@
 // Buyer's cart for the prototype. Separate from the main store so the editor never touches it.
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
+import { useApp } from '../state/store'
+
+// In the editor's page preview (an iframe) use a separate cart holding one sample item.
+const embedded = typeof window !== 'undefined' && window.self !== window.top
+const sample = (): CartLine[] => { const p = useApp.getState().products[0]; return p ? [{ productId: p.id, qty: 1 }] : [] }
 
 export interface CartLine { productId: string; variant?: string; qty: number }
 interface CartState {
@@ -13,7 +18,7 @@ interface CartState {
 export const useCart = create<CartState>()(
   persist(
     (set) => ({
-      lines: [],
+      lines: embedded ? sample() : [],
       add: (l) => set((s) => {
         const i = s.lines.findIndex((x) => x.productId === l.productId && x.variant === l.variant)
         if (i >= 0) return { lines: s.lines.map((x, j) => (j === i ? { ...x, qty: x.qty + l.qty } : x)) }
@@ -23,7 +28,7 @@ export const useCart = create<CartState>()(
       remove: (i) => set((s) => ({ lines: s.lines.filter((_, j) => j !== i) })),
       clear: () => set({ lines: [] }),
     }),
-    { name: 'proseller-cart-v1' },
+    { name: embedded ? 'proseller-cart-editor' : 'proseller-cart-v1', ...(embedded ? { storage: { getItem: () => null, setItem: () => {}, removeItem: () => {} } } : {}) },
   ),
 )
 export const useCartCount = () => useCart((s) => s.lines.reduce((n, l) => n + l.qty, 0))
