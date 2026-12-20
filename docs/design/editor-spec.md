@@ -929,8 +929,12 @@ Plan payment itself (PromptPay invoice by LINE in TH, Xendit Recurring or QRIS i
 4. **Colours, Canva-style:** ready-made palettes first; "Make my own" is a secondary choice below them (6.5).
 5. **Publishing works like everything else in the editor:** there is no time-limited "Undo publish". The owner undoes or changes anything, then publishes again; any earlier published version can be restored at any time (10.7).
 
+6. **Delivery at launch:** owners set their own delivery prices (flat, by area, free above an amount). Courier booking comes later; shipping in Thailand and Indonesia is being researched (`docs/research/shipping.md`).
+7. **Tax:** no tax calculation or "VAT included" line at launch; tax comes later.
+8. **Machine translation** of owner text is included on every plan, with a fair-use monthly limit.
+9. **Staff accounts follow the plans** (Starter +1, Pro +3, Growth +10), with the one-editor-at-a-time lock.
+
 **Defaults we applied (not discussed; tell us if you disagree)**
-- Staff accounts follow the plans (Starter +1, Pro +3, Growth +10; 17.6), always with the one-editor-at-a-time lock (10.8). Team roles beyond "can edit" come later.
 - The hero "Slides" layout comes after MVP (faster pages, calmer design).
 - "Also on Shopee / Lazada / TikTok Shop" links are allowed but **off by default**; the owner turns them on per store (7.2 Testimonials, 7.3 Product page).
 

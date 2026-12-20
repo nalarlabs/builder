@@ -130,7 +130,7 @@ Each field in the page schema is marked in the schema as `translatable: true` or
 | What we send | Only the text of the fields being translated. No customer data. Say this in the UI and in the privacy notice. |
 | Product names | Offer "Keep as is" because brand and product names usually should not be translated. |
 | Terms to protect | Brand name, product names, sizes, units. We pass a "do not translate" list. |
-| Provider and cost | Provider chosen in Phase 3 (cheapest that handles Thai well). Plans differ only by checkouts, so machine translation is **included on every plan** with a fair-use monthly limit per store (our proposal; set the number once cost per word is known). |
+| Provider and cost | Provider chosen in Phase 3 (cheapest that handles Thai well). Plans differ only by checkouts, so machine translation is **included on every plan** with a fair-use monthly limit per store (founder decision 2026-12-19; set the number once cost per word is known). |
 | Quality warning | Show once: "Please read it. Machine translation can be wrong, especially for Thai." |
 
 Honest risk: machine translation of Thai and Indonesian marketing copy can sound stiff or wrong. The draft-and-review rule is the guard rail.
@@ -189,7 +189,7 @@ Per `tech-options.md`: `Intl` formats IDR as "Rp1.234.567,50" by default, so we 
 | Free | Show "Free" translated ("ฟรี", "Gratis"), not a zero price, unless the owner prefers a zero price |
 | Out of stock | Keep the price visible, label "Out of stock" (translated), disable the button |
 | Currency symbol and number | Keep them together on one line (no break inside "฿1,290"). Use a no-break space or `white-space: nowrap` on the price |
-| Tax wording | No tax calculation at MVP. Prices are shown as the owner enters them, and the store setting "Prices include VAT" (TH) / "Harga sudah termasuk PPN" (ID) adds that line on product and checkout pages. VAT registration and tax invoices are the seller's own matter (our proposal; check with the lawyer before launch) |
+| Tax wording | No tax features at MVP (founder decision 2026-12-19): prices are shown exactly as the owner enters them. A "Prices include VAT" / "Harga sudah termasuk PPN" line and tax invoices come later |
 
 ---
 
@@ -476,7 +476,7 @@ A country pack is a versioned data bundle. Adding a country should be mostly add
 | Marketplace names for onboarding | Shopee, Lazada, TikTok Shop | Shopee, Tokopedia, TikTok Shop, Lazada | Used in copy such as "next to the marketplace". Check current marketplace names before launch |
 | Payment methods (seller's own account) | PromptPay QR auto-confirmed via Omise, Stripe TH or Pay Solutions; card if the gateway offers it; bank transfer + slip; COD | QRIS and virtual accounts via Midtrans or DOKU; bank transfer + slip; COD with WhatsApp reconfirmation | Decisions log 2026-12-19; partner sub-accounts at about 1,000 stores |
 | Couriers | Owner's own rates at MVP; SHIPPOP aggregator later | Owner's own rates at MVP; Biteship (or KiriminAja) aggregator later | Should-have, `summary.md` section 6 |
-| Taxes (VAT display) | "Prices include VAT" line, optional | "Harga sudah termasuk PPN" line, optional | No tax calculation at MVP |
+| Taxes (VAT display) | Later | Later | No tax features at MVP (founder decision) |
 | Plans and prices | Free / ฿390 / ฿890 / ฿1,890 a month; overage ฿3 per checkout | Free / Rp149.000 / Rp349.000 / Rp749.000 a month; overage Rp1.000 per checkout | Decisions log 2026-12-19; prices still tested in interviews |
 
 ### 11.2 Schema sketch
@@ -643,10 +643,9 @@ Not needed for the MVP (Thai, Indonesian, English are left-to-right). **Do not b
 **Still open**
 1. Legal page templates (terms, privacy, returns): AI drafts are risky here. A one-off lawyer review per country is our recommendation before launch.
 2. Words for "section" and "colour scheme": test the glossary words in the seller interviews.
-3. Machine translation for owner content at launch: yes or later? (Our proposal: yes, on every plan, with a fair-use limit.)
-4. Address data source for provinces, districts and postcodes, and who keeps it updated.
-5. Is WIB plus a time-zone picker enough for Indonesian sellers outside Java?
-6. When to plan the Vietnamese pack (fonts already support it).
+3. Address data source for provinces, districts and postcodes, and who keeps it updated.
+4. Is WIB plus a time-zone picker enough for Indonesian sellers outside Java?
+5. When to plan the Vietnamese pack (fonts already support it).
 
 ---
 
