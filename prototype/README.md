@@ -12,7 +12,7 @@ npm install
 npm start
 ```
 
-The browser opens at http://localhost:5173. The first screen is the **interviewer menu**. Pick the country (this also sets the screen language), then click a step.
+The browser opens at http://localhost:5173. The first screen is the **interviewer menu**. For an interview, pick the country in the **Start an interview** card and press **Start interview**: it resets everything, sets the country and screen language, turns on demo payments and delivery (not published yet), clears the buyer cart and opens step 1. Or use **Jump to a step** to open any step directly.
 
 To open it on a phone on the same Wi-Fi, run `npm run dev -- --host` and open the "Network" address it prints.
 
@@ -31,7 +31,7 @@ For a faster, fixed copy (e.g. before an interview day): `npm run build`, then `
 | 7. Buyer store and checkout | `#/shop` |
 | 8. Seller sees the order and the checkout counter | `#/dashboard/orders` |
 
-- **Demo settings** on the interviewer menu: "Turn on demo payments and delivery" connects a fake payment account, rates and a chat contact. The ordering-mode switch (Checkout + chat / Checkout only / Chat only) and "Reset everything" are there too.
+- **Demo settings** on the interviewer menu (secondary to the interview card): "Turn on demo payments and delivery" connects a fake payment account, rates and a chat contact. The ordering-mode switch (Checkout + chat / Checkout only / Chat only) and "Reset everything" are there too.
 - **Languages:** Thai, Indonesian and English. Use the language menu at the top of the owner screens. The store's own language follows the country.
 - **Dashed boxes** marked "Demo" are interviewer controls, for example "Mark as paid" on the buyer's order page or "Set days late" on the plan page. They are not part of the product.
 - **State** is saved in the browser's local storage. "Reset everything" clears it.

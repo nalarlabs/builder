@@ -153,6 +153,20 @@ const S: Record<string, T3> = {
   'sf.chat.type': ['Type a message', 'พิมพ์ข้อความ', 'Ketik pesan'],
   'sf.chat.typing': ['The shop is typing', 'ร้านกำลังพิมพ์', 'Toko sedang mengetik'],
   'sf.chat.viewOrder': ['View my order', 'ดูออเดอร์ของฉัน', 'Lihat pesananku'],
+  'sf.rev.title': ['Customer reviews', 'รีวิวจากลูกค้า', 'Ulasan pembeli'],
+  'sf.rev.1': ['Lovely quality, and it arrived quickly. Will order again!', 'คุณภาพดีมาก ส่งไว สั่งซ้ำแน่นอนค่ะ', 'Kualitasnya bagus dan sampainya cepat. Pasti pesan lagi!'],
+  'sf.rev.1n': ['Nok', 'น้องนก', 'Rina'],
+  'sf.rev.2': ['Looks just like the photos. The shop answered my questions in minutes.', 'ตรงปก ร้านตอบแชทไวมากค่ะ', 'Sesuai foto. Tokonya cepat membalas chat.'],
+  'sf.rev.2n': ['Mint', 'มิ้นท์', 'Dewi'],
+  'sf.rev.sample': ['Sample reviews', 'รีวิวตัวอย่าง', 'Ulasan contoh'],
+  'sf.badge.secure': ['Secure payment', 'ชำระเงินปลอดภัย', 'Pembayaran aman'],
+  'sf.badge.ship': ['Ships in 1–2 days', 'ส่งภายใน 1–2 วัน', 'Dikirim 1–2 hari'],
+  'sf.badge.chat': ['Chat with us', 'ทักแชทถามได้', 'Chat dengan kami'],
+  'sf.related': ['You may also like', 'สินค้าอื่นที่น่าสนใจ', 'Mungkin kamu suka'],
+  'sf.cart.freeLeft': ['Add {amount} more to get free delivery', 'ซื้อเพิ่มอีก {amount} ส่งฟรี', 'Tambah {amount} lagi untuk gratis ongkir'],
+  'sf.cart.freeDone': ['You get free delivery!', 'คุณได้ส่งฟรี!', 'Kamu dapat gratis ongkir!'],
+  'sf.cart.noteTitle': ['A note from the shop', 'ข้อความจากร้าน', 'Pesan dari toko'],
+  'sf.thanks.default': ['Thank you for shopping with us! We really appreciate it.', 'ขอบคุณที่อุดหนุนร้านเรานะคะ/ครับ ขอบคุณมากๆ', 'Terima kasih sudah belanja di toko kami! Kami sangat menghargainya.'],
 }
 const dict = { en: {} as Record<string, string>, th: {} as Record<string, string>, id: {} as Record<string, string> }
 for (const [k, [en, th, id]] of Object.entries(S)) { dict.en[k] = en; dict.th[k] = th; dict.id[k] = id }

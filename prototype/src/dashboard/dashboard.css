@@ -97,7 +97,7 @@
 /* radio cards */
 .d-radio { display: flex; gap: 12px; padding: 16px; border-radius: var(--r-card); border: 1px solid var(--color-border-strong); background: var(--color-surface); cursor: pointer; text-align: left; width: 100%; align-items: flex-start; }
 .d-radio[aria-checked='true'] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); background: #fbfdff; }
-.d-radio[aria-disabled='true'] { opacity: 0.6; cursor: not-allowed; background: rgba(0,0,0,0.02); }
+.d-radio[aria-disabled='true'] { cursor: not-allowed; background: rgba(0,0,0,0.02); }
 .d-dot { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--color-border-strong); flex: none; margin-top: 2px; display: grid; place-items: center; }
 .d-radio[aria-checked='true'] .d-dot { border-color: var(--color-primary); }
 .d-radio[aria-checked='true'] .d-dot::after { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--color-primary); }
@@ -199,3 +199,41 @@
 @media (max-width: 860px) { .toasts { bottom: 84px; width: calc(100% - 32px); } .toast { justify-content: space-between; } }
 @media (max-width: 860px) { .d-top .select { width: 96px !important; } .d-top .name { max-width: 30vw; } }
 .onb-style { cursor: pointer; }
+
+.d-top .d-id { display: flex; align-items: center; gap: 12px; min-width: 0; }
+/* Phone: 44px touch targets for dashboard controls. */
+@media (max-width: 767px) {
+  .d-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; vertical-align: middle; }
+  .d-subnav a { display: inline-flex; align-items: center; min-height: 44px; }
+  .d-chip { min-height: 44px; padding: 8px 14px; }
+  .d-check button { min-height: 44px; }
+  .d-tag { padding: 0 0 0 12px; min-height: 44px; }
+  .d-tag button { min-width: 44px; min-height: 44px; }
+  .d-photo { min-width: 44px; min-height: 44px; }
+  .d-nav a { min-height: 44px; }
+  .d-bottom a { min-height: 48px; justify-content: center; }
+  .d-photos { grid-template-columns: repeat(auto-fill, minmax(72px, 1fr)); }
+  .d-row { min-height: 44px; }
+  /* Top bar: store name is the main item; status sits under it; language lives in Settings > Store. */
+  .d-top { gap: 10px; align-items: center; }
+  .d-top .d-id { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; flex: 1; }
+  .d-top .name { max-width: none; white-space: normal; overflow: visible; line-height: 1.25; overflow-wrap: anywhere; }
+  .d-top .btn-edit { flex: none; }
+}
+.d-radio .d-need { width: 100%; }
+.d-need { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--color-border); color: #4a3200; font-size: 13px; }
+.d-need b { font-weight: 600; }
+.d-fold { width: 100%; display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 16px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--r-card); cursor: pointer; text-align: left; font-weight: 500; }
+.d-fold:hover { background: rgba(0,0,0,0.025); }
+.d-fold svg { flex: none; color: var(--color-text-warm); transition: transform var(--fast); }
+.d-fold[aria-expanded='true'] { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.d-fold[aria-expanded='true'] svg { transform: rotate(90deg); }
+.d-foldbody { border: 1px solid var(--color-border); border-top: 0; border-radius: 0 0 var(--r-card) var(--r-card); background: var(--color-surface); padding: 12px 16px 16px; }
+
+.show-phone-only { display: none; }
+@media (max-width: 767px) { .show-phone-only { display: flex; } .hide-phone { display: none !important; } }
+.d-rc { border-radius: var(--r-card); border: 1px solid var(--color-border-strong); background: var(--color-surface); overflow: hidden; }
+.d-rc[data-on='true'] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); background: #fbfdff; }
+.d-rc[data-blocked='true'] { background: rgba(0,0,0,0.02); }
+.d-rc .d-radio { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
+.d-rc .d-need { margin: 0 16px 16px 46px; }

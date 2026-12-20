@@ -51,6 +51,14 @@ export interface StoreDoc {
   language: Locale // main store language
   extraLanguage?: Locale
   sections: Section[] // home page
+  pages?: PageSettings // store pages (product, cart, checkout); missing = defaults
+}
+
+/** Simple per-page settings for the store pages. Missing values use the defaults in lib/pages.ts. */
+export interface PageSettings {
+  product?: { reviews?: boolean; delivery?: boolean; badges?: boolean; buyNow?: boolean; related?: boolean }
+  cart?: { note?: string; freeBar?: boolean }
+  checkout?: { badges?: boolean; thanks?: string }
 }
 
 export type ArtKey = string // see src/data/art.tsx

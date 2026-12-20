@@ -5,6 +5,7 @@ import { money } from '../lib/format'
 import { buyerStatus } from '../lib/orders'
 import { navigate } from '../lib/router'
 import type { Order } from '../types'
+import { pageSettings } from '../lib/pages'
 import { ShopPage, BackLink, shopGo, useShopDoc, useCopy } from './shopBase'
 import { FakeQR } from './qr'
 import { Icon, useChat } from './sections/common'
@@ -68,6 +69,7 @@ function Inner({ order }: { order: Order }) {
         </div>
       </div>
       {order.test && <p className="sf-test-note">{t('sf.testOrder')}</p>}
+      {st !== 'cancelled' && <section className="sf-card-box"><p>{pageSettings(doc).checkout.thanks.trim() || t('sf.thanks.default')}</p></section>}
 
       {waiting && order.payment === 'qr' && (
         <section className="sf-card-box center">

@@ -18,6 +18,7 @@ export function SetDelivery() {
   const t = useT()
   const s = useApp()
   const c = s.country
+  const [confirmReset, setConfirmReset] = useState(false)
   const [d, setD] = useState<DeliverySettings>(() => structuredClone(s.delivery))
   const suggested = c === 'TH' ? 1000 : 200000
   const upd = (recipe: (x: DeliverySettings) => void) => setD((x) => { const y = structuredClone(x); recipe(y); return y })
@@ -49,8 +50,19 @@ export function SetDelivery() {
       <section className="d-stack" aria-labelledby="dl-zones" style={{ gap: 12 }}>
         <div className="d-between">
           <h3 id="dl-zones" className="t-title">{t('dash.del.zones')}</h3>
-          <button className="btn btn-text btn-sm" onClick={() => upd((x) => { x.zones = defaultZones(c, s.draft.language) })}>{t('dash.del.reset')}</button>
+          {!confirmReset && <button className="btn btn-secondary btn-sm" onClick={() => setConfirmReset(true)}>{t('dash.del.reset')}</button>}
         </div>
+        {confirmReset && (
+          <div className="d-banner calm" role="alertdialog" aria-label={t('dash.del.resetAsk')}>
+            <div className="body">
+              <b>{t('dash.del.resetAsk')}</b>
+              <div className="acts">
+                <button className="btn btn-secondary btn-sm" onClick={() => { upd((x) => { x.zones = defaultZones(c, s.draft.language) }); setConfirmReset(false) }}>{t('dash.del.resetYes')}</button>
+                <button className="btn btn-text btn-sm" onClick={() => setConfirmReset(false)}>{t('core.cancel')}</button>
+              </div>
+            </div>
+          </div>
+        )}
         {d.zones.map((z, i) => (
           <div key={z.id} className="d-card pad d-stack" style={{ gap: 12, opacity: z.on ? 1 : 0.75 }}>
             <div className="d-between">

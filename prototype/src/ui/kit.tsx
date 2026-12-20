@@ -83,7 +83,7 @@ export function UiLanguageSelect({ compact }: { compact?: boolean }) {
   const l = useApp((s) => s.uiLocale)
   const set = useApp((s) => s.setUiLocale)
   return (
-    <select className="select" style={{ width: compact ? 110 : 160, minHeight: 32 }} aria-label={t('core.language')} value={l} onChange={(e) => set(e.target.value as Locale)}>
+    <select className="select ui-lang-select" style={{ width: compact ? 110 : 160 }} aria-label={t('core.language')} value={l} onChange={(e) => set(e.target.value as Locale)}>
       {LANGS.map((o) => (
         <option key={o.value} value={o.value}>{o.label}</option>
       ))}

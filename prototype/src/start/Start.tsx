@@ -3,16 +3,19 @@
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
+import { useState } from 'react'
 import { UiLanguageSelect, Segmented } from '../ui/kit'
+import { applyDemoKit, startInterview, clearInterviewFlag } from './demoKit'
 import type { Country, OrderingMode } from '../types'
 import './start.css'
 
 const S = {
   en: {
     title: 'Prototype for seller interviews',
-    lead: 'Everything here is fake: no real payments, no real messages. Pick the country, then go through the steps in order or jump to one.',
+    card: 'Start an interview', cardLead: 'Resets everything, turns on demo payments and delivery, and opens step 1. The store is not published.', startBtn: 'Start interview', jump: 'Jump to a step', jumpLead: 'Open any step directly, for example to continue after a break.',
+    lead: 'Everything here is fake: no real payments, no real messages.',
     country: 'Country', ui: 'Screen language', thailand: 'Thailand', indonesia: 'Indonesia',
-    begin: 'Start as a new seller', steps: 'Steps', demo: 'Demo settings',
+    demo: 'Demo settings',
     mode: 'Ordering mode for the buyer steps', reset: 'Reset everything', setupPay: 'Turn on demo payments and delivery',
     payOn: 'Demo payments and delivery are on', resetDone: 'Demo reset',
     s: ['Answer a few questions, get a store', 'Edit the store', 'Switch template', 'Add a product', 'Preview on a phone', 'Publish', 'Buy as a customer', 'See the order and checkout count'],
@@ -20,9 +23,10 @@ const S = {
   },
   th: {
     title: 'โปรโตไทป์สำหรับสัมภาษณ์ผู้ขาย',
-    lead: 'ทุกอย่างในนี้เป็นข้อมูลสมมติ ไม่มีการจ่ายเงินหรือส่งข้อความจริง เลือกประเทศ แล้วทำตามขั้นตอน หรือข้ามไปขั้นที่ต้องการ',
+    card: 'เริ่มสัมภาษณ์', cardLead: 'ล้างทุกอย่าง เปิดการชำระเงินและค่าส่งตัวอย่าง แล้วเปิดขั้นตอนที่ 1 ร้านจะยังไม่เผยแพร่', startBtn: 'เริ่มสัมภาษณ์', jump: 'ข้ามไปขั้นที่ต้องการ', jumpLead: 'เปิดขั้นตอนไหนก็ได้ เช่น เมื่อต้องการทำต่อหลังพัก',
+    lead: 'ทุกอย่างในนี้เป็นข้อมูลสมมติ ไม่มีการจ่ายเงินหรือส่งข้อความจริง',
     country: 'ประเทศ', ui: 'ภาษาหน้าจอ', thailand: 'ไทย', indonesia: 'อินโดนีเซีย',
-    begin: 'เริ่มเป็นผู้ขายใหม่', steps: 'ขั้นตอน', demo: 'ตั้งค่าเดโม',
+    demo: 'ตั้งค่าเดโม',
     mode: 'วิธีสั่งซื้อสำหรับขั้นตอนลูกค้า', reset: 'เริ่มใหม่ทั้งหมด', setupPay: 'เปิดการชำระเงินและค่าส่งตัวอย่าง',
     payOn: 'เปิดการชำระเงินและค่าส่งตัวอย่างแล้ว', resetDone: 'เริ่มเดโมใหม่แล้ว',
     s: ['ตอบคำถามไม่กี่ข้อ ได้ร้านพร้อมใช้', 'แก้ไขร้าน', 'เปลี่ยนเทมเพลต', 'เพิ่มสินค้า', 'ดูตัวอย่างบนมือถือ', 'เผยแพร่', 'ซื้อแบบลูกค้า', 'ดูออเดอร์และจำนวนเช็กเอาต์'],
@@ -30,9 +34,10 @@ const S = {
   },
   id: {
     title: 'Prototipe untuk wawancara penjual',
-    lead: 'Semua di sini data contoh: tidak ada pembayaran atau pesan sungguhan. Pilih negara, lalu ikuti langkahnya berurutan atau langsung ke salah satu.',
+    card: 'Mulai wawancara', cardLead: 'Hapus semua, aktifkan pembayaran dan ongkir contoh, lalu buka langkah 1. Toko belum diterbitkan.', startBtn: 'Mulai wawancara', jump: 'Langsung ke satu langkah', jumpLead: 'Buka langkah mana saja, misalnya untuk melanjutkan setelah jeda.',
+    lead: 'Semua di sini data contoh: tidak ada pembayaran atau pesan sungguhan.',
     country: 'Negara', ui: 'Bahasa layar', thailand: 'Thailand', indonesia: 'Indonesia',
-    begin: 'Mulai sebagai penjual baru', steps: 'Langkah', demo: 'Pengaturan demo',
+    demo: 'Pengaturan demo',
     mode: 'Cara pesan untuk langkah pembeli', reset: 'Ulang semua', setupPay: 'Aktifkan pembayaran dan ongkir contoh',
     payOn: 'Pembayaran dan ongkir contoh sudah aktif', resetDone: 'Demo diulang',
     s: ['Jawab beberapa pertanyaan, dapat toko', 'Ubah toko', 'Ganti template', 'Tambah produk', 'Pratinjau di HP', 'Terbitkan', 'Belanja sebagai pembeli', 'Lihat pesanan dan jumlah checkout'],
@@ -53,22 +58,16 @@ export function Start() {
   const st = useApp()
 
   const demoReady = payments.qr && st.delivery.set && !!st.chatHandle
+  const [pick, setPick] = useState<Country>(country)
 
   function setupDemo() {
-    const c = st.country
-    st.setPayments((p) => {
-      p.gateway = c === 'TH' ? 'omise' : 'midtrans'
-      p.qr = true
-      p.card = c === 'TH'
-      p.va = c === 'ID'
-      p.transfer = true
-      p.cod = true
-      p.bank = c === 'TH' ? { bank: 'Kasikorn', accountName: 'Rin Skin', accountNumber: '123-4-56789-0' } : { bank: 'BCA', accountName: 'Sekar Studio', accountNumber: '1234567890' }
-    })
-    st.setDelivery((d) => { d.set = true })
-    if (!st.chatHandle) st.setChatHandle(c === 'TH' ? '@rinskin' : '+6281234567890')
-    if (!st.live) st.publish()
+    applyDemoKit({ publish: true })
     st.toast(s.payOn)
+  }
+
+  function begin() {
+    startInterview(pick)
+    navigate('/onboarding')
   }
 
   return (
@@ -83,22 +82,28 @@ export function Start() {
         <section className="start-intro">
           <h1>{s.title}</h1>
           <p className="t-warm">{s.lead}</p>
-          <div className="start-controls">
+        </section>
+
+        <section className="card start-interview" aria-labelledby="iv-h">
+          <h2 id="iv-h" className="start-iv-title">{s.card}</h2>
+          <p className="t-warm" style={{ margin: 0 }}>{s.cardLead}</p>
+          <div className="start-iv-row">
             <div className="field">
               <span className="t-label">{s.country}</span>
               <Segmented<Country>
                 label={s.country}
-                value={country}
-                onChange={(c) => { setCountry(c); st.setUiLocale(c === 'TH' ? 'th' : 'id') }}
+                value={pick}
+                onChange={setPick}
                 options={[{ value: 'TH', label: s.thailand }, { value: 'ID', label: s.indonesia }]}
               />
             </div>
+            <button className="btn btn-primary btn-lg" onClick={begin}>{s.startBtn}</button>
           </div>
-          <button className="btn btn-primary btn-lg" onClick={() => navigate('/onboarding')}>{s.begin}</button>
         </section>
 
         <section className="card start-steps" aria-labelledby="steps-h">
-          <h2 id="steps-h" className="t-title">{s.steps}</h2>
+          <h2 id="steps-h" className="t-title">{s.jump}</h2>
+          <p className="d-sub" style={{ margin: '4px 0 0' }}>{s.jumpLead}</p>
           <ol>
             {s.s.map((label, i) => (
               <li key={i}>
@@ -111,7 +116,7 @@ export function Start() {
           </ol>
         </section>
 
-        <section className="card start-demo" aria-labelledby="demo-h">
+        <section className="start-demo" aria-labelledby="demo-h">
           <h2 id="demo-h" className="t-title">{s.demo}</h2>
           <button className="btn btn-secondary" onClick={setupDemo} disabled={demoReady}>{demoReady ? s.payOn : s.setupPay}</button>
           <div className="field">
@@ -123,7 +128,7 @@ export function Start() {
               options={(['checkout_chat', 'checkout', 'chat'] as OrderingMode[]).map((m) => ({ value: m, label: s.modes[m] }))}
             />
           </div>
-          <button className="btn btn-text" onClick={() => { st.resetDemo(); st.toast(s.resetDone) }}>{s.reset}</button>
+          <button className="btn btn-secondary" onClick={() => { st.resetDemo(); clearInterviewFlag(); st.toast(s.resetDone) }}>{s.reset}</button>
         </section>
       </div>
     </main>

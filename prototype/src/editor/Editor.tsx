@@ -78,19 +78,23 @@ function PhoneEditor({ readOnly, overlays }: { readOnly: boolean; overlays: JSX.
   const s = useApp()
   const ui = useUi()
   const sel = s.selection
-  const hasSel = !!sel.sectionId
+  const onStorePage = ui.page !== 'home'
+  const hasSel = !!sel.sectionId || onStorePage
   const sheetMode = ui.editing ? 'closed' : ui.sheetPanel ? 'full' : hasSel ? (ui.sheet === 'closed' ? 'half' : ui.sheet) : 'closed'
   const snap = (m: 'peek' | 'half' | 'full') => ui.set({ sheet: m })
   const publishDisabled = readOnly || (!!s.live && s.changesSincePublish === 0)
   const heights = { peek: '26vh', half: '50vh', full: '88vh', closed: '0' } as const
   const pad = sheetMode === 'closed' ? 64 : sheetMode === 'peek' ? 26 : 50
 
-  const closeSheet = () => { ui.set({ sheet: 'closed', sheetPanel: undefined }); if (!ui.sheetPanel) s.select({}) }
+  const closeSheet = () => {
+    if (!ui.sheetPanel && onStorePage) return ui.set({ page: 'home', sheet: 'closed' })
+    ui.set({ sheet: 'closed', sheetPanel: undefined }); if (!ui.sheetPanel) s.select({})
+  }
   return (
     <div className="ed ed-phone ui" lang={s.uiLocale}>
       <header className="tb tb-phone">
         <button className="btn btn-text btn-icon big" aria-label={t('core.back')} onClick={() => navigate('/dashboard')}><ArrowLeft size={20} /></button>
-        <span className="tb-name ellipsis">{t('editor.page.home')} <ChevronDown size={14} /></span>
+        <button className="tb-name ellipsis btn btn-text" aria-label={t('editor.page')} onClick={() => ui.set({ sheetPanel: 'pages', sheet: 'full' })}>{t('editor.page.' + ui.page)} <ChevronDown size={14} /></button>
         <span className="spacer" />
         <button className="btn btn-text btn-icon big" aria-label={t('core.undo')} disabled={!s.past.length || readOnly} onClick={s.undo}><Undo2 size={18} /></button>
         <button className="btn btn-text btn-icon big" aria-label={t('core.redo')} disabled={!s.future.length || readOnly} onClick={s.redo}><Redo2 size={18} /></button>
@@ -105,7 +109,7 @@ function PhoneEditor({ readOnly, overlays }: { readOnly: boolean; overlays: JSX.
             <button className="btn btn-text btn-icon big" aria-label={t('core.close')} onClick={closeSheet}>✕</button>
           </div>
           <fieldset disabled={readOnly} className="sheet-body">
-            {ui.sheetPanel === 'pages' && <PagesTab />}
+            {ui.sheetPanel === 'pages' && <PagesTab phone />}
             {ui.sheetPanel === 'sections' && <OutlineTab phone />}
             {ui.sheetPanel === 'style' && <StyleTab />}
             {!ui.sheetPanel && <Inspector phone />}

@@ -5,6 +5,8 @@ import { money } from '../lib/format'
 import type { PaymentMethod } from '../types'
 import { useCart } from './cart'
 import { quote, PROVINCES, lookupPostcode } from './delivery'
+import { TrustBadges } from './PageBits'
+import { pageSettings } from '../lib/pages'
 import { ShopPage, BackLink, shopGo, useShopDoc, isPreview } from './shopBase'
 import { Icon, Img, useChat } from './sections/common'
 import { useStore } from './context'
@@ -196,6 +198,7 @@ export function Checkout() {
             {(method === 'qr' || method === 'va' || method === 'card') && <Icon name="lock" size={18} />}{payLabel}
           </button>
           <p className="sf-muted sf-sm center">{t('sf.co.secure')}</p>
+          {pageSettings(doc).checkout.badges && <TrustBadges />}
           {!addressReady && ship === 'ship' && null}
         </aside>
       </div>

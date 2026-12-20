@@ -13,10 +13,10 @@ export function SetOrdering() {
   const hasChat = !!s.chatHandle
   const hasDelivery = s.delivery.set
 
-  const modes: { key: OrderingMode; block?: { text: string; to: string } }[] = [
-    { key: 'checkout_chat', block: !anyPay ? { text: t('dash.ord.needPay'), to: '/dashboard/settings/payments' } : !hasDelivery ? { text: t('dash.ord.needDelivery'), to: '/dashboard/settings/delivery' } : !hasChat ? { text: t('dash.ord.needChat', { app: chatApp }), to: '/dashboard/settings/store' } : undefined },
-    { key: 'checkout', block: !anyPay ? { text: t('dash.ord.needPay'), to: '/dashboard/settings/payments' } : !hasDelivery ? { text: t('dash.ord.needDelivery'), to: '/dashboard/settings/delivery' } : undefined },
-    { key: 'chat', block: !hasChat ? { text: t('dash.ord.needChat', { app: chatApp }), to: '/dashboard/settings/store' } : undefined },
+  const modes: { key: OrderingMode; block?: { text: string; to: string; cta: string } }[] = [
+    { key: 'checkout_chat', block: !anyPay ? { text: t('dash.ord.needPay'), to: '/dashboard/settings/payments', cta: t('dash.ord.goPay') } : !hasDelivery ? { text: t('dash.ord.needDelivery'), to: '/dashboard/settings/delivery', cta: t('dash.ord.goDelivery') } : !hasChat ? { text: t('dash.ord.needChat', { app: chatApp }), to: '/dashboard/settings/store', cta: t('dash.ord.goChat', { app: chatApp }) } : undefined },
+    { key: 'checkout', block: !anyPay ? { text: t('dash.ord.needPay'), to: '/dashboard/settings/payments', cta: t('dash.ord.goPay') } : !hasDelivery ? { text: t('dash.ord.needDelivery'), to: '/dashboard/settings/delivery', cta: t('dash.ord.goDelivery') } : undefined },
+    { key: 'chat', block: !hasChat ? { text: t('dash.ord.needChat', { app: chatApp }), to: '/dashboard/settings/store', cta: t('dash.ord.goChat', { app: chatApp }) } : undefined },
   ]
 
   return (
@@ -30,19 +30,20 @@ export function SetOrdering() {
           const on = s.orderingMode === m.key
           const blocked = !!m.block
           return (
-            <div key={m.key}>
+            <div key={m.key} className="d-rc" data-on={on} data-blocked={blocked && !on}>
               <button role="radio" aria-checked={on} aria-disabled={blocked && !on} className="d-radio" onClick={() => { if (blocked) return; s.setOrderingMode(m.key); s.toast(t('dash.toast.saved')) }}>
                 <span className="d-dot" />
                 <span style={{ minWidth: 0 }}>
                   <b style={{ fontWeight: 600, fontSize: 15 }}>{t('dash.ord.m.' + m.key, { app: chatApp })}</b>
                   <span className="t-warm" style={{ display: 'block', marginTop: 2 }}>{t('dash.ord.m.' + m.key + '.line', { app: chatApp })}</span>
-                  <span className="d-sub" style={{ display: 'block', marginTop: 6 }}>{t('dash.ord.fits')} {t('dash.ord.m.' + m.key + '.fits')}</span>
+                  <span className="d-sub" style={{ display: 'block', marginTop: 6 }}><b style={{ fontWeight: 600 }}>{t('dash.ord.fits')}</b> {t('dash.ord.m.' + m.key + '.fits')}</span>
                 </span>
               </button>
-              {blocked && (
-                <p className="d-sub" style={{ margin: '6px 4px 0' }}>
-                  {m.block!.text} <button className="d-link" onClick={() => navigate(m.block!.to)}>{t('dash.ord.fix')}</button>
-                </p>
+              {blocked && !on && (
+                <div className="d-need">
+                  <b>{m.block!.text}</b>
+                  <button className="btn btn-secondary" style={{ minHeight: 44 }} onClick={() => navigate(m.block!.to)}>{m.block!.cta}</button>
+                </div>
               )}
             </div>
           )

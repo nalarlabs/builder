@@ -11,6 +11,7 @@ export interface OrderMeta { tracking?: string; courier?: string; cancelReason?:
 interface DState {
   onboardingStartedAt?: string
   signedIn: boolean
+  demoKit?: boolean // interview mode: keep the demo payments and delivery when onboarding builds the store
   phone: string
   domain: { name: string; status: DomainStatus }
   staff: StaffMember[]

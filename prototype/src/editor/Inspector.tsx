@@ -10,6 +10,7 @@ import { themeById } from '../themes'
 import { Art } from '../data/art'
 import type { Item, Section } from '../types'
 import { useUi } from './ui'
+import { PageInspector } from './PageSettings'
 import { ART_KEYS, SECTION_DEFS, isShared, type FieldDef } from './catalog'
 import { Thumb } from './Thumb'
 import { addItem, canMove, commitEdit, deleteItem, deleteSection, duplicateItem, duplicateSection, liveEdit, liveSectionProp, moveItem, moveSection, setScheme, setSectionProp, setShowOn, setVariant, toggleHidden } from './actions'
@@ -21,6 +22,11 @@ function layoutLabel(t: ReturnType<typeof useT>, type: string, id: string) {
 }
 
 export function Inspector({ phone }: { phone?: boolean }) {
+  const page = useUi((s) => s.page)
+  return page === 'home' ? <HomeInspector phone={phone} /> : <PageInspector />
+}
+
+function HomeInspector({ phone }: { phone?: boolean }) {
   const t = useT()
   const draft = useApp((s) => s.draft)
   const sel = useApp((s) => s.selection)
@@ -140,7 +146,7 @@ function SectionFields({ section, phone }: { section: Section; phone?: boolean }
   )
 }
 
-function TextField({ label, value, onChange, long, max }: { label: string; value: string; onChange: (v: string) => void; long?: boolean; max?: number }) {
+export function TextField({ label, value, onChange, long, max }: { label: string; value: string; onChange: (v: string) => void; long?: boolean; max?: number }) {
   const t = useT()
   const [v, setV] = useState<string | null>(null)
   const shown = v ?? value

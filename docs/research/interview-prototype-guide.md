@@ -22,8 +22,8 @@ Run the prototype session with **5–8 sellers per country** (editor-spec 15), i
 ## 2. Before the session (10 minutes)
 
 1. Start the prototype (`prototype/README.md`). Open `http://localhost:5173`.
-2. On the **Start** screen: choose the country (Thailand / Indonesia). The screen language follows the country; switch to English only if the seller prefers it.
-3. Press **Reset everything** so the seller starts clean.
+2. On the **Start** screen, in the **Start an interview** card: choose the country (Thailand / Indonesia). The screen language follows the country; switch to English only if the seller prefers it.
+3. Press **Start interview**. One click resets everything so the seller starts clean, turns on demo payments and delivery (the store is not published yet), clears the buyer cart and opens step 1. The Start screen's other controls ("Jump to a step", demo settings, "Reset everything") are for the interviewer only.
 4. Ask the seller beforehand for **3 real product photos, names and prices** (from their marketplace shop). The prototype cannot upload photos yet, so use them as names and prices only and say so.
 5. For the phone tasks: open the same address on the seller's phone over the same Wi-Fi (`npm run dev -- --host`, then the "Network" address Vite prints), or use the team phone.
 6. Recording: screen recording with audio, with the same consent wording as interview-kit 3f. Note-taker fills the sheet in section 6.
@@ -47,7 +47,7 @@ Times are a guide. The order follows the prototype's Start screen steps 1–8.
 | 8 | 25:00–28:00 | **Orders and checkout count** (step 8) | "Find the order you just placed. Is it paid? What do you do next?" For a COD order: "Confirm it with the buyer." | "This counts 1 of your 15 free checkouts this month. What do you think that means?" Then show the plan card | Can tell paid from unpaid at a glance (PRD G2); understands "checkout" as a word; reaction to the counter and to "never blocks a sale"; compares to what they pay now (do not defend) | PRD 7.9, 10.1; price reaction only (not M3) |
 | 9 | 28:00–30:00 | Wrap-up | "What was the most confusing moment? What would stop you from using this?" Ask for referrals | – | – | – |
 
-**Interviewer controls inside the prototype** (tell the seller they are not part of the product): the Start screen (country, ordering mode, "Turn on demo payments and delivery", reset), the "Phone / Full width" toggle on the buyer store, and "Demo: simulate payment received" on the order status page (press it after the buyer "pays" by QR, so the page shows Paid as it would after the bank confirms).
+**Interviewer controls inside the prototype** (tell the seller they are not part of the product): the Start screen ("Start an interview", "Jump to a step", ordering mode, "Turn on demo payments and delivery", reset), the "Phone / Full width" toggle on the buyer store, and "Demo: simulate payment received" on the order status page (press it after the buyer "pays" by QR, so the page shows Paid as it would after the bank confirms).
 
 If time is short, drop rows 3 and 4 first. Never drop rows 2, 7 and 8.
 

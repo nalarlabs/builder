@@ -66,12 +66,14 @@ export function Dashboard() {
 
       <div className="d-main">
         <header className="d-top">
-          <span className="name">{s.draft.name}</span>
-          <span className={`badge ${s.live ? 'badge-success' : 'badge-neutral'}`}><span className="dot" />{s.live ? t('dash.badge.live') : t('dash.badge.draft')}</span>
-          <span className="spacer" />
-          <UiLanguageSelect compact />
+          <div className="d-id">
+            <span className="name">{s.draft.name}</span>
+            <span className={`badge ${s.live ? 'badge-success' : 'badge-neutral'}`}><span className="dot" />{s.live ? t('dash.badge.live') : t('dash.badge.draft')}</span>
+          </div>
+          <span className="spacer hide-phone" />
+          <span className="hide-phone"><UiLanguageSelect compact /></span>
           <a className="btn btn-text btn-sm hide-phone" href="#/shop" target="_blank" rel="noreferrer" style={{ display: 'inline-flex' }}><ExternalLink size={14} />{t('dash.viewStore')}</a>
-          <button className="btn btn-secondary btn-sm" onClick={() => navigate('/editor')}><Pencil size={14} />{t('core.editor')}</button>
+          <button className="btn btn-secondary btn-sm btn-edit" onClick={() => navigate('/editor')}><Pencil size={14} />{t('core.editor')}</button>
         </header>
 
         <main className="d-content">

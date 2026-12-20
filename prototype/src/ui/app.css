@@ -9,7 +9,7 @@
   --text-2: rgba(0, 0, 0, 0.6);
   --text-3: rgba(0, 0, 0, 0.4);
   --color-text-warm: #615d59;
-  --color-text-muted: #757575;
+  --color-text-muted: #615d59;
   --color-border: rgba(0, 0, 0, 0.08);
   --color-border-strong: rgba(0, 0, 0, 0.16);
   --color-ink: #02093a;
@@ -71,6 +71,7 @@ a { color: var(--color-primary); }
 .field { display: flex; flex-direction: column; gap: 6px; }
 .input, .select, .textarea { min-height: 36px; padding: 7px 10px; border-radius: var(--r); border: 1px solid var(--color-border-strong); background: var(--color-surface); width: 100%; transition: border-color var(--fast), box-shadow var(--fast); }
 .textarea { min-height: 80px; resize: vertical; }
+.ui-lang-select { min-height: 32px; }
 .input:focus, .select:focus, .textarea:focus { outline: none; border-color: var(--color-primary); box-shadow: 0 0 0 2px rgba(0,117,222,0.25); }
 .input.error { border-color: var(--danger); }
 .err { color: var(--danger); font-size: 12px; }
@@ -113,3 +114,18 @@ a { color: var(--color-primary); }
 .col { display: flex; flex-direction: column; gap: 8px; }
 .spacer { flex: 1; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Phone: every tappable control is at least 44px tall (ui-system touch rule). Laptop sizes are unchanged. */
+@media (max-width: 767px) {
+  .btn, .btn-sm, .btn-lg { min-height: 44px; }
+  .btn-icon { width: 44px; }
+  .input, .select { min-height: 44px; }
+  .seg button { min-height: 44px; padding: 8px 14px; }
+  .toggle { width: 52px; height: 44px; background: transparent; }
+  .toggle::before { content: ''; position: absolute; left: 4px; top: 10px; width: 44px; height: 24px; border-radius: 999px; background: rgba(0,0,0,0.2); transition: background var(--fast); }
+  .toggle::after { top: 12px; left: 6px; width: 20px; height: 20px; }
+  .toggle[aria-checked='true'] { background: transparent; }
+  .toggle[aria-checked='true']::before { background: var(--color-primary); }
+  .toggle[aria-checked='true']::after { transform: translateX(20px); }
+  .toast button { min-height: 44px; padding: 0 8px; }
+}

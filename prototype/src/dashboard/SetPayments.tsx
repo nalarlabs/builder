@@ -1,6 +1,6 @@
 // Settings > Payments (PRD 7.5, 7.7; flows G). Gateway connect is a demo: no real keys, no real calls.
 import { useEffect, useState } from 'react'
-import { Banknote, Building2, CheckCircle2, CreditCard, QrCode, Landmark } from 'lucide-react'
+import { Banknote, Building2, CheckCircle2, ChevronRight, CreditCard, QrCode, Landmark } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { Field, Modal, Toggle } from '../ui/kit'
@@ -84,6 +84,7 @@ export function SetPayments() {
   const p = s.payments
   const [dlg, setDlg] = useState<GW | null>(null)
   const [bankOpen, setBankOpen] = useState(false)
+  const [guideOpen, setGuideOpen] = useState(false)
   const [bank, setBank] = useState(p.bank ?? { bank: BANKS[c][0], accountName: '', accountNumber: '' })
   const [bankErr, setBankErr] = useState(false)
   const connected = GATEWAYS[c].find((g) => g.id === p.gateway)
@@ -124,18 +125,22 @@ export function SetPayments() {
             </div>
           )
         })}
-        <details className="d-card pad" style={{ padding: '12px 16px' }}>
-          <summary style={{ cursor: 'pointer', fontWeight: 500 }}>{t('dash.pay.noAccount')}</summary>
-          <div className="d-stack" style={{ marginTop: 12, gap: 8 }}>
-            <p className="t-warm" style={{ margin: 0 }}>{t('dash.pay.guideLead')}</p>
-            <ol className="d-steps">
-              <li>{t('dash.pay.g1')}</li>
-              <li>{t('dash.pay.g2')}</li>
-              <li>{t('dash.pay.g3')}</li>
-            </ol>
-            <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.guideNote')}</p>
-          </div>
-        </details>
+        <div>
+          <button type="button" className="d-fold" aria-expanded={guideOpen} aria-controls="pay-guide" onClick={() => setGuideOpen((v) => !v)}>
+            <ChevronRight size={18} aria-hidden />{t('dash.pay.noAccount')}
+          </button>
+          {guideOpen && (
+            <div id="pay-guide" className="d-foldbody d-stack" style={{ gap: 8 }}>
+              <p className="t-warm" style={{ margin: 0 }}>{t('dash.pay.guideLead')}</p>
+              <ol className="d-steps">
+                <li>{t('dash.pay.g1')}</li>
+                <li>{t('dash.pay.g2')}</li>
+                <li>{t('dash.pay.g3')}</li>
+              </ol>
+              <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.guideNote')}</p>
+            </div>
+          )}
+        </div>
       </section>
 
       <section className="d-card" aria-labelledby="pm-h">
@@ -162,7 +167,7 @@ export function SetPayments() {
           <div className="d-method" style={{ flexWrap: 'wrap' }}>
             <span className="ic"><Landmark size={18} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ fontWeight: 600 }}>{t('dash.pm.transfer')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.manual')}</span>
+              <b style={{ fontWeight: 600 }}>{t('dash.pm.transfer')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.tagSlip')}</span>
               <div className="d-sub">{t('dash.pay.trLine')}</div>
               {p.transfer && p.bank && !bankOpen && <div className="d-sub" style={{ color: 'var(--text)' }}>{p.bank.bank} · {p.bank.accountNumber} · {p.bank.accountName} <button className="d-link" onClick={() => { setBank(p.bank!); setBankOpen(true) }}>{t('core.edit')}</button></div>}
             </div>
@@ -186,7 +191,7 @@ export function SetPayments() {
           <div className="d-method" style={{ flexWrap: 'wrap' }}>
             <span className="ic"><Banknote size={18} /></span>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ fontWeight: 600 }}>{t('dash.pm.cod')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.manual')}</span>
+              <b style={{ fontWeight: 600 }}>{t('dash.pm.cod')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.tagCod')}</span>
               <div className="d-sub">{t('dash.pay.codLine', { app: TH ? 'LINE' : 'WhatsApp' })}</div>
             </div>
             <Switch on={p.cod} label={t('dash.pm.cod')} onChange={(v) => s.setPayments((x) => { x.cod = v; if (!v) x.codFee = undefined })} />

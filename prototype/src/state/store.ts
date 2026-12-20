@@ -1,7 +1,12 @@
 // One Zustand store holds the whole fake app: the store draft and live copy, products, settings,
 // orders and the plan. Persisted to localStorage so a refresh keeps the demo state.
 import { create } from 'zustand'
-import { persist } from 'zustand/middleware'
+import { persist, createJSONStorage } from 'zustand/middleware'
+
+// The editor shows store pages in an iframe. That copy reads saved state but never writes it,
+// so it can't overwrite an edit made in the editor at the same moment.
+const inEditorFrame = typeof window !== 'undefined' && window.self !== window.top
+const readOnlyStorage = { getItem: (k: string) => localStorage.getItem(k), setItem: () => {}, removeItem: () => {} }
 import { produce } from 'immer'
 import type {
   Country, DeliverySettings, Device, Locale, Order, OrderStatus, OrderingMode, PaymentSettings, PlanId, Product, Selection, StoreDoc,
@@ -210,6 +215,7 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'proseller-prototype-v1',
+      ...(inEditorFrame ? { storage: createJSONStorage(() => readOnlyStorage) } : {}),
       partialize: (s) => {
         const { toasts, past, future, selection, ...rest } = s
         return rest as any

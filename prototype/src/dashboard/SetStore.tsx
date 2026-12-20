@@ -5,7 +5,7 @@ import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { uid } from '../lib/format'
-import { Field } from '../ui/kit'
+import { Field, UiLanguageSelect } from '../ui/kit'
 import type { Locale, PlanId } from '../types'
 import { useD } from './dstore'
 import { useChatApp } from './lib'
@@ -55,6 +55,9 @@ export function SetStore() {
         </Field>
         {!TH && handle.trim() && <p className="d-sub" style={{ margin: 0 }}>{t('dash.store.savedAs', { v: normalizePhone('ID', handle) })}</p>}
         <p className="d-sub" style={{ margin: 0 }}>{t('dash.store.chatUsed', { app: chatApp })}</p>
+      </section>
+      <section className="d-card pad d-stack show-phone-only">
+        <Field label={t('dash.store.screenLang')} help={t('dash.store.screenLangHelp')}><UiLanguageSelect /></Field>
       </section>
       <section className="d-card pad d-stack">
         <h3 className="t-title">{t('dash.store.langs')}</h3>

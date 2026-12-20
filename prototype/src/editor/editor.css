@@ -199,3 +199,15 @@
 @media (max-width: 1439px) { .tb-name { max-width: 84px; } .tb-page { width: 112px; } }
 
 .cv-page-frame { border: 0; display: block; background: #fff; }
+
+/* store page info (left panel) */
+.pginfo-text { margin: 10px 0 14px; color: var(--text-2, var(--color-text-warm)); line-height: 1.5; }
+.pginfo-list { margin: 0; padding: 0 0 0 18px; color: var(--color-text-warm); font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+
+/* laptop editor, phone size: a phone-shaped screen that scrolls inside its frame (like #/preview) */
+.cv-frame-phone { overflow: hidden; }
+.cv-screen { position: relative; overflow-x: hidden; overflow-y: auto; scrollbar-width: none; border-radius: 20px; background: #fff; overscroll-behavior: contain; }
+.cv-screen::-webkit-scrollbar { display: none; }
+.cv-screen .cv-stage, .cv-frame .cv-screen .cv-stage { border-radius: 0; overflow: hidden; }
+.cv-screen .cv-stage:has(.cv-ov) { overflow: visible; }
+.cv-screen .ov-box > .ov-tag { top: 0; left: 0; border-radius: 0 0 4px 0; }

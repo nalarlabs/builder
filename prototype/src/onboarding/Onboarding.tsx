@@ -14,6 +14,7 @@ import '../storefront/sections'
 import type { Country, Locale } from '../types'
 import { useD } from '../dashboard/dstore'
 import { normalizePhone } from '../dashboard/SetStore'
+import { applyDemoKit } from '../start/demoKit'
 import './onboarding.css'
 
 type Step = 'welcome' | 'code' | 'email' | 'name' | 'cat' | 'where' | 'chat' | 'lang' | 'style' | 'products' | 'building'
@@ -89,6 +90,7 @@ export function Onboarding() {
       const keepStart = useD.getState().onboardingStartedAt
       useD.getState().resetDash()
       app.startStore({ storeName: name.trim() || (TH ? 'ร้านของฉัน' : 'Toko Saya'), category, country, language: lang, chatHandle: h, themeId, products: list })
+      if (useD.getState().demoKit) applyDemoKit()
       if (alsoEn && lang !== 'en') useApp.getState().updateDraft((d) => { d.extraLanguage = 'en' }, { undoable: false })
       setD({ onboardingStartedAt: keepStart, signedIn: true })
       navigate('/editor')

@@ -6,11 +6,11 @@ import { CSS } from '@dnd-kit/utilities'
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Eye, EyeOff, FileText, GripVertical, Home, Plus, ShoppingBag, ShoppingCart, CreditCard } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
-import { navigate } from '../lib/router'
 import { Segmented } from '../ui/kit'
 import { THEMES, themeById } from '../themes'
 import type { Section } from '../types'
 import { useUi, type LeftTab } from './ui'
+import { StorePageInfo } from './PageSettings'
 import { SECTION_DEFS } from './catalog'
 import { canMove, insertBounds, moveItem, moveSection, reorderItems, reorderSections, toggleHidden, useTemplate } from './actions'
 
@@ -29,7 +29,7 @@ export function LeftPanel({ phone }: { phone?: boolean }) {
         </div>
       )}
       <div className="lp-body">
-        {tab === 'pages' && <PagesTab />}
+        {tab === 'pages' && <PagesTab phone={phone} />}
         {tab === 'sections' && <OutlineTab phone={phone} />}
         {tab === 'style' && <StyleTab />}
       </div>
@@ -38,21 +38,27 @@ export function LeftPanel({ phone }: { phone?: boolean }) {
 }
 
 // ---------- Pages ----------
-export function PagesTab() {
+export function PagesTab({ phone }: { phone?: boolean }) {
   const t = useT()
-  const products = useApp((s) => s.products)
+  const ui = useUi()
+  const select = useApp((s) => s.select)
   const store = [
-    { k: 'product', icon: ShoppingBag, to: `/shop/product/${products[0]?.id ?? ''}?mode=preview` },
-    { k: 'cart', icon: ShoppingCart, to: '/shop/cart?mode=preview' },
-    { k: 'checkout', icon: CreditCard, to: '/shop/checkout?mode=preview' },
-  ]
+    { k: 'product', icon: ShoppingBag },
+    { k: 'cart', icon: ShoppingCart },
+    { k: 'checkout', icon: CreditCard },
+  ] as const
+  const open = (k: 'home' | 'product' | 'cart' | 'checkout') => {
+    select({})
+    ui.set({ page: k, editing: undefined, hover: undefined, ...(phone ? { sheetPanel: undefined, sheet: 'half' as const } : {}) })
+  }
+  const here = <span className="badge badge-info">{t('editor.here')}</span>
   return (
     <div className="pad">
       <div className="lp-h">{t('editor.pages.yours')}</div>
-      <div className="prow active"><Home size={16} /><span>{t('editor.page.home')}</span><span className="badge badge-info">{t('editor.here')}</span></div>
+      <button className={'prow' + (ui.page === 'home' ? ' active' : '')} onClick={() => open('home')}><Home size={16} /><span>{t('editor.page.home')}</span>{ui.page === 'home' ? here : <ChevronRight size={14} className="muted" />}</button>
       <div className="lp-h" style={{ marginTop: 16 }}>{t('editor.pages.store')}</div>
       {store.map((p) => (
-        <button key={p.k} className="prow" onClick={() => navigate(p.to)}><p.icon size={16} /><span>{t('editor.page.' + p.k)}</span><ChevronRight size={14} className="muted" /></button>
+        <button key={p.k} className={'prow' + (ui.page === p.k ? ' active' : '')} onClick={() => open(p.k)}><p.icon size={16} /><span>{t('editor.page.' + p.k)}</span>{ui.page === p.k ? here : <ChevronRight size={14} className="muted" />}</button>
       ))}
       <p className="t-helper" style={{ marginTop: 12 }}><FileText size={12} style={{ verticalAlign: -2 }} /> {t('editor.pages.note')}</p>
     </div>
@@ -131,6 +137,11 @@ function ItemRow({ id, label, active, hov, onSelect, onHover, up, down, phone }:
 }
 
 export function OutlineTab({ phone }: { phone?: boolean }) {
+  const page = useUi((s) => s.page)
+  return page === 'home' ? <HomeOutline phone={phone} /> : <StorePageInfo phone={phone} />
+}
+
+function HomeOutline({ phone }: { phone?: boolean }) {
   const t = useT()
   const sections = useApp((s) => s.draft.sections)
   const sel = useApp((s) => s.selection)

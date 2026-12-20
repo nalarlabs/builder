@@ -1,6 +1,6 @@
 // Add / edit product (PRD 6.4, AC-PRD-1..5, 8). Name and price are the only required fields.
 import { useEffect, useMemo, useState } from 'react'
-import { ArrowLeft, Info, Plus, Trash2, X, Upload } from 'lucide-react'
+import { ArrowLeft, Info, Plus, Trash2, X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -123,11 +123,8 @@ export function ProductForm({ id }: { id?: string }) {
               <div className="row" style={{ alignItems: 'flex-start', gap: 16, flexWrap: 'wrap' }}>
                 <div className="d-thumb" style={{ width: 96, height: 96 }}><Art k={art} /></div>
                 <div className="d-stack" style={{ flex: 1, minWidth: 220, gap: 8 }}>
-                  <div className="row" style={{ flexWrap: 'wrap' }}>
-                    <button className="btn btn-secondary btn-sm" disabled><Upload size={14} />{t('dash.prod.upload')}</button>
-                    <span className="t-helper">{t('dash.prod.uploadOff')}</span>
-                  </div>
-                  <div className="d-photos" role="group" aria-label={t('dash.prod.pickPhoto')}>
+                  <span className="t-label" id="pick-photo">{t('dash.prod.pickPhoto')}</span>
+                  <div className="d-photos" role="group" aria-labelledby="pick-photo">
                     {ART_KEYS.map((k) => (
                       <button key={k} type="button" className="d-photo" aria-pressed={art === k} aria-label={k} onClick={() => setArt(k)}><Art k={k} /></button>
                     ))}

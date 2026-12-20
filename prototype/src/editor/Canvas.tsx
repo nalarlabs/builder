@@ -54,21 +54,27 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
+  const screenRef = useRef<HTMLDivElement>(null)
   const storeRef = useRef<HTMLDivElement>(null)
   const [avail, setAvail] = useState(1000)
+  const [availH, setAvailH] = useState(800)
   const [h, setH] = useState(2000)
   const [tick, setTick] = useState(0)
   const [view, setView] = useState({ top: 0, bottom: 800 })
 
+  // laptop editor + phone size: a phone-shaped screen that scrolls inside the frame
+  const phoneScreen = !phone && device === 'phone'
+  const screenH = Math.max(560, Math.min(780, availH - 110))
   const W = phone ? Math.min(avail, 480) : device === 'phone' ? PHONE_W : DESKTOP_W
   const scale = phone ? 1 : device === 'phone' ? 1 : Math.min(1, avail / DESKTOP_W)
 
   // measure the space and the store height
   useLayoutEffect(() => {
     const sc = scrollRef.current!
-    const ro = new ResizeObserver(() => setAvail(sc.clientWidth - (phone ? 0 : 48)))
+    const measure = () => { setAvail(sc.clientWidth - (phone ? 0 : 48)); setAvailH(sc.clientHeight) }
+    const ro = new ResizeObserver(measure)
     ro.observe(sc)
-    setAvail(sc.clientWidth - (phone ? 0 : 48))
+    measure()
     return () => ro.disconnect()
   }, [phone])
   useLayoutEffect(() => {
@@ -83,7 +89,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
     return () => { ro.disconnect(); mo.disconnect(); cancelAnimationFrame(raf) }
   }, [])
   useEffect(() => {
-    const sc = scrollRef.current!
+    const sc = (phoneScreen ? screenRef.current : scrollRef.current)!
     const on = () => {
       const top = sc.scrollTop - (stageRef.current!.offsetTop - 0)
       setView({ top, bottom: top + sc.clientHeight })
@@ -91,7 +97,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
     on()
     sc.addEventListener('scroll', on, { passive: true })
     return () => sc.removeEventListener('scroll', on)
-  }, [h, scale])
+  }, [h, scale, phoneScreen, screenH, ui.page])
 
   const boxOf = useCallback((el: HTMLElement | null): Box | null => {
     if (!el || !stageRef.current) return null
@@ -214,21 +220,8 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   const themeName = trying ? t('editor.theme.' + ui.tryThemeId) : ''
   const scaleLabel = !phone && device === 'desktop' && scale < 1 ? t('editor.scaled', { n: Math.round(scale * 100) }) : ''
 
-  return (
-    <div className="cv" ref={scrollRef} onMouseDown={(e) => { if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('cv-center')) select({}) }}>
-      <div className="cv-center" style={{ paddingBottom: bottomPad }}>
-        {trying && (
-          <div className="cv-try" role="status">
-            <span>{t('editor.try.banner', { name: themeName })}</span>
-            <button className="btn btn-secondary btn-sm" onClick={() => ui.set({ tryThemeId: undefined })}>{t('editor.try.stop')}</button>
-            <button className="btn btn-primary btn-sm" onClick={() => useTemplate(ui.tryThemeId!)}>{t('editor.tpl.use')}</button>
-          </div>
-        )}
-        {ui.page !== 'home' ? <div className="cv-label t-helper">{t('editor.pages.note')}</div> : scaleLabel && <div className="cv-label t-helper">{scaleLabel}</div>}
-        <div className={'cv-frame' + (phone ? ' cv-frame-bare' : device === 'phone' ? ' cv-frame-phone' : '')} style={{ width: W * scale }}>
-          {!phone && device === 'desktop' && (
-            <div className="cv-chrome" aria-hidden><i /><i /><i /><span>{doc.name.toLowerCase().replace(/\s+/g, '-')}.proseller.shop</span></div>
-          )}
+  const inner = (
+    <>
           {ui.page !== 'home' && <PageFrame page={ui.page} W={W} scale={scale} productId={useApp.getState().products[0]?.id} />}
           <div className="cv-stage" ref={stageRef} data-tip="canvas" style={{ width: W * scale, height: h * scale, display: ui.page !== 'home' ? 'none' : undefined }}
             onClickCapture={onClickCapture} onDoubleClick={onDouble} onMouseMove={onMove} onMouseLeave={() => ui.hover && ui.set({ hover: undefined })}>
@@ -274,6 +267,25 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
             )}
             {readOnly && <div className="cv-ov" />}
           </div>
+    </>
+  )
+
+  return (
+    <div className="cv" ref={scrollRef} onMouseDown={(e) => { if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('cv-center')) select({}) }}>
+      <div className="cv-center" style={{ paddingBottom: bottomPad }}>
+        {trying && (
+          <div className="cv-try" role="status">
+            <span>{t('editor.try.banner', { name: themeName })}</span>
+            <button className="btn btn-secondary btn-sm" onClick={() => ui.set({ tryThemeId: undefined })}>{t('editor.try.stop')}</button>
+            <button className="btn btn-primary btn-sm" onClick={() => useTemplate(ui.tryThemeId!)}>{t('editor.tpl.use')}</button>
+          </div>
+        )}
+        {ui.page !== 'home' ? <div className="cv-label t-helper">{t('editor.pages.note')}</div> : scaleLabel && <div className="cv-label t-helper">{scaleLabel}</div>}
+        <div className={'cv-frame' + (phone ? ' cv-frame-bare' : device === 'phone' ? ' cv-frame-phone' : '')} style={{ width: W * scale }}>
+          {!phone && device === 'desktop' && (
+            <div className="cv-chrome" aria-hidden><i /><i /><i /><span>{doc.name.toLowerCase().replace(/\s+/g, '-')}.proseller.shop</span></div>
+          )}
+          {phoneScreen ? <div className="cv-screen" ref={screenRef} style={{ height: screenH }}>{inner}</div> : inner}
         </div>
       </div>
     </div>
