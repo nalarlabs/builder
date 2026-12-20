@@ -1,4 +1,4 @@
-// Builds the Phase 1 deck v2 illustrations as SVG, then PNG at 2x.
+// Builds the Phase 1 deck illustrations (v2 and v3) as SVG, then PNG at 2x.
 // One style: flat shapes, navy outline (3px), rounded joins, deck colours only.
 // Run: node docs/research/deck-assets/make-illustrations.js
 const fs = require("fs");
@@ -309,9 +309,90 @@ function money() {
   return svg(700, 310, b);
 }
 
+
+// ---------- 8. v3: monthly plan (buyer pays seller; seller pays us a plan) ----------
+function plan() {
+  let b = "";
+  b += `<circle cx="90" cy="170" r="82" fill="${C.tint}"/>` + person(90, 148, 1.15, "short", C.white);
+  b += text(90, 290, "Customer", 20);
+  b += `<circle cx="380" cy="170" r="82" fill="${C.peach}"/>` + person(380, 148, 1.15, "bob", C.blue);
+  b += text(380, 290, "Seller", 20);
+  // customer -> seller: thick blue
+  b += `<path d="M 186 170 L 270 170" stroke="${C.blue}" stroke-width="10" stroke-linecap="round"/>`;
+  b += `<path d="M 254 148 L 282 170 L 254 192" fill="none" stroke="${C.blue}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>`;
+  // "Us" card with a checkout meter
+  b += `<rect x="560" y="96" width="170" height="150" rx="16" fill="${C.white}" ${st}/>`;
+  b += text(645, 134, "Us", 22);
+  b += `<rect x="584" y="156" width="122" height="18" rx="9" fill="${C.canvas}" ${st}/>`;
+  b += `<rect x="584" y="156" width="90" height="18" rx="9" fill="${C.blue}" ${st}/>`;
+  b += text(645, 206, "112 / 150", 18, C.navy, 700);
+  b += text(645, 230, "checkouts", 15, C.warm, 600);
+  // seller -> us: thinner navy
+  b += `<path d="M 470 170 L 540 170" stroke="${C.navy}" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 11"/>`;
+  b += `<path d="M 530 160 L 544 170 L 530 180" fill="none" stroke="${C.navy}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  return svg(760, 310, b);
+}
+
+// ---------- 9. v3 icons ----------
+Object.assign(icons, {
+  phone: () => svg(200, 200, icoBg() +
+    `<rect x="62" y="34" width="76" height="132" rx="14" fill="${C.white}" ${st}/>` +
+    `<rect x="88" y="44" width="24" height="5" rx="2.5" fill="${C.navy}"/>` +
+    `<rect x="76" y="64" width="48" height="48" rx="6" fill="${C.tint}" ${st}/>` +
+    `<rect x="84" y="72" width="12" height="12" fill="${C.navy}"/><rect x="104" y="72" width="12" height="12" fill="${C.navy}"/><rect x="84" y="92" width="12" height="12" fill="${C.navy}"/><rect x="106" y="94" width="8" height="8" fill="${C.blue}"/>` +
+    `<rect x="76" y="126" width="48" height="16" rx="8" fill="${C.blue}" ${st}/>`),
+  bell: () => svg(200, 200, icoBg() +
+    `<path d="M 62 132 Q 70 120 70 96 Q 70 62 100 58 Q 130 62 130 96 Q 130 120 138 132 Z" fill="${C.white}" ${st}/>` +
+    `<path d="M 88 140 Q 100 156 112 140" fill="none" ${st}/>` +
+    `<circle cx="138" cy="62" r="18" fill="${C.blue}" ${st}/><path d="M 130 62 L 136 68 L 147 56" fill="none" stroke="${C.white}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+  wallet: () => svg(200, 200, icoBg() +
+    `<rect x="38" y="62" width="124" height="88" rx="12" fill="${C.white}" ${st}/>` +
+    `<path d="M 50 62 L 126 40 L 134 62" fill="${C.peach}" ${st}/>` +
+    `<rect x="116" y="92" width="46" height="28" rx="8" fill="${C.blue}" ${st}/><circle cx="130" cy="106" r="5" fill="${C.white}"/>`),
+  community: () => svg(200, 200, `<defs><clipPath id="c"><circle cx="100" cy="100" r="92"/></clipPath></defs>` + icoBg() + `<g clip-path="url(#c)">` +
+    person(58, 96, 0.7, "short", C.white) + person(142, 96, 0.7, "long", C.white) + person(100, 84, 0.85, "bob", C.blue) + `</g>`),
+  coach: () => svg(200, 200, `<defs><clipPath id="c"><circle cx="100" cy="100" r="92"/></clipPath></defs>` + icoBg() + `<g clip-path="url(#c)">` +
+    `<rect x="92" y="40" width="80" height="58" rx="8" fill="${C.white}" ${st}/><path d="M 104 84 L 122 66 L 136 78 L 160 54" fill="none" stroke="${C.blue}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>` +
+    person(64, 92, 0.85, "bun", C.blue) + `</g>`),
+  referral: () => svg(200, 200, icoBg() +
+    `<rect x="52" y="84" width="96" height="70" rx="8" fill="${C.white}" ${st}/>` +
+    `<rect x="44" y="66" width="112" height="24" rx="6" fill="${C.blue}" ${st}/>` +
+    `<line x1="100" y1="66" x2="100" y2="154" ${st}/>` +
+    `<path d="M 100 66 Q 80 36 70 52 Q 64 66 100 66 Q 136 66 130 52 Q 120 36 100 66" fill="${C.peach}" ${st}/>`),
+  partner: () => svg(200, 200, icoBg() +
+    `<circle cx="78" cy="100" r="40" fill="${C.white}" ${st}/>` +
+    `<circle cx="122" cy="100" r="40" fill="${C.blue}" ${st}/>` +
+    `<path d="M 100 67 A 40 40 0 0 1 100 133 A 40 40 0 0 1 100 67 Z" fill="${C.tint}" ${st}/>`),
+  content: () => svg(200, 200, icoBg() +
+    `<rect x="40" y="54" width="120" height="86" rx="12" fill="${C.white}" ${st}/>` +
+    `<path d="M 88 78 L 120 97 L 88 116 Z" fill="${C.blue}" ${st}/>` +
+    `<rect x="70" y="148" width="60" height="8" rx="4" fill="${C.navy}"/>`),
+  flag: () => svg(200, 200, icoBg() +
+    `<line x1="64" y1="40" x2="64" y2="164" ${st}/>` +
+    `<path d="M 64 46 L 148 46 L 128 72 L 148 98 L 64 98 Z" fill="${C.blue}" ${st}/>`),
+  rocket: () => svg(200, 200, icoBg() +
+    `<path d="M 100 34 Q 136 62 128 124 L 72 124 Q 64 62 100 34 Z" fill="${C.white}" ${st}/>` +
+    `<circle cx="100" cy="78" r="14" fill="${C.tint}" ${st}/>` +
+    `<path d="M 72 104 L 52 132 L 74 126 Z" fill="${C.blue}" ${st}/><path d="M 128 104 L 148 132 L 126 126 Z" fill="${C.blue}" ${st}/>` +
+    `<path d="M 86 128 Q 100 166 114 128 Z" fill="${C.peach}" ${st}/>`),
+  slow: () => svg(200, 200, icoBg() +
+    `<path d="M 40 150 L 160 150 M 40 150 L 40 46" fill="none" ${st}/>` +
+    `<path d="M 50 136 L 86 112 L 114 118 L 150 102" fill="none" stroke="${C.blue}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="M 50 136 L 150 52" fill="none" stroke="${C.muted}" stroke-width="4" stroke-dasharray="6 8" stroke-linecap="round"/>`),
+  meter: () => svg(200, 200, icoBg() +
+    `<path d="M 40 128 A 60 60 0 0 1 160 128" fill="none" stroke="${C.white}" stroke-width="22" stroke-linecap="round"/>` +
+    `<path d="M 40 128 A 60 60 0 0 1 160 128" fill="none" ${st}/>` +
+    `<path d="M 40 128 A 60 60 0 0 1 128 76" fill="none" stroke="${C.blue}" stroke-width="10" stroke-linecap="round"/>` +
+    `<line x1="100" y1="128" x2="132" y2="88" stroke="${C.navy}" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="128" r="9" fill="${C.navy}"/>`),
+  legal: () => svg(200, 200, icoBg() +
+    `<rect x="56" y="38" width="88" height="120" rx="10" fill="${C.white}" ${st}/>` +
+    `<rect x="72" y="60" width="56" height="7" rx="3.5" fill="${C.muted}"/><rect x="72" y="76" width="56" height="7" rx="3.5" fill="${C.muted}"/><rect x="72" y="92" width="36" height="7" rx="3.5" fill="${C.muted}"/>` +
+    `<circle cx="124" cy="136" r="20" fill="${C.blue}" ${st}/><path d="M 116 136 L 122 142 L 133 130" fill="none" stroke="${C.white}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`),
+});
+
 // ---------- write ----------
 const all = {
-  "cover": cover, "stay": stay, "chat": chat, "map": map, "money": money,
+  "cover": cover, "stay": stay, "chat": chat, "map": map, "money": money, "plan": plan,
   ...Object.fromEntries(Object.entries(icons).map(([k, f]) => ["icon-" + k, f])),
   ...avatars,
 };
