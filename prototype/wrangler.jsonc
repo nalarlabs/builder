@@ -1,0 +1,12 @@
+// Cloudflare Workers config for the static prototype (Workers Builds, Git import).
+// Only static files are served; there is no server code.
+{
+  "name": "builder-prototype",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // The app uses a hash router (#/editor), so a page refresh always loads index.html.
+    // This fallback also covers any plain path someone types by hand.
+    "not_found_handling": "single-page-application"
+  }
+}

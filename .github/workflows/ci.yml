@@ -1,0 +1,61 @@
+# CI: install, type-check, lint and build every app that exists in the repo.
+# Deploys are NOT done here: Cloudflare and Vercel build from GitHub themselves.
+# Parts that don't exist yet (apps/*, packages/*) are skipped without failing.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+# A new push to the same branch cancels the older run (saves free minutes).
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            prototype/package-lock.json
+            apps/*/package-lock.json
+            packages/*/package-lock.json
+            package-lock.json
+
+      - name: Install, type-check, lint and build each app
+        shell: bash
+        run: |
+          set -euo pipefail
+          # If a root workspace exists later, check it once from the root.
+          if [ -f package.json ]; then
+            dirs="."
+          else
+            dirs=""
+            for d in prototype apps/* packages/*; do
+              [ -f "$d/package.json" ] && dirs="$dirs $d"
+            done
+          fi
+          if [ -z "${dirs// }" ]; then
+            echo "Nothing to check yet."
+            exit 0
+          fi
+          for d in $dirs; do
+            echo "::group::$d"
+            cd "$GITHUB_WORKSPACE/$d"
+            if [ -f package-lock.json ]; then npm ci --no-audit --no-fund; else npm install --no-audit --no-fund; fi
+            npm run --if-present typecheck
+            npm run --if-present lint
+            npm run --if-present build
+            echo "::endgroup::"
+          done
