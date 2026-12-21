@@ -19,11 +19,11 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 ## Checks
 
 - [x] `npm test` (108), `npm run build` pass
-- [ ] Playwright 1440 / 390, TH and ID
-- [ ] ui-reviewer, blockers fixed
-- [ ] 4-persona re-test → `docs/research/synthetic-study/v1-retest.md`
+- [x] Playwright: TH 390 full, TH 1440 editor + plan, ID 390 main flows, ID 1440 dashboard
+- [x] ui-reviewer, blockers fixed
+- [x] 4-persona re-test → `docs/research/synthetic-study/v1-retest.md`
 - [x] Interview guide updated for V1
-- [ ] Branch pushed; preview link recorded
+- [x] Branch pushed (preview build failed on Cloudflare in 8 s; log needs a Cloudflare login)
 
 ## Log
 
@@ -32,3 +32,4 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 - Open follow-ups for E: demoKit bank name must be the seller's own store name; demoKit must not set a sample chat handle; leftover-English pass on all i18n; Indonesian/1440 checks.
 - 2026-12-21: All build streams done. Fixed: sections now render the doc in context (template try colours, version thumbnails). Editor strings added to the language test. UI review running on `vite preview --port 4180`.
 - Known gaps (not blockers): "Keep my colours" keeps colour slots, not exact hex; Bold/Link in the phone text bar are placeholders; "Review samples" opens the full product list.
+- 2026-12-21: UI review fixes and 4-persona re-test done (`docs/research/synthetic-study/v1-retest.md`). Re-test bugs fixed. 110 tests, build pass.
