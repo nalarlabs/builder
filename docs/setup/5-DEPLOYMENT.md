@@ -32,6 +32,7 @@ Rule for everyone: **work on a branch, open a pull request, merge to `main`.** M
 | Root directory | `prototype` |
 | Build command | `npm ci && npm run build` |
 | Deploy command | `npx wrangler deploy` (the default) |
+| Previews Base tab (branch previews) | Root directory `prototype`, include path `prototype/*` (set 2026-12-21; it was the repo root, so `npm ci` found no lockfile) |
 | Non-production branch deploy command | `npx wrangler versions upload` (the default) → a preview URL per branch |
 | Production branch | `main` |
 | Build watch paths | include `prototype/*` → pushes that touch only other folders don't rebuild |

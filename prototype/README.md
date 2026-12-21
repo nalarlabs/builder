@@ -72,3 +72,5 @@ The language check (`src/i18n/__tests__/untranslated.test.ts`) fails when a Thai
 - `src/i18n/`: strings in en/th/id
 
 How to use it in interviews: `docs/research/interview-prototype-guide.md`.
+
+Preview builds: every branch except main gets its own Cloudflare preview link (see docs/setup/5-DEPLOYMENT.md).
