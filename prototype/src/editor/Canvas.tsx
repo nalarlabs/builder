@@ -1,5 +1,6 @@
 // The canvas: the real store, drawn at true width and scaled to fit, with the editor's overlay on top.
 // The overlay is a separate layer: the store's own HTML is exactly what shoppers get.
+import { storeSlug as slugify } from '../storefront/storeSlug'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, Bold, Check, Copy, Eye, EyeOff, Link2, Plus, Trash2, Pencil, Image as ImageIcon, MoreHorizontal } from 'lucide-react'
 import { useApp } from '../state/store'
@@ -328,7 +329,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
         {ui.page !== 'home' ? <div className="cv-label t-helper">{t('editor.pages.note')}</div> : scaleLabel && <div className="cv-label t-helper">{scaleLabel}</div>}
         <div className={'cv-frame' + (phone ? ' cv-frame-bare' : device === 'phone' ? ' cv-frame-phone' : '')} style={{ width: W * scale }}>
           {!phone && device === 'desktop' && (
-            <div className="cv-chrome" aria-hidden><i /><i /><i /><span>{doc.name.toLowerCase().replace(/\s+/g, '-')}.proseller.shop</span></div>
+            <div className="cv-chrome" aria-hidden><i /><i /><i /><span>{slugify(doc.name)}.proseller.shop</span></div>
           )}
           {phoneScreen ? <div className="cv-screen" ref={screenRef} style={{ height: screenH }}>{inner}</div> : inner}
         </div>
