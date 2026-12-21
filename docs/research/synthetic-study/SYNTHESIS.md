@@ -123,13 +123,13 @@ Next in line: no Hide for products (12, 6 / 6) and no own photos (6, 3 / 3) → 
 6. Looks premium with your own products and photos.
 
 **Skeptics.** Jay (TikTok Live) and Dewi (micro Shopee) said no on fit: buyers live in the app; a monthly fee eats their margin. Not our first users.
-**Conflict.** Ning prefers % per sale like LINE MyShop. Goes against "no cut of sales". 1 of 7.
+**Conflict, resolved.** Ning prefers % per sale like LINE MyShop (1 of 7). Founder decision 2026-12-21: Free + 1% on auto-confirmed payments, paid plans 0%.
 
 ## 4. MVP list
 
 **Must**
 - Get paid directly: PromptPay / bank (TH), QRIS upload (ID); unique amount; slip upload; seller confirms.
-- Gateway optional, explained in plain words; never hold money.
+- Gateway optional, explained in plain words; demo "Get paid automatically" sign-up; never hold money.
 - "Paying to <shop>" on payment screens; no other shop's data anywhere.
 - Chat-style onboarding; Thai sign-in code by SMS.
 - No sample products: empty "Add your product" cards; no fake reviews; no promise copy.
@@ -141,7 +141,7 @@ Next in line: no Hide for products (12, 6 / 6) and no own photos (6, 3 / 3) → 
 - Chat orders complete (product, option, quantity, name, phone, address, delivery fee).
 - Chat only: no cart, no pay promises.
 - Delivery: flat price per parcel default; per kg optional; free above an amount; banner reads the real rule.
-- Plans: "orders", counted when confirmed; Free never charged; one over-limit rule + example; no counter pop-ups.
+- Plans: "orders", counted when confirmed; Free has no monthly fee + 1% on auto-confirmed payments (paid plans 0%); one over-limit rule + example; no counter pop-ups.
 - Language: no leftover English; plan names with local subtitle; glossary ready for native read.
 - COD counts only after buyer reconfirms.
 - All prototype bugs in findings.md.

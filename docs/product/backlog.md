@@ -13,6 +13,8 @@
 | PAY-07 | Payments | COD: 3-step block, reminder opens owner chat, who confirmed and when | Must | Ready | S |
 | PAY-08 | Payments | COD counts only after buyer reconfirms (bug) | Must | Ready | S |
 | PAY-09 | Payments | Disconnect gateway asks first; Place order says why disabled | Must | Ready | S |
+| PAY-11 | Payments | Demo "Get paid automatically" sign-up (fake partner sub-account, one form) | Must | Ready | M |
+| PRC-07 | Pricing | Free plan shows "No monthly fee + 1% on auto-confirmed payments"; paid plans 0%; example | Must | Ready | S |
 | PAY-10 | Payments | "Slips to check (n)" list; same slip twice warning | Should | Ready | S |
 | TRU-01 | Trust | "Paying to <shop> (<account name>)" on QR, transfer, status pages | Must | Ready | S |
 | TRU-02 | Trust | No sample reviews or promises on the live store | Must | Ready | S |
@@ -79,6 +81,6 @@
 | LTR-02 | Later | Buyer-written reviews | Later | — | M |
 | LTR-03 | Later | Courier integration; named options; city / district zones | Later | — | L |
 | LTR-04 | Later | Slip-check service | Later | — | M |
-| LTR-05 | Later | Partner sub-accounts | Later | — | L |
+| LTR-05 | Later | Real partner sub-accounts + 1% platform fee (after partner answers) | Later | — | L |
 | LTR-06 | Later | Staff roles; sold counts; electronics template | Later | — | M |
 | LTR-07 | Later | Add new sections and custom colours on phone | Later | — | M |

@@ -127,3 +127,5 @@ Ask about past behaviour first. Source: `docs/research/synthetic-study/SYNTHESIS
 8. **Phone only:** "Where did you last change something on your shop: phone or computer? Can you undo a published mistake here without help?"
 9. **Chat orders:** "What do you ask every buyer in chat before you ship? Would your buyers fill name and address before the chat opens?"
 10. **Delivery:** "How did you charge delivery on your last order: flat per parcel, by weight, by area, by courier?"
+11. **Free + 1%:** After the plan page: "Which would you pick for your shop: free with 1% on QR payments that confirm themselves, or ฿390 / Rp149,000 a month with none? Why?" Then: "How much did you sell last month by QR or transfer?"
+

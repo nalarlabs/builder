@@ -14,5 +14,10 @@
 | D8 | Put "Next to your marketplace, not instead of it" in onboarding and the plan page? | Yes, one line each (from /panel) | Build start (2026-12-22) |
 | D9 | Single tap to type on phone text, instead of second tap? | Keep second tap; test single tap in interviews | Interviews |
 | D10 | Slip alert by LINE / WhatsApp to the owner? | Later; V1 shows a badge only | Before Phase 3 build |
-| D11 | Free + 3% per sale option (like LINE MyShop)? | No; keep "no cut of sales" | Interviews (watch for it) |
+| D11 | ~~Free + % per sale?~~ | **Decided 2026-12-21: Free + 1%, paid plans 0%** | Done |
 | D12 | When do we bring forward named courier options and city zones? | After interviews show how sellers charge delivery | Interviews |
+| D13 | Seller never taps "Mark as paid": count orders when confirmed **or after 7 days if not cancelled**? | Yes; closes the gap where hidden orders keep a seller on a cheaper plan | Before Phase 3 build |
+| D14 | Do Stripe Connect TH, xenPlatform and DOKU accept individual sellers and let us take 1%? | Send the drafted partner emails now (`payments-partnership.md` 6) | Before Phase 3 build |
+| D15 | Free plan with 1%: keep the 15-orders limit, raise it, or drop it? | Keep 15 in the prototype; test in interviews | Interviews |
+| D16 | Does 1% apply to auto-confirm through the seller's **own** gateway, or only partner sub-accounts? | Only sub-accounts (we can't take a fee from the seller's own account) | Before Phase 3 build |
+

@@ -20,8 +20,11 @@ Decided: decision 9 and 15. Open questions 1 and 2 are closed.
 - New store has nothing set and no other shop's name; COD counts only after reconfirm; disconnect asks first; disabled Place order says why. (E)
 - We never hold money.
 
+- **Demo "Get paid automatically" sign-up** inside our app (simulates a partner sub-account: one form, partner checks, "Paid" by itself). Shows "Free plan: 1% per auto-confirmed payment, paid plans 0%" plus the partner's own fee. Prototype only; no real partner yet.
+
 **Later**
 - Slip-check service (SlipOK / EasySlip).
+- Real partner sub-accounts (Stripe Connect TH; xenPlatform / DOKU ID) and the 1% platform fee, after written partner answers.
 - Partner sub-accounts earlier than ~1,000 stores.
 - Slip alert by LINE / WhatsApp (C4; prototype shows a badge only).
 

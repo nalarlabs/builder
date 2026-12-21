@@ -20,8 +20,13 @@ Decided: decision 10 and 14. Open questions 1 and 2 are closed.
 - Staff and templates as plain lines on each card. (6 — Should)
 - Upgrade confirm shows today's amount. (7 — Should)
 
+- **Free plan: no monthly fee + 1% on automatically confirmed payments** (partner sub-account). Paid plans: 0%. Transfer, slip and COD: never a %. Plan page says it in one line with an example: "Sell ฿10,000 by auto-confirmed QR → we take ฿100." (founder decision 2026-12-21)
+- Free keeps the 15-orders limit in the prototype (see decisions-pending D15).
+
 **Later**
 - Any price, tier or seat change (test in real interviews).
+
+**Change to "What we're not doing":** "A percentage-per-sale option" is now in scope for the Free plan only (1%).
 
 ## Problem
 
