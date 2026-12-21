@@ -540,3 +540,272 @@ Overall: nice and fast, I feel good about checkout. Scared about restore and abo
 - Interview tooling only (not product): the page element list from the browser server omits modal buttons unless the full list is read; clickText 'เผยแพร่' times out because it matches several elements.
 
 <!-- block:publish-checkout done -->
+
+## 5. Block 5 — pay-deliver: Payments (QR, bank transfer, COD) + Delivery rates
+
+**Tasks**
+1. [Payments] "Find the order you just placed. Is it paid? What do you do next?"
+2. [Payments] "Place an order paying by bank transfer, then confirm it as the seller."
+3. [Payments] "Place a cash-on-delivery order, then confirm it with the buyer."
+4. [Payments] "Find out how buyers' QR payments would reach your own account."
+5. [Delivery rates] "Set the delivery prices you charge today."
+6. [Delivery rates] "Add free delivery above an amount, if you offer that."
+
+**Results**
+
+| Task | Outcome | Note |
+|---|---|---|
+| 1. [Payments] Find the order you just placed. Is it paid? What do you do next? | done | Found #1001 in Orders at once; yellow 'รอชำระเงิน' tag and 'ยังไม่นับ' made it clear it was unpaid. Next step card and 'ระบุว่าชำระแล้ว' were obvious. Confused by 'การนับเช็กเอาต์ 1 จาก 15' (fear of per-sale fee) and by bank account name 'Rin Skin' not matching 'Ploy Skin'. |
+| 2. [Payments] Place an order paying by bank transfer, then confirm it as the seller. | done | Buyer flow (copy account, demo slip) clear. Seller sees 'ตรวจสลิป' with view slip / mark paid / not received, done in about 3 clicks. Pain: still manual check of the bank app per order, no LINE notification when a slip arrives; mark-paid has no confirm step. |
+| 3. [Payments] Place a cash-on-delivery order, then confirm it with the buyer. | done-with-hint | The COD card (ถามย้ำทาง LINE, ผู้ซื้อยืนยันแล้ว, ผู้ซื้อไม่ตอบ, ออเดอร์ปลอม) is understandable. First attempt at 'ผู้ซื้อยืนยันแล้ว' (by text) had no visible effect, button worked on a second try. Unclear whether the 'ask again on LINE' button actually sends something, and who confirms: buyer via link or seller pressing the button. |
+| 4. [Payments] Find out how buyers' QR payments would reach your own account. | done-with-hint | Found Settings > Payments; 'ผู้ซื้อจ่ายเข้าบัญชีของคุณโดยตรง เราไม่ถือเงินของคุณ' is reassuring. But she does not know which bank account receives the money, the settlement time or fees; Omise already shows 'เปิดอยู่' without her connecting anything; the gateway sign-up (ID card + days of approval) feels like yung-yak. She would prefer just entering a PromptPay number. |
+| 5. [Delivery rates] Set the delivery prices you charge today. | done | Settings > Delivery with pre-filled zones; changed Bangkok to ฿50 and upcountry to ฿70, saved ('บันทึกการจัดส่งแล้ว'). Friction: pricing is first kg + each next kg, no flat rate and no courier name (she uses Flash flat rates); 'ship from city' purpose unclear; save button far down the page. |
+| 6. [Delivery rates] Add free delivery above an amount, if you offer that. | done | Toggle 'ส่งฟรีเมื่อซื้อครบ' with prefilled ฿1,000, easy. But the storefront banner already advertised free shipping over ฿1,000 before she turned this on (setting says off by default), a promise she never made. |
+
+**Think-aloud**
+
+(Interviewer setup done quietly first. Notes: onboarding code arrived "by WhatsApp" again, a LINE seller would expect LINE. Store was published, demo order made.)
+
+**Task 1: Find the order, is it paid?**
+I open Orders. Only one row, #1001, ฿430, "โอนเงิน", yellow tag "รอชำระเงิน" (waiting for payment), and a small grey "ยังไม่นับ" under the price. I see the tag, so: not paid. I click the row. Page has a big blue button "ระบุว่าชำระแล้ว" (mark as paid) and text "รอผู้ซื้อโอนเงินและส่งสลิป". OK, I understand: the customer has to transfer and send a slip, then I press the button. Good, simple. There is also a ready-made Thai message to the buyer with my bank account and a "send via LINE" button. I like that, Bow would use it. But the bank account name says "Rin Skin" and my shop is Ploy Skin. If that's a real field I'd panic, wrong name to customers. "ยังไม่นับ / การนับเช็กเอาต์" at the bottom: I don't understand "checkout count", is it a fee? I skim and ignore, a bit worried. It says 1 of 15 this month... "15" sounds like a limit. Hmm, that's the thing I fear (surprise fees per sale).
+I press "ระบุว่าชำระแล้ว" without checking any bank app, because it just does it with no "are you sure" and no slip. It goes to "ชำระแล้ว", then "ระบุว่าจัดส่งแล้ว". Easy.
+
+**Task 2: Bank transfer order, confirm as seller.**
+As the buyer I add to cart, checkout, pick "โอนเงินผ่านธนาคาร ร้านเป็นผู้ยืนยัน". Next page shows bank, account, copy buttons, "อัปโหลดสลิป" and a "use demo slip" button. I press demo slip. Buyer sees "ได้รับสลิปแล้ว – ร้านจะตรวจสอบ". Back on the seller side the order is "ตรวจสลิป" with three buttons: view slip, mark paid, "ยังไม่ได้รับเงิน". View slip opens a pop-up with the slip: amount, to, bank, reference. Nice, and the note says check the amount in your bank app. Then I press mark paid. Done in about 3 clicks. My feeling: this is the same as what I do now by hand in LINE, but at least the order, slip and status are in one place. But I still have to look at my bank app for every order. With about 30 orders a day that is exactly my pain. I want it automatic. Why is there no notification (LINE) when a slip arrives? I'd have to keep this page open.
+
+**Task 3: COD order and confirm.**
+Buyer side: choose "เก็บเงินปลายทาง ร้านจะทักยืนยันทาง LINE". Buyer sees "รอยืนยัน – ร้านจะทักหาคุณ". Seller side: order shows "ยืนยัน COD" card: "ถามย้ำทาง LINE", "ผู้ซื้อยืนยันแล้ว", "ผู้ซื้อไม่ตอบ", "ออเดอร์ปลอม". I understand these, nice that fake order is a button. I first pressed "ถามย้ำทาง LINE" and it seemed to do nothing visible, I wasn't sure if a message went out (it's fake, but I couldn't tell). Pressing "ผู้ซื้อยืนยันแล้ว" the first time via text did not seem to change anything either; pressing the button a second time it worked and the order became "ยืนยันแล้ว" and then "นับแล้ว: 3 จาก 15". I'd say that's confusing: I tapped twice. Also the message text says "press the link to confirm", but then I also have to press "buyer confirmed" myself? So who confirms, the buyer or me? Confusing. COD fee option exists in settings, off by default; good, I'd turn it on (return parcels cost me).
+
+**Task 4: How QR payments reach my account.**
+Go to settings > Payments. Top says "ผู้ซื้อจ่ายเข้าบัญชีของคุณโดยตรง เราไม่ถือเงินของคุณ" (buyers pay straight to your account, we don't hold your money). Good, I like that sentence. Then "บัญชีรับชำระเงินของคุณ": Omise (shows เปิดอยู่ = on), Stripe, Pay Solutions with "switch to this". And "ฉันยังไม่มีบัญชี" explains it takes a few days, bring ID card and bank account. I know Omise a bit. But I don't know which of my bank accounts the money goes to, or how many days until it's in my account, or fees (Omise charges something, no?). And why is Omise already "on" when I never connected it? Confusing, I'd think someone set it up already. The toggles below: PromptPay QR "อัตโนมัติ", card, transfer, COD. That is clear. I'd mostly say: "I get it, I need a gateway account, ok, but this is a lot of yung-yak. I don't have Omise. LnwShop or LINE MyShop just ask for my PromptPay number." I'd drop off if the gateway sign-up takes days. In the meantime transfer + COD works from day 1 - helpful.
+
+**Task 5: Delivery prices.**
+Settings > Delivery. "ตั้งราคาค่าส่งของคุณครั้งเดียว" ok. Three zones already filled: กรุงเทพฯ และปริมณฑล ฿40, ต่างจังหวัด ฿60, islands off. But fields are "first kilogram" and "each next kilogram". Hmm. I ship Flash, I charge flat ฿50 or so, I don't think in kilograms; my serum is 100 g. The example line "1.5 kg to Bangkok = ฿50" helps. I change Bangkok to 50 and upcountry to 70. No place to say "Flash" or choose courier, and no flat-rate option. Also there is a "ship from city" question, I don't understand why. Save button at the bottom is far down; I had to scroll. "บันทึกการจัดส่งแล้ว" appears. OK.
+
+**Task 6: Free delivery above amount.**
+Scroll down: "ส่งฟรีเมื่อซื้อครบ" toggle, off by default, with ฿1,000 suggested (I'd choose ฿500-ish). I turn it on, 1000 is pre-filled. Easy. But wait, on the store front there was already a banner "ส่งฟรีเมื่อซื้อครบ ฿1,000" at the top while this setting says off by default. So customers saw a free shipping promise that I never set up. That would be a disaster if customers rely on it. Also the placement of "save" at the very bottom, and I'm not sure whether the toggle saved until I pressed save.
+
+Overall: money screens are clear and calm and tidy, the Thai is natural. Biggest wish: automatic LINE message/notification when a slip arrives, and a real PromptPay number option. Slip check is the same chore as today.
+
+**Screenshots**
+
+![Order #1001 detail: status 'รอชำระเงิน', next-step card with 'ระบุว่าชำระแล้ว', buyer message, bank account name Rin Skin vs shop Ploy Skin, checkout-count note](img/ploy/pay-deliver-1.jpg)
+*Order #1001 detail: status 'รอชำระเงิน', next-step card with 'ระบุว่าชำระแล้ว', buyer message, bank account name Rin Skin vs shop Ploy Skin, checkout-count note*
+
+![Settings > Payments: 'we don't hold your money', Omise already 'เปิดอยู่', payment methods list (PromptPay QR, card, transfer, COD)](img/ploy/pay-deliver-2.jpg)
+*Settings > Payments: 'we don't hold your money', Omise already 'เปิดอยู่', payment methods list (PromptPay QR, card, transfer, COD)*
+
+![Settings > Delivery: zones by first/next kg, free-shipping-over toggle with prefilled 1000, pickup toggle, save button at the bottom](img/ploy/pay-deliver-3.jpg)
+*Settings > Delivery: zones by first/next kg, free-shipping-over toggle with prefilled 1000, pickup toggle, save button at the bottom*
+
+**Interview**
+
+**Q:** Think back to the last time you weren't sure whether an order had been paid. What did you do, and how long did it take? (Then: how do you check slips today, and how many orders a day?)
+
+**Ploy:** Last week a LINE buyer said "โอนแล้วค่ะ" and sent a slip, but I couldn't see the money, so I asked Bow to open the bank app and match it. That took maybe 10-15 minutes because she was packing too. Today we check every slip by hand against the bank app, then type the confirmation in LINE ourselves. About 30 orders a day go this way, and that's exactly my pain.
+
+**Q:** When you opened order #1001, what told you it was paid or not paid? What did you expect to happen after you pressed 'mark as paid', and what would you want to see before pressing it?
+
+**Ploy:** The yellow 'รอชำระเงิน' tag and the grey 'ยังไม่นับ' told me it was not paid, so that was clear. I expected the status to change and the buyer to get a LINE message, but it just changed with no 'are you sure'. Before pressing I'd want to see the slip, or better, a bank match, because one wrong tap means I ship for free.
+
+**Q:** You noticed 'checkout count, 1 of 15 this month' on the order page. What did you think that meant? What did you expect it to cost, and why?
+
+**Ploy:** I honestly didn't understand it. "15" sounds like a limit, so I worried it's a fee per sale, which is exactly what I hate. I'd expect a flat monthly price like ฿390, not something that counts my orders; if it counts orders I want it explained in one plain sentence.
+
+**Q:** On the COD order you pressed a button twice before it changed. What did you expect to happen when you pressed 'ask again on LINE'? Who did you think confirms the order, you or the buyer? How often do COD orders get refused or come back, and what do you do today?
+
+**Ploy:** I expected a LINE message to go to the buyer right away and some sign that it was sent, but I saw nothing, so I wasn't sure. I was also confused who confirms: the message says the buyer presses a link, yet I press 'buyer confirmed' myself. COD is only about 8% of my orders and only through the marketplaces, where Shopee handles returns; on LINE I'd message the buyer first and ask for a deposit if they look suspicious.
+
+**Q:** In Settings > Payments, 'Omise' already showed as on. What did you think that meant? What did you expect to set up here, and what would you do today instead if opening a payment account took a few days?
+
+**Ploy:** I thought someone had already connected it for me, which is strange because I never did. I expected to type my PromptPay number or pick my bank account and be done. If a payment account takes days with ID card and papers, I'd just keep using bank transfer plus slip, like I do now, or go to LnwShop or LINE MyShop which only ask for a PromptPay number.
+
+**Q:** Which payment methods do buyers actually use with you today (PromptPay, transfer, COD), roughly what share each, and what would you need to see from QR payment to trust it enough to switch some orders to it?
+
+**Ploy:** On LINE it's mostly PromptPay and bank transfer with a slip, around 90% together, and COD is about 8%, mostly on the marketplaces. To switch some orders to QR I'd need the money to land in my own bank account, to see how many days it takes and the fee per order, and an automatic LINE message when it's paid. If I can't see all of that before the first sale, I won't trust it.
+
+**Q:** How did you decide the delivery price for your last chat order? Which courier did you use, and how did you get the cost? How did the first-kilogram / next-kilogram fields compare with how you price now?
+
+**Ploy:** I booked Flash myself and charged the buyer a flat ฿50 in Bangkok, a bit more for upcountry, without checking the exact weight because my serum is only about 100 g. I look at the Flash price when I book and round it up. First kilogram / next kilogram feels like a courier table, not how I think, so I'd want a simple flat rate per area and a place to say which courier.
+
+**Q:** On the storefront you saw 'free delivery over 1,000 baht' before you turned that setting on. What did you expect to see there, and what do you do when a buyer is in a far area?
+
+**Ploy:** I expected nothing about free delivery, because I never turned it on. If a customer sees that banner and I haven't set it, I'm promising something I didn't choose, and that could cost me real money. For far areas or islands I tell the buyer the extra shipping in LINE before they pay, or I just don't ship to the islands.
+
+**Q (follow-up):** You said you'd drop off if the payment account takes days. What would you actually do on launch day: keep bank transfer with slips, or look at another tool? Tell me about the last time you gave up on a sign-up like that.
+
+**Ploy:** On launch day I'd keep bank transfer with slips and COD, since they work from day 1, and I'd only open the gateway if I have a free afternoon. Maybe, if it takes more than two days, I'd just look at LINE MyShop or LnwShop instead. Last time was a payment gateway for my LINE shop last year: they asked for company papers and a bank letter, Bow and I sent them, then waited a week, and I gave up and kept using PromptPay with slips.
+
+**Q (follow-up):** You said you'd want a bank match or the slip before pressing 'mark as paid'. What would that look like for you, and how many orders a day would you accept still checking by hand?
+
+**Ploy:** Best is the order turning to paid by itself when the money hits my account, with a LINE message to the buyer and to Bow. Second best is the slip image next to the amount, so Bow checks one screen and not three apps. By hand, I'd accept maybe 5 to 10 orders a day; at 30 a day, no, that's what I do now and it's my pain.
+
+**Q (follow-up):** A free-delivery banner showed on your storefront before you turned it on. If a buyer had ordered because of it, what would you have done, and where would you have expected to find that setting?
+
+**Ploy:** I'd honor it for that buyer, because a brand that breaks a promise looks cheap, and I'd eat the ฿50 shipping, but I'd be angry. I'd expect that setting in the same Delivery page, and the banner should only show after I switch it on. Better still, the banner should be a section I add myself in the editor, not something already there.
+
+**Q (follow-up):** You said you'd honor the free-delivery banner and eat the ฿50. Tell me about a time a buyer held you to a price or promise you hadn't intended. What did you do?
+
+**Ploy:** Maybe, if it's small. Last year on LINE I posted a flash sale caption with the wrong price on a serum, ฿390 instead of ฿490. A buyer screenshotted it and said 'ตามนี้นะคะ'. I honored it for her, because her friends were in the LINE group and I didn't want to look cheap or dishonest, but I fixed the caption right away and wrote 'ราคานี้เฉพาะวันนี้' after that. It cost me about ฿100 and a lot of annoyance.
+
+**Q (follow-up):** You said you'd accept checking 5 to 10 orders a day by hand. What happens on a day with 30 orders and Bow is out? How do you cope today?
+
+**Ploy:** No, I can't cope well. If Bow is out, I check the bank app myself between packing with Fon, so slips pile up and buyers message 'โอนแล้วค่ะ ได้รับหรือยังคะ' three or four times. Usually I tell buyers on LINE 'ยืนยันตอนเย็นนะคะ' and ship the next day, which makes repeat customers grumpy. That's why I want the order to turn to paid by itself, or at least a LINE ping when a slip arrives.
+
+**Q (follow-up):** When you saw 'checkout count 1 of 15', you feared a per-sale fee. What would a plain one-sentence explanation have to say for you to feel safe about it?
+
+**Ploy:** It would have to say: 'ไม่มีค่าธรรมเนียมต่อออเดอร์ — จำนวนนี้คือโควตาของแพ็กเกจรายเดือน และเราจะไม่ปิดร้านคุณเมื่อเกิน.' In English, 'No fee per order, this is just your plan's monthly allowance, and your shop never stops if you go over.' If it also shows the baht amount I'd pay at the maximum, like 'at most ฿390 this month', I'd relax. Without the baht number I'd still be worried.
+
+**Q (follow-up):** In the first task you pressed 'mark as paid' without opening any bank app, even though checking the bank is your main chore. What made you press it, and what would have made you stop and check first?
+
+**Ploy:** Maybe, if it's a test. I pressed it because it was a demo order and the button was big, blue and obvious, and nothing asked me 'are you sure' or showed a slip. With a real order I'd stop if there was a slip image next to the amount, or a line saying 'bank not matched yet'. Without that, one wrong tap and I ship for free, so I want a small confirm step.
+
+**Q (follow-up):** You noticed the bank account name said 'Rin Skin' while your shop is 'Ploy Skin'. What did you expect that field to show, where did you expect to set it, and what would you do if a buyer saw the wrong name?
+
+**Ploy:** I expected my own account name, the one on my bank book, filled in when I set up the shop or in Settings > Payments. I didn't see where to edit it, so I got a bit scared. If a buyer saw the wrong name they would think it's a scam and ask Bow on LINE 'ชื่อบัญชีไม่ตรงนะคะ'. They might not transfer at all, so I'd fix it right away and send a screenshot to buyers.
+
+**Q (follow-up):** When you asked for a notification when a slip arrives, what exactly do you do today to find out a buyer has paid (which app, who gets pinged, how fast)? And what did you expect when the sign-in code came by WhatsApp instead of LINE?
+
+**Ploy:** Today the buyer sends a slip photo in our LINE OA chat, Bow sees the red badge on her phone and opens the bank app to match it, usually within 10-15 minutes if she isn't packing. On a busy day it can take an hour, and I only get pinged if Bow tells me. For the sign-in code I expected LINE, because that's where all my customers and my team are. WhatsApp felt foreign, and I'm not sure I'd even check it, so I'd want a LINE option.
+
+**Prototype bugs seen**
+- Storefront top banner shows 'ส่งฟรีเมื่อซื้อครบ ฿1,000' while Settings > Delivery has free shipping OFF by default (promise shown to buyers with no matching setting).
+- Demo bank account name is 'Rin Skin' (Kasikorn 123-4-56789-0) on order page, buyer message and Settings, while the shop is 'Ploy Skin'; the seller never entered it.
+- Omise shows 'เปิดอยู่' (connected) in Settings > Payments although the seller never connected any gateway (demo state, but misleading).
+- COD confirm: clickText on 'ผู้ซื้อยืนยันแล้ว' did not change the order the first time; clicking the button by index worked. 'ถามย้ำทาง LINE' gives no visible feedback (no toast or state change).
+- Setup note: during interviewer prep, clicking radio index 17 at checkout selected bank transfer instead of PromptPay (indexes shifted); the first order #1001 became a transfer order. Not a product bug.
+- Checkout-count card ('นับแล้ว: 3 จาก 15 เช็กเอาต์เดือนนี้') appears on every order detail and reads like a per-sale fee to a seller.
+- Mark-as-paid has no confirmation or slip-amount check, one click moves a transfer order to paid and counts a checkout.
+- Delivery rates are weight-based (first kg / next kg) with no flat-rate option or courier name; 'ship from city' field has an unclear purpose.
+- Onboarding code said it was sent by WhatsApp for a Thai seller who uses LINE (repeat from earlier blocks).
+
+<!-- block:pay-deliver done -->
+
+## 6. Block 6 — plans-trust: Plans and pricing + Trust
+
+**Tasks**
+1. [Plans + pricing] "Find out how many orders you can take for free this month."
+2. [Plans + pricing] "Find out what happens when you go over that."
+3. [Plans + pricing] "Pick the plan you would choose for your shop."
+4. [Trust] "Look at your store as a buyer who has never heard of you. Decide if you would pay."
+5. [Trust] "Find out who holds the buyers' money."
+
+**Results**
+
+| Task | Outcome | Note |
+|---|---|---|
+| [Plans + pricing] Find out how many orders you can take for free this month. | done | Found 15 free checkouts and 3 used in about 5 seconds. The meter was clear. The word 'เช็กเอาต์' is confusing, and 15 is far too small for her 400 orders a month. |
+| [Plans + pricing] Find out what happens when you go over that. | done-with-hint | Read the grey line: the shop keeps taking orders but QR auto-matching stops. She understood that part. The overage line (฿3 each, capped at the next plan, ฿0.90 above Growth) was not understood, and she read it as a per-sale fee. |
+| [Plans + pricing] Pick the plan you would choose for your shop. | done | Pro, ฿890, since Starter's 150 is too few for 400 a month. Team of 3 matches her team and she likes the annual toggle. She doubts that her LINE orders would count. Price reaction only. |
+| [Trust] Look at your store as a buyer who has never heard of you. Decide if you would pay. | done-with-hint | The dashboard 'ดูร้าน' link did nothing visible, so she used the editor's 'ดูตัวอย่าง' instead. Looks good and not cheap. She would chat first on LINE but not pay by transfer. Missing: Shopee link or badge, more reviews, company or return info. Generic bottle image. |
+| [Trust] Find out who holds the buyers' money. | done-with-hint | Not on the plan page. She found 'ผู้ซื้อจ่ายเข้าบัญชีของคุณโดยตรง เราไม่ถือเงินของคุณ' only after opening Settings > Payment. The message is good but it is hidden. She worries that she needs her own Omise account. |
+
+**Think-aloud**
+
+**Setup (interviewer, quiet):** Orders page shows 3 orders, all counted. Then the plan page opens.
+
+**Task 1, free orders this month.** I look at the plan page. First thing I see is four cards: ฟรี ฿0, Starter ฿390, Pro ฿890, Growth ฿1,890. The free card says "15 เช็กเอาต์ต่อเดือน". Lower down there's a big "3 จาก 15 เช็กเอาต์เดือนนี้" with a blue bar and "รีเซ็ตวันที่ 1 ม.ค. 2570". OK, I get it: 15 free, I've used 3. Easy, about 5 seconds. But "เช็กเอาต์" is a weird word for me. I'd say "ออเดอร์". I assume a checkout is an order. And 15 a month is nothing. I do about 400 a month, and about 30 a day on LINE.
+
+**Task 2, what happens over 15.** I read the grey line under the bar: "เกิน 15 เช็กเอาต์ร้านยังรับออเดอร์ได้ แต่การจ่ายด้วย QR จะไม่จับคู่ให้อัตโนมัติ". So the shop doesn't stop, but the QR auto-matching is switched off. That is the one feature I actually want, so for me the free plan is useless. The line under the cards, "เกิน Growth: รายการละ ฿0.90 ... ส่วนที่เกินคิดรายการละ ฿3 และยอดไม่เกินราคาแพ็กเกจถัดไป (Starter ไม่เกิน ฿890)", is long and I don't follow it. It says per-order charges, ฿3 each. My brain reads "per sale fee", and I hate that. The header says "เราไม่หักเปอร์เซ็นต์จากยอดขาย" (no percentage), which helps a bit. But ฿3 each is not a percentage, so it's still a per-sale fee. Confusing: does ฿3 apply on Starter or Free?
+
+**Task 3, pick a plan.** At 400 orders a month: Starter has 150, so no. Pro, ฿890 for 600, is the one for me. Pro also has premium templates, 3 team members (me, Fon, Bow, which is exactly my team) and discount codes. Honestly ฿890 is okay next to my ~฿1,500 of tools, but it must replace what I do by hand, because Starter and up say "จับคู่การชำระเงินอัตโนมัติ". The doubt is that my LINE orders aren't all through the shop yet. Would they count? Also the "จ่ายรายปี ฟรี 2 เดือน" toggle is nice. I'd pick Pro. I'd want to try the free tier first. I would not click อัปเกรด; I don't know what it does. Also the Starter and Pro buttons are styled differently (Starter is dark blue, the others pale), which suggests Starter is the one they push at me.
+
+**Task 4, trust as a stranger.** The dashboard "ดูร้าน" link didn't open anything when I clicked it. I tried it twice and nothing visible happened, so I went to the editor and used "ดูตัวอย่าง". First 10 seconds: it looks nice. Pink and cream, a serif Thai headline, "ส่งฟรีเมื่อซื้อครบ ฿1,000". Not cheap. I like it more than I expected. But the picture is generic bottles, not my products. The strip "จ่ายด้วยพร้อมเพย์ / ส่งภายใน 1–2 วัน / คุยกับคนจริงทาง LINE" helps. Reviews: one review, "Mint", so it looks thin. No Shopee link or badge, which is what my buyers trust. There is a LINE @rinskin link in the footer and a list of payment methods. There's a "ตัวอย่าง – ยังไม่เผยแพร่" bar, fine for a preview. The footer "สร้างด้วย ProSeller" tag is small. Would I pay? As a new buyer, probably yes on LINE (I can chat first), but I wouldn't pay a stranger bank transfer without my Shopee proof and more reviews. No company name, address or return policy in sight.
+
+**Task 5, who holds the money.** I don't see it on the plans page. I guess it's in settings. I tried ตั้งค่า then การชำระเงิน. It says "ผู้ซื้อจ่ายเข้าบัญชีของคุณโดยตรง เราไม่ถือเงินของคุณ" (buyers pay into your account directly, we don't hold your money). Good, that's what I want. Then it lists Omise (on), Stripe, Pay Solutions and "ฉันยังไม่มีบัญชี". I'd worry: do I need my own Omise account? I don't have one. That sounds like paperwork (ยุ่งยาก). Also it's in Settings, not where I'm looking at plans, so I had to hunt. It should be on the plan page and the buyer-facing store.
+
+**Wrap-up question: "If you could change one thing about this, what would it be?"** Ploy: "Make the number simple: tell me ฿ per month, all my LINE orders included, no per-order charge, and put 'ผู้ซื้อจ่ายเข้าบัญชีคุณ' right on the plan page. And please call it ออเดอร์, not เช็กเอาต์."
+
+**Screenshots**
+
+![Plans page: free 15 checkouts, Starter 390, Pro 890, Growth 1,890, and the counter '3 of 15' (the 'ดูร้าน' click did not navigate)](img/ploy/plans-trust-1.jpg)
+*Plans page: free 15 checkouts, Starter 390, Pro 890, Growth 1,890, and the counter '3 of 15' (the 'ดูร้าน' click did not navigate)*
+
+![Buyer view of the store via preview: first impression, pink and cream, looks credible](img/ploy/plans-trust-2.jpg)
+*Buyer view of the store via preview: first impression, pink and cream, looks credible*
+
+![Store footer: LINE contact, payment method chips, 'built with ProSeller' tag, no Shopee link or company info](img/ploy/plans-trust-3.jpg)
+*Store footer: LINE contact, payment method chips, 'built with ProSeller' tag, no Shopee link or company info*
+
+**Interview**
+
+**Q:** In your own words, what is a "checkout" on this page? What would you call it, and what counts as one for you?
+
+**Ploy:** I guess a checkout is one order that a buyer finishes on the store. For me that is just an ออเดอร์ (order), so I'd call it that, not เช็กเอาต์. What counts? Maybe, if it's every order that a buyer pays through the shop link. I'm not sure whether an order that Bow types in by hand after a LINE chat counts too.
+
+**Q:** You said about 400 orders a month, mostly on LINE. Which of those would you expect to count toward the plan, and why?
+
+**Ploy:** Maybe, if they go through the shop link or the PromptPay QR, then yes. Those are the ones I want matched automatically, so that's fair. But the ones where Bow just types the slip in by hand, I'd expect those to be free or not count, because the system isn't doing anything for them. I really don't know how it decides, and I don't want to be surprised.
+
+**Q:** Which seller apps or tools do you pay for today, and roughly how much a month? What would this need to replace for ฿890 to feel fair?
+
+**Ploy:** I pay for the LINE OA plan and Canva Pro, about ฿1,500 a month together. ฿890 feels okay next to that, but only if it replaces what Bow does by hand every day, matching about 30 PromptPay slips against the bank app. It also has to look like my brand and let my regulars order from me, not from the Shopee link. If I still check the bank app myself, then ฿890 is แพง.
+
+**Q:** What did you understand happens after the 15th checkout on the Free plan? What did you expect to happen?
+
+**Ploy:** I understood the shop keeps taking orders, but QR payments are no longer matched automatically. That's the one feature I want, so Free is useless for me. I expected a limit to be a limit, like "you can't take more orders", or at least a clear warning. Turning off the best feature quietly is worse. I'd also worry a buyer pays and nothing shows on my side.
+
+**Q:** Please read the line about ฿3 and the cap at the next plan's price. In your own words, what would you be charged, and on which plan?
+
+**Ploy:** Honestly I don't follow it. I read it as: if I go over my plan, each extra order costs ฿3, but it never goes above the next plan's price, like Starter never above ฿890. I can't tell if it applies to Free or only to paid plans. To me ฿3 per order sounds like a per-sale fee, which I hate. I'd want one sentence: "Pro ฿890, up to 600 orders, that's it."
+
+**Q:** At what monthly price would this feel too expensive to consider? And so cheap that you would doubt it? How would you rather pay: PromptPay or QRIS invoice, card, or yearly?
+
+**Ploy:** Over about ฿1,500 a month is too much for me, because that's what I pay for all my tools now. Under about ฿200, I'd doubt it, because it would feel like a toy that might disappear. ฿890 is fine if it works. I'd pay by PromptPay invoice on LINE, since that's how I do everything. Yearly with 2 months free is nice, but only after I've tried it for a month or two.
+
+**Q:** When you tapped "ดูร้าน" and nothing visible happened, what did you expect to see? Then, looking at the store as a stranger, what would stop a buyer from paying, and what would make them trust it more than Shopee?
+
+**Ploy:** I expected my store to open in a new tab, just like clicking a Shopee shop link. I tapped twice and nothing happened, so I thought it was broken and went to the editor's preview. As a stranger I'd not pay by transfer: only one review, no Shopee link or badge, no company name, address or return policy, and generic bottle photos. It won't beat Shopee on trust. But with my real photos, my Shopee rating and a LINE chat button, I'd trust it enough on LINE.
+
+**Q:** When a buyer pays on this store, who do you think holds the money, and what made you think so? Where did you look first, and how did you feel about needing your own Omise account?
+
+**Ploy:** I think the money goes into my own account, because I found the line "ผู้ซื้อจ่ายเข้าบัญชีของคุณโดยตรง เราไม่ถือเงินของคุณ", and I like that. I looked on the plans page first and didn't find it, then went to Settings and Payment. Needing my own Omise account feels ยุ่งยาก. I don't have one and I don't know how long it takes to open. If it needs company papers or a week of waiting, I might give up. I'd want that line on the plan page and on the buyer's checkout.
+
+**Q:** What was the most confusing moment today?
+
+**Ploy:** The ฿3 and next-plan-price line, together with the word เช็กเอาต์. I couldn't tell what I'd really pay in a month. A close second was the ดูร้าน button doing nothing, which made me think I had broken something.
+
+**Q (follow-up):** You said a limit should be a limit, or at least a clear warning, and that quietly turning off QR matching is worse. Tell me about the last time a tool changed something on you without warning. What happened, and what would a good warning look like here?
+
+**Ploy:** Shopee quietly changed its commission once, and I only noticed when my payout was lower than I calculated. I want the same thing here to never happen. A good warning is a LINE message and a banner in the dashboard at 12 of 15 orders saying "3 left, after that QR matching stops". Even better, if it is a limit, just let me choose to upgrade before it switches off.
+
+**Q (follow-up):** You said you would not pay a stranger by transfer without proof, but would trust a LINE chat. What exactly would you want to see on the store, and where, for a first-time buyer to feel safe paying you by PromptPay QR without chatting first?
+
+**Ploy:** Right under the product price I'd put my Shopee shop rating and a link, because my buyers trust Shopee badges. Then at least 20 real reviews with photos, my company name and address, and a return policy line in the footer. Also a small "ผู้ซื้อจ่ายเข้าบัญชีบริษัทโดยตรง" note next to the PromptPay button, and a LINE chat button always visible. With my own product photos, not generic bottles.
+
+**Q (follow-up):** You said that if you still have to check the bank app yourself, ฿890 is แพง. What would you do on day one to check that the matching really works, and how many days of correct matches would you need before you stop checking?
+
+**Ploy:** Day one I'd place two test orders from my own iPhone, pay ฿1 or the real price by PromptPay, and watch if the order turns to paid within a minute. Then I'd keep Bow matching the old way in parallel and compare the bank app against the dashboard every evening. If it is correct for about 2 weeks, around 400 real orders with no miss, I'd stop checking. One wrong match and I restart the count.
+
+**Q (follow-up):** You said you would not pay a stranger by transfer, but would chat first on LINE. Tell me about the last time you bought from an online shop you had never heard of. What made you go ahead or walk away?
+
+**Ploy:** Maybe, if... Last month I bought a face roller from an Instagram shop I didn't know. I went ahead because they had lots of customer photos in highlights and the LINE reply came in two minutes. I walked away from another shop the same week because the page had one review and they only gave a bank account with a personal name. If I can't see real people who bought, I don't pay.
+
+**Q (follow-up):** You said you would run the old way in parallel for about 2 weeks and compare the bank app each evening. What do you do today when a PromptPay slip does not match? How often does that happen?
+
+**Ploy:** Bow screenshots the slip and asks the buyer on LINE, "โอนเวลาไหนคะ", then checks the bank app again by amount and time. It happens maybe 2-3 times a week out of about 30 slips a day. Usually the buyer sent a slip for a different amount or sent the same slip twice. It takes Bow 10-15 minutes each time, which is why I want it automatic.
+
+**Q (follow-up):** You said Free is useless for you and 15 a month is nothing, and you would want to try it first. What would you actually test on the Free plan before paying, and what would make you stop?
+
+**Ploy:** Yes, I'd test it. I'd upload 5 products with my real photos, place 2-3 test orders from my iPhone, pay by PromptPay QR, and see if the order turns paid by itself. I'd also send the link to Bow and one regular on LINE and see if the store looks like my brand. I'd stop if the payment doesn't match within a minute, if the store looks cheap on my phone, or if I find any per-order charge I didn't expect.
+
+**Q (follow-up):** Earlier you said you would stop if you find any per-order charge you did not expect. If the page said 'Pro ฿890, up to 600 orders, and over that we ask you to upgrade', what would you do when you hit order 601 in a busy month?
+
+**Ploy:** Maybe, if... it only asks me nicely and doesn't switch anything off. I'd upgrade to Growth for that month if the page tells me the price first, and I'd be annoyed but not angry. What I would not accept is orders 601+ quietly losing PromptPay matching, because Bow would be back to checking the bank app at night. A LINE message at about 540 orders saying 'you're close, upgrade here' would help a lot.
+
+**Q (follow-up):** You said Free is useless because QR matching stops after 15. Tell me about the last time you tried a free plan of any tool before paying. What made you upgrade or drop it?
+
+**Ploy:** Canva Pro. I used the free one for about 3 months for IG posts, and I upgraded when I needed the brand kit and resize, because I was redoing sizes by hand every day, which wasted 30-40 minutes. It was the free plan showing me the exact thing I'd pay to remove. I dropped a free chat-bot tool on LINE the same way: it only allowed 50 messages, so I couldn't test it with real volume and I never came back.
+
+**Q (follow-up):** You said Bow's hand-typed LINE orders should be free or not count. What would you do today if those orders did count and pushed you past 600 in a busy month?
+
+**Ploy:** Maybe, if... I'd just stop Bow from typing them into the system and keep those in my LINE chat and a Google Sheet like now, so only the shop-link orders count. That's what I do today with Shopee: the orders I don't want to deal with stay on Shopee. But then the dashboard wouldn't show all my orders, which I don't like. I'd rather pay a clear higher plan than start hiding orders.
+
+**Prototype bugs seen**
+- Dashboard 'ดูร้าน' (View store) link does nothing visible in the test browser: it probably opens a new tab, but the page stays on the plan page and the buyer view is not reachable from there.
+- Preview store header shows both the navy 'ตัวอย่าง – ยังไม่เผยแพร่' bar and the free-shipping bar, while the store is already marked 'เปิดอยู่' (live) in the dashboard: contradictory status.
+- Plan page: Starter's 'อัปเกรด' button is styled as the primary button while Pro and Growth are pale, which suggests Starter is the recommended plan without saying so.
+- The overage sentence is a single dense line of Thai that is hard to parse, and it mixes ฿0.90 above Growth with ฿3 overage under Growth.
+- The statement that buyers pay straight into the seller's account appears only in Settings > Payment, not on the plan page or the buyer-facing store.
+
+<!-- block:plans-trust done -->

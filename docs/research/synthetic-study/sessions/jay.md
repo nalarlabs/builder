@@ -546,3 +546,292 @@
 - Task-2 search note: the interviewer typed three routes (dashboard, settings, plan) directly while searching for version history; not a product bug.
 
 <!-- block:publish-checkout done -->
+
+## 5. Block 5 — pay-deliver: Payments (QR, bank transfer, COD) + Delivery rates
+
+**Tasks**
+1. [Payments] "Find the order you just placed. Is it paid? What do you do next?"
+2. [Payments] "Place an order paying by bank transfer, then confirm it as the seller."
+3. [Payments] "Place a cash-on-delivery order, then confirm it with the buyer."
+4. [Payments] "Find out how buyers' QR payments would reach your own account."
+5. [Delivery rates] "Set the delivery prices you charge today."
+6. [Delivery rates] "Add free delivery above an amount, if you offer that."
+
+**Results**
+
+| Task | Outcome | Note |
+|---|---|---|
+| 1. [Payments] Find the order you just placed. Is it paid? What do you do next? | done | Orders tab, tapped #1001. Status 'รอชำระเงิน' (waiting for payment) and next step 'waiting for buyer to pay by QR, auto-marks paid' were clear. Nothing to do. Confusing bits: 'ยังไม่นับ' label, and there is no reminder or auto-expire for unpaid QR orders. |
+| 2. [Payments] Place an order paying by bank transfer, then confirm it as the seller. | done | Buyer: picked transfer, uploaded demo slip. Seller: badge on Orders, 'ตรวจสลิป', tapped 'ระบุว่าชำระแล้ว', counter moved to 1 of 15. About 4 taps. Manual slip checking would not scale for 600 orders a month. The bank account name shows 'Rin Skin', not the shop name. |
+| 3. [Payments] Place a cash-on-delivery order, then confirm it with the buyer. | done | Buyer: picked COD. Seller: 'ยืนยัน COD', tapped 'ถามย้ำทาง LINE', which opened a simulated chat showing the buyer's message and an automatic reply (not the seller's reconfirmation text), then tapped 'ผู้ซื้อยืนยันแล้ว', counter 2 of 15. Works, but he would not chat with each buyer; TikTok does this for him. |
+| 4. [Payments] Find out how buyers' QR payments would reach your own account. | done-with-hint | Settings > Payments. Understood 'buyers pay into your own account, we hold no money' and saw Omise/Stripe/Pay Solutions, but it is not obvious where his bank account goes. 'ฉันยังไม่มีบัญชี' explains sign up on the provider site with ID and bank account, wait days, paste a test key. Too long and technical, so no for him. |
+| 5. [Delivery rates] Set the delivery prices you charge today. | done | Settings > Delivery. Edited zone first-kg prices (BKK 35, upcountry 45), saved with a toast. Easy, but he charges nothing today (platforms handle it), so the numbers were guesses. Weight-based pricing is fine for light snacks. Shop city defaults to Bangkok. |
+| 6. [Delivery rates] Add free delivery above an amount, if you offer that. | done | Found the 'ส่งฟรีเมื่อซื้อครบ' switch at the bottom. Suggested threshold is ฿1,000, which does not fit ฿59-199 items; changed to 300 and saved. No preview of what the buyer sees. |
+
+**Think-aloud**
+
+**Block 5, Jay, phone 390px, Thai screen.** (Interviewer rebuilt the demo state first: onboarding, publish, one demo QR order #1001. Not counted.)
+
+**Task 1: Find the order, is it paid?**
+- I open Orders in the bottom bar. One row: "#1001, Test Buyer, ฿180, ยังไม่นับ, รอชำระเงิน". The orange pill says "waiting for payment", so no, it is not paid.
+- I tap it. I see items, ฿60 shipping, the buyer's address and "PromptPay QR". Under "Next step" it says: wait for the buyer to pay by QR, and when the money arrives it will mark it paid by itself.
+- So what do I do next? Nothing. OK, that's actually nice. TikTok does the same, so no work for me. A bit better than I thought.
+- But "ยังไม่นับ" (not counted yet) is weird. Counted for what? I don't know until I scroll to "การนับเช็กเอาต์", and even then it is plan stuff, not my problem. 555.
+- There is a yellow "Demo only: simulate buyer paid" button. I skip it, I know it's fake.
+- Also, if the buyer never pays, I see no "remind" or auto-cancel. I would need to chase them. In TikTok the unpaid order just expires.
+
+**Task 2: Bank transfer order, confirm it as seller.**
+- First I act as a buyer. I add a product, go to the cart and checkout. The form is long: name, phone, email, postcode, province, district, address, landmark. That is a lot for an impulse buyer. In the live they tap once. My buyers would drop here.
+- The payment list has PromptPay QR, card, bank transfer, COD. I pick bank transfer. The button changes to "สั่งซื้อ".
+- The order page shows Kasikorn, a name, an account number and a copy button, plus "Upload slip" and a "use sample slip (demo)" button. The account name says "Rin Skin" but my shop is Jay Snacks. Looks like a demo leftover or a bug.
+- I tap the sample slip. It says "slip received, shop will check".
+- Seller side: Orders has a red badge 1. Order #1002 says "ตรวจสลิป" (check slip). Next step: "buyer sent a slip, check in your bank app". There are 4 buttons: View slip, Mark as paid, Not received, Cancel. I tap "ระบุว่าชำระแล้ว" (mark as paid). The status goes to paid, and a toast says "Counted: 1 of 15 checkouts this month".
+- Clear and quick, about 4 taps. But it is manual. I would need to open my bank app and match the amount. With 600 orders a month I would never do that. I would never sell like this. For me it is only OK for a friend.
+- The "1 of 15" counter bothers me. It tells me every order eats into a quota, and the Free plan is 15. 600 orders a month would blow through that.
+
+**Task 3: COD order, confirm with buyer.**
+- Buyer side: I pick COD ("เก็บเงินปลายทาง, shop will confirm via LINE"). The page says "waiting for confirm, shop will message you". Fine.
+- Seller side: order #1003 says "ยืนยัน COD". The next step shows a ready LINE message with the order link, and buttons: "ถามย้ำทาง LINE", "ผู้ซื้อยืนยันแล้ว", "ผู้ซื้อไม่ตอบ", "ออเดอร์ปลอม".
+- I tap "ถามย้ำทาง LINE". It opens a fake LINE chat. It shows the BUYER's message to the shop and an automatic reply, not my message to the buyer. A bit confusing about who is who. I don't have my own LINE linked to buyers, so honestly I would never chat with each COD buyer. TikTok COD is handled by TikTok.
+- Then I go back and tap "ผู้ซื้อยืนยันแล้ว". It becomes "pack it and mark shipped", and the counter goes to "2 of 15".
+- It works, but the options "ผู้ซื้อไม่ตอบ" and "ออเดอร์ปลอม" show that I am doing the work of fraud-checking myself. TikTok does that for me.
+
+**Task 4: How would buyers' QR payments reach my own account?**
+- I go to Settings > Payments. At the top is "Buyers pay straight into your account, we don't hold your money". OK, I see Omise marked "on", Stripe and Pay Solutions "not set up". Hmm, I have no idea what those are. I never had a payment gateway. TikTok just pays me out.
+- So how does it reach MY account? It is not clear on the screen. It says Omise is on, but I don't see where my bank account goes. The only bank account shown is further down, "Kasikorn · 123-4-56789-0 · Rin Skin", which is the transfer account.
+- I tap "ฉันยังไม่มีบัญชี" (I don't have an account yet). It says to choose a provider, sign up on their website with ID card and bank account, wait a few working days, then come back and paste a test key. A test key? I'm not a developer. That is 3 steps and several days. Dead for me. It also says use transfer and COD in the meantime.
+- Verdict: I understood the idea (a gateway account of my own), but the way is long and scary. "Own gateway, ID card, wait days, paste key" is exactly the kind of work that makes me say ไม่เอาอะ.
+
+**Task 5: Set the delivery prices I charge today.**
+- Settings > Delivery (4th tab). Zones: Bangkok and nearby ฿40 / next kg ฿10; Upcountry ฿60 / ฿15; Islands off. Prices are by weight, "first kg, next kg". I sell snacks and lip tint, light stuff, so that is fine.
+- Honestly I charge nothing today. TikTok and Shopee decide shipping and vouchers. I just type a number. I set Bangkok first kg 35 and upcountry 45. I am guessing, I don't know my real courier cost. I don't see anything about courier rates or how it relates to the platform.
+- There is a default "your city" box filled in "Bangkok" even though I said Chiang Mai (guess), minor. I tap Save and the toast says "Delivery saved". Easy, 2 minutes.
+- I wonder why the cheapest option is 35 when snacks usually ship at ฿25 to 30 from Flash or J&T. No hint about it.
+
+**Task 6: Free delivery above an amount.**
+- Further down is a switch "ส่งฟรีเมื่อซื้อครบ" (free shipping when you spend above). I toggle it on. The field fills in 1000, with a hint "suggested ฿1,000". That is too high for me: my items are ฿59-199. I change it to 300 and Save. Toast again.
+- Good: easy to find. But the suggested 1000 doesn't fit my shop, and there is no live preview of what the buyer sees.
+- On the earlier ordering test I noted that the checkout preselects ฿60 with no free shipping hint. Still true: I see no hint on the cart "free shipping at ฿300".
+
+**Overall:** The seller screens are clear and fast. Status labels (paid, check slip, confirm COD) are easy. But all of it is manual work that TikTok does for me, and I can't get my buyers out of the live. Would I use it on my own? Nope. What would flip me: orders from TikTok flowing in automatically so I see them in one place, without extra steps. Not a website.
+
+**Screenshots**
+
+![Seller order detail for the QR order #1001: waiting for payment, auto-marks paid, nothing to do](img/jay/pay-deliver-1.jpg)
+*Seller order detail for the QR order #1001: waiting for payment, auto-marks paid, nothing to do*
+
+![Settings > Payments with 'I don't have an account' opened: sign up with a provider, ID card, wait days, paste a test key](img/jay/pay-deliver-2.jpg)
+*Settings > Payments with 'I don't have an account' opened: sign up with a provider, ID card, wait days, paste a test key*
+
+![Settings > Delivery: free shipping switch on, threshold changed from suggested 1000 to 300, saved](img/jay/pay-deliver-3.jpg)
+*Settings > Delivery: free shipping switch on, threshold changed from suggested 1000 to 300, saved*
+
+**Interview**
+
+**Q:** Tell me about the last time you were not sure if an order was paid. What did you do, and how long did it take?
+
+**Jay:** No / not really, 555. In TikTok Shop an order is either paid or it doesn't exist, so I never wonder. Maybe once on Shopee an order sat unpaid and I just ignored it until it expired. I never chase anyone.
+
+**Q:** You said TikTok handles payment and COD checks for you. How do your buyers pay today, and what share of orders is each way?
+
+**Jay:** Almost all of it is inside TikTok Shop, around 90%, mostly wallet, card and QR in the app. The rest is Shopee, and some of that is COD, which Shopee handles. I never touch a transfer or QR myself, and I don't want to. These numbers are my guess, I don't check.
+
+**Q:** On the checkout form you said buyers would drop out. Which fields felt like too much, and what do your buyers give you today?
+
+**Jay:** Email, landmark, district and postcode all felt like too much. In the live they tap the buy button once and the address is already saved in TikTok. I get a name and address from the app and never type anything. Impulse buyers won't fill eight fields, they leave.
+
+**Q:** When you marked the transfer order as paid, what did you expect to happen next? What do you do today to check a payment or a slip?
+
+**Jay:** I expected it to just move to pack and ship, and it did, fine. But today I don't check slips at all, TikTok shows paid and money comes to my account later. Opening a bank app to match the amount for 600 orders a month, ไม่เอาอะ. Only OK for a friend's one-off order.
+
+**Q:** On the COD order, what did you expect when you tapped the LINE reconfirm button? How would you handle COD buyers who don't answer or are fake today?
+
+**Jay:** I expected to see my message to the buyer, but it showed the buyer's message and an auto-reply, so I got confused about who is who. Today I handle nothing, TikTok deals with fake or unanswered COD and I just pack what's confirmed. My LINE is for friends, I'm not chatting with every COD buyer.
+
+**Q:** In Settings > Payments, what did you think 'Omise on' meant for your own bank account? What would it take for you to open a payment account like that?
+
+**Jay:** I didn't know what Omise is and I couldn't see where my bank account goes, only the transfer account further down. To open one, it would have to be one tap, no ID card, no waiting days, no test key. As it is, No. Sign up, wait, paste a key is too much work, TikTok just pays me out.
+
+**Q:** How did you decide the delivery numbers you typed (35 and 45)? What do you actually pay a courier for a snack parcel, and how do you find out?
+
+**Jay:** Honestly I guessed. I charge buyers nothing today, TikTok and Shopee set shipping and vouchers. I think a snack parcel is around 25 to 30 baht with Flash or J&T, but I only see it as a number deducted in the seller app, I never look it up. The app should have shown a hint.
+
+**Q:** You changed the free-delivery amount from 1,000 to 300. Why 300, and what do you do about far-away buyers today?
+
+**Jay:** My items are 59 to 199 baht, so a 1,000 baht threshold means nobody gets free shipping. 300 is about two or three items, which is a typical live bundle. Far-away buyers I don't think about, TikTok's free-shipping vouchers cover upcountry and I don't pay extra.
+
+**Q (follow-up):** You said opening a bank app to match amounts for 600 orders a month is a 'no'. If the shop only had a few orders a week, say a friend's one-off or a small restock, how would you want to confirm a transfer instead?
+
+**Jay:** Maybe, if it's really only a few a week. I'd open my KBank app, look for the amount, and tap one button to say paid, like I did here. It would help if the amount and the buyer's name were big on the order so I can match fast. For a friend's one-off I'd honestly just check LINE or the bank push notification, 555.
+
+**Q (follow-up):** You said that when the LINE reconfirm button opened a chat, you expected to see your own message to the buyer. What would you want that screen to show, and who would you expect to send it?
+
+**Jay:** I'd want it to show MY message to the buyer, already written with the order number and total, and one Send button. I'd expect to be the one sending it, from my LINE, since the buyer is replying to me. The screen showed the buyer talking to the shop plus an auto-reply, so I couldn't tell who is who. Even then I wouldn't do this for every COD order, only for a big one.
+
+**Q (follow-up):** You mentioned you never chase unpaid orders because they expire on TikTok. What would you want to happen on this store when a buyer doesn't pay a QR order after a day?
+
+**Jay:** Yes, auto-cancel. After a day, maybe 24 hours, the order just cancels itself and the stock comes back, like TikTok. Maybe one automatic reminder to the buyer before that, but I don't want to send it myself. I don't want any order sitting there as 'waiting' that I have to look at or clean up.
+
+**Q (follow-up):** You said COD reconfirmation is only for a big order. What counts as big for you, and what would you do for the smaller ones?
+
+**Jay:** Big for me is a bundle over about 500 baht, like five or six items in one live. Under that, I would just pack it and ship, no LINE chat, same as I do on Shopee COD today where the platform handles it. If a small one comes back refused, I eat the loss, 555.
+
+**Q (follow-up):** You said opening a payment account would need to be one tap with no ID card and no waiting. If you had to get buyers' QR payments into your own bank account, what would you expect to see on screen to make that happen?
+
+**Jay:** I'd expect one screen that says 'Enter your bank account, KBank, done', like when I set up payouts in TikTok Shop. Just the bank name, account number and my name, no words like Omise or test key. And a clear line saying when the money arrives, for example next day. If it needs ID uploads and waiting, I'd skip it and use transfer.
+
+**Q (follow-up):** When you said you'd only use this for a friend's one-off or a few orders a week, what would those orders be, and where would you expect them to come from?
+
+**Jay:** Maybe a friend wanting 10 boxes of snacks for a party, or someone from my LINE who saw my live and asks for a restock bundle. They'd come from LINE chats with friends and family, maybe 2 or 3 a week, and I'd send them the link. Not from TikTok viewers, those stay in the live.
+
+**Q (follow-up):** You said what would flip you is orders from TikTok flowing in automatically, in one place. What would you expect to see on screen when a TikTok order arrives, and what would you still want to do yourself?
+
+**Jay:** Maybe, if it really works inside TikTok. I'd expect the order to just show up in the Orders list as already paid, with buyer name, items and total, same as in the TikTok seller app, with no QR or slip steps. Myself I'd only tap one button to say packed or shipped, and maybe print the label. Pricing, vouchers and the courier stay with TikTok, 555.
+
+**Q (follow-up):** On the bank transfer page the account name said Rin Skin, not your shop. What would you think, or what would your buyers think, if they saw that name when paying?
+
+**Jay:** I'd think it's a bug or a demo leftover, because my shop is Jay Snacks. A buyer seeing another name would freak out and think scam, and for 59-199 baht they'd just not pay. On TikTok the buyer never sees a transfer account, so I never worry about this. If I ever used it for a friend, I'd want my own name there, otherwise ไม่เอาอะ.
+
+**Q (follow-up):** You saw 'ยังไม่นับ' on the QR order and '1 of 15' after marking paid. What did you think each of those meant, and how did that make you feel about using the store?
+
+**Jay:** 'ยังไม่นับ' I read as 'not counted yet', but I didn't know counted for what, until I found the checkout counting part. '1 of 15' I understood as a quota: every order eats one of 15 on the Free plan. With around 600 orders a month that felt like a meter running, and it made me trust it less. TikTok doesn't count my orders against a limit, so that is a big no-no for me, แพง vibes.
+
+**Prototype bugs seen**
+- Bank transfer account name on the buyer order page and in settings shows 'Rin Skin' (leftover demo data) although the shop is named 'Jay Snacks'.
+- COD 'ถามย้ำทาง LINE' opens a simulated chat that shows the buyer's order message and an automatic shop reply, not the seller's reconfirmation message, so the seller side of reconfirmation is not shown.
+- Onboarding style preview and several demo screens still show 'Rin Skin' beauty content (name, LINE @rinskin) even after choosing food and typing Jay Snacks as shop name.
+- Free-shipping threshold suggestion is a fixed ฿1,000 regardless of the shop's product prices.
+- Shop city in delivery settings defaults to Bangkok and is not taken from onboarding.
+- No reminder or expiry handling visible for unpaid QR orders (order stays 'รอชำระเงิน').
+
+<!-- block:pay-deliver done -->
+
+## 6. Block 6 — plans-trust: Plans and pricing + Trust
+
+**Tasks**
+1. [Plans + pricing] "Find out how many orders you can take for free this month."
+2. [Plans + pricing] "Find out what happens when you go over that."
+3. [Plans + pricing] "Pick the plan you would choose for your shop."
+4. [Trust] "Look at your store as a buyer who has never heard of you. Decide if you would pay."
+5. [Trust] "Find out who holds the buyers' money."
+
+**Results**
+
+| Task | Outcome | Note |
+|---|---|---|
+| [Plans + pricing] Find out how many orders you can take for free this month. | done | Found in ~3 s: 15 checkouts on the Free card, and '2 of 15 this month, resets 1 Jan 2570' further down. Jay: 'checkout' is not his word; 15 is one flash sale. |
+| [Plans + pricing] Find out what happens when you go over that. | done-with-hint | Found two lines (the free plan still takes orders but QR is not auto-matched; overage is ฿3 each, capped at the next plan's price) but could not say what it means for his money. 'Not auto-matched' was vague to him. Took the task wording to know to look. |
+| [Plans + pricing] Pick the plan you would choose for your shop. | done | Stays on Free. Opened Starter's upgrade sheet (฿138 today, then ฿390; demo, no real charge), cancelled. 'Pro would fit 600 orders but ฿890 is แพง.' Reaction only, not counted as M3. |
+| [Trust] Look at your store as a buyer who has never heard of you. Decide if you would pay. | done-with-hint | Home 'ดูร้าน' link did nothing visible; reached the buyer view via แก้ไขร้าน, then ดูตัวอย่าง. Decision: would not pay. Reasons: fake-looking reviews, someone else's LINE handle in the footer, no TikTok proof. |
+| [Trust] Find out who holds the buyers' money. | done | Found in Settings > การชำระเงิน: 'Buyers pay into your account directly, we don't hold your money.' Clear and liked, but needs his own Omise/Stripe/Pay Solutions account, which he doesn't have. |
+
+**Think-aloud**
+
+**Setup (interviewer, not me):** orders page, then plan page, Thai screen, 390px.
+
+**Task 1: free orders.** The plan page opens with a big card: ฿0, "15 เช็กเอาต์ต่อเดือน", marked current. Further down it says "2 จาก 15 เช็กเอาต์เดือนนี้, reset 1 Jan 2570". Found it in about 3 seconds, no problem. My reaction: "checkout" is not how I say it. I say orders. 15 a month is a joke. I do 600 in lives, nearly all of them in one weekend. 555. 15 orders is one flash sale in 10 minutes.
+
+**Task 2: what happens when I go over.** I skimmed. Under the counter: over 15 the shop still takes orders, but QR payments are no longer auto-matched. Further up, in small print: over the plan it is ฿3 per checkout, capped at the next plan's price. Both are confusing. "Not auto-matched" is vague: do I lose money, or do I have to check by hand? Who counts a checkout, and is it only orders that come through this site? I'd have to read a lot to work it out. My honest reaction: that is a tax on being successful. TikTok doesn't charge me per order like this (only the commission, which is already taken).
+
+**Task 3: pick a plan.** Starter ฿390, Pro ฿890, Growth ฿1,890. I tapped Starter's อัปเกรด to see what would happen. A sheet opens: ฿138 now for the 11 days left in the month, then ฿390 a month. At the bottom it says it's a demo and no money is taken. I tapped ยกเลิก. My answer is Free, forever, and I wouldn't open this on my own. For my 600 orders, Pro at ฿890 would be the "right" one. But ฿890 a month for a site where buyers don't come is แพง. TikTok costs me nothing up front. ไม่เอาอะ.
+
+**Task 4: view the store as a buyer.** There's no obvious "view my store" button on the phone. The "ดูร้าน" link on the home page, down at the bottom, did nothing when I tapped it (it may open another tab that I can't see). So I went through แก้ไขร้าน, then ดูตัวอย่าง. Preview shows a banner "ตัวอย่าง – ยังไม่เผยแพร่" (preview, not published), even though the home checklist ticks "เผยแพร่ร้าน" as done. Products and the "Free shipping over ฿1,000" bar look fine. I don't recognise the brand: the hero text is "made fresh daily, order before noon", fake reviews from "Ploy" and "Budi", and a footer with LINE @rinskin, which isn't mine. As a stranger would I pay? No. There are no TikTok followers, no live badge, no review count from real buyers, and the LINE handle is someone else's. A random site with 3 reviews that look fake doesn't feel safe. I'd stay in TikTok where "TikTok protects the buyer". It does list PromptPay and cards, which is okay, and the sample products are all cute.
+
+**Task 5: who holds the buyers' money.** I looked at the plan page first (nothing on it), then Settings, then การชำระเงิน. Top line: "Buyers pay straight into your account, we don't hold your money". Below it: Omise connected, Stripe and Pay Solutions. So I do. OK, that's clear and I like it in principle. But I don't have an Omise account and "ฉันยังไม่มีบัญชี" means more sign-ups. In TikTok money lands in my wallet and I do nothing. This is more work than today, not less.
+
+**Wrap-up: "If you could change one thing about this, what would it be?"** Exact words: "Make it work inside TikTok and LINE, and cost nothing until I make money. A website buyers have to leave the live for? ไม่เอาอะ."
+
+**Screenshots**
+
+![Starter upgrade sheet: pay ฿138 now for 11 days, then ฿390 a month; demo note at the bottom.](img/jay/plans-trust-1.jpg)
+*Starter upgrade sheet: pay ฿138 now for 11 days, then ฿390 a month; demo note at the bottom.*
+
+![Home dashboard with setup checklist (publish ticked) and recent orders; 'ดูร้าน' link sits below the fold and did nothing when tapped.](img/jay/plans-trust-2.jpg)
+*Home dashboard with setup checklist (publish ticked) and recent orders; 'ดูร้าน' link sits below the fold and did nothing when tapped.*
+
+![Buyer-view preview on phone, product grid with the 'preview – not published' banner.](img/jay/plans-trust-3.jpg)
+*Buyer-view preview on phone, product grid with the 'preview – not published' banner.*
+
+**Interview**
+
+**Q:** You said 'checkout' is not your word. When you read '15 checkouts a month', what did you think counted as one?
+
+**Jay:** Maybe, if... I guess one checkout is one order that goes through this site? Honestly I just read it as 15 orders. I don't know if a TikTok order counts, and I'm not gonna read the small print to find out. I say orders, ครับ.
+
+**Q:** You skimmed the part about going over 15. In your own words, what do you think happens to your orders and your money when you pass 15?
+
+**Jay:** I think the shop keeps taking orders but I start paying ฿3 each, or I have to check the QR payments by hand. 'Not auto-matched' sounds like I lose track of who paid. It's vague, I can't tell if money goes missing or I just do more work, and both sound bad. Feels like a tax on selling more.
+
+**Q:** You said 15 is about one flash sale. How many orders do you get outside TikTok in a normal month?
+
+**Jay:** Not many. About 90% is inside TikTok Shop, the rest is Shopee, so maybe 60 orders a month, some of it COD. Nothing comes from LINE or my own channel. Even those 60 are Shopee buyers, they don't know me.
+
+**Q:** Which seller apps or tools do you pay for today, and how much a month? What would you compare this price to?
+
+**Jay:** Nothing, ฿0. TikTok and Shopee just take commission out of each sale, so I pay only when I earn. I'd compare any price to that. A flat monthly fee for a website with no buyers is the opposite, I pay first and maybe earn later.
+
+**Q:** At what monthly price would this feel too expensive to consider? And so cheap you would doubt it?
+
+**Jay:** Anything over ฿0 up front is แพง for me. Maybe ฿100 I'd shrug at, but only if buyers actually came. ฿390 is already too much, ฿890 is no way. Too cheap to trust? Free doesn't bother me, TikTok is free too, I'd just not use it.
+
+**Q:** On the buyer view, you said you would not pay. What exactly made you hesitate, and what would make a buyer trust this more than TikTok?
+
+**Jay:** The reviews looked fake, the LINE handle was someone else's, and there was no TikTok follower count or live badge. A stranger sees a random site. TikTok protects the buyer if something goes wrong, so a site would need real reviews and buyer protection, and honestly I don't think a site can beat that.
+
+**Q:** The 'ดูร้าน' link on the home page did nothing when you tapped it. What did you expect to happen?
+
+**Jay:** I expected my shop to open right away, like a view-as-buyer button. It did nothing visible, so I thought it was broken. Maybe it opens another tab, but I couldn't see it. I gave up and went through edit then preview, which is a long way round.
+
+**Q:** The preview said 'not published' while the checklist showed published. What did you make of that?
+
+**Jay:** I thought, which one is true? One says my shop is live and the other says it isn't. I'd think it's a bug, or that nobody can see my shop. I wouldn't dig into it, I'd just close it.
+
+**Q:** You found that buyers pay into your own account. Who did you think holds the money before you saw that, and what made you think so?
+
+**Jay:** I thought the tool holds it, like TikTok does. TikTok collects the money and puts it in my wallet, so I assumed any platform works the same. Then I saw it goes straight to my Omise or Stripe account and I need to sign up for one. In principle that's fine, but it's more work than TikTok, not less.
+
+**Q (follow-up):** You said a site would need real reviews and buyer protection, and that you don't think a site can beat TikTok. If a buyer message came to you in LINE or TikTok chat and you could send them a payment link, would that change anything for you? Why or why not?
+
+**Jay:** Maybe, if... it's easy. Honestly buyers don't message me, they just tap buy in the live, so a payment link fixes a problem I don't have. If someone did DM me, like a repeat buyer asking for a restock, a link they can pay with in one tap would be fine. But it has to cost nothing up front and I can't be doing extra work after a 3-hour live. ครับ, I'd try it for the odd DM, not as my main thing.
+
+**Q (follow-up):** You said you assumed the tool holds the money, like TikTok does. If you had to set up an Omise or Stripe account yourself, what would you do: give up, ask someone, or try it? Tell me about the last time you had to sign up for something like that.
+
+**Jay:** I'd probably give up, or ask my girlfriend to do it, 555. I'm fine with apps, but the last thing like that was setting up my Shopee seller account and the bank verification. That took days of uploading ID and waiting, and I only did it because buyers were already there. For Omise or Stripe with nobody buying, no way. ไม่เอาอะ.
+
+**Q (follow-up):** You said ฿100 a month you might shrug at, but only if buyers actually came. What would 'buyers actually came' look like for you, how many orders from where, before you would pay anything?
+
+**Jay:** Maybe 100 extra orders a month that are not from TikTok or Shopee, and mostly people coming back to me, not random. Right now outside TikTok it's about 60 orders, all Shopee strangers, and zero from my own channel. So I'd need to see that for two or three months first, in my own numbers, before I paid anything. Until then it's Free or nothing.
+
+**Q (follow-up):** You said you'd try a payment link only for the odd DM and it must cost nothing up front. If you got that DM from a repeat buyer after a live, what would you do right then, and where would you want to create the link?
+
+**Jay:** Maybe, if... it's inside LINE or TikTok chat. I'd want to make the link right there in the chat, one tap, type the amount, send, because I'm already on my second phone and not gonna open a dashboard after a 3-hour live. Today I'd just tell them to wait for the next live or find me on Shopee. It happens maybe once or twice a week, so it has to be free and take under a minute, ครับ.
+
+**Q (follow-up):** You said you'd shrug at about 100 baht a month but only after seeing 100 non-marketplace orders for two or three months. Suppose you had that today, what would you expect the tool to do for you, and what would you still not trust it with?
+
+**Jay:** Maybe, if... it tells me who paid without me checking. I'd want it to show orders and who the repeat buyers are, so I can message them before my next live. I still wouldn't trust it with my main sales or with holding any money, because TikTok already does that and protects the buyer. And I wouldn't want to babysit it: if I have to fix payments by hand after a live, ไม่เอาอะ.
+
+**Q (follow-up):** You read 15 checkouts as 15 orders and said you would not read the small print. Show me how you would want the page to tell you what happens at order 16, in your own words, what would that sentence say?
+
+**Jay:** Something like: 'Order 16 and up still works. Nothing breaks, nobody loses money. You pay ฿3 per extra order, never more than the next plan.' Short, with the word orders, not checkouts, and a number I can see. And the QR part should just say 'you check who paid yourself' or 'we check for you', not 'not auto-matched'. If I can't read it in 5 seconds I won't read it, 555.
+
+**Q (follow-up):** You said you'd give up or ask your girlfriend to set up Omise or Stripe. If the tool could take payments for you without you opening any account, what would you expect to be different, and what would worry you about that?
+
+**Jay:** Maybe, if... it works like TikTok, money just lands in my wallet and I do nothing. I'd expect no ID uploads and no days of waiting. What worries me is who holds my money and how fast I get it out. If it's stuck for a week, or they take a cut, ไม่เอาอะ. TikTok pays me on schedule, so this would have to match that.
+
+**Q (follow-up):** You said the home 'ดูร้าน' link did nothing and the preview said 'not published' while the checklist said published. When you hit something that looks broken like that in an app you use, what do you do, and how long before you stop trying?
+
+**Jay:** I tap it twice, maybe three times, then I close the app and open it again. That's about 10 seconds, 555. If it still looks broken I just leave. In TikTok Shop, if a button lags during a live I don't wait, I move on. I'm not messaging support about a website I don't even need.
+
+**Q (follow-up):** You said the sample reviews and the LINE handle looked fake and someone else's. If the store showed your own TikTok live clips and your real follower count instead, what would you expect a buyer to feel, and what would still be missing?
+
+**Jay:** Maybe, if... it's real stuff. Live clips and my follower count would feel more real, like this is a real seller. But buyers still can't tap buy in the live, they have to leave the app. Still missing: buyer protection, TikTok vouchers and free shipping. A stranger gets nothing extra here. Honestly most of my buyers are impulse buyers in the live, they won't go look at a site anyway, ครับ.
+
+**Prototype bugs seen**
+- Home page 'ดูร้าน' (view store) link, below the fold, did nothing visible when tapped at 390px (possibly opens a new tab the tester cannot see). No other obvious way to view the live store as a buyer from the phone dashboard.
+- Preview banner says 'ตัวอย่าง – ยังไม่เผยแพร่' (preview, not published) while the home checklist shows 'เผยแพร่ร้าน' as done and the status says 'เปิดอยู่' (live). Inconsistent.
+- Buyer footer shows LINE @rinskin, a leftover sample handle that is not Jay's, even though he skipped LINE in onboarding.
+- Plans page: the Starter card carries the text 'แพ็กเกจปัจจุบัน' (current plan) in the accessibility list next to the disabled button, which belongs to the Free card; the screenshot looks right, so likely only the element list. Low confidence.
+- The first tap on 'หน้าแรก' straight after closing the upgrade sheet did not navigate; a second tap worked.
+- Plan page uses 'checkout' (เช็กเอาต์) for what sellers call an order; the 'not auto-matched' wording for over-limit QR is unclear.
+
+<!-- block:plans-trust done -->

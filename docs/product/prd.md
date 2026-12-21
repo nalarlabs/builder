@@ -526,3 +526,7 @@ From `business-model.md` 6c (approved). **The store always stays online and keep
 | Fee collection and late payment | 10.2, 10.3 |
 | MVP as chat-order store next to the marketplace; LINE / WhatsApp | Bottom line, 7.3 |
 | Phase 2 spec answers: phone edit only, two languages, Thai BE year, AI translation, palettes, opt-in chat button, no undo-publish timer, three ordering modes, owner-set delivery, no tax, staff by plan | 5.1, 5.3, 6.3, 6.6, 6.8, 7.1, 8 |
+
+## Area PRDs (draft, synthetic feedback)
+
+Drafts from the synthetic user study, to confirm with real sellers: [onboarding](prd/onboarding.md) · [editor](prd/editor.md) · [templates](prd/templates.md) · [products](prd/products.md) · [phone editing](prd/phone-editing.md) · [language](prd/language.md) · [publishing](prd/publishing.md) · [checkout](prd/checkout.md) · [payments](prd/payments.md) · [delivery](prd/delivery.md) · [pricing](prd/pricing.md) · [trust](prd/trust.md). Summary and decisions: [BRIEF.md](../research/synthetic-study/BRIEF.md).
