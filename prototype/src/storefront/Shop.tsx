@@ -37,7 +37,7 @@ export function Shop() {
   // Inside the editor canvas (an iframe): follow the owner's edits, which arrive as storage events.
   useEffect(() => {
     if (window.self === window.top) return
-    const on = (e: StorageEvent) => { if (e.key === 'proseller-prototype-v1') useApp.persist.rehydrate() }
+    const on = (e: StorageEvent) => { if (e.key === 'proseller-prototype-v1.1') useApp.persist.rehydrate() }
     window.addEventListener('storage', on)
     return () => window.removeEventListener('storage', on)
   }, [])

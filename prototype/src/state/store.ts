@@ -14,6 +14,8 @@ import type {
 import { defaultZones, generateStore, type GenerateInput } from '../data/sample'
 import { applyStatus } from '../lib/orders'
 
+export interface Version { at: string; doc: StoreDoc; label: string; by: string; summary?: string; name?: string }
+
 export interface Toast { id: number; text: string; action?: { label: string; run: () => void } }
 
 export interface AppState {
@@ -26,7 +28,7 @@ export interface AppState {
   past: StoreDoc[]
   future: StoreDoc[]
   changesSincePublish: number
-  versions: { at: string; doc: StoreDoc; label: string }[] // restore points (published versions)
+  versions: Version[] // restore points (published versions), newest first
   products: Product[]
   orderingMode: OrderingMode
   orderingModeByHand: boolean
@@ -48,8 +50,13 @@ export interface AppState {
   redo: () => void
   select: (s: Selection) => void
   setDevice: (d: Device) => void
-  publish: () => void
+  publish: (opts?: { summary?: string; name?: string }) => void
   restoreVersion: (index: number) => void
+  /** V1 founder decision 4: one step, puts a published version back live. */
+  restoreAndPublish: (index: number) => void
+  /** V1: phone Publish sheet "Back to last version" = restoreAndPublish(1). */
+  backToLastVersion: () => void
+  setProductHidden: (id: string, hidden: boolean) => void
   setChatHandle: (h: string) => void
   upsertProduct: (p: Product) => void
   deleteProduct: (id: string) => void
@@ -90,7 +97,7 @@ function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
     orderingMode: 'chat' as OrderingMode,
     orderingModeByHand: false,
     payments: { qr: false, card: false, va: false, transfer: false, cod: false } as PaymentSettings,
-    delivery: { set: false, originCity: country === 'TH' ? 'กรุงเทพมหานคร' : 'Bandung', zones: defaultZones(country, language), pickup: false } as DeliverySettings,
+    delivery: { set: false, mode: 'parcel', originCity: '', zones: defaultZones(country, language), pickup: false } as DeliverySettings,
     orders: [] as Order[],
     nextOrderNumber: 1001,
     plan: 'free' as PlanId,
@@ -119,7 +126,7 @@ export const useApp = create<AppState>()(
           draft: doc,
           products,
           chatHandle: input.chatHandle ?? '',
-          delivery: { set: false, originCity: input.country === 'TH' ? 'กรุงเทพมหานคร' : 'Bandung', zones: defaultZones(input.country, input.language), pickup: false },
+          delivery: { set: false, mode: 'parcel', originCity: '', zones: defaultZones(input.country, input.language), pickup: false },
         })
       },
 
@@ -150,14 +157,25 @@ export const useApp = create<AppState>()(
       select: (selection) => set({ selection }),
       setDevice: (device) => set({ device }),
 
-      publish: () => {
+      publish: (opts) => {
         const doc = get().draft
         set((s) => ({
           live: doc,
           changesSincePublish: 0,
-          versions: [{ at: new Date().toISOString(), doc, label: s.versions.length ? 'publish' : 'first' }, ...s.versions].slice(0, 30),
+          versions: [{ at: new Date().toISOString(), doc, label: s.versions.length ? 'publish' : 'first', by: 'owner', summary: opts?.summary, name: opts?.name }, ...s.versions].slice(0, 30),
         }))
       },
+
+      restoreAndPublish: (index) => {
+        const v = get().versions[index]
+        if (!v) return
+        get().updateDraft((d) => { Object.assign(d, structuredClone(v.doc)) })
+        get().publish({ summary: 'restore', name: v.name })
+      },
+
+      backToLastVersion: () => get().restoreAndPublish(1),
+
+      setProductHidden: (id, hidden) => set((s) => ({ products: s.products.map((p) => (p.id === id ? { ...p, hidden } : p)) })),
 
       restoreVersion: (index) => {
         const v = get().versions[index]
@@ -194,6 +212,8 @@ export const useApp = create<AppState>()(
 
       placeOrder: (o) => {
         const order: Order = { ...o, id: 'o' + get().nextOrderNumber, number: get().nextOrderNumber, createdAt: new Date().toISOString(), counted: false }
+        // V1: Free plan pays 1% on auto-confirmed payments (founder decision 2026-12-21); paid plans 0%.
+        if (order.autoConfirmed && get().plan === 'free') order.platformFee = Math.round(order.total) / 100
         const placed = applyStatus(order, order.status)
         set((s) => ({ orders: [placed, ...s.orders], nextOrderNumber: s.nextOrderNumber + 1 }))
         return placed
@@ -214,7 +234,7 @@ export const useApp = create<AppState>()(
       resetDemo: () => set({ ...initial(get().country, get().uiLocale) }),
     }),
     {
-      name: 'proseller-prototype-v1',
+      name: 'proseller-prototype-v1.1', // V1 data model: new key so old saved state is not reused
       ...(inEditorFrame ? { storage: createJSONStorage(() => readOnlyStorage) } : {}),
       partialize: (s) => {
         const { toasts, past, future, selection, ...rest } = s
@@ -224,5 +244,5 @@ export const useApp = create<AppState>()(
   ),
 )
 
-/** Checkouts counted this month (PRD 7.9). Test orders never count. */
+/** Orders counted this month (PRD 7.9; UI word "orders", founder decision 10). Test orders never count. */
 export const useCheckoutsUsed = () => useApp((s) => s.orders.filter((o) => o.counted && !o.test).length)

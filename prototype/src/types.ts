@@ -33,6 +33,7 @@ export interface Section {
   scheme: string // 'scheme-1'..'scheme-4'
   hiddenOn?: { phone?: boolean; desktop?: boolean }
   hidden?: boolean
+  optional?: boolean // V1: ships hidden with the template; the phone editor can switch it on (founder decision 6)
   props: Record<string, any> // simple text fields: heading, text, buttonLabel, image (ArtKey)...
   items?: Item[]
 }
@@ -74,6 +75,10 @@ export interface Product {
   stock?: number // undefined = not tracked
   weightG: number
   sample?: boolean
+  hidden?: boolean // V1: Show / Hide switch; hidden products never appear on the store
+  photos?: string[] // V1: owner photos as data URLs, max 9, first is the cover; empty = placeholder
+  hideWhenSoldOut?: boolean // V1: off by default
+  variantPrices?: Record<string, number> // V1: price per option value ("M", "Red / M"); missing = base price
 }
 
 export type OrderingMode = 'checkout_chat' | 'checkout' | 'chat'
@@ -88,12 +93,20 @@ export interface PaymentSettings {
   cod: boolean
   codFee?: number
   bank?: { bank: string; accountName: string; accountNumber: string }
+  // V1 "Get paid directly" (founder decision 9). TH: PromptPay number and/or bank. ID: static QRIS image and/or bank.
+  direct?: boolean // "Get paid directly" switched on
+  promptpay?: string // TH: phone or ID-card number
+  qrisImage?: string // ID: data URL of the seller's own static QRIS sticker
+  accountName?: string // name buyers see: "Paying to <shop> (<accountName>)"
+  // V1 demo "Get paid automatically" (fake partner sub-account). Free plan: 1% per auto-confirmed payment.
+  partner?: 'pending' | 'active'
 }
 
 export interface DeliveryZone {
   id: string
   name: string
   covers: string
+  price?: number // V1: flat price per parcel (default mode)
   firstKg: number
   extraKg?: number
   eta: string
@@ -102,7 +115,8 @@ export interface DeliveryZone {
 
 export interface DeliverySettings {
   set: boolean // false until the owner saves delivery once
-  originCity: string
+  mode?: 'parcel' | 'weight' // V1: default 'parcel' (founder decision 12)
+  originCity: string // '' = not chosen yet
   zones: DeliveryZone[]
   freeAbove?: number // undefined = off
   pickup: boolean
@@ -141,9 +155,16 @@ export interface Order {
   total: number
   payment: PaymentMethod
   status: OrderStatus
-  counted: boolean // counts toward the plan's checkouts
+  counted: boolean // counts toward the plan's orders
   test?: boolean // placed from editor preview: never counted
   buyer: { name: string; phone: string; address?: string; note?: string }
+  // V1 payments
+  uniqueAdd?: number // odd amount added to transfer / direct-QR orders (TH satang as baht fraction, ID rupiah); included in total
+  slip?: string // buyer's slip, data URL or 'demo'
+  slipDuplicateOf?: number // order number that already used the same slip
+  autoConfirmed?: boolean // paid through the (demo) partner: "Paid by itself"
+  platformFee?: number // Free plan: 1% of total on auto-confirmed payments
+  confirmedBy?: { by: 'buyer' | 'owner' | 'partner'; at: string }
 }
 
 export type PlanId = 'free' | 'starter' | 'pro' | 'growth'
