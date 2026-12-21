@@ -4,19 +4,19 @@ import { Check } from 'lucide-react'
 import { useApp, useCheckoutsUsed } from '../state/store'
 import { useT } from '../i18n'
 import { dateShort, money } from '../lib/format'
-import { monthBill } from '../lib/orders'
+import { PLAN_STAFF, monthBill, recommendPlan } from '../lib/orders'
 import { PLAN_LIMITS, PLAN_PRICES } from '../data/sample'
 import { Modal, Segmented, Toggle } from '../ui/kit'
 import type { PlanId } from '../types'
 import { useD } from './dstore'
-import { PageHead, nextMonthStart } from './lib'
+import { NeverHold, PageHead, WhatCountsLink, nextMonthStart } from './lib'
 import { UsageCard } from './Home'
 
 const ORDER: PlanId[] = ['free', 'starter', 'pro', 'growth']
 const ADDS: Record<PlanId, string[]> = {
   free: ['dash.plan.f.free1', 'dash.plan.f.free2', 'dash.plan.f.free3'],
   starter: ['dash.plan.f.st1', 'dash.plan.f.st2', 'dash.plan.f.st3'],
-  pro: ['dash.plan.f.pro1', 'dash.plan.f.pro2', 'dash.plan.f.pro3'],
+  pro: ['dash.plan.f.pro1', 'dash.plan.f.pro3'],
   growth: ['dash.plan.f.gr1', 'dash.plan.f.gr2'],
 }
 
@@ -29,6 +29,8 @@ export function PlanBilling() {
   const pending = useD((d) => d.pendingPlan)
   const setD = useD((d) => d.set)
   const [dlg, setDlg] = useState<PlanId | null>(null)
+  const [hOrders, setHOrders] = useState('')
+  const [hStaff, setHStaff] = useState('')
   const c = s.country
   const TH = c === 'TH'
   const P = PLAN_PRICES[c]
@@ -38,8 +40,14 @@ export function PlanBilling() {
   const left = daysInMonth - now.getDate() + 1
   const nextBilling = nextMonthStart().toISOString()
   const cur = ORDER.indexOf(s.plan)
-  const rec = ORDER[Math.min(3, cur + 1)]
   const capPlan = s.plan === 'starter' ? 'pro' : 'growth'
+  const hN = Number(hOrders.replace(/\D/g, ''))
+  const pick = hOrders.trim() && hN > 0 ? recommendPlan(hN, Number(hStaff.replace(/\D/g, '')) || 0, c) : null
+  const each = money(P.overage, c)
+  const eg = (plan: 'starter' | 'pro', n: number) => {
+    const b = monthBill(plan, n, c)
+    return t('dash.plan.rule.eg', { n, plan: t('dash.plan.name.' + plan), price: money(P[plan], c), x: n - PLAN_LIMITS[plan], each, total: money(b.total, c), cap: money(P[plan === 'starter' ? 'pro' : 'growth'], c) })
+  }
 
   function demoAdd() {
     const names = TH ? ['คุณแพร', 'คุณก้อง', 'คุณนุ่น', 'คุณต้น', 'คุณฟ้า', 'คุณเบน'] : ['Rina', 'Joko', 'Wati', 'Hadi', 'Lestari', 'Fajar']
@@ -84,26 +92,52 @@ export function PlanBilling() {
           <div className="acts"><button className="btn btn-secondary btn-sm" onClick={() => setD({ pendingPlan: undefined })}>{t('dash.plan.cancelChange')}</button></div></div></div>
       )}
 
+      <section className="d-card pad d-stack" style={{ gap: 10 }} aria-labelledby="help-h">
+        <h2 id="help-h" className="t-title">{t('dash.help.title')}</h2>
+        <div className="d-helper">
+          <label className="field"><span className="t-label">{t('dash.help.orders')}</span><input className="input" inputMode="numeric" value={hOrders} onChange={(e) => setHOrders(e.target.value.replace(/\D/g, ''))} /></label>
+          <label className="field"><span className="t-label">{t('dash.help.staff')}</span><input className="input" inputMode="numeric" value={hStaff} onChange={(e) => setHStaff(e.target.value.replace(/\D/g, ''))} /></label>
+        </div>
+        <p role="status" style={{ margin: 0, fontWeight: pick ? 600 : 400 }} className={pick ? '' : 't-warm'}>{pick ? t('dash.help.result', { plan: t('dash.plan.name.' + pick.plan), bill: money(pick.total, c) }) : t('dash.help.none')}</p>
+        <p className="t-helper" style={{ margin: 0 }}>{t('dash.help.note')}</p>
+      </section>
+
       <div className="d-plans">
         {ORDER.map((p) => {
           const isCur = p === s.plan
-          const isRec = p === rec && !isCur && ORDER.indexOf(p) > cur
+          const fits = !!pick && pick.plan === p
           const up = ORDER.indexOf(p) > cur
           return (
             <section key={p} className={`d-plan ${isCur ? 'cur' : ''}`} aria-labelledby={'pl-' + p}>
-              <div className="d-between"><h2 id={'pl-' + p} className="t-title">{t('dash.plan.name.' + p)}</h2>{isCur && <span className="badge badge-info">{t('dash.plan.current')}</span>}</div>
+              <div className="d-between"><h2 id={'pl-' + p} className="t-title">{t('dash.plan.name.' + p)}</h2>{isCur ? <span className="badge badge-info">{t('dash.plan.current')}</span> : fits ? <span className="badge badge-success">{t('dash.plan.fits')}</span> : null}</div>
               <div>
                 <div className="d-price">{money(annual ? yearly(p) : P[p], c)}<small> {annual ? t('dash.plan.perYear') : t('dash.plan.perMonth')}</small></div>
-                <div className="d-sub">{t('dash.plan.checkouts', { n: PLAN_LIMITS[p].toLocaleString('en-US') })}</div>
+                <div className="d-sub">{t('dash.plan.sub.' + p)}</div>
+                <div style={{ marginTop: 6, fontWeight: 600 }}>{t('dash.plan.checkouts', { n: PLAN_LIMITS[p].toLocaleString('en-US') })}</div>
               </div>
-              <ul>{ADDS[p].map((k) => <li key={k}><Check size={14} aria-hidden /><span>{t(k)}</span></li>)}</ul>
+              <ul>
+                <li><Check size={14} aria-hidden /><span>{t('dash.plan.staff.' + p)}</span></li>
+                <li><Check size={14} aria-hidden /><span>{t(p === 'pro' || p === 'growth' ? 'dash.plan.tpl.incl' : 'dash.plan.tpl.sold')}</span></li>
+                {ADDS[p].map((k) => <li key={k}><Check size={14} aria-hidden /><span>{t(k)}</span></li>)}
+              </ul>
+              <div>
+                {p === 'free' && <><p className="d-rule"><b style={{ fontWeight: 600 }}>{t('dash.plan.free.nofee')}</b></p>
+                  <p className="d-rule">{t('dash.plan.free.pct')}</p>
+                  <p className="d-rule">{t('dash.plan.free.eg', { amount: money(TH ? 10000 : 1000000, c), fee: money(TH ? 100 : 10000, c) })}</p>
+                  <p className="d-rule">{t('dash.plan.free.over', { limit: PLAN_LIMITS.free })}</p></>}
+                {(p === 'starter' || p === 'pro') && <><p className="d-rule">{t('dash.plan.rule.paid', { each, cap: money(P[p === 'starter' ? 'pro' : 'growth'], c) })}</p>
+                  <p className="d-rule">{eg(p, p === 'starter' ? 180 : 700)}</p></>}
+                {p === 'growth' && <p className="d-rule">{t('dash.plan.rule.growth', { limit: PLAN_LIMITS.growth.toLocaleString('en-US'), each: money(P.above, c).replace(/\.0+$/, '') })}</p>}
+                {p !== 'free' && <p className="d-rule">{t('dash.plan.pct0')}</p>}
+              </div>
               {isCur ? <button className="btn btn-secondary" disabled>{t('dash.plan.current')}</button>
-                : <button className={`btn ${isRec ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setDlg(p)}>{up ? t('dash.plan.upgrade') : t('dash.plan.downgrade')}</button>}
+                : <button className={`btn ${fits && up ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setDlg(p)}>{up ? t('dash.plan.upgrade') : t('dash.plan.downgrade')}</button>}
             </section>
           )
         })}
       </div>
-      <p className="d-sub" style={{ margin: 0 }}>{t('dash.plan.above', { each: money(P.above, c).replace(/\.0+$/, ''), overage: money(P.overage, c), starter: money(P.pro, c) })}</p>
+      <p className="d-sub" style={{ margin: 0 }}>{t('dash.plan.never')} <WhatCountsLink /></p>
+      <NeverHold />
 
       <div className="d-grid2" style={{ alignItems: 'start' }}>
         <div className="d-stack">

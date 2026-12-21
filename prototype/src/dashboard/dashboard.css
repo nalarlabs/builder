@@ -237,3 +237,20 @@
 .d-rc[data-blocked='true'] { background: rgba(0,0,0,0.02); }
 .d-rc .d-radio { border: 0; box-shadow: none; background: transparent; border-radius: 0; }
 .d-rc .d-need { margin: 0 16px 16px 46px; }
+
+/* ===== V1 D1: payments, orders, plan ===== */
+.d-expect { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: center; padding: 12px; border: 1px solid var(--color-border); border-radius: var(--r-card); background: var(--color-canvas); }
+.d-slipthumb { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 96px; min-height: 112px; padding: 8px; border: 1px solid var(--color-border-strong); border-radius: 10px; background: var(--color-surface); cursor: pointer; font-size: 12px; color: var(--color-text-warm); overflow: hidden; }
+.d-slipthumb img { width: 100%; height: 72px; object-fit: cover; border-radius: 6px; }
+.d-amount { font-size: 28px; line-height: 1.15; font-weight: 700; letter-spacing: -0.5px; font-variant-numeric: tabular-nums; }
+.d-gwcard { border: 1px solid var(--color-border); border-radius: var(--r-card); background: var(--color-surface); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.d-gwcard dl { display: grid; grid-template-columns: 130px minmax(0, 1fr); gap: 6px 12px; margin: 0; font-size: 13px; }
+.d-gwcard dt { color: var(--color-text-warm); }
+.d-gwcard dd { margin: 0; }
+@media (max-width: 767px) { .d-gwcard dl { grid-template-columns: 1fr; gap: 0; } .d-gwcard dd { margin-bottom: 6px; } .d-expect { grid-template-columns: 1fr; } }
+.d-qris { width: 120px; height: 120px; object-fit: contain; border: 1px solid var(--color-border); border-radius: 8px; background: #fff; }
+.d-plan .d-rule { font-size: 13px; color: var(--color-text-warm); margin: 0; }
+.d-plan .d-rule + .d-rule { margin-top: 6px; }
+.d-demo-dashed { border: 1.5px dashed var(--color-border-strong); border-radius: var(--r-card); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; }
+.d-helper { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; }
+.d-helper .field { min-width: 160px; }

@@ -2,10 +2,12 @@
 import { useState } from 'react'
 import type { ReactNode } from 'react'
 import { Check } from 'lucide-react'
-import { useApp } from '../state/store'
+import { useApp, type AppState } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import type { Order, OrderStatus } from '../types'
+import { Modal } from '../ui/kit'
+import { applyStatus, type ConfirmBy } from '../lib/orders'
 
 export function slugify(name: string) {
   const s = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
@@ -93,4 +95,73 @@ export function Switch({ on, onChange, label, disabled }: { on: boolean; onChang
 export function nextMonthStart(): Date {
   const n = new Date()
   return new Date(n.getFullYear(), n.getMonth() + 1, 1)
+}
+
+/** Change an order's status and record who did it (owner, buyer or partner). Optional patch is applied first. */
+export function setStatusBy(id: string, status: OrderStatus, by: ConfirmBy, patch?: Partial<Order>) {
+  useApp.setState((s) => ({ orders: s.orders.map((o) => (o.id === id ? applyStatus({ ...o, ...patch }, status, by) : o)) }))
+}
+
+/** "What counts?" one-tap box (PRC-02). Opened from the plan page, the dashboard usage card and Orders. */
+export function WhatCountsLink({ className = 'd-link' }: { className?: string }) {
+  const t = useT()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <button type="button" className={className} onClick={() => setOpen(true)}>{t('dash.wc.link')}</button>
+      {open && (
+        <Modal title={t('dash.wc.title')} onClose={() => setOpen(false)} footer={<button className="btn btn-primary" onClick={() => setOpen(false)}>{t('core.close')}</button>}>
+          <div className="d-stack" style={{ gap: 14 }}>
+            {(['counts', 'never', 'back'] as const).map((k) => (
+              <div key={k}>
+                <b style={{ fontWeight: 600 }}>{t(`dash.wc.${k}.h`)}</b>
+                <ul style={{ margin: '4px 0 0', paddingLeft: 20 }}>
+                  {[1, 2, 3, 4, 5].map((i) => { const x = t(`dash.wc.${k}.${i}`); return x.startsWith('dash.wc.') || !x ? null : <li key={i}>{x}</li> })}
+                </ul>
+              </div>
+            ))}
+            <p className="t-helper" style={{ margin: 0 }}>{t('dash.wc.note')}</p>
+          </div>
+        </Modal>
+      )}
+    </>
+  )
+}
+
+/** TRU-03: "We never hold your money" plus a "How payments work" box. */
+export function NeverHold() {
+  const t = useT()
+  const [open, setOpen] = useState(false)
+  return (
+    <>
+      <p className="d-note" style={{ margin: 0 }}>
+        <Check size={14} aria-hidden /><span><b style={{ fontWeight: 600 }}>{t('dash.hold.never')}</b> {t('dash.hold.line')} <button type="button" className="d-link" onClick={() => setOpen(true)}>{t('dash.hold.how')}</button></span>
+      </p>
+      {open && (
+        <Modal title={t('dash.hold.how')} onClose={() => setOpen(false)} footer={<button className="btn btn-primary" onClick={() => setOpen(false)}>{t('core.close')}</button>}>
+          <ol className="d-steps">{[1, 2, 3, 4].map((i) => <li key={i}>{t('dash.hold.s' + i)}</li>)}</ol>
+          <p className="t-helper" style={{ margin: '8px 0 0' }}>{t('dash.hold.fee')}</p>
+        </Modal>
+      )}
+    </>
+  )
+}
+
+/** Orders that never count toward the plan (tag shown only on these). */
+export const notInCount = (o: Order) => o.source === 'manual' || o.test === true || o.status === 'cancelled' || o.status === 'expired' || o.status === 'returned'
+
+export interface SetupItem { key: 'products' | 'payments' | 'delivery' | 'chat' | 'look' | 'publish'; done: boolean; labelKey: string; n?: number }
+
+/** Setup checklist (ONB-07): ticks only real actions. Shared by the dashboard Home and the editor. */
+export function setupChecklist(s: Pick<AppState, 'products' | 'payments' | 'delivery' | 'chatHandle' | 'changesSincePublish' | 'live'>): SetupItem[] {
+  const own = s.products.filter((p) => !p.sample).length
+  const p = s.payments
+  return [
+    { key: 'products', done: own >= 1, labelKey: own >= 1 ? 'dash.check.productsN' : 'dash.check.products', n: own },
+    { key: 'payments', done: !!(p.qr || p.transfer || p.cod || p.direct), labelKey: 'dash.check.pay' },
+    { key: 'delivery', done: !!s.delivery.set, labelKey: 'dash.check.delivery' },
+    { key: 'chat', done: s.chatHandle !== '', labelKey: 'dash.check.chat' },
+    { key: 'look', done: s.changesSincePublish > 0 || s.live !== null, labelKey: 'dash.check.look' },
+    { key: 'publish', done: s.live !== null, labelKey: 'dash.check.publish' },
+  ]
 }

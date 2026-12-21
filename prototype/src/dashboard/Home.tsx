@@ -8,7 +8,7 @@ import { dateShort, money } from '../lib/format'
 import { monthBill } from '../lib/orders'
 import { PLAN_LIMITS, PLAN_PRICES } from '../data/sample'
 import { useD } from './dstore'
-import { Empty, PageHead, StatusBadge, copyText, needsAction, nextMonthStart, storeHost, useAnyPayment, useChatApp } from './lib'
+import { Empty, PageHead, StatusBadge, WhatCountsLink, copyText, needsAction, nextMonthStart, setupChecklist, storeHost, useChatApp } from './lib'
 
 export function UsageCard({ compact }: { compact?: boolean }) {
   const t = useT()
@@ -67,7 +67,10 @@ export function UsageCard({ compact }: { compact?: boolean }) {
           <button className="btn btn-text btn-icon btn-sm" aria-label={t('core.close')} onClick={() => dismiss(nkey)} style={{ width: 28, minHeight: 28 }}><X size={14} /></button>
         </div>
       )}
-      {!compact && <button className="d-link" onClick={() => navigate('/dashboard/orders')}>{t('dash.usage.statement')}</button>}
+      <div className="row d-wrap" style={{ gap: 16 }}>
+        <WhatCountsLink />
+        {!compact && <button className="d-link" onClick={() => navigate('/dashboard/orders')}>{t('dash.usage.statement')}</button>}
+      </div>
     </section>
   )
 }
@@ -76,26 +79,24 @@ export function DashHome() {
   const t = useT()
   const s = useApp()
   const chatApp = useChatApp()
-  const anyPay = useAnyPayment()
   const startedAt = useD((d) => d.onboardingStartedAt)
   const [shareOpen, setShareOpen] = useState(false)
   const hero = s.draft.sections.find((x) => x.type === 'hero')
   const header = s.draft.sections.find((x) => x.type === 'header')
-  const heroOrig = hero && hero.props.image && /^hero-/.test(hero.props.image)
-  const own = s.products.filter((p) => !p.sample).length
+  void header
   const real = s.orders.filter((o) => !o.test)
   const pending = real.filter(needsAction)
   const link = `https://${storeHost(s.draft.name)}`
 
-  const items: { key: string; done: boolean; run: () => void }[] = [
-    { key: 'logo', done: !!header?.props.logo, run: () => { header && s.select({ sectionId: header.id }); navigate('/editor') } },
-    { key: 'hero', done: !!hero && !heroOrig, run: () => { hero && s.select({ sectionId: hero.id }); navigate('/editor') } },
-    { key: 'products', done: own >= 3, run: () => navigate('/dashboard/products/new') },
-    { key: 'chat', done: !!s.chatHandle, run: () => navigate('/dashboard/settings/store') },
-    { key: 'pay', done: anyPay, run: () => navigate('/dashboard/settings/payments') },
-    { key: 'delivery', done: s.delivery.set, run: () => navigate('/dashboard/settings/delivery') },
-    { key: 'publish', done: !!s.live, run: () => navigate('/editor?publish=1') },
-  ]
+  const runs: Record<string, () => void> = {
+    products: () => navigate('/dashboard/products/new'),
+    payments: () => navigate('/dashboard/settings/payments'),
+    delivery: () => navigate('/dashboard/settings/delivery'),
+    chat: () => navigate('/dashboard/settings/store'),
+    look: () => { hero && s.select({ sectionId: hero.id }); navigate('/editor') },
+    publish: () => navigate('/editor?publish=1'),
+  }
+  const items = setupChecklist(s).map((i) => ({ ...i, run: runs[i.key] }))
   const done = items.filter((i) => i.done).length
   const next = items.find((i) => !i.done)
 
@@ -131,7 +132,7 @@ export function DashHome() {
                 <li key={i.key}>
                   <button className={i.done ? 'done' : ''} onClick={i.run}>
                     <span className="d-tick" aria-hidden>{i.done && <Check size={13} strokeWidth={3} />}</span>
-                    <span className="lbl">{t('dash.check.' + i.key, { app: chatApp })}</span>
+                    <span className="lbl">{t(i.labelKey, { app: chatApp, n: i.n ?? 0 })}</span>
                     <ChevronRight className="go" size={16} aria-hidden />
                   </button>
                 </li>

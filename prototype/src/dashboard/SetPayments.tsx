@@ -1,11 +1,11 @@
 // Settings > Payments (PRD 7.5, 7.7; flows G). Gateway connect is a demo: no real keys, no real calls.
-import { useEffect, useState } from 'react'
-import { Banknote, Building2, CheckCircle2, ChevronRight, CreditCard, QrCode, Landmark } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { AlertTriangle, Banknote, Building2, CheckCircle2, ChevronRight, CreditCard, QrCode, Landmark, Wallet } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { Field, Modal, Toggle } from '../ui/kit'
 import { money } from '../lib/format'
-import { Switch } from './lib'
+import { NeverHold, Switch } from './lib'
 
 type GW = { id: string; name: string; f1: [string, string]; f2: [string, string] }
 const GATEWAYS: Record<'TH' | 'ID', GW[]> = {
@@ -76,6 +76,174 @@ function ConnectDialog({ gw, onClose }: { gw: GW; onClose: () => void }) {
   )
 }
 
+const sampleQris = 'data:image/svg+xml;utf8,' + encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240"><rect width="240" height="240" fill="#fff"/>' +
+  [0, 1, 2].map((i) => `<rect x="${[16, 164, 16][i]}" y="${[16, 16, 164][i]}" width="60" height="60" fill="none" stroke="#111" stroke-width="10"/><rect x="${[34, 182, 34][i]}" y="${[34, 34, 182][i]}" width="24" height="24" fill="#111"/>`).join('') +
+  Array.from({ length: 70 }, (_, i) => `<rect x="${90 + (i * 37) % 130}" y="${90 + (i * 53) % 130}" width="12" height="12" fill="#111"/>`).join('') +
+  '<text x="120" y="232" font-size="14" text-anchor="middle" font-family="sans-serif" fill="#111">QRIS DEMO</text></svg>')
+
+const norm = (x: string) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim()
+
+function Direct({ c }: { c: 'TH' | 'ID' }) {
+  const t = useT()
+  const s = useApp()
+  const p = s.payments
+  const TH = c === 'TH'
+  const [open, setOpen] = useState(!p.direct)
+  const [pp, setPp] = useState(p.promptpay ?? '')
+  const [img, setImg] = useState(p.qrisImage ?? '')
+  const [name, setName] = useState(p.accountName ?? '')
+  const [bankOn, setBankOn] = useState(!!p.bank)
+  const [bank, setBank] = useState(p.bank ?? { bank: BANKS[c][0], accountName: '', accountNumber: '' })
+  const [err, setErr] = useState('')
+  const file = useRef<HTMLInputElement>(null)
+
+  const nameWarn = !!name.trim() && !norm(s.draft.name).split(' ').some((w) => w.length >= 3 && norm(name).includes(w))
+
+  function pickFile(f?: File) {
+    if (!f) return
+    if (!f.type.startsWith('image/') || f.size > 2 * 1024 * 1024) return setErr(t('dash.pay.direct.badImg'))
+    const r = new FileReader()
+    r.onload = () => { setImg(String(r.result)); setErr('') }
+    r.readAsDataURL(f)
+  }
+
+  function save() {
+    const digits = pp.replace(/\D/g, '')
+    const ppOk = TH && (digits.length === 10 || digits.length === 13)
+    if (TH && pp.trim() && !ppOk) return setErr(t('dash.pay.direct.ppErr'))
+    const hasBank = bankOn && !!bank.accountNumber.trim()
+    const hasQr = TH ? ppOk : !!img
+    if (!hasQr && !hasBank) return setErr(t('dash.pay.direct.needOne.' + c))
+    if (!name.trim()) return setErr(t('dash.pay.direct.needName'))
+    setErr('')
+    s.setPayments((x) => {
+      x.direct = true
+      x.accountName = name.trim()
+      x.promptpay = TH ? digits || undefined : undefined
+      x.qrisImage = TH ? undefined : img || undefined
+      x.qr = hasQr || !!x.gateway || x.partner === 'active'
+      x.transfer = hasBank
+      x.bank = hasBank ? { bank: bank.bank, accountName: name.trim(), accountNumber: bank.accountNumber.trim() } : undefined
+    })
+    setOpen(false)
+    s.toast(t('dash.pay.direct.on'))
+  }
+  function turnOff() {
+    s.setPayments((x) => { x.direct = false; x.transfer = false; x.qr = !!x.gateway || x.partner === 'active' })
+    setOpen(true)
+  }
+  const summary = TH && p.promptpay ? 'PromptPay ' + p.promptpay : !TH && p.qrisImage ? 'QRIS' : p.bank ? `${p.bank.bank} ${p.bank.accountNumber}` : ''
+
+  return (
+    <section className="d-card pad d-stack" aria-labelledby="dir-h" style={{ gap: 12 }}>
+      <div className="d-between">
+        <div className="row"><span className="ic" aria-hidden><Wallet size={18} /></span><h3 id="dir-h" className="t-title">{t('dash.pay.direct.title')}</h3>{!p.direct && <span className="badge badge-info">{t('dash.pay.direct.easy')}</span>}</div>
+        {p.direct && <span className="badge badge-success">{t('dash.pay.on')}</span>}
+      </div>
+      <p className="t-warm" style={{ margin: 0 }}>{t('dash.pay.direct.sub.' + c)}</p>
+      {p.direct && !open ? (
+        <div className="d-stack" style={{ gap: 8 }}>
+          <div className="d-sub" style={{ color: 'var(--text)' }}>{t('dash.pay.direct.sum', { name: p.accountName ?? '' })} · {summary}</div>
+          {!TH && p.qrisImage && <img className="d-qris" src={p.qrisImage} alt="QRIS" />}
+          <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.direct.label')}</p>
+          <div className="row"><button className="btn btn-secondary btn-sm" onClick={() => setOpen(true)}>{t('dash.pay.direct.edit')}</button><button className="btn btn-text btn-sm" onClick={turnOff}>{t('dash.pay.direct.off')}</button></div>
+        </div>
+      ) : (
+        <div className="d-stack" style={{ gap: 12 }}>
+          {TH ? (
+            <Field label={t('dash.pay.direct.ppLabel')} help={t('dash.pay.direct.ppHelp')}>
+              <input className="input" inputMode="numeric" value={pp} onChange={(e) => { setPp(e.target.value.replace(/[^0-9-]/g, '')); setErr('') }} autoComplete="off" />
+            </Field>
+          ) : (
+            <div className="field">
+              <span className="t-label">{t('dash.pay.direct.qrisLabel')}</span>
+              <span className="t-helper">{t('dash.pay.direct.qrisHelp')}</span>
+              {img && <img className="d-qris" src={img} alt="QRIS" />}
+              <div className="row d-wrap">
+                <input ref={file} type="file" accept="image/*" hidden onChange={(e) => pickFile(e.target.files?.[0])} />
+                <button type="button" className="btn btn-secondary btn-sm" onClick={() => file.current?.click()}>{img ? t('dash.pay.direct.replace') : t('dash.pay.direct.upload')}</button>
+                {img ? <button type="button" className="btn btn-text btn-sm" onClick={() => setImg('')}>{t('dash.pay.direct.remove')}</button> : <button type="button" className="d-link" onClick={() => setImg(sampleQris)}>{t('dash.pay.direct.sample')}</button>}
+              </div>
+            </div>
+          )}
+          <Field label={t('dash.pay.direct.name')} help={t('dash.pay.direct.nameHelp', { shop: s.draft.name, name: name.trim() || '…' })}>
+            <input className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" />
+          </Field>
+          {nameWarn && <p className="d-note" style={{ margin: 0, color: '#4a3200' }}><AlertTriangle size={14} aria-hidden />{t('dash.pay.direct.nameWarn')}</p>}
+          <div className="row"><Toggle checked={bankOn} onChange={setBankOn} label={t('dash.pay.direct.bankToggle')} /><span className="t-label">{t('dash.pay.direct.bankToggle')}</span></div>
+          {bankOn && (
+            <div className="d-stack" style={{ gap: 12 }}>
+              <Field label={t('dash.pay.bank')}><select className="select" value={bank.bank} onChange={(e) => setBank({ ...bank, bank: e.target.value })}>{BANKS[c].map((b) => <option key={b}>{b}</option>)}</select></Field>
+              <Field label={t('dash.pay.number')}><input className="input" inputMode="numeric" value={bank.accountNumber} onChange={(e) => { setBank({ ...bank, accountNumber: e.target.value.replace(/[^0-9-]/g, '') }); setErr('') }} /></Field>
+            </div>
+          )}
+          {err && <span className="err" role="alert">{err}</span>}
+          <div className="row d-wrap">
+            <button className="btn btn-primary" onClick={save}>{t('dash.pay.direct.save')}</button>
+            {p.direct && <button className="btn btn-text" onClick={() => setOpen(false)}>{t('core.cancel')}</button>}
+            {!p.direct && <button type="button" className="d-link" onClick={() => { if (TH) setPp('0812345678'); else setImg(sampleQris); setName('Demo Seller'); }}>{t('dash.pay.direct.fill')}</button>}
+          </div>
+          <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.direct.label')}</p>
+        </div>
+      )}
+    </section>
+  )
+}
+
+function AutoPartner({ c }: { c: 'TH' | 'ID' }) {
+  const t = useT()
+  const s = useApp()
+  const p = s.payments
+  const TH = c === 'TH'
+  const [name, setName] = useState('')
+  const [bank, setBank] = useState(BANKS[c][0])
+  const [err, setErr] = useState('')
+  const [off, setOff] = useState(false)
+  return (
+    <div className="d-gwcard">
+      <div className="d-between"><b style={{ fontWeight: 600 }}>{t('dash.pay.auto.title')}</b>
+        {p.partner === 'active' ? <span className="badge badge-success">{t('dash.pay.on')}</span> : p.partner === 'pending' ? <span className="badge badge-warning">{t('dash.pay.auto.checking')}</span> : <span className="badge badge-neutral">{t('dash.pay.notSetUp')}</span>}</div>
+      <p className="t-warm" style={{ margin: 0 }}>{t('dash.pay.auto.lead')}</p>
+      {!p.partner && (
+        <div className="d-stack" style={{ gap: 12 }}>
+          <Field label={t('dash.pay.auto.name')}><input className="input" value={name} onChange={(e) => { setName(e.target.value); setErr('') }} autoComplete="off" /></Field>
+          <Field label={t('dash.pay.auto.id')} help={t('dash.pay.auto.idDemo')}><input className="input" disabled value="" placeholder="—" /></Field>
+          <Field label={t('dash.pay.auto.bank')}><select className="select" value={bank} onChange={(e) => setBank(e.target.value)}>{BANKS[c].map((b) => <option key={b}>{b}</option>)}</select></Field>
+          {err && <span className="err" role="alert">{err}</span>}
+          <div><button className="btn btn-primary" onClick={() => { if (!name.trim()) return setErr(t('dash.pay.auto.nameErr')); s.setPayments((x) => { x.partner = 'pending' }) }}>{t('dash.pay.auto.send')}</button></div>
+        </div>
+      )}
+      {p.partner === 'pending' && (
+        <div className="d-stack" style={{ gap: 8 }}>
+          <div className="row" role="status"><span className="d-spin" />{t('dash.pay.auto.pending')}</div>
+          <div className="d-demo-dashed"><span className="t-helper">{t('dash.pay.auto.demoTag')}</span><div><button className="btn btn-secondary btn-sm" onClick={() => { s.setPayments((x) => { x.partner = 'active'; x.qr = true }); s.toast(t('dash.pay.auto.active')) }}>{t('dash.pay.auto.approve')}</button></div></div>
+        </div>
+      )}
+      {p.partner === 'active' && (
+        <div className="d-stack" style={{ gap: 8 }}>
+          <div className="row" style={{ color: 'var(--success)', fontWeight: 600 }}><CheckCircle2 size={18} />{t('dash.pay.auto.active')}</div>
+          <div><button className="btn btn-text btn-sm" onClick={() => setOff(true)}>{t('dash.pay.auto.turnOff')}</button></div>
+        </div>
+      )}
+      <div className="d-stack" style={{ gap: 4 }}>
+        <b style={{ fontWeight: 600, fontSize: 13 }}>{t('dash.pay.auto.feeH')}</b>
+        <p className="d-sub" style={{ margin: 0 }}>{t('dash.pay.auto.fee1')}</p>
+        <p className="d-sub" style={{ margin: 0 }}>{t('dash.pay.auto.fee2.' + c)}</p>
+        <p className="d-sub" style={{ margin: 0 }}>{t('dash.pay.auto.fee3')}</p>
+        <p className="d-sub" style={{ margin: 0 }}>{t('dash.pay.auto.eg', { amount: money(TH ? 10000 : 1000000, c), fee: money(TH ? 100 : 10000, c) })}</p>
+        <p className="d-note" style={{ margin: 0 }}><Check2 />{t('dash.pay.auto.hold')}</p>
+      </div>
+      {off && (
+        <Modal title={t('dash.pay.disc.title', { name: t('dash.pay.auto.title') })} onClose={() => setOff(false)} footer={<><button className="btn btn-secondary" onClick={() => setOff(false)}>{t('dash.pay.disc.keep')}</button><button className="btn btn-danger" onClick={() => { s.setPayments((x) => { x.partner = undefined; x.qr = !!x.gateway || (!!x.direct && (TH ? !!x.promptpay : !!x.qrisImage)) }); setOff(false) }}>{t('dash.pay.disconnect')}</button></>}>
+          <p style={{ margin: 0 }}>{t('dash.pay.disc.body', { off: t('dash.pay.disc.off.' + c) })}</p>
+        </Modal>
+      )}
+    </div>
+  )
+}
+const Check2 = () => <CheckCircle2 size={14} aria-hidden />
+
 export function SetPayments() {
   const t = useT()
   const s = useApp()
@@ -83,132 +251,107 @@ export function SetPayments() {
   const TH = c === 'TH'
   const p = s.payments
   const [dlg, setDlg] = useState<GW | null>(null)
-  const [bankOpen, setBankOpen] = useState(false)
-  const [guideOpen, setGuideOpen] = useState(false)
-  const [bank, setBank] = useState(p.bank ?? { bank: BANKS[c][0], accountName: '', accountNumber: '' })
-  const [bankErr, setBankErr] = useState(false)
-  const connected = GATEWAYS[c].find((g) => g.id === p.gateway)
+  const [disc, setDisc] = useState<GW | null>(null)
+  const [optOpen, setOptOpen] = useState(!!p.gateway || !!p.partner)
   const qrName = TH ? 'PromptPay QR' : 'QRIS'
-
-  const saveBank = () => {
-    if (!bank.accountName.trim() || !bank.accountNumber.trim()) return setBankErr(true)
-    setBankErr(false)
-    s.setPayments((x) => { x.bank = { ...bank, accountName: bank.accountName.trim(), accountNumber: bank.accountNumber.trim() }; x.transfer = true })
-    setBankOpen(false)
-    s.toast(t('dash.toast.saved'))
-  }
+  const autoOn = !!p.gateway || p.partner === 'active'
 
   return (
     <>
       <div>
-        <h2 className="t-heading" style={{ fontSize: 18 }}>{t('dash.pay.title')}</h2>
+        <h2 className="t-heading" style={{ fontSize: 18 }}>{t('dash.pay.how')}</h2>
         <p className="t-warm" style={{ margin: '4px 0 0' }}>{t('dash.pay.lead')}</p>
       </div>
+      <NeverHold />
 
-      <section className="d-stack" aria-labelledby="gw-h" style={{ gap: 10 }}>
-        <h3 id="gw-h" className="t-title">{t('dash.pay.gwTitle')}</h3>
-        {GATEWAYS[c].map((g) => {
-          const on = p.gateway === g.id
-          return (
-            <div className="d-gw" key={g.id}>
-              <span className="logo" aria-hidden>{g.name[0]}</span>
-              <div style={{ flex: 1, minWidth: 180 }}>
-                <b style={{ fontWeight: 600 }}>{g.name}</b>
-                <div className="d-sub">{t('dash.pay.gw.' + g.id)}</div>
+      <Direct c={c} />
+
+      <section className="d-card" aria-labelledby="cod-h">
+        <div className="d-method" style={{ flexWrap: 'wrap' }}>
+          <span className="ic"><Banknote size={18} /></span>
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <b id="cod-h" style={{ fontWeight: 600 }}>{t('dash.pm.cod')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.tagCod')}</span>
+            <div className="d-sub">{t('dash.pay.codLine', { app: TH ? 'LINE' : 'WhatsApp' })}</div>
+          </div>
+          <Switch on={p.cod} label={t('dash.pm.cod')} onChange={(v) => s.setPayments((x) => { x.cod = v; if (!v) x.codFee = undefined })} />
+          {p.cod && (
+            <div className="d-stack" style={{ flexBasis: '100%', paddingLeft: 48, gap: 8 }}>
+              <div className="d-between" style={{ justifyContent: 'flex-start', gap: 12 }}>
+                <Toggle checked={p.codFee != null} onChange={(v) => s.setPayments((x) => { x.codFee = v ? (TH ? 20 : 5000) : undefined })} label={t('dash.pay.codFee')} />
+                <span className="t-label">{t('dash.pay.codFee')}</span>
+                {p.codFee != null && <input className="input" style={{ width: 110 }} inputMode="numeric" aria-label={t('dash.pay.codFee')} value={String(p.codFee)} onChange={(e) => { const v = Number(e.target.value.replace(/\D/g, '')); s.setPayments((x) => { x.codFee = v }) }} />}
               </div>
-              <span className={`badge ${on ? 'badge-success' : 'badge-neutral'}`}>{on ? t('dash.pay.on') : t('dash.pay.notSetUp')}</span>
-              {on ? (
-                <button className="btn btn-text btn-sm" onClick={() => { s.setPayments((x) => { x.gateway = undefined; x.qr = false; x.card = false; x.va = false }); s.toast(t('dash.pay.disconnected')) }}>{t('dash.pay.disconnect')}</button>
-              ) : (
-                <button className={`btn btn-sm ${connected || g !== GATEWAYS[c][0] ? 'btn-secondary' : 'btn-primary'}`} onClick={() => setDlg(g)}>{connected ? t('dash.pay.switch') : t('dash.pay.connect')}</button>
-              )}
-            </div>
-          )
-        })}
-        <div>
-          <button type="button" className="d-fold" aria-expanded={guideOpen} aria-controls="pay-guide" onClick={() => setGuideOpen((v) => !v)}>
-            <ChevronRight size={18} aria-hidden />{t('dash.pay.noAccount')}
-          </button>
-          {guideOpen && (
-            <div id="pay-guide" className="d-foldbody d-stack" style={{ gap: 8 }}>
-              <p className="t-warm" style={{ margin: 0 }}>{t('dash.pay.guideLead')}</p>
-              <ol className="d-steps">
-                <li>{t('dash.pay.g1')}</li>
-                <li>{t('dash.pay.g2')}</li>
-                <li>{t('dash.pay.g3')}</li>
-              </ol>
-              <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.guideNote')}</p>
+              <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.codNote')}</p>
             </div>
           )}
         </div>
       </section>
 
-      <section className="d-card" aria-labelledby="pm-h">
-        <div className="hd"><h3 id="pm-h" className="t-title">{t('dash.pay.methods')}</h3></div>
-        <div style={{ marginTop: 8 }}>
-          <div className="d-method">
-            <span className="ic"><QrCode size={18} /></span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ fontWeight: 600 }}>{qrName}</b> <span className="badge badge-info" style={{ marginLeft: 4 }}>{t('dash.pay.auto')}</span>
-              <div className="d-sub">{t('dash.pay.qrLine')}</div>
-              {!connected && <div className="d-sub">{t('dash.pay.needGw')}</div>}
+      <section aria-labelledby="opt-h">
+        <button type="button" id="opt-h" className="d-fold" aria-expanded={optOpen} aria-controls="pay-opt" onClick={() => setOptOpen((v) => !v)}>
+          <ChevronRight size={18} aria-hidden />
+          <span style={{ flex: 1 }}>{t('dash.pay.opt.title')}<span className="d-sub" style={{ display: 'block', fontWeight: 400 }}>{t('dash.pay.opt.sub')}</span></span>
+        </button>
+        {optOpen && (
+          <div id="pay-opt" className="d-foldbody d-stack" style={{ gap: 14 }}>
+            <AutoPartner c={c} />
+            <div>
+              <h3 className="t-title">{t('dash.pay.opt.own')}</h3>
+              <p className="t-warm" style={{ margin: '4px 0 0' }}>{t('dash.pay.opt.ownLead')}</p>
             </div>
-            <Switch on={p.qr} disabled={!connected} label={qrName} onChange={(v) => s.setPayments((x) => { x.qr = v })} />
-          </div>
-          <div className="d-method">
-            <span className="ic">{TH ? <CreditCard size={18} /> : <Building2 size={18} />}</span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ fontWeight: 600 }}>{TH ? t('dash.pm.card') : t('dash.pm.va')}</b> <span className="badge badge-info" style={{ marginLeft: 4 }}>{t('dash.pay.auto')}</span>
-              <div className="d-sub">{TH ? t('dash.pay.cardLine') : t('dash.pay.vaLine')}</div>
-              {!connected && <div className="d-sub">{t('dash.pay.needGw')}</div>}
-            </div>
-            <Switch on={TH ? p.card : p.va} disabled={!connected} label={TH ? t('dash.pm.card') : t('dash.pm.va')} onChange={(v) => s.setPayments((x) => { if (TH) x.card = v; else x.va = v })} />
-          </div>
-          <div className="d-method" style={{ flexWrap: 'wrap' }}>
-            <span className="ic"><Landmark size={18} /></span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ fontWeight: 600 }}>{t('dash.pm.transfer')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.tagSlip')}</span>
-              <div className="d-sub">{t('dash.pay.trLine')}</div>
-              {p.transfer && p.bank && !bankOpen && <div className="d-sub" style={{ color: 'var(--text)' }}>{p.bank.bank} · {p.bank.accountNumber} · {p.bank.accountName} <button className="d-link" onClick={() => { setBank(p.bank!); setBankOpen(true) }}>{t('core.edit')}</button></div>}
-            </div>
-            <Switch on={p.transfer} label={t('dash.pm.transfer')} onChange={(v) => {
-              if (!v) return s.setPayments((x) => { x.transfer = false })
-              if (p.bank) s.setPayments((x) => { x.transfer = true }); else setBankOpen(true)
-            }} />
-            {bankOpen && (
-              <div className="d-stack" style={{ width: '100%', marginLeft: 48, paddingRight: 48, gap: 12, flexBasis: '100%' }}>
-                <Field label={t('dash.pay.bank')}>
-                  <select className="select" value={bank.bank} onChange={(e) => setBank({ ...bank, bank: e.target.value })}>{BANKS[c].map((b) => <option key={b}>{b}</option>)}</select>
-                </Field>
-                <Field label={t('dash.pay.holder')}><input className={`input ${bankErr && !bank.accountName.trim() ? 'error' : ''}`} value={bank.accountName} onChange={(e) => setBank({ ...bank, accountName: e.target.value })} /></Field>
-                <Field label={t('dash.pay.number')}><input className={`input ${bankErr && !bank.accountNumber.trim() ? 'error' : ''}`} inputMode="numeric" value={bank.accountNumber} onChange={(e) => setBank({ ...bank, accountNumber: e.target.value.replace(/[^0-9-]/g, '') })} /></Field>
-                {bankErr && <span className="err">{t('dash.pay.bankErr')}</span>}
-                <div className="row"><button className="btn btn-primary btn-sm" onClick={saveBank}>{t('core.save')}</button><button className="btn btn-text btn-sm" onClick={() => { setBankOpen(false); setBankErr(false) }}>{t('core.cancel')}</button></div>
-                <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.labelled')}</p>
-              </div>
-            )}
-          </div>
-          <div className="d-method" style={{ flexWrap: 'wrap' }}>
-            <span className="ic"><Banknote size={18} /></span>
-            <div style={{ flex: 1, minWidth: 0 }}>
-              <b style={{ fontWeight: 600 }}>{t('dash.pm.cod')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.tagCod')}</span>
-              <div className="d-sub">{t('dash.pay.codLine', { app: TH ? 'LINE' : 'WhatsApp' })}</div>
-            </div>
-            <Switch on={p.cod} label={t('dash.pm.cod')} onChange={(v) => s.setPayments((x) => { x.cod = v; if (!v) x.codFee = undefined })} />
-            {p.cod && (
-              <div className="d-stack" style={{ flexBasis: '100%', paddingLeft: 48, gap: 8 }}>
-                <div className="d-between" style={{ justifyContent: 'flex-start', gap: 12 }}>
-                  <Toggle checked={p.codFee != null} onChange={(v) => s.setPayments((x) => { x.codFee = v ? (TH ? 20 : 5000) : undefined })} label={t('dash.pay.codFee')} />
-                  <span className="t-label">{t('dash.pay.codFee')}</span>
-                  {p.codFee != null && <input className="input" style={{ width: 110 }} inputMode="numeric" aria-label={t('dash.pay.codFee')} value={String(p.codFee)} onChange={(e) => { const v = Number(e.target.value.replace(/\D/g, '')); s.setPayments((x) => { x.codFee = v }) }} />}
+            {GATEWAYS[c].map((g) => {
+              const on = p.gateway === g.id
+              return (
+                <div className="d-gwcard" key={g.id}>
+                  <div className="d-between">
+                    <div className="row"><span className="logo" aria-hidden style={{ width: 32, height: 32, borderRadius: 8, border: '1px solid var(--color-border)', display: 'grid', placeItems: 'center', fontWeight: 700 }}>{g.name[0]}</span><b style={{ fontWeight: 600 }}>{g.name}</b></div>
+                    {on ? <span className="badge badge-success">{t('dash.pay.on')}</span> : <span className="badge badge-neutral">{t('dash.pay.notSetUp')}</span>}
+                  </div>
+                  <dl>
+                    {(['money', 'speed', 'fee', 'who', 'docs'] as const).map((k) => <div key={k} style={{ display: 'contents' }}><dt>{t('dash.gw.l.' + k)}</dt><dd>{t(`dash.gw.${g.id}.${k}`)}</dd></div>)}
+                  </dl>
+                  <p className="t-helper" style={{ margin: 0 }}>{t('dash.gw.asof', { name: g.name })}</p>
+                  <div>{on
+                    ? <button className="btn btn-text btn-sm" onClick={() => setDisc(g)}>{t('dash.pay.disconnect')}</button>
+                    : <button className="btn btn-secondary btn-sm" onClick={() => setDlg(g)}>{p.gateway ? t('dash.pay.switch') : t('dash.pay.connect')}</button>}</div>
                 </div>
-                <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.codNote')}</p>
+              )
+            })}
+
+            <div>
+              <h3 className="t-title">{t('dash.pay.autoMethods')}</h3>
+              <div style={{ marginTop: 8 }}>
+                <div className="d-method">
+                  <span className="ic"><QrCode size={18} /></span>
+                  <div style={{ flex: 1, minWidth: 0 }}>
+                    <b style={{ fontWeight: 600 }}>{qrName}</b> <span className="badge badge-info" style={{ marginLeft: 4 }}>{t('dash.pay.auto')}</span>
+                    <div className="d-sub">{t('dash.pay.qrLine')}</div>
+                    {!autoOn && <div className="d-sub">{t('dash.pay.needAuto')}</div>}
+                  </div>
+                  <Switch on={p.qr && autoOn} disabled={!autoOn} label={qrName} onChange={(v) => s.setPayments((x) => { x.qr = v })} />
+                </div>
+                {!!p.gateway && (
+                  <div className="d-method">
+                    <span className="ic">{TH ? <CreditCard size={18} /> : <Building2 size={18} />}</span>
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <b style={{ fontWeight: 600 }}>{TH ? t('dash.pm.card') : t('dash.pm.va')}</b> <span className="badge badge-info" style={{ marginLeft: 4 }}>{t('dash.pay.auto')}</span>
+                      <div className="d-sub">{TH ? t('dash.pay.cardLine') : t('dash.pay.vaLine')}</div>
+                    </div>
+                    <Switch on={TH ? p.card : p.va} label={TH ? t('dash.pm.card') : t('dash.pm.va')} onChange={(v) => s.setPayments((x) => { if (TH) x.card = v; else x.va = v })} />
+                  </div>
+                )}
               </div>
-            )}
+            </div>
           </div>
-        </div>
+        )}
       </section>
+
       {dlg && <ConnectDialog gw={dlg} onClose={() => setDlg(null)} />}
+      {disc && (
+        <Modal title={t('dash.pay.disc.title', { name: disc.name })} onClose={() => setDisc(null)} footer={<><button className="btn btn-secondary" onClick={() => setDisc(null)}>{t('dash.pay.disc.keep')}</button><button className="btn btn-danger" onClick={() => { s.setPayments((x) => { x.gateway = undefined; x.card = false; x.va = false; x.qr = x.partner === 'active' || (!!x.direct && (TH ? !!x.promptpay : !!x.qrisImage)) }); setDisc(null); s.toast(t('dash.pay.disconnected')) }}>{t('dash.pay.disconnect')}</button></>}>
+          <p style={{ margin: 0 }}>{t('dash.pay.disc.body', { off: t('dash.pay.disc.off.' + c) })}</p>
+        </Modal>
+      )}
     </>
   )
 }

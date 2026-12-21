@@ -5,8 +5,20 @@ import { PLAN_LIMITS, PLAN_PRICES } from '../data/sample'
 /** Statuses that mean "confirmed": the order counts as a checkout from here on. */
 const COUNTING: OrderStatus[] = ['paid', 'confirmed', 'shipped', 'done']
 
-export function applyStatus(order: Order, status: OrderStatus): Order {
+export type ConfirmBy = 'buyer' | 'owner' | 'partner'
+
+/**
+ * Move an order to a new status and keep the counter right.
+ * `by` says who made the change. A COD order is only "confirmed" by the buyer (link or "Buyer confirmed");
+ * an owner pressing plain Confirm on a COD order stays "to_confirm" and never counts (AC-CNT-3b).
+ */
+export function applyStatus(order: Order, status: OrderStatus, by?: ConfirmBy, at: string = new Date().toISOString()): Order {
+  if (order.payment === 'cod' && status === 'confirmed' && by === 'owner') status = 'to_confirm'
   const next: Order = { ...order, status }
+  if (status === 'paid' || status === 'confirmed') {
+    const who: ConfirmBy | undefined = by ?? (order.confirmedBy ? undefined : order.payment === 'cod' ? 'buyer' : order.autoConfirmed ? 'partner' : undefined)
+    if (who) next.confirmedBy = { by: who, at }
+  }
   if (order.test || order.source === 'manual') return { ...next, counted: false } // AC-CNT-7
   if (COUNTING.includes(status)) next.counted = true // AC-CNT-1..4
   if (status === 'cancelled' || status === 'expired') next.counted = false // AC-CNT-5 (prototype: always within 7 days)
@@ -36,4 +48,25 @@ export function buyerStatus(s: OrderStatus): OrderStatus {
   if (s === 'done' || s === 'returned') return 'shipped'
   if (s === 'expired') return 'cancelled'
   return s
+}
+
+/** Staff seats per plan (plain line on each plan card). */
+export const PLAN_STAFF: Record<PlanId, number> = { free: 0, starter: 1, pro: 3, growth: 10 }
+
+/**
+ * "Which plan fits me?" (PRC-05): the cheapest plan that fits `orders` a month and `staff` extra people.
+ * Free only fits up to its limit. A lower plan whose bill has hit its cap is skipped (the next plan is the honest answer).
+ * Only a suggestion: this never changes the plan.
+ */
+export function recommendPlan(orders: number, staff: number, country: Country): { plan: PlanId; total: number } {
+  const order: PlanId[] = ['free', 'starter', 'pro', 'growth']
+  let best: { plan: PlanId; total: number } | null = null
+  for (const plan of order) {
+    if (PLAN_STAFF[plan] < staff) continue
+    if (plan === 'free') { if (orders > PLAN_LIMITS.free) continue; best = { plan, total: 0 }; continue }
+    const b = monthBill(plan, orders, country)
+    if (b.capped && plan !== 'growth') continue
+    if (!best || b.total < best.total) best = { plan, total: b.total }
+  }
+  return best ?? { plan: 'growth', total: monthBill('growth', orders, country).total }
 }

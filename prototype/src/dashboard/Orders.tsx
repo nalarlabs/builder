@@ -1,18 +1,20 @@
 // Order list (PRD 9, AC-OM-1/2/7): one list for checkout, chat and manual orders with a status filter.
 import { useState } from 'react'
-import { ChevronRight, Inbox, Plus } from 'lucide-react'
-import { useApp } from '../state/store'
+import { ChevronRight, Inbox, Plus, ReceiptText } from 'lucide-react'
+import { useApp, useCheckoutsUsed } from '../state/store'
+import { PLAN_LIMITS } from '../data/sample'
 import { useT } from '../i18n'
 import { useRoute, navigate } from '../lib/router'
 import { dateShort, money } from '../lib/format'
 import type { Order, PaymentMethod } from '../types'
-import { Empty, PageHead, StatusBadge, needsAction } from './lib'
+import { Empty, PageHead, StatusBadge, WhatCountsLink, needsAction, notInCount } from './lib'
 import { OrderDetail } from './OrderDetail'
 import { ManualOrderDialog } from './ManualOrder'
 
 export const FILTERS: { key: string; match: (o: Order) => boolean }[] = [
   { key: 'all', match: () => true },
   { key: 'action', match: needsAction },
+  { key: 'slips', match: (o) => o.status === 'slip_received' },
   { key: 'paid', match: (o) => o.status === 'paid' || o.status === 'confirmed' },
   { key: 'shipped', match: (o) => o.status === 'shipped' },
   { key: 'done', match: (o) => o.status === 'done' },
@@ -38,6 +40,8 @@ function OrderList() {
   const cur = FILTERS.find((x) => x.key === f) ?? FILTERS[0]
   const list = real.filter(cur.match)
   const TH = app.country === 'TH'
+  const used = useCheckoutsUsed()
+  const slips = real.filter((o) => o.status === 'slip_received')
 
   function addSamples() {
     const L = app.draft.language
@@ -55,6 +59,7 @@ function OrderList() {
     void L
     mkO(0, 'chat', 'waiting_shop', 'chat', 2)
     mkO(1, 'transfer', 'slip_received', 'checkout')
+    useApp.setState((st) => ({ orders: st.orders.map((o, i) => (i === 0 ? { ...o, uniqueAdd: TH ? 0.37 : 237, total: o.total + (TH ? 0.37 : 237), slip: 'demo' } : o)) }))
     mkO(2, 'cod', 'to_confirm', 'checkout')
     mkO(3, 'qr', 'paid', 'checkout')
     app.toast(t('dash.orders.samplesAdded'))
@@ -76,6 +81,14 @@ function OrderList() {
         </div>
       ) : (
         <>
+          <p className="d-sub" style={{ margin: 0 }}>{t('dash.orders.counter', { used, limit: PLAN_LIMITS[app.plan] })} · <WhatCountsLink /></p>
+          {slips.length > 0 && f !== 'slips' && (
+            <button className="d-banner" style={{ cursor: 'pointer', textAlign: 'left', width: '100%', font: 'inherit' }} onClick={() => navigate('/dashboard/orders?f=slips')}>
+              <ReceiptText size={18} />
+              <div className="body"><b>{t('dash.orders.slipBanner', { n: slips.length })}</b> {t('dash.orders.slipBannerLine')}</div>
+              <ChevronRight size={18} />
+            </button>
+          )}
           <div className="d-tabs" role="group" aria-label={t('dash.orders.filter')}>
             {FILTERS.map((x) => (
               <button key={x.key} className="d-chip" aria-pressed={f === x.key} onClick={() => navigate('/dashboard/orders' + (x.key === 'all' ? '' : '?f=' + x.key))}>
@@ -96,7 +109,7 @@ function OrderList() {
                     <button className="d-row d-orow" onClick={() => navigate('/dashboard/orders/' + o.id)}>
                       <span className="c-num"><b>#{o.number}</b><span className="d-sub" style={{ display: 'block' }}>{dateShort(o.createdAt, app.uiLocale)}</span></span>
                       <span className="c-buyer ellipsis">{o.buyer.name}</span>
-                      <span className="c-total">{money(o.total, app.country)}<span className="d-sub" style={{ display: 'block', fontSize: 12 }}>{t(countedKey(o))}</span></span>
+                      <span className="c-total">{money(o.total, app.country)}{o.status === 'slip_received' && <span className="d-sub" style={{ display: 'block', fontSize: 12 }}>{t('dash.orders.expect', { amount: money(o.total, app.country) })}</span>}{notInCount(o) && <span className="d-sub" style={{ display: 'block', fontSize: 12 }}>{t('dash.tag.notCounted')}</span>}</span>
                       <span className="c-pay hide-sm">{t(payLabelKey(o.payment), { qr: TH ? 'PromptPay QR' : 'QRIS' })}</span>
                       <span className="c-status"><StatusBadge status={o.status} /></span>
                       <span className="c-src hide-sm d-sub">{t(sourceKey(o.source))}</span>

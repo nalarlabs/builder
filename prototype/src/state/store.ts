@@ -77,7 +77,7 @@ const MAX_UNDO = 100
 function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
   const language: Locale = country === 'TH' ? 'th' : 'id'
   const { doc, products } = generateStore({
-    storeName: country === 'TH' ? 'Rin Skin' : 'Sekar Studio',
+    storeName: country === 'TH' ? 'ร้านของฉัน' : 'Toko Saya', // V1: neutral name until onboarding; never another shop's name
     category: country === 'TH' ? 'beauty' : 'modest',
     country,
     language,

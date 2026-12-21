@@ -1,17 +1,17 @@
 // Order detail with the right next step for each status (PRD 7.3, 7.7, 9; flows K and L).
 import { useState } from 'react'
-import { ArrowLeft, Copy, MessageCircle, Check, ReceiptText } from 'lucide-react'
+import { ArrowLeft, Copy, MessageCircle, Check, ReceiptText, AlertTriangle } from 'lucide-react'
 import { useApp } from '../state/store'
 import { translate, useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { dateShort, money, timeShort } from '../lib/format'
-import { PLAN_LIMITS } from '../data/sample'
 import { Art } from '../data/art'
 import { Field, Modal } from '../ui/kit'
 import type { Order, OrderStatus, PaymentMethod } from '../types'
 import { useD } from './dstore'
-import { StatusBadge, copyText, storeHost, useChatApp } from './lib'
-import { countedKey, payLabelKey, sourceKey } from './Orders'
+import type { ConfirmBy } from '../lib/orders'
+import { StatusBadge, copyText, setStatusBy, storeHost, useChatApp } from './lib'
+import { payLabelKey, sourceKey } from './Orders'
 
 const CANCELABLE: OrderStatus[] = ['waiting_shop', 'waiting_payment', 'slip_received', 'to_confirm', 'paid', 'confirmed']
 
@@ -29,6 +29,7 @@ export function OrderDetail({ id }: { id: string }) {
   const [courier, setCourier] = useState('')
   const [cancel, setCancel] = useState(false)
   const [reason, setReason] = useState('buyer')
+  const [paidAsk, setPaidAsk] = useState(false)
 
   if (!o) {
     return <div className="d-card pad"><p>{t('dash.orders.notFound')}</p><button className="btn btn-secondary" onClick={() => navigate('/dashboard/orders')}>{t('core.back')}</button></div>
@@ -36,20 +37,18 @@ export function OrderDetail({ id }: { id: string }) {
   const TH = app.country === 'TH'
   const qrName = TH ? 'PromptPay QR' : 'QRIS'
   const pay = app.payments
-  const limit = PLAN_LIMITS[app.plan]
   const L = app.draft.language
   const tm = (k: string, v?: Record<string, string | number>) => translate(L, k, v)
   const link = `https://${storeHost(app.draft.name)}/o/${o.id}`
 
-  function apply(status: OrderStatus, patch?: Partial<Pick<Order, 'payment'>>) {
-    const before = useApp.getState().orders.filter((x) => x.counted && !x.test).length
-    if (patch) useApp.setState((s) => ({ orders: s.orders.map((x) => (x.id === id ? { ...x, ...patch } : x)) }))
-    app.setOrderStatus(id, status)
-    const after = useApp.getState().orders.filter((x) => x.counted && !x.test).length
-    if (after > before) app.toast(t('dash.toast.counted', { n: after, limit }))
-    else if (after < before) app.toast(t('dash.toast.uncounted', { n: after, limit }))
-    else app.toast(t('dash.toast.updated'))
+  function apply(status: OrderStatus, patch?: Partial<Pick<Order, 'payment' | 'autoConfirmed' | 'platformFee'>>, by: ConfirmBy = 'owner') {
+    setStatusBy(id, status, by, patch)
+    app.toast(t('dash.toast.updated'))
   }
+  const expect = money(o.total, app.country)
+  const autoPay = (o.payment === 'qr' || o.payment === 'va' || o.payment === 'card') && (!!pay.gateway || pay.partner === 'active' || !!o.autoConfirmed)
+  const simPaid = () => apply('paid', { autoConfirmed: true, platformFee: app.plan === 'free' ? Math.round(o.total) / 100 : undefined }, 'partner')
+  const byLine = o.confirmedBy ? t('dash.od.by.' + o.confirmedBy.by, { time: `${dateShort(o.confirmedBy.at, app.uiLocale)} ${timeShort(o.confirmedBy.at, app.uiLocale)}` }) : ''
 
   const buyerMsg = (): string => {
     const lines = o!.lines.map((l) => `${l.qty} × ${l.name}${l.variant ? ` (${l.variant})` : ''}`)
@@ -123,6 +122,9 @@ export function OrderDetail({ id }: { id: string }) {
         <div className="d-stack">
           <section className={isCard()} aria-labelledby="od-next">
             <h2 id="od-next" className="t-title">{t('dash.od.next')}</h2>
+            {byLine && <p className="d-note" style={{ margin: 0 }}><Check size={14} aria-hidden />{byLine}</p>}
+            {o.autoConfirmed && <p className="d-sub" style={{ margin: 0 }}>{t('dash.od.autoNote')}</p>}
+            {o.platformFee != null && o.platformFee > 0 && <p className="d-sub" style={{ margin: 0 }}>{t('dash.od.fee', { amount: money(o.platformFee, app.country) })}</p>}
 
             {o.status === 'waiting_shop' && (
               <>
@@ -137,23 +139,24 @@ export function OrderDetail({ id }: { id: string }) {
                 </div>
                 {methods.some((m) => !m.on) && <button className="d-link" onClick={() => navigate('/dashboard/settings/payments')}>{t('dash.od.setupPay')}</button>}
                 <button className="btn btn-primary" disabled={!method} onClick={() => {
-                  if (method === 'cod') apply('confirmed', { payment: 'cod' })
+                  if (method === 'cod') apply('to_confirm', { payment: 'cod' })
                   else if (method) apply('waiting_payment', { payment: method as PaymentMethod })
                 }}>{t('dash.od.confirm')}</button>
               </>
             )}
 
-            {o.status === 'waiting_payment' && (o.payment === 'transfer' ? (
+            {o.status === 'waiting_payment' && (!autoPay ? (
               <>
-                <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.waitTransfer')}</p>
-                <button className="btn btn-primary" onClick={() => apply('paid')}>{t('dash.od.markPaid')}</button>
+                <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.waitTransfer', { amount: expect })}</p>
+                <p className="t-helper" style={{ margin: 0 }}>{t('dash.od.expect.line', { amount: expect })}</p>
+                <button className="btn btn-primary" onClick={() => setPaidAsk(true)}>{t('dash.od.markPaid')}</button>
               </>
             ) : (
               <>
                 <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.waitAuto', { qr: qrName })}</p>
                 <div className="demo-box d-stack" style={{ gap: 8, padding: 12 }}>
                   <span className="t-helper">{t('dash.demo.only')}</span>
-                  <button className="btn btn-secondary btn-sm" onClick={() => apply('paid')}>{t('dash.od.simPaid')}</button>
+                  <button className="btn btn-secondary btn-sm" onClick={simPaid}>{t('dash.od.simPaid')}</button>
                 </div>
               </>
             ))}
@@ -161,18 +164,34 @@ export function OrderDetail({ id }: { id: string }) {
             {o.status === 'slip_received' && (
               <>
                 <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.slipLead')}</p>
-                <button className="btn btn-secondary" onClick={() => setSlip(true)}><ReceiptText size={16} />{t('dash.od.viewSlip')}</button>
-                <button className="btn btn-primary" onClick={() => apply('paid')}>{t('dash.od.markPaid')}</button>
+                <div className="d-expect">
+                  <button className="d-slipthumb" onClick={() => setSlip(true)} aria-label={t('dash.od.slipOpen')}>
+                    {o.slip && o.slip.startsWith('data:') ? <img src={o.slip} alt="" /> : <ReceiptText size={28} aria-hidden />}
+                    <span>{t('dash.od.slipOpen')}</span>
+                  </button>
+                  <div className="d-stack" style={{ gap: 4 }}>
+                    <span className="d-sub">{t('dash.od.expect.h')}</span>
+                    <span className="d-amount">{expect}</span>
+                    <span className="d-sub">{t('dash.od.expect.meta', { n: o.number, name: o.buyer.name })}</span>
+                    <b style={{ fontWeight: 600 }}>{t('dash.od.expect.line', { amount: expect })}</b>
+                  </div>
+                </div>
+                {o.slipDuplicateOf != null && (
+                  <div className="d-banner" role="alert" style={{ padding: '10px 12px' }}><AlertTriangle size={16} /><div className="body" style={{ fontSize: 13 }}><b>{t('dash.od.dup', { n: o.slipDuplicateOf })}</b></div></div>
+                )}
+                <button className="btn btn-primary" onClick={() => setPaidAsk(true)}>{t('dash.od.markPaid')}</button>
                 <button className="btn btn-secondary" onClick={() => { app.setOrderStatus(id, 'waiting_payment'); app.toast(t('dash.od.notReceivedToast')) }}>{t('dash.od.notReceived')}</button>
               </>
             )}
 
             {o.status === 'to_confirm' && (
               <>
-                <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.codLead', { app: chatApp })}</p>
+                <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.codLead')}</p>
+                <ol className="d-steps">{[1, 2, 3].map((i) => <li key={i}>{t('dash.od.cod3.' + i, { app: chatApp })}</li>)}</ol>
+                <p className="t-helper" style={{ margin: 0 }}>{t('dash.od.cod3.note')}</p>
                 <div className="d-msg" aria-label={t('dash.od.msgTitle')}>{reconfirmMsg()}</div>
-                <button className="btn btn-primary" onClick={() => navigate('/chat/' + o.id)}><MessageCircle size={16} />{t('dash.od.reconfirm', { app: chatApp })}</button>
-                <button className="btn btn-secondary" onClick={() => apply('confirmed')}><Check size={16} />{t('dash.od.buyerConfirmed')}</button>
+                <button className="btn btn-primary" onClick={() => navigate('/chat/' + o.id + '?as=owner')}><MessageCircle size={16} />{t('dash.od.reconfirm', { app: chatApp })}</button>
+                <button className="btn btn-secondary" onClick={() => apply('confirmed', undefined, 'buyer')}><Check size={16} />{t('dash.od.buyerConfirmed')}</button>
                 <div className="row" style={{ flexWrap: 'wrap' }}>
                   <button className="btn btn-text btn-sm" onClick={() => { setMeta(id, { cancelReason: 'noreply' }); apply('cancelled') }}>{t('dash.od.noReply')}</button>
                   <button className="btn btn-text btn-sm" onClick={() => { setMeta(id, { cancelReason: 'fake' }); apply('cancelled') }}>{t('dash.od.fake')}</button>
@@ -224,15 +243,15 @@ export function OrderDetail({ id }: { id: string }) {
 
           <section className={isCard()} style={{ gap: 6 }}>
             <h2 className="t-title">{t('dash.od.counter')}</h2>
-            <p className="d-sub" style={{ margin: 0 }}>{t(countedKey(o))}. {t('dash.od.counterNote.' + (o.source === 'manual' ? 'manual' : o.counted ? 'yes' : 'no'))}</p>
+            <p className="d-sub" style={{ margin: 0 }}>{t('dash.od.counterNote.' + (o.source === 'manual' ? 'manual' : o.counted ? 'yes' : 'no'))}</p>
           </section>
         </div>
       </div>
 
       {slip && (
-        <Modal title={t('dash.od.slipTitle')} onClose={() => setSlip(false)} footer={<><button className="btn btn-secondary" onClick={() => setSlip(false)}>{t('core.close')}</button><button className="btn btn-primary" onClick={() => { setSlip(false); apply('paid') }}>{t('dash.od.markPaid')}</button></>}>
+        <Modal title={t('dash.od.slipTitle')} onClose={() => setSlip(false)} footer={<><button className="btn btn-secondary" onClick={() => setSlip(false)}>{t('core.close')}</button><button className="btn btn-primary" onClick={() => { setSlip(false); setPaidAsk(true) }}>{t('dash.od.markPaid')}</button></>}>
           <div className="d-stack" style={{ alignItems: 'center' }}>
-            <div className="d-slip" aria-label={t('dash.od.slipSample')}>
+            {o.slip && o.slip.startsWith('data:') ? <img src={o.slip} alt={t('dash.od.slipTitle')} style={{ maxWidth: '100%', maxHeight: 360, borderRadius: 8 }} /> : <div className="d-slip" aria-label={t('dash.od.slipSample')}>
               <div style={{ textAlign: 'center', color: 'var(--success)', fontWeight: 600, marginBottom: 8 }}>{t('dash.od.slipOk')}</div>
               <dl className="d-kv" style={{ gridTemplateColumns: '80px 1fr', fontSize: 13 }}>
                 <dt>{t('dash.od.slipAmount')}</dt><dd><b>{money(o.total, app.country)}</b></dd>
@@ -241,9 +260,15 @@ export function OrderDetail({ id }: { id: string }) {
                 <dt>{t('dash.od.slipDate')}</dt><dd>{dateShort(o.createdAt, app.uiLocale)} {timeShort(o.createdAt, app.uiLocale)}</dd>
                 <dt>{t('dash.od.slipRef')}</dt><dd>0{o.number}58213</dd>
               </dl>
-            </div>
+            </div>}
             <p className="t-helper" style={{ margin: 0 }}>{t('dash.od.slipSample')} · {t('dash.od.slipCheck', { amount: money(o.total, app.country) })}</p>
           </div>
+        </Modal>
+      )}
+
+      {paidAsk && (
+        <Modal title={t('dash.od.paidAsk.title')} onClose={() => setPaidAsk(false)} footer={<><button className="btn btn-secondary" onClick={() => setPaidAsk(false)}>{t('dash.od.paidAsk.no')}</button><button className="btn btn-primary" onClick={() => { setPaidAsk(false); apply('paid', undefined, 'owner') }}>{t('dash.od.paidAsk.yes')}</button></>}>
+          <p style={{ margin: 0, fontSize: 18, fontWeight: 600 }}>{t('dash.od.paidAsk.q', { amount: expect })}</p>
         </Modal>
       )}
 
