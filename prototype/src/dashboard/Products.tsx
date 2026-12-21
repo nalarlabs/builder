@@ -1,12 +1,13 @@
 // Products list (PRD 6.4). Add/edit form and spreadsheet import live in their own files.
 import { useState } from 'react'
-import { ChevronRight, Package, Plus, Upload } from 'lucide-react'
+import { ChevronRight, ImageIcon, Package, Plus, Upload } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { money } from '../lib/format'
 import { Art } from '../data/art'
-import { Empty, PageHead } from './lib'
+import { Empty, PageHead, Switch } from './lib'
+import type { Product } from '../types'
 import { ProductForm } from './ProductForm'
 import { ImportDialog } from './ImportDialog'
 
@@ -20,6 +21,15 @@ function ProductList() {
   const t = useT()
   const s = useApp()
   const [imp, setImp] = useState(false)
+  const [filter, setFilter] = useState<'all' | 'hidden'>('all')
+  const hiddenN = s.products.filter((p) => p.hidden).length
+  const shown = filter === 'hidden' ? s.products.filter((p) => p.hidden) : s.products
+  const priceText = (p: Product) => {
+    const all = [p.price, ...Object.values(p.variantPrices ?? {})]
+    const lo = Math.min(...all)
+    return lo < Math.max(...all) ? t('dash.prod.from', { price: money(lo, s.country) }) : money(p.price, s.country)
+  }
+  const thumb = (p: Product) => (p.photos?.[0] ? <img src={p.photos[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} /> : p.art ? <Art k={p.art} /> : <span className="d-thumb-ph"><ImageIcon size={20} /></span>)
   const stockText = (p: (typeof s.products)[number]) => (p.stock == null ? t('dash.prod.notTracked') : p.stock <= 0 ? t('dash.prod.soldOut') : t('dash.prod.inStock', { n: p.stock }))
   return (
     <>
@@ -41,27 +51,34 @@ function ProductList() {
           </Empty>
         </div>
       ) : (
-        <div className="d-card" style={{ overflow: 'hidden' }}>
-          <div className="d-th d-prow" aria-hidden><span /><span>{t('dash.prod.name')}</span><span className="hide-sm">{t('dash.prod.price')}</span><span className="hide-sm">{t('dash.prod.stock')}</span><span /></div>
-          <ul className="d-list">
-            {s.products.map((p) => (
-              <li key={p.id}>
-                <button className="d-row d-prow" onClick={() => navigate('/dashboard/products/' + p.id)}>
-                  <span className="d-thumb"><Art k={p.art} /></span>
-                  <span style={{ minWidth: 0 }}>
-                    <span className="ellipsis" style={{ display: 'block', fontWeight: 500 }}>{p.name}{p.sample && <span className="d-sample">{t('core.sample')}</span>}</span>
+        <>
+          {hiddenN > 0 && (
+            <div className="row" role="group" aria-label={t('dash.prod.title')}>
+              <button className="d-chip" aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>{t('dash.prod.fAll')} ({s.products.length})</button>
+              <button className="d-chip" aria-pressed={filter === 'hidden'} onClick={() => setFilter('hidden')}>{t('dash.prod.fHidden')} ({hiddenN})</button>
+            </div>
+          )}
+          <div className="d-card" style={{ overflow: 'hidden' }}>
+            <div className="d-th d-prow2" aria-hidden><span /><span>{t('dash.prod.name')}</span><span className="hide-sm">{t('dash.prod.price')}</span><span className="hide-sm">{t('dash.prod.stock')}</span><span>{t('dash.prod.onStore')}</span><span /></div>
+            <ul className="d-list">
+              {shown.map((p) => (
+                <li key={p.id} className="d-row d-prow2" style={{ cursor: 'default' }}>
+                  <span className="d-thumb">{thumb(p)}</span>
+                  <button className="d-link-row" style={{ minWidth: 0 }} onClick={() => navigate('/dashboard/products/' + p.id)}>
+                    <span className="ellipsis" style={{ display: 'block', fontWeight: 500 }}>{p.name}{p.hidden && <span className="d-sample">{t('dash.prod.hiddenTag')}</span>}{p.sample && <span className="d-sample">{t('core.sample')}</span>}</span>
                     <span className="d-sub ellipsis" style={{ display: 'block' }}>
-                      <span className="show-sm-only">{money(p.price, s.country)} · </span>{stockText(p)}
+                      <span className="show-sm-only">{priceText(p)} · </span>{stockText(p)}
                     </span>
-                  </span>
-                  <span className="hide-sm">{money(p.price, s.country)}</span>
+                  </button>
+                  <span className="hide-sm">{priceText(p)}</span>
                   <span className="hide-sm d-sub">{stockText(p)}</span>
-                  <ChevronRight size={16} className="d-muted" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        </div>
+                  <Switch on={!p.hidden} onChange={(on) => { s.setProductHidden(p.id, !on); s.toast(on ? t('dash.prod.nowShown') : t('dash.prod.nowHidden')) }} label={`${p.name}: ${t('dash.prod.onStore')}`} />
+                  <button className="d-chev" aria-label={p.name} onClick={() => navigate('/dashboard/products/' + p.id)}><ChevronRight size={16} className="d-muted" /></button>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
       )}
       <p className="d-note" style={{ margin: 0 }}>{t('dash.prod.liveNote')}</p>
       {imp && <ImportDialog onClose={() => setImp(false)} />}

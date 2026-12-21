@@ -3,7 +3,7 @@ import { Home as HomeIc, Package, ShoppingBag, Users, Settings as SettingsIc, Cr
 import { useRoute, navigate } from '../lib/router'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
-import { UiLanguageSelect } from '../ui/kit'
+import { ScreenLang } from './ScreenLang'
 import { money } from '../lib/format'
 import { PLAN_PRICES } from '../data/sample'
 import { needsAction } from './lib'
@@ -43,6 +43,12 @@ export function Dashboard() {
     default: page = <DashHome />
   }
 
+  // Phone: same tab (the store has a way back). Desktop: new tab plus a short toast.
+  const viewStore = () => {
+    if (window.matchMedia('(max-width: 767px)').matches) { navigate('/shop?from=dashboard'); return }
+    window.open('#/shop', '_blank', 'noopener')
+    s.toast(t('dash.viewStoreToast'))
+  }
   const payNow = () => { s.setBillingDaysLate(0); s.toast(t('dash.late.paidToast')) }
   const payWord = s.country === 'TH' ? 'PromptPay' : 'QRIS'
 
@@ -71,8 +77,8 @@ export function Dashboard() {
             <span className={`badge ${s.live ? 'badge-success' : 'badge-neutral'}`}><span className="dot" />{s.live ? t('dash.badge.live') : t('dash.badge.draft')}</span>
           </div>
           <span className="spacer hide-phone" />
-          <span className="hide-phone"><UiLanguageSelect compact /></span>
-          <a className="btn btn-text btn-sm hide-phone" href="#/shop" target="_blank" rel="noreferrer" style={{ display: 'inline-flex' }}><ExternalLink size={14} />{t('dash.viewStore')}</a>
+          <span className="hide-phone"><ScreenLang compact withLabel /></span>
+          <button className="btn btn-text btn-sm" onClick={viewStore}><ExternalLink size={14} />{t('dash.viewStore')}</button>
           <button className="btn btn-secondary btn-sm btn-edit" onClick={() => navigate('/editor')}><Pencil size={14} />{t('core.editor')}</button>
         </header>
 

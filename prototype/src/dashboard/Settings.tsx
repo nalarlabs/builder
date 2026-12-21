@@ -11,7 +11,7 @@ const TABS = ['store', 'ordering', 'payments', 'delivery', 'domain', 'staff'] as
 
 export function SettingsRoute({ parts }: { parts: string[] }) {
   const t = useT()
-  const cur = (TABS as readonly string[]).includes(parts[0]) ? parts[0] : 'payments'
+  const cur = (TABS as readonly string[]).includes(parts[0]) ? parts[0] : 'store'
   let body
   switch (cur) {
     case 'store': body = <SetStore />; break
@@ -19,7 +19,8 @@ export function SettingsRoute({ parts }: { parts: string[] }) {
     case 'delivery': body = <SetDelivery />; break
     case 'domain': body = <SetDomain />; break
     case 'staff': body = <SetStaff />; break
-    default: body = <SetPayments />
+    case 'payments': body = <SetPayments />; break
+    default: body = <SetStore />
   }
   return (
     <>

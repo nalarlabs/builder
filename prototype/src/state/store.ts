@@ -32,6 +32,7 @@ export interface AppState {
   products: Product[]
   orderingMode: OrderingMode
   orderingModeByHand: boolean
+  chatAskDetails?: boolean // V1 D1: "Who is this for?" step before chat opens; undefined = on
   payments: PaymentSettings
   delivery: DeliverySettings
   orders: Order[]
@@ -61,6 +62,7 @@ export interface AppState {
   upsertProduct: (p: Product) => void
   deleteProduct: (id: string) => void
   setOrderingMode: (m: OrderingMode) => void
+  setChatAskDetails: (on: boolean) => void
   setPayments: (recipe: (p: PaymentSettings) => void) => void
   setDelivery: (recipe: (d: DeliverySettings) => void) => void
   placeOrder: (o: Omit<Order, 'id' | 'number' | 'createdAt' | 'counted'>) => Order
@@ -195,6 +197,7 @@ export const useApp = create<AppState>()(
       deleteProduct: (id) => set((s) => ({ products: s.products.filter((p) => p.id !== id) })),
 
       setOrderingMode: (orderingMode) => set({ orderingMode, orderingModeByHand: true }),
+      setChatAskDetails: (chatAskDetails) => set({ chatAskDetails }),
 
       setPayments: (recipe) => {
         const before = get().payments

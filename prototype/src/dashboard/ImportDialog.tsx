@@ -55,11 +55,10 @@ export function ImportDialog({ onClose }: { onClose: () => void }) {
 
   function doImport() {
     if (!rows) return
-    const cat = (app.products[0]?.art ?? 'beauty-1').split('-')[0]
     let n = 0
     rows.forEach((r, i) => {
       if (errs[i].length) return
-      const p: Product = { id: uid('i'), name: r.name.trim(), price: Number(r.price), description: r.desc, art: `${cat}-${(n % 4) + 1}`, stock: r.stock.trim() ? Number(r.stock) : undefined, weightG: 500 }
+      const p: Product = { id: uid('i'), name: r.name.trim(), price: Number(r.price), description: r.desc, art: '', stock: r.stock.trim() ? Number(r.stock) : undefined, weightG: 500 }
       app.upsertProduct(p)
       n++
     })

@@ -5,10 +5,12 @@ import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { uid } from '../lib/format'
-import { Field, UiLanguageSelect } from '../ui/kit'
+import { Field } from '../ui/kit'
 import type { Locale, PlanId } from '../types'
 import { useD } from './dstore'
 import { useChatApp } from './lib'
+import { ScreenLang } from './ScreenLang'
+import { EMPTY_DETAILS, useShopDetails, type LinkKey, type ReturnPreset, type ShopDetails } from './shopDetails'
 
 const LANG_NAME: Record<Locale, string> = { th: 'ไทย (Thai)', id: 'Bahasa Indonesia', en: 'English' }
 
@@ -32,8 +34,16 @@ export function SetStore() {
   const [main, setMain] = useState<Locale>(s.draft.language)
   const [extra, setExtra] = useState<Locale | ''>(s.draft.extraLanguage ?? '')
   const [err, setErr] = useState('')
+  const stored = useShopDetails((x) => x.details)
+  const setDetails = useShopDetails((x) => x.setDetails)
+  const dPhone = useD((x) => x.phone)
+  const [det, setDet] = useState<ShopDetails>(() => ({ ...EMPTY_DETAILS, ...stored, phone: stored.phone || dPhone }))
+  const patch = (p: Partial<ShopDetails>) => setDet((x) => ({ ...x, ...p }))
+  const linkKeys: LinkKey[] = TH ? ['shopee', 'lazada', 'tiktok', 'instagram', 'facebook', 'line'] : ['shopee', 'tokopedia', 'tiktok', 'instagram', 'facebook', 'lazada']
+  const presets: ReturnPreset[] = ['days7', 'exchange', 'noReturn', 'custom']
 
   function save() {
+    setDetails(det)
     if (!name.trim()) return setErr(t('dash.store.errName'))
     setErr('')
     let h = handle.trim()
@@ -56,12 +66,35 @@ export function SetStore() {
         {!TH && handle.trim() && <p className="d-sub" style={{ margin: 0 }}>{t('dash.store.savedAs', { v: normalizePhone('ID', handle) })}</p>}
         <p className="d-sub" style={{ margin: 0 }}>{t('dash.store.chatUsed', { app: chatApp })}</p>
       </section>
-      <section className="d-card pad d-stack show-phone-only">
-        <Field label={t('dash.store.screenLang')} help={t('dash.store.screenLangHelp')}><UiLanguageSelect /></Field>
+      <section className="d-card pad d-stack">
+        <div><h3 className="t-title">{t('dash.shop.title')}</h3><p className="d-sub" style={{ margin: '2px 0 0' }}>{t('dash.shop.lead')}</p></div>
+        <div className="d-grid2">
+          <Field label={t('dash.shop.business')}><input className="input" value={det.businessName} onChange={(e) => patch({ businessName: e.target.value })} /></Field>
+          <Field label={t('dash.shop.owner')}><input className="input" value={det.ownerName} onChange={(e) => patch({ ownerName: e.target.value })} /></Field>
+          <Field label={t('dash.shop.phone')}><input className="input" inputMode="tel" value={det.phone} onChange={(e) => patch({ phone: e.target.value })} /></Field>
+          <Field label={t('dash.shop.city')}><input className="input" value={det.city} onChange={(e) => patch({ city: e.target.value })} /></Field>
+        </div>
+        <Field label={t('dash.shop.address')} help={t('dash.prod.optional')}><input className="input" value={det.address} onChange={(e) => patch({ address: e.target.value })} /></Field>
+        <div className="d-stack" style={{ gap: 8 }}>
+          <span className="t-label">{t('dash.shop.links')}</span>
+          <span className="t-helper">{t('dash.shop.linksHelp')}</span>
+          <div className="d-grid2">
+            {linkKeys.map((k) => (
+              <Field key={k} label={t('dash.shop.link.' + k)}><input className="input" value={det.links[k] ?? ''} placeholder={t('dash.shop.linkPh')} onChange={(e) => patch({ links: { ...det.links, [k]: e.target.value } })} /></Field>
+            ))}
+          </div>
+        </div>
+        <div className="d-stack" style={{ gap: 8 }} role="radiogroup" aria-label={t('dash.shop.returns')}>
+          <span className="t-label">{t('dash.shop.returns')}</span>
+          {presets.map((k) => (
+            <label key={k} className="d-choice"><input type="radio" name="ret" checked={det.returnPreset === k} onChange={() => patch({ returnPreset: k })} />{t('dash.shop.ret.' + k)}</label>
+          ))}
+          {det.returnPreset === 'custom' && <input className="input" aria-label={t('dash.shop.ret.custom')} value={det.returnCustom} onChange={(e) => patch({ returnCustom: e.target.value })} placeholder={t('dash.shop.retPh')} />}
+        </div>
       </section>
       <section className="d-card pad d-stack">
-        <h3 className="t-title">{t('dash.store.langs')}</h3>
-        <Field label={t('dash.store.main')} help={t('dash.store.mainHelp')}>
+        <h3 className="t-title">{t('dash.lang.storeTitle')}</h3>
+        <Field label={t('dash.lang.storeMain')} help={t('dash.lang.storeMainHelp')}>
           <select className="select" value={main} onChange={(e) => setMain(e.target.value as Locale)} style={{ maxWidth: 260 }}>
             {langs.map((l) => <option key={l} value={l}>{LANG_NAME[l]}</option>)}
           </select>
@@ -73,6 +106,10 @@ export function SetStore() {
           </select>
         </Field>
         <p className="d-sub" style={{ margin: 0 }}>{t('dash.store.langNote')}</p>
+      </section>
+      <section className="d-card pad d-stack">
+        <h3 className="t-title">{t('dash.lang.screenTitle')}</h3>
+        <Field label={t('dash.lang.screen')} help={t('dash.lang.screenHelp')}><ScreenLang /></Field>
       </section>
       <div className="d-sticky-save"><button className="btn btn-primary btn-lg" onClick={save}>{t('core.save')}</button></div>
     </>

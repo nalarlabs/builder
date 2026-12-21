@@ -3,6 +3,7 @@ import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import type { OrderingMode } from '../types'
+import { Toggle } from '../ui/kit'
 import { useAnyPayment, useChatApp } from './lib'
 
 export function SetOrdering() {
@@ -49,6 +50,12 @@ export function SetOrdering() {
           )
         })}
       </div>
+      {s.orderingMode !== 'checkout' && (
+        <label className="d-card pad d-switchrow">
+          <span style={{ minWidth: 0 }}><b style={{ fontWeight: 600, display: 'block' }}>{t('dash.ord.askDetails')}</b><span className="d-sub" style={{ display: 'block', marginTop: 2 }}>{t('dash.ord.askDetailsWhy')}</span></span>
+          <Toggle checked={s.chatAskDetails !== false} onChange={(v) => { s.setChatAskDetails(v); s.toast(t('dash.toast.saved')) }} label={t('dash.ord.askDetails')} />
+        </label>
+      )}
       {s.orderingMode !== 'checkout' && !hasChat && <div className="d-banner"><div className="body">{t('dash.ord.warnChat', { app: chatApp })}</div></div>}
       <p className="d-note" style={{ margin: 0 }}>{t('dash.ord.note')}</p>
     </>
