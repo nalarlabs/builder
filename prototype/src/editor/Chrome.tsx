@@ -59,6 +59,7 @@ export function MoreMenu({ phone }: { phone?: boolean }) {
       {open && (
         <div className="more-menu" role="menu">
           {item(History, t('editor.history'), () => set({ historyOpen: true }))}
+          {s.versions.length >= 2 && item(Undo2, t('editor.back.last'), () => set({ restoreIdx: 1 }))}
           {item(Link2, t('editor.copyLink'), () => { copyText(link); s.toast(t('editor.toast.copied')) })}
           {item(Settings, t('editor.settings'), () => navigate('/dashboard/settings'))}
           {phone && item(Eye, t('core.preview'), () => navigate('/preview?device=phone'))}

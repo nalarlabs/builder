@@ -200,6 +200,7 @@ function CartPage() {
   const ctx = useStore()
   const cfg = pageSettings(doc).cart
   const freeAbove = useApp((s) => s.delivery.freeAbove)
+  const deliverySet = useApp((s) => s.delivery.set)
   const rows = cart.lines.map((l, i) => ({ l, i, p: products.find((x) => x.id === l.productId) })).filter((r) => r.p)
   const subtotal = rows.reduce((n, r) => n + variantPrice(r.p!, r.l.variant) * r.l.qty, 0)
   const canCheckout = usePayMethods().length > 0
@@ -240,7 +241,7 @@ function CartPage() {
             </div>
           )}
           <div className="sf-sumrow big"><span>{t('sf.subtotal')}</span><b>{money(subtotal, country)}</b></div>
-          <p className="sf-muted sf-sm">{t(mode === 'chat' ? 'sf.deliveryByShop' : 'sf.deliveryAtCheckout')}</p>
+          <p className="sf-muted sf-sm">{t(mode === 'chat' && !deliverySet ? 'sf.deliveryByShop' : 'sf.deliveryAtCheckout')}</p>
           <div className="sf-stack">
             {canCheckout && <button className="sf-btn lg" onClick={() => shopGo('/shop/checkout')}>{t('sf.checkout')}</button>}
             {chatOn && <button className={canCheckout ? 'sf-btn2 lg' : 'sf-btn lg'} onClick={() => ctx.go({ to: 'chat-order' })}><Icon name="chat" size={18} />{chat.label}</button>}

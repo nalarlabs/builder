@@ -65,7 +65,7 @@ function Inner({ order }: { order: Order }) {
   const autoQr = order.payment === 'qr' && !directQr
   const toShop = directQr || order.payment === 'transfer'
   const accountName = payments.accountName?.trim() || payments.bank?.accountName
-  const payTo = accountName ? t('sf.payTo', { shop: doc.name, name: accountName }) : t('sf.payToShop', { shop: doc.name })
+  const payTo = accountName && accountName !== doc.name.trim() ? t('sf.payTo', { shop: doc.name, name: accountName }) : t('sf.payToShop', { shop: doc.name })
   const exact = (
     <>
       <p className="sf-exact">{amount}</p>

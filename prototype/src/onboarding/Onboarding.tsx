@@ -116,6 +116,7 @@ export function Onboarding() {
       useD.getState().resetDash()
       app.startStore({ storeName: name.trim() || (TH ? 'ร้านของฉัน' : 'Toko Saya'), category, category2, country, language: lang, chatHandle: h, themeId, products: list })
       if (useD.getState().demoKit) applyDemoKit()
+      if (noChat) useApp.getState().setOrderingMode('checkout') // "I don't take orders by chat": no chat buttons anywhere
       if (alsoEn && lang !== 'en') useApp.getState().updateDraft((d) => { d.extraLanguage = 'en' }, { undoable: false })
       setD({ onboardingStartedAt: keepStart, signedIn: true })
       navigate('/editor')

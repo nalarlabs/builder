@@ -21,9 +21,10 @@ export function useChat() {
   const ctx = useStore()
   const country = useApp((s) => s.country)
   const handle = useApp((s) => s.chatHandle)
+  const mode = useApp((s) => s.orderingMode)
   const t = useStoreT()
-  const ok = !!handle.trim()
-  return { ok, show: ok || ctx.mode === 'edit', handle, country, label: t(country === 'TH' ? 'sf.orderLine' : 'sf.orderWa'), app: country === 'TH' ? 'LINE' : 'WhatsApp' }
+  const ok = !!handle.trim() && mode !== 'checkout'
+  return { ok, show: ok || (ctx.mode === 'edit' && mode !== 'checkout'), handle, country, label: t(country === 'TH' ? 'sf.orderLine' : 'sf.orderWa'), app: country === 'TH' ? 'LINE' : 'WhatsApp' }
 }
 
 const P: Record<string, string> = {

@@ -105,7 +105,7 @@ export function PublishDialog() {
   const slug = slugify(s.draft.name)
   const first = !s.live
   const diff = useMemo(() => diffDocs(s.live, s.draft, t), [s.live, s.draft, t])
-  const ph = useMemo(() => findPlaceholders(s.draft), [s.draft])
+  const ph = useMemo(() => findPlaceholders(s.draft).filter((p, i, all) => all.findIndex((q) => q.sectionId === p.sectionId) === i), [s.draft]) // one line per section
   // a bottom sheet never stays open behind the publish dialog
   useEffect(() => { if (open) useUi.getState().set({ sheet: 'closed', sheetPanel: undefined, priceNote: undefined }) }, [open])
   if (!open) return null
@@ -137,6 +137,7 @@ export function PublishDialog() {
             <button className="btn btn-secondary" onClick={() => useUi.getState().set({ shareOpen: true })}><QrCode size={14} />QR</button>
           </div>
           <button className="btn btn-primary btn-lg" onClick={() => { close(); navigate('/shop') }}>{t('editor.pub.open')}</button>
+          {s.versions.length >= 2 && <button className="btn btn-text" onClick={() => { close(); set({ restoreIdx: 1 }) }}><Undo2 size={14} />{t('editor.back.last')}</button>}
           <button className="btn btn-text" onClick={close}>{t('core.close')}</button>
         </div>
         {shareOpen && <div className="qr-pop"><FakeQr seed={slug} /><span className="t-helper">{t('editor.qr.note')}</span><button className="btn btn-text btn-sm" onClick={() => useUi.getState().set({ shareOpen: false })}>{t('core.close')}</button></div>}
