@@ -19,19 +19,19 @@ description: Short project recap in 3 sections (what I can do, how we work, wher
 
 ## 2. Show exactly these 3 sections, in this order
 
-**What I can do**
-- Project skills and workflows, one line each: `/name` → what it does.
-- Project agents as one line (names, comma-separated).
-- Plugin skills: one line per plugin, its 3–5 most useful commands.
+Every section is a table. Keep cells short (a few words).
 
-**How we work**
-- One flow line, e.g. `Research → Design → Build → Test → Launch`, with checkpoints marked.
-- At most 3 bullets on sessions: model per role, who builds, who reviews.
+**What I can do**: table `Command | What it does`.
+- One row per project skill and workflow (`/name`).
+- One row for project agents (names, comma-separated).
+- One row per plugin: its 3–5 most useful commands in the first column, the plugin's area in the second.
+
+**How we work**: one flow line, e.g. `Research → ✋ → Design → ✋ → Build → ✋ → Launch` (✋ = checkpoint), then a table `Role | Who | Model`, at most 3 rows (plans and decides, builds, reviews).
 
 **Where we are**
 - Table: `Phase | Status | Note`. Status is ✅ done, ⏳ in progress or next, ❌ blocked or not started. One line per phase (include Phase 2 interviews and Phase 3 slices as their own rows when relevant).
-- **Changed since last recap**: max 5 bullets, from new commits and new decisions. None → "Nothing new".
-- **Needs you**: max 3 bullets: approvals, accounts, interviews, decisions waiting on the founder. None → "Nothing new".
+- **Changed since last recap**: table `What changed | Area`, max 5 rows, from new commits and new decisions. None → "Nothing new".
+- **Needs you**: table `What | Why it matters`, max 3 rows: approvals, accounts, interviews, decisions waiting on the founder. None → "Nothing new".
 
 ## 3. Save state
 Write `docs/recap-state.md`:
@@ -45,6 +45,6 @@ Use the newest commit shown in the recap (not a later commit that only saves thi
 ## Writing rules (strict)
 - Readable in a few seconds. About 30 lines total.
 - No intro, no closing, no filler, no jargon. Plain words.
-- One line per item. Bullets and tables only.
+- Tables only (plus the one flow line). One row per item.
 - Empty section → "Nothing new".
 - Follow-up questions: answer in 3 lines or fewer unless the user asks for more.
