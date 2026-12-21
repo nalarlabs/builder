@@ -3,6 +3,8 @@
 {
   "name": "builder-prototype",
   "compatibility_date": "2026-12-01",
+  // Branch previews (`npx wrangler preview`, run by Workers Builds for every branch except main) need this block.
+  "previews": {},
   "assets": {
     "directory": "./dist",
     // The app uses a hash router (#/editor), so a page refresh always loads index.html
