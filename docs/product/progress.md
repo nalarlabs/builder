@@ -12,17 +12,17 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 | 1 | A Onboarding + content | `src/onboarding/*`, `src/data/sample.ts`, `src/i18n/onboarding.ts`, `src/themes/*.json` copy | ONB-01..08, TPL-03, TRU-02, PHN-02 data | Done (5d7546a) |
 | 1 | C Buyer store | `src/storefront/**` (not `sections/hero` etc. layout), `src/i18n/storefront.ts`, `src/lib/promptpay.ts` | CHK-01..06, TRU-01, TRU-04, PAY-02/03 buyer side, DLV-03, PRD hidden/photos/From price on store, ONB-03 empty cards | Done (8652475) |
 | 1 | D1 Payments, orders, plan | `src/dashboard/SetPayments.tsx`, `Orders.tsx`, `OrderDetail.tsx`, `Plan.tsx`, `Home.tsx`, `ManualOrder.tsx`, `src/lib/orders.ts`, `src/i18n/dashboard.ts` | PAY-01..11, PRC-01..07, TRU-03 | Done (e127609) |
-| 2 | B Editor | `src/editor/**`, `src/i18n/editor.ts` | EDT-01..04, PHN-01..05, TPL-01/02/04, PUB-01..07 | Running |
-| 2 | D2 Products, delivery, settings | `src/dashboard/Products.tsx`, `ProductForm.tsx`, `SetDelivery.tsx`, `SetStore.tsx`, `Settings.tsx`, `ImportDialog.tsx`, `src/storefront/delivery.ts` | PRD-01..06, DLV-01/02/04, LNG-03, TRU-05 | Running |
-| 3 | E Language + interview mode | all `src/i18n/*`, `src/start/*` | LNG-01/02/04, INT-01 | Pending |
+| 2 | B Editor | `src/editor/**`, `src/i18n/editor.ts` | EDT-01..04, PHN-01..05, TPL-01/02/04, PUB-01..07 | Done (b402a9e) |
+| 2 | D2 Products, delivery, settings | `src/dashboard/Products.tsx`, `ProductForm.tsx`, `SetDelivery.tsx`, `SetStore.tsx`, `Settings.tsx`, `ImportDialog.tsx`, `src/storefront/delivery.ts` | PRD-01..06, DLV-01/02/04, LNG-03, TRU-05 | Done (4cb627e) |
+| 3 | E Language + interview mode | all `src/i18n/*`, `src/start/*` | LNG-01/02/04, INT-01 | Done (3b387f2) |
 
 ## Checks
 
-- [ ] `npm test`, `npm run build` pass
+- [x] `npm test` (108), `npm run build` pass
 - [ ] Playwright 1440 / 390, TH and ID
 - [ ] ui-reviewer, blockers fixed
 - [ ] 4-persona re-test → `docs/research/synthetic-study/v1-retest.md`
-- [ ] Interview guide updated for V1
+- [x] Interview guide updated for V1
 - [ ] Branch pushed; preview link recorded
 
 ## Log
@@ -30,3 +30,5 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 - 2026-12-21: Wave 0 done: V1 fields on Product, PaymentSettings, Delivery, Order, Section; `restoreAndPublish`, `backToLastVersion`, `setProductHidden`; 1% platform fee on Free auto-confirmed orders; store key `proseller-prototype-v1.1`; vitest added (`npm test`).
 - 2026-12-21: Wave 1 done (A, C, D1 committed). Store name before onboarding is neutral. Added `chatAskDetails` (D1 switch, owner side in SetOrdering). B (editor) and D2 (products/delivery/settings) running.
 - Open follow-ups for E: demoKit bank name must be the seller's own store name; demoKit must not set a sample chat handle; leftover-English pass on all i18n; Indonesian/1440 checks.
+- 2026-12-21: All build streams done. Fixed: sections now render the doc in context (template try colours, version thumbnails). Editor strings added to the language test. UI review running on `vite preview --port 4180`.
+- Known gaps (not blockers): "Keep my colours" keeps colour slots, not exact hex; Bold/Link in the phone text bar are placeholders; "Review samples" opens the full product list.

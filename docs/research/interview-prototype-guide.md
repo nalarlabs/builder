@@ -1,6 +1,6 @@
 # Using the prototype in seller interviews
 
-**Date:** 2026-12-19. **Status:** draft for team review. **Owner:** founders.
+**Date:** 2026-12-19, updated 2026-12-21 for Prototype V1 (branch `prototype-v1`). **Status:** draft for team review. **Owner:** founders.
 **Goes with:** `docs/research/interview-kit.md` (the 30-minute interview, metrics M1–M5, scoring sheet), `docs/design/editor-spec.md` section 15 (tests H1–H12), `docs/design/flows.md` (H10), `docs/product/prd.md` section 3 (metric M5: time to first published store).
 **Prototype:** `prototype/` (how to run it: `prototype/README.md`).
 
@@ -23,8 +23,8 @@ Run the prototype session with **5–8 sellers per country** (editor-spec 15), i
 
 1. Start the prototype (`prototype/README.md`). Open `http://localhost:5173`.
 2. On the **Start** screen, in the **Start an interview** card: choose the country (Thailand / Indonesia). The screen language follows the country; switch to English only if the seller prefers it.
-3. Press **Start interview**. One click resets everything so the seller starts clean, turns on demo payments and delivery (the store is not published yet), clears the buyer cart and opens step 1. The Start screen's other controls ("Jump to a step", demo settings, "Reset everything") are for the interviewer only.
-4. Ask the seller beforehand for **3 real product photos, names and prices** (from their marketplace shop). The prototype cannot upload photos yet, so use them as names and prices only and say so.
+3. Press **Start interview**. One click resets everything so the seller starts clean, turns on demo "Get paid directly" (PromptPay number in TH, a demo QRIS image in ID, account name = the seller's store name) and per-parcel delivery (not published yet), clears the buyer cart and opens step 1. No chat contact is set unless you turn on "Sample chat contact". The Start screen's other controls ("Jump to a step", demo settings, "Reset everything") are for the interviewer only.
+4. Ask the seller beforehand for **3 real product photos, names and prices** (from their marketplace shop). V1 can add up to 9 photos per product from the phone or laptop; the photos stay in that browser only.
 5. For the phone tasks: open the same address on the seller's phone over the same Wi-Fi (`npm run dev -- --host`, then the "Network" address Vite prints), or use the team phone.
 6. Recording: screen recording with audio, with the same consent wording as interview-kit 3f. Note-taker fills the sheet in section 6.
 
@@ -41,15 +41,27 @@ Times are a guide. The order follows the prototype's Start screen steps 1–8.
 | 2 | 6:00–12:00 | **Editor** (step 2) | a) "Change the text on the big button at the top." b) "Make the top part a different colour." c) "Add a questions section with one question your buyers often ask." d) "Put two buttons side by side at the top." | "If you changed something now, would your buyers see it yet?" | First click lands on the item or the section (H1); action bar or inspector first (H2); time to add FAQ, under 2 minutes (H3); finds the layout pictures (H4); opens "More options" or not (H5); explains Draft vs live correctly (H9); uses the Sections tab on the left at all (H12) | H1, H2, H3, H4, H5, H9, H12 |
 | 3 | 12:00–14:00 | **Style → Template** (step 3) | "Try a different look for the whole store, then go back if you don't like it." | "What do you think 'Colours 1–4' means?" (point at the colour swatches in a section) | Uses Try before Use; finds Undo after switching; their word for colour schemes | H6, editor-spec 10.9 |
 | 4 | 14:00–17:00 | **Add a product** (step 4) | "Add one of your own products with its price and sizes." | "How would you add your other 200 products?" | Finds options/variants; reaction to "Import from a spreadsheet"; asks about Shopee import (note it) | PRD 6.4, should-have Shopee import |
-| 5 | 17:00–19:00 | **Phone preview** (step 5), then the phone editor on their phone | "Check how your store looks on a phone." Then on the phone: "Change the price text in the first section." | "Would you do most of your editing on the phone or a computer?" | Expects to fix phone layout separately (H7); edits on phone without help; answer to the phone question | H7, H11 |
+| 5 | 17:00–19:00 | **Phone preview** (step 5), then the phone editor on their phone | "Check how your store looks on a phone." Then on the phone: "Change the big heading." and "Add a questions section with one question." (V1: Questions is a ready section to switch on; adding new sections needs a computer) | "Would you do most of your editing on the phone or a computer?" | Expects to fix phone layout separately (H7); edits on phone without help; answer to the phone question | H7, H11 |
 | 6 | 19:00–21:00 | **Publish** (step 6) | "Put the store online." Then: "Oops, you published a mistake. Go back to how it was." | "Who would you send this link to first?" | Reads the change list; the LINE ID / WhatsApp check (blocks only the chat section); finds Version history or Undo after publishing (H8); who they would share with | H8, PRD 6.6 |
 | 7 | 21:00–25:00 | **Buy as a customer** (step 7), on the phone if possible | Interviewer switches the ordering mode on Start → Demo settings. "Buy this as if you were your own customer." Do it once in **Checkout + chat**, then let them try **Chat only** | "Which of these would your buyers use? Which would you switch on?" "What happens after you press Pay?" | Picks QR, transfer or COD; reaction to the QR with the timer and "Save QR"; reaction to the simulated LINE / WhatsApp message; trust words ("is this safe?") | Ordering modes (PRD 7.1), QR auto-confirm (7.6), COD (7.7) |
-| 8 | 25:00–28:00 | **Orders and checkout count** (step 8) | "Find the order you just placed. Is it paid? What do you do next?" For a COD order: "Confirm it with the buyer." | "This counts 1 of your 15 free checkouts this month. What do you think that means?" Then show the plan card | Can tell paid from unpaid at a glance (PRD G2); understands "checkout" as a word; reaction to the counter and to "never blocks a sale"; compares to what they pay now (do not defend) | PRD 7.9, 10.1; price reaction only (not M3) |
+| 8 | 25:00–28:00 | **Orders and plan** (step 8) | "Find the order you just placed. Is it paid? What do you do next?" (V1: check the slip, then Mark as paid.) For a COD order: "Confirm it with the buyer." | "In your own words: what counts as an order, and what happens after 15?" Then the plan page: "Free with 1% on payments that confirm themselves, or ฿390 / Rp149,000 a month with none. Which and why?" | Can tell paid from unpaid at a glance (PRD G2); understands "checkout" as a word; reaction to the counter and to "never blocks a sale"; compares to what they pay now (do not defend) | PRD 7.9, 10.1; price reaction only (not M3) |
 | 9 | 28:00–30:00 | Wrap-up | "What was the most confusing moment? What would stop you from using this?" Ask for referrals | – | – | – |
 
 **Interviewer controls inside the prototype** (tell the seller they are not part of the product): the Start screen ("Start an interview", "Jump to a step", ordering mode, "Turn on demo payments and delivery", reset), the "Phone / Full width" toggle on the buyer store, and "Demo: simulate payment received" on the order status page (press it after the buyer "pays" by QR, so the page shows Paid as it would after the bank confirms).
 
 If time is short, drop rows 3 and 4 first. Never drop rows 2, 7 and 8.
+
+### V1 changes to watch (2026-12-21)
+
+| Flow | What V1 does | Watch for |
+|---|---|---|
+| Sign-in | Thailand: code by SMS; Indonesia: WhatsApp | Any seller who can't receive it |
+| First store | No sample products; empty "Add your product" cards; no reviews or promises | "Looks like my shop" score (target 7/10 once they add products) |
+| Phone editing | Tap selects; second tap edits; small sheet; "Ready to switch on" sections | Do they try a single tap to type? (decision D9) |
+| Publish | "Back to last version" on the phone Publish sheet; "Restore and publish" in Versions | Undo a published mistake without help (target 4 of 5 phone sellers) |
+| Get paid | "Get paid directly" first; optional "Get paid automatically" (demo, Free 1%) | Would they open the automatic option? After how many orders? |
+| Chat order | "Who is this for?" before the chat opens | Does it annoy buyers? Is the message complete enough? |
+| Plan | "orders"; Free never charged a monthly bill; 1% on auto-confirmed | Can they explain it back? Free + 1% vs Starter |
 
 ## 4. What to ask, by country
 
@@ -57,9 +69,9 @@ If time is short, drop rows 3 and 4 first. Never drop rows 2, 7 and 8.
 |---|---|---|
 | Chat app | LINE: "Would you put your LINE OA or your personal LINE?" | WhatsApp: "Your WhatsApp Business number or a personal one?" |
 | QR | PromptPay: "Do your buyers save a QR and open it in their bank app?" | QRIS: "Do buyers pay QRIS from GoPay, OVO, DANA or a bank app?" |
-| Payment account | "Do you have Omise, Stripe or Pay Solutions? Would you open one?" (PRD risk R3) | "Do you have Midtrans or DOKU? Is your shop registered?" (risk R3) |
+| Payment account | "Do you have Omise, Stripe or Pay Solutions? Would you fill one form in the app to get paid automatically, for 1% on Free?" | "Do you have Midtrans or DOKU? Is your shop registered? Would you fill one form in the app to get paid automatically?" |
 | COD | "How often do COD orders get refused?" (only if they offer COD) | "Would you call or WhatsApp every COD buyer before shipping?" |
-| Delivery price | "Is ฿40 Bangkok / ฿60 other provinces close to what you charge?" | "Is Rp10.000 same city / Rp15.000 same island / Rp30.000 other islands close?" |
+| Delivery price | "V1 uses one price per parcel: is ฿40 Bangkok / ฿60 other provinces close to what you charge?" | "V1 uses one price per parcel: is Rp10.000 same city / Rp15.000 same island / Rp30.000 other islands close?" |
 | Thai dates | "Do you read the year as 2569 or 2026?" | – |
 
 Delivery and courier questions also come from `docs/research/shipping.md` ("Interview questions to add").
@@ -74,7 +86,7 @@ Delivery and courier questions also come from `docs/research/shipping.md` ("Inte
 | Raises "did this order get paid" when seeing the QR auto-confirm | Indifferent to automatic confirmation ("I check the bank app anyway") |
 | Wants to switch on Checkout + chat, or Chat only, for a stated reason | Cannot see why a buyer would use the store instead of the marketplace |
 | Asks how to bring their marketplace products in | Asks for features we excluded (marketplace stock sync, POS); note it, it is product 2 |
-| Understands "checkout" and the counter on the first try | Confuses checkouts with products or visitors |
+| Explains "what counts" and the over-limit rule back on the first try | Reads the order count as a fee per sale |
 
 ## 6. Note-taker sheet (one per session)
 
@@ -98,7 +110,9 @@ Add this to the interview-kit section 5a sheet for the same seller code (TH-xx /
 | H12 used the Sections tab (Y/N) | |
 | Ordering mode they would choose and why | |
 | Payment methods they would switch on; has a payment account (Y/N, which) | |
-| Checkout counter understood on first try (Y/N); reaction to plan card (exact words) | |
+| "What counts" explained back (Y/N); Free + 1% or Starter, and why (exact words) | |
+| Restored a published mistake on the phone without help (Y/N; which button) | |
+| Opened "Get paid automatically" (Y/N); words about the 1% | |
 | Words they used for: section, colours, publish, checkout, order | |
 | Biggest confusion (exact words) | |
 | Bugs seen in the prototype (screen, what happened) | |
