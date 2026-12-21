@@ -1,9 +1,24 @@
 # PRD: Language (editor words and store language)
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines `docs/product/prd.md` section 5.1 (Localization row) and the language step of section 6.2 (AC-ONB-1, AC-ACC-6). The rules themselves live in `docs/design/localization.md` (sections 3 and 12); this PRD only fixes what the synthetic study found. It does not change any approved decision.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decision 14. Open questions 1, 2 and 3 are closed.
+
+**V1**
+- **No leftover English** in th / id screens; build check for untranslated strings. (1, 3)
+- **One native read of the ~40-word glossary** per language before launch (glossary file ready in V1).
+- Plan names **Starter / Pro / Growth with a local subtitle**.
+- Keep **"kamu"**.
+- Two clearly named language settings; store language 2 taps from the editor. (4, 5 — Should)
+- Screen-language list follows the pack; one number format. (6, 7)
+
+**Later**
+- More languages.
 
 ## Problem
 

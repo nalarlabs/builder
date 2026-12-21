@@ -1,9 +1,25 @@
 # PRD: Products (hide, photos, options, prices, import)
 
-**Status:** Draft — based on synthetic feedback.
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines section 6.4 "Add and edit products" of the [main PRD](../prd.md) (AC-PRD-1 to AC-PRD-9) and Flow C in [`flows.md`](../../design/flows.md#4-flow-c-add-and-edit-products). Nothing here replaces those criteria; it adds to them. New IDs use the prefix `AC-PRD-H`, `-P`, `-O`, `-V`, `-I`.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 13 and 15. Open questions 1, 2 and 3 are closed.
+
+**V1**
+- **Show / Hide switch** on each product and list row; save as hidden; Delete offers Hide. (1–3)
+- **Up to 9 photos** from the phone gallery or computer; reorder. (4)
+- **"Hide when sold out"** option, **off** by default. Sold out stays visible otherwise.
+- Owner products never get a stock photo; placeholder instead. (4)
+- Stock switch: no silent 0; whole row toggles. (7)
+- "From ฿" price; option "Add" button and category shortcuts. (5, 6 — Should)
+
+**Later**
+- Marketplace import (one-time file or sync). (open q. 1)
+- Import with variant columns. (8)
 
 ## Problem
 

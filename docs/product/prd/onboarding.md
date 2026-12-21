@@ -1,9 +1,29 @@
 # PRD: Onboarding (first store that looks like mine)
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md](../prd.md) section 6.1 (Sign up, AC-ACC-2) and section 6.2 (Onboarding, AC-ONB-1…7), and Flow A in [flows.md](../../design/flows.md). It does not replace them: where this file and prd.md differ, this file is the proposed change, pending founder review.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 1, 2, 3 and 14. Open questions 1, 2 and 3 are closed.
+
+**V1**
+- **Thai sign-in code by SMS first**; WhatsApp first in Indonesia; screen names the channel. (5)
+- **Chat-style questions** for onboarding. The template gallery appears only under "Change template".
+- **No sample products, ever.** The grid shows empty "Add your product" cards until the seller adds one. Replaces items 1 and 4's sample removal.
+- No fake reviews; neutral copy with no claims. (2)
+- No photo of another product type; "Add your photo" placeholder. (3)
+- Chat step: LINE / WhatsApp or "I don't take orders by chat"; never fill a sample contact. (6)
+- Category list adds phone accessories / gadgets and home / kids clothing; up to 2 choices. (7)
+- Previews use the seller's name. (8)
+- Checklist ticks only real actions. (9)
+- 390px: inputs and Next always visible; segments match questions. (10)
+
+**Later**
+- Marketplace import in onboarding.
+- LINE Login.
 
 ## Problem
 

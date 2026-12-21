@@ -1,9 +1,24 @@
 # PRD: Delivery rates
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md section 8, "User stories: delivery rates"](../prd.md) (US-DLV-1, AC-DLV-1 to AC-DLV-7). Where this file and section 8 differ, section 8 still stands until the founder decides the open questions below. Source: [findings, Delivery rates](../../research/synthetic-study/findings.md#delivery-rates).
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 12 and 15. Open question 1 is closed (per parcel is the default).
+
+**V1**
+- **Flat price per parcel** by default; per kg behind "Charge by weight instead". (1)
+- **Free above an amount**, suggested from the store's prices. (5)
+- Free-delivery text on the store reads the saved rule only. (6)
+- Money fields show ฿ / Rp with separators. (7)
+- No pre-picked shop city; Save always visible; helper text follows state. (4, 8)
+
+**Later**
+- Courier integration (live prices, labels, tracking).
+- Up to 3 named options per zone; city / district zones. (2, 3)
 
 ## Problem
 

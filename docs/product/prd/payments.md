@@ -1,9 +1,29 @@
 # PRD: Payments (QR, bank transfer, COD)
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md](../prd.md) sections 7.4 (methods by country), 7.5 (connect a payment account), 7.7 (bank transfer and COD) and 7.9 (what counts as a checkout), and flows G and I in [flows.md](../../design/flows.md). It does not change the approved payment model in the `CLAUDE.md` Decisions log: the seller's own gateway for auto-confirmed QR, bank transfer and COD as labelled fallbacks, and we never hold buyer money. Where the evidence pushes against that model, it is listed under Open questions for the founder. Note: section A puts the no-gateway path (PromptPay number, bank account, QRIS sticker) first on the setup screen and adds a per-order PromptPay QR built from the seller's own number. That keeps the model (no funds held, gateway still offered) but changes which path small sellers meet first, so it is flagged as open questions 1 and 2 and needs a founder yes before it is built.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decision 9 and 15. Open questions 1 and 2 are closed.
+
+**V1**
+- "Get paid directly" is the default for small sellers. TH: type a PromptPay number or bank account. ID: upload your static QRIS. (A1–A4)
+- Per-order PromptPay QR from the seller's own number, labelled "Confirmed by the shop". ID: QRIS image + exact amount + copy. (A2)
+- Unique amount per order to match the bank app. (C1)
+- Buyer uploads a slip; seller confirms with the amount shown and one confirm step. (C2, C3)
+- "Slips to check (n)" list; same slip twice warning. (C5, C6 — Should)
+- Connecting Omise / Stripe / Pay Solutions / Midtrans / DOKU is optional, in plain words: where money goes, how fast, fees, documents. (A1, B)
+- COD: 3 steps in one block; reminder opens the owner's chat app; who confirmed and when. (D)
+- New store has nothing set and no other shop's name; COD counts only after reconfirm; disconnect asks first; disabled Place order says why. (E)
+- We never hold money.
+
+**Later**
+- Slip-check service (SlipOK / EasySlip).
+- Partner sub-accounts earlier than ~1,000 stores.
+- Slip alert by LINE / WhatsApp (C4; prototype shows a badge only).
 
 ## Problem
 

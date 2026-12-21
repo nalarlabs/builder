@@ -112,3 +112,18 @@ After 5 sessions per country, tally the H rows against the pass rules in editor-
 - Words for the glossary (`localization.md` 12.3) and the "Colours 1–4" label (editor-spec 18, still open).
 
 Prototype sessions do not change the interview verdict (interview-kit 2b). They change the design.
+
+## 8. Top 10 to check in real interviews (from the synthetic study, 2026-12-21)
+
+Ask about past behaviour first. Source: `docs/research/synthetic-study/SYNTHESIS.md`.
+
+1. **Own store vs marketplace:** "Tell me about the last order from a buyer who already knew you. Where did it happen, and what fee did you pay on it?"
+2. **Own store vs marketplace:** "What would have to be true for you to send some buyers to your own link instead of Shopee / TikTok Shop / LINE MyShop?"
+3. **Getting paid:** "How did your last 5 buyers pay you? What did you type or send them (PromptPay number, account, QRIS)?"
+4. **Gateway:** "Have you ever opened an account with a payment company? What happened? After how many orders would you?"
+5. **Slips:** "How many slips did you check last week? Tell me about the last fake or wrong one."
+6. **Plan unit:** After the plan page: "In your own words, what counts as an order, and what happens after 15?"
+7. **Price:** "What do you pay each month for tools today? Where would ฿390 / Rp149,000 sit in that?"
+8. **Phone only:** "Where did you last change something on your shop: phone or computer? Can you undo a published mistake here without help?"
+9. **Chat orders:** "What do you ask every buyer in chat before you ship? Would your buyers fill name and address before the chat opens?"
+10. **Delivery:** "How did you charge delivery on your last order: flat per parcel, by weight, by area, by courier?"

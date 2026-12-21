@@ -1,9 +1,26 @@
 # PRD: Publishing — getting back from a bad publish
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md](../prd.md) section 6.6 (Publish, AC-PUB-1 to AC-PUB-5) and AC-ED-2 (phone can publish and undo), plus [editor-spec.md](../../design/editor-spec.md) 10.1, 10.4 and 10.5 and [flows.md](../../design/flows.md) Flow E. It does not replace them; it closes the gaps the study found.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 4 and 5. Open questions 1, 2 and 3 are closed.
+
+**V1**
+- Versions on the phone, 2 taps from the Publish sheet and the ⋯ menu. (1)
+- **One-step "Restore and publish"** with a preview and a confirm. Replaces the two-step restore and the restore bar in item 3.
+- Phone Publish sheet has **"Back to last version"** (same preview + confirm). Not time-limited.
+- Undo after publish re-enables Publish; status says what buyers see. (2)
+- Versions show when, who, what changed and a thumbnail; **thumbnails for the last 10 publishes**. (4)
+- Sample warning names the items with "Review" link. (5)
+- One live/draft state everywhere; past-tense times; Publish pinned; sheets close on X / Esc. (7)
+- Copy store link + "Link copied". (6 — Should)
+
+**Later**
+- Thumbnails beyond the last 10.
 
 ## Problem
 

@@ -1,9 +1,25 @@
 # PRD: Editor (selecting, editing text, colours, sections)
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md](../prd.md) section 6.3 "Edit the store" (US-ED-1, US-ED-2, AC-ED-1, AC-ED-2) and the editor rules in [editor-spec.md](../../design/editor-spec.md) sections 3–5. Adding sections on a phone is covered by phone editing (PHN-1), not here. Nothing here changes the Decisions log.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 7 and 8. Open question 2 is closed for V1 (second tap; single tap tested in interviews).
+
+**V1**
+- Phone: tap selects the item; **second tap edits**; typing replaces. (1)
+- Sheets open small (peek) and **never cover the item** being edited. (1)
+- Plain save state next to Publish; try never changes the count. (2)
+- Named swatches with a one-line hint; reason line instead of disabled custom colour. (3 — Should)
+- FAQ "Already on this page" and "FAQ 2". (4 — Should)
+- "Store header" label. (5 — Should)
+
+**Later**
+- Single-tap typing (if interviews show it).
+- Button link targets.
 
 ## Problem
 

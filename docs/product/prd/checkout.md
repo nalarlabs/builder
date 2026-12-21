@@ -1,9 +1,24 @@
 # PRD: Ordering modes and checkout
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md](../prd.md) section 7.1 (ordering modes), 7.2 (cart and guest checkout) and 7.3 (chat orders), and Flow H in [flows.md](../../design/flows.md) section 9. It changes no approved decision. Where it adds to an existing criterion, the criterion ID is named.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decision 11.
+
+**V1**
+- Chat orders arrive complete: product, option, quantity, name, phone, address, delivery fee. (1)
+- "Who is this for?" step before the chat opens, on by default, owner can turn it off. (open q. 1)
+- **Chat only**: no cart, no "Buy now", no pay promises; one honest chat line. (2)
+- Cart empty after a chat order; variant price used. (4)
+- Phone checkout to 4 boxes. (3 — Should)
+- Other prototype bugs. (4)
+
+**Later**
+- Saved buyer addresses.
 
 ## Problem
 

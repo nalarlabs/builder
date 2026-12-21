@@ -1,9 +1,25 @@
 # PRD: Phone editing
 
-**Status:** Draft — based on synthetic feedback
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [`../prd.md`](../prd.md) section 6.3 (US-ED-2, AC-ED-2) and the "Adding sections on a phone" row in 5.3. It keeps the approved rule (phone is **edit only** at launch, Decisions log 2026-12-19) and fixes how that rule shows up on screen.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 6 and 7. Open questions 1 and 2 are closed.
+
+**V1**
+- Phone stays edit-only, except: **templates ship with hidden optional sections** (e.g. questions, reviews from buyers, chat-to-order) that the phone can switch on. (open q. 1 option b)
+- **Adding items inside a section** is allowed on the phone. (2)
+- "Add new sections on a computer" line + first-time tip. (1)
+- Price taps point to Products. (3)
+- Preview bar never covers content, labelled; editor reopens clean; 44px rows. (4)
+- Text: second tap edits; sheets open small and never cover the item (see editor PRD).
+
+**Later**
+- Adding new sections on the phone.
+- Custom colours on the phone.
 
 ## Problem
 

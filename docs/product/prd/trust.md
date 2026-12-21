@@ -1,9 +1,26 @@
 # PRD: Trust on the buyer's store
 
-**Status:** Draft — based on synthetic feedback
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md](../prd.md): section 6.2 (sample content from onboarding, AC-ONB-2/3), 6.6 (publish checks), 7.2 (checkout), 7.4–7.7 (payment and status pages), 10.1 (plan page) and risk R10 (legal page templates). It adds no new payment method and changes no approved decision.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 3 and 15. Open question 1 is closed (buyer reviews later).
+
+**V1**
+- No sample reviews or sample promises on the live store. (7)
+- "Paying to <shop name> (<account name>)" on QR, transfer and status pages. (4)
+- No other shop's name anywhere. (AC-TRU-12)
+- "View store" visibly opens the store. (9)
+- "We never hold your money" on plan and payment screens. (8)
+- Shop details + return promise on the store. (1–3 — Should)
+
+**Later**
+- Buyer-written reviews.
+- Sold counts.
+- Owner-typed marketplace rating.
 
 ## Problem
 

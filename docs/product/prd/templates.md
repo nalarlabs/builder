@@ -1,9 +1,26 @@
 # PRD: Templates and themes
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines [prd.md](../prd.md) section 5.1 (row "Templates": 5 starter themes) and the "template switch" part of section 6.3. Behaviour details stay in [`editor-spec.md`](../../design/editor-spec.md) 10.9 and [`store-themes.md`](../../design/store-themes.md) sections 6 and 8; this file changes only what the findings support.
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decisions 2 and 8. Open question 1 is closed (template colours by default).
+
+**V1**
+- Try = Apply. (1)
+- Try shows the template's **real colours**, with a **"Keep my colours"** switch. (2)
+- A try changes nothing (no draft, no Publish count). (6)
+- Sample text makes **no promises** (no "same day", "handmade", reply times). (7)
+- Template gallery only under "Change template" (onboarding is chat-style).
+- Cards show the seller's name and products. (4)
+- Phone try is full screen with Stop / Next / Use. (5)
+- Summary names sections that changed. (3)
+
+**Later**
+- Electronics template; pre-order copy variant. (8)
 
 ## Problem
 

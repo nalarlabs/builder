@@ -1,9 +1,27 @@
 # PRD: Plans and pricing, explained in seller words
 
-**Status: Draft — based on synthetic feedback.**
+**Status: V1 scope set (founder decisions 2026-12-21). Based on synthetic feedback.**
 **Synthetic feedback — confirm with real sellers.**
 
 Refines `../prd.md` section 10.1 (Plans, US-PLAN-1, AC-PLAN-1…9) and section 7.9 (What counts as a checkout, AC-CNT-10), and Flow M in `../../design/flows.md`. It changes **words, layout and one helper**. It does not change the model, the tiers, the prices, the counting rules or the bill formula, which stay as approved in the Decisions log (2026-12-19: "monthly plan priced by checkouts", "Tiers").
+
+## V1 scope (founder decisions, 2026-12-21)
+
+Decided: decision 10 and 14. Open questions 1 and 2 are closed.
+
+**V1**
+- Unit word is **"orders"** (ออเดอร์ / pesanan), counted when confirmed. Replaces "paid orders" in item 1. (1)
+- "What counts" box, one tap from plan page, dashboard and Orders. (2)
+- Free is never charged, said in words. (3)
+- One clear over-limit rule per plan, with a worked example. (3)
+- No counter pop-ups on order screens; one counter line on Orders; tag only on orders that don't count. (4)
+- Plan names Starter / Pro / Growth with a local subtitle. (language decision 14)
+- "Which plan fits me?" helper. (5 — Should)
+- Staff and templates as plain lines on each card. (6 — Should)
+- Upgrade confirm shows today's amount. (7 — Should)
+
+**Later**
+- Any price, tier or seat change (test in real interviews).
 
 ## Problem
 
