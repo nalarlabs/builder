@@ -23,7 +23,7 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 - [x] ui-reviewer, blockers fixed
 - [x] 4-persona re-test → `docs/research/synthetic-study/v1-retest.md`
 - [x] Interview guide updated for V1
-- [x] Branch pushed (preview build failed on Cloudflare in 8 s; log needs a Cloudflare login)
+- [x] Branch pushed; V1 preview: https://prototype-v1-builder-prototype.dika-460.workers.dev
 
 ## Log
 
@@ -33,3 +33,4 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 - 2026-12-21: All build streams done. Fixed: sections now render the doc in context (template try colours, version thumbnails). Editor strings added to the language test. UI review running on `vite preview --port 4180`.
 - Known gaps (not blockers): "Keep my colours" keeps colour slots, not exact hex; Bold/Link in the phone text bar are placeholders; "Review samples" opens the full product list.
 - 2026-12-21: UI review fixes and 4-persona re-test done (`docs/research/synthetic-study/v1-retest.md`). Re-test bugs fixed. 110 tests, build pass.
+- 2026-12-21: Preview fixed: the branch preview used the repo root (no lockfile) and wrangler needed a `previews` block. V1 preview live.

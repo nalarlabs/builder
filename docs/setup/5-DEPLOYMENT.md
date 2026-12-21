@@ -32,7 +32,7 @@ Rule for everyone: **work on a branch, open a pull request, merge to `main`.** M
 | Root directory | `prototype` |
 | Build command | `npm ci && npm run build` |
 | Deploy command | `npx wrangler deploy` (the default) |
-| Previews Base tab (branch previews) | Root directory `prototype`, include path `prototype/*` (set 2026-12-21; it was the repo root, so `npm ci` found no lockfile) |
+| Previews Base tab (branch previews) | Root directory `prototype`, include path `prototype/*` (set 2026-12-21; it was the repo root, so `npm ci` found no lockfile). Each branch also gets its own Preview with its own copy of these settings (Worker → environment menu → branch → Settings → Builds): check its root directory too. Deploy command is `npx wrangler preview`, which needs `"previews": {}` in `wrangler.jsonc`. Preview URL: `https://<branch>-builder-prototype.dika-460.workers.dev` |
 | Non-production branch deploy command | `npx wrangler versions upload` (the default) → a preview URL per branch |
 | Production branch | `main` |
 | Build watch paths | include `prototype/*` → pushes that touch only other folders don't rebuild |
