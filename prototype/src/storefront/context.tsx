@@ -3,7 +3,7 @@
 // mode 'preview' = editor preview / share preview: looks live, orders are test orders.
 // mode 'live'  = the published store a buyer sees (#/shop).
 import { createContext, useContext } from 'react'
-import type { Device } from '../types'
+import type { Device, StoreDoc } from '../types'
 
 export interface StoreCtx {
   mode: 'edit' | 'preview' | 'live'
@@ -14,6 +14,8 @@ export interface StoreCtx {
   setText?: (sectionId: string, field: string, value: string, itemId?: string) => void
   /** Edit mode only: which text field is being edited now. */
   editing?: { sectionId: string; field: string; itemId?: string }
+  /** The document being rendered (template try, version thumbnails). Sections prefer it over the saved draft/live. */
+  doc?: StoreDoc
 }
 
 export type StoreLink =

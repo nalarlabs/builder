@@ -9,7 +9,7 @@ export function SectionShell({ section, children, className = '', as: Tag = 'sec
   const doc = useApp((s) => s.draft)
   const live = useApp((s) => s.live)
   const ctx = useStore()
-  const d = ctx.mode === 'live' && live ? live : doc
+  const d = ctx.doc ?? (ctx.mode === 'live' && live ? live : doc)
   if (section.hidden && ctx.mode !== 'edit') return null
   if (section.hiddenOn?.[ctx.device] && ctx.mode !== 'edit') return null
   const dim = ctx.mode === 'edit' && (section.hidden || section.hiddenOn?.[ctx.device])

@@ -23,7 +23,7 @@ const rows: Row[] = [
   ['editor.page.home', 'Home', 'หน้าแรก', 'Beranda'],
   ['editor.page.product', 'Product page', 'หน้าสินค้า', 'Halaman produk'],
   ['editor.page.cart', 'Cart', 'ตะกร้า', 'Keranjang'],
-  ['editor.page.checkout', 'Checkout', 'ชำระเงิน', 'Checkout'],
+  ['editor.page.checkout', 'Checkout', 'ชำระเงิน', 'Halaman bayar'],
   ['editor.here', 'You are here', 'หน้านี้', 'Di sini'],
   // outline
   ['editor.outline.every', 'On every page', 'แสดงทุกหน้า', 'Di semua halaman'],

@@ -12,7 +12,7 @@ export function useDoc(): StoreDoc {
   const ctx = useStore()
   const live = useApp((s) => s.live)
   const draft = useApp((s) => s.draft)
-  return ctx.mode === 'live' && live ? live : draft
+  return ctx.doc ?? (ctx.mode === 'live' && live ? live : draft)
 }
 export const useTheme = () => themeById(useDoc().themeId)
 

@@ -9,10 +9,10 @@ import core from '../core'
 import storefront from '../storefront'
 import onboarding from '../onboarding'
 import dashboard from '../dashboard'
+import editor from '../editor'
 
 type D = { en: Record<string, string>; th: Record<string, string>; id: Record<string, string> }
-// TODO(editor): add `import editor from '../editor'` and put it in this list once the editor builder has finished editing i18n/editor.ts.
-const DICTS: Record<string, D> = { core, storefront, onboarding, dashboard } as Record<string, D>
+const DICTS: Record<string, D> = { core, storefront, onboarding, dashboard, editor } as Record<string, D>
 
 const BRANDS = [
   'LINE Official Account', 'LINE', 'WhatsApp', 'PromptPay', 'QRIS', 'COD', 'Omise', 'Stripe', 'Pay Solutions', 'Midtrans', 'DOKU',
