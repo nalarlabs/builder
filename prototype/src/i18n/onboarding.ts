@@ -33,7 +33,7 @@ const rows: Row[] = [
   ['onb.name.h', 'What is your store called?', 'ร้านของคุณชื่ออะไร', 'Apa nama tokomu?'],
   ['onb.name.lead', 'This shows at the top of your store. You can change it later.', 'ชื่อนี้จะแสดงด้านบนของร้าน เปลี่ยนทีหลังได้', 'Nama ini tampil di bagian atas tokomu. Bisa diubah nanti.'],
   ['onb.name.label', 'Store name', 'ชื่อร้าน', 'Nama toko'],
-  ['onb.name.ph', 'For example: Rin Skin', 'เช่น Rin Skin', 'Contoh: Sekar Studio'],
+  ['onb.name.ph', 'For example: the name buyers know you by', 'เช่น ชื่อที่ลูกค้ารู้จักร้านคุณ', 'Contoh: nama yang dikenal pembelimu'],
   ['onb.name.err', 'Please give your store a name. It is the only thing we need.', 'กรุณาตั้งชื่อร้าน เป็นสิ่งเดียวที่เราต้องใช้', 'Beri nama tokomu. Hanya ini yang kami butuhkan.'],
   ['onb.cat.h', 'What do you sell?', 'คุณขายอะไร', 'Kamu jual apa?'],
   ['onb.cat.lead', 'We use it to choose a look and plain starter text. Your store starts with no products until you add yours.', 'เราใช้เลือกหน้าตาร้านและข้อความเริ่มต้นแบบเรียบง่าย ร้านจะยังไม่มีสินค้าจนกว่าคุณจะเพิ่มของคุณเอง', 'Kami pakai untuk memilih tampilan dan teks awal yang sederhana. Tokomu belum berisi produk sampai kamu menambahkan produkmu.'],
