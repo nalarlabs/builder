@@ -160,12 +160,12 @@ function SectionFields({ section, phone }: { section: Section; phone?: boolean }
   )
 }
 
-export function TextField({ label, value, onChange, long, max }: { label: string; value: string; onChange: (v: string) => void; long?: boolean; max?: number }) {
+export function TextField({ label, value, onChange, long, max, hint }: { label: string; value: string; onChange: (v: string) => void; long?: boolean; max?: number; hint?: string }) {
   const t = useT()
   const [v, setV] = useState<string | null>(null)
   const shown = v ?? value
   const props = {
-    value: shown, maxLength: max && max <= 40 ? max : undefined,
+    value: shown, placeholder: hint || undefined, maxLength: max && max <= 40 ? max : undefined,
     onFocus: () => setV(value),
     onChange: (e: any) => { setV(e.target.value); onChange(e.target.value) },
     onBlur: () => { commitEdit(); setV(null) },
@@ -195,7 +195,7 @@ function Field({ fd, section, item }: { fd: FieldDef; section: Section; item?: I
           </select></label>
       </div>
     )
-  return <div className="grp"><TextField label={t(fd.label)} value={value} long={fd.kind === 'long'} max={fd.max} onChange={(v) => liveSectionProp(section.id, fd.key, v, item?.id)} /></div>
+  return <div className="grp"><TextField label={t(fd.label)} hint={typeof src[fd.key + 'Hint'] === 'string' ? src[fd.key + 'Hint'] : undefined} value={value} long={fd.kind === 'long'} max={fd.max} onChange={(v) => liveSectionProp(section.id, fd.key, v, item?.id)} /></div>
 }
 
 function PhotoRow({ label, value, onPick }: { label: string; value: string; onPick: () => void }) {

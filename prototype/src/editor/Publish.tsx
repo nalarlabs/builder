@@ -8,10 +8,8 @@ import { dateShort, timeShort } from '../lib/format'
 import { Modal } from '../ui/kit'
 import { StoreHome } from '../storefront/StoreHome'
 import type { StoreDoc } from '../types'
-import { CONTENT } from '../data/sample'
 import { useUi } from './ui'
-import { PLACEHOLDER_TEXT } from './catalog'
-import { copyText, FakeQr, relativeTime, sameDoc, slugify, storeLink, useDirty } from './lib'
+import { copyText, FakeQr, findEmptyFields, relativeTime, sameDoc, slugify, storeLink, useDirty } from './lib'
 import { commitEdit, sectionName } from './actions'
 
 type T = ReturnType<typeof useT>
@@ -33,7 +31,7 @@ export function diffDocs(live: StoreDoc | null, draft: StoreDoc, t: T): { page: 
     }
     if (o.variant !== s.variant) bits.push(t('editor.diff.layout'))
     if (o.scheme !== s.scheme) bits.push(t('editor.diff.colours'))
-    if (!!o.hidden !== !!s.hidden) bits.push(s.hidden ? t('editor.diff.hid') : t('editor.diff.showed'))
+    if (!!o.hidden !== !!s.hidden) bits.push(s.hidden ? t('editor.diff.hid') : s.optional ? t('editor.diff.switchedOn') : t('editor.diff.showed'))
     if (JSON.stringify(o.hiddenOn ?? {}) !== JSON.stringify(s.hiddenOn ?? {})) bits.push(t('editor.diff.devices'))
     if (bits.length) page.push(`${name}: ${bits.join(', ')}`)
   }
@@ -58,18 +56,16 @@ export function changeSummary(live: StoreDoc | null, draft: StoreDoc, t: T): str
 }
 
 export interface Placeholder { sectionId: string; itemId?: string; label: string }
-const SAMPLE_ANSWERS = Object.values(CONTENT).flatMap((c) => c.faq.flatMap((f) => Object.values(f.a) as string[]))
-/** Sample or placeholder text that is still on a visible section (PUB-06). A warning, never a block. */
+/** Empty text fields on visible sections (PUB-06). A warning, never a block: they simply are not shown to buyers. */
 export function findPlaceholders(doc: StoreDoc): Placeholder[] {
+  const seen = new Set<string>()
   const out: Placeholder[] = []
-  const isPh = (v: unknown, faqAnswer = false) => typeof v === 'string' && !!v.trim() && (PLACEHOLDER_TEXT.includes(v.trim()) || (faqAnswer && SAMPLE_ANSWERS.includes(v.trim())))
-  for (const s of doc.sections) {
-    if (s.hidden) continue
-    for (const v of Object.values(s.props)) if (isPh(v)) out.push({ sectionId: s.id, label: `${sectionName(s.type)}: ${String(v)}` })
-    for (const it of s.items ?? []) {
-      const hit = Object.entries(it.props).find(([k, v]) => isPh(v, s.type === 'faq' && k === 'a'))
-      if (hit) out.push({ sectionId: s.id, itemId: it.id, label: `${sectionName(s.type)}: ${String(hit[1])}` })
-    }
+  for (const e of findEmptyFields(doc)) {
+    const key = e.sectionId + '|' + (e.itemId ?? '')
+    if (seen.has(key)) continue
+    seen.add(key)
+    const sec = doc.sections.find((x) => x.id === e.sectionId)!
+    out.push({ sectionId: e.sectionId, itemId: e.itemId, label: sectionName(sec.type) })
   }
   return out
 }
@@ -110,6 +106,8 @@ export function PublishDialog() {
   const first = !s.live
   const diff = useMemo(() => diffDocs(s.live, s.draft, t), [s.live, s.draft, t])
   const ph = useMemo(() => findPlaceholders(s.draft), [s.draft])
+  // a bottom sheet never stays open behind the publish dialog
+  useEffect(() => { if (open) useUi.getState().set({ sheet: 'closed', sheetPanel: undefined, priceNote: undefined }) }, [open])
   if (!open) return null
   const close = () => { setDone(false); setNameOpen(false); setVname(''); set({ publishOpen: false, shareOpen: false }) }
   const samples = s.products.filter((p) => p.sample)
@@ -169,8 +167,7 @@ export function PublishDialog() {
             {ph.length > 0 && (
               <li className="warn block">
                 <div>{t('editor.chk.placeholders', { n: ph.length })}</div>
-                <ul className="ph-list">{ph.slice(0, 3).map((p, i) => <li key={i}>{p.label}</li>)}{ph.length > 3 && <li>+{ph.length - 3}</li>}</ul>
-                <button className="btn btn-secondary btn-sm" style={{ marginTop: 6 }} onClick={() => review(ph[0])}>{t('editor.chk.review')}</button>
+                <ul className="ph-list">{ph.slice(0, 4).map((p, i) => <li key={i} className="row between" style={{ gap: 8 }}><span>{p.label}</span><button className="btn btn-text btn-sm" onClick={() => review(p)}>{t('editor.chk.review')}</button></li>)}{ph.length > 4 && <li>+{ph.length - 4}</li>}</ul>
               </li>
             )}
             {empty > 0 && <li className="warn">{t('editor.chk.empty', { n: empty })}</li>}
@@ -280,10 +277,13 @@ export function RestoreDialog() {
   const idx = useUi((s) => s.restoreIdx)
   const set = useUi((s) => s.set)
   const s = useApp()
+  const locale = useApp((x) => x.uiLocale)
+  useEffect(() => { if (idx !== undefined) useUi.getState().set({ sheet: 'closed', sheetPanel: undefined, priceNote: undefined }) }, [idx])
   if (idx === undefined) return null
   const v = s.versions[idx]
   if (!v) return null
   const isLive = sameDoc(v.doc, s.live)
+  const summary = v.summary === 'restore' ? t('editor.ver.restored') : v.summary || (idx === s.versions.length - 1 ? t('editor.diff.first') : '')
   const close = () => set({ restoreIdx: undefined })
   const go = () => {
     if (idx === 1) s.backToLastVersion(); else s.restoreAndPublish(idx)
@@ -294,7 +294,11 @@ export function RestoreDialog() {
     <Modal title={isLive ? t('editor.restore.title') : t('editor.restore.confirmTitle')} onClose={close}
       footer={<><button className="btn btn-secondary" onClick={close}>{t(isLive ? 'core.close' : 'core.cancel')}</button>{!isLive && <button className="btn btn-primary" onClick={go}>{t('editor.restore.go')}</button>}</>}>
       <div className="restore">
-        <PhoneThumb doc={v.doc} zoom={0.5} h={340} />
+        <div className="col" style={{ gap: 4, alignItems: 'center' }}>
+          <PhoneThumb doc={v.doc} zoom={0.5} h={340} />
+          <div className="t-helper" style={{ textAlign: 'center' }}>{dateShort(v.at, locale)} · {timeShort(v.at, locale)}</div>
+          {summary && <div className="vsum" style={{ textAlign: 'center', fontSize: 13 }}>{summary}</div>}
+        </div>
         <div className="col" style={{ gap: 8 }}>
           {v.name && <b className="t-title">{v.name}</b>}
           <p style={{ margin: 0 }}>{isLive ? t('editor.restore.isLive') : t('editor.restore.body')}</p>

@@ -239,6 +239,8 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   // floating bar position: above the selection, clamped to what is visible
   const bar = (() => {
     if (!boxes.sel || !selSection || !interactive || ui.editing) return null
+    // phone: when the sheet already offers Edit text / Photo, the floating pill would only duplicate it and cover the text
+    if (phone && selection.field && selection.sectionId && ui.sheet !== 'closed') return null
     const bh = phone ? 52 : 40
     // small selections (text, buttons): the bar goes below so it never hides the neighbours
     const small = !!selection.field || !!selection.itemId

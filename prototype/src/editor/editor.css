@@ -316,3 +316,13 @@
 @media (max-width: 767px) { .prev-bar .btn { flex: 1 1 0; min-height: 44px; justify-content: center; } }
 .ov-bar-phone .ov-btn { width: auto; flex: none; }
 .ov-bar-phone { max-width: calc(100vw - 16px); }
+
+/* Toasts move to the top while a sheet or dialog is open, so they never cover it */
+body[data-ed-overlay] .toasts { bottom: auto; top: 12px; z-index: 200; }
+@media (max-width: 860px) { body[data-ed-overlay] .toasts { bottom: auto; top: 12px; } }
+/* Phone top bar: the page name shrinks with an ellipsis so "Publish (n)" always fits */
+.tb-phone .tb-name { max-width: none; overflow: hidden; }
+.tb-phone .tb-name > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.tb-phone .tb-name svg { flex: none; }
+.tb-phone .btn-primary.big { flex: none; }
+.tb-phone .btn-icon.big { flex: none; }

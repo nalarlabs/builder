@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useApp } from '../state/store'
-import type { Locale } from '../types'
+import type { Locale, StoreDoc } from '../types'
 
 export function useWinWidth() {
   const [w, setW] = useState(window.innerWidth)
@@ -14,7 +14,11 @@ export function useWinWidth() {
 
 export function slugify(name: string) {
   const s = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-  return s.length >= 3 ? s : 'my-store'
+  if (s.length >= 3) return s
+  // Thai or very short names have no Latin letters: derive a stable short address from the name instead of one shared word.
+  let h = 0
+  for (const c of name.trim()) h = (Math.imul(h, 31) + c.codePointAt(0)!) >>> 0
+  return (s ? s + '-' : 'shop-') + h.toString(36).slice(0, 5)
 }
 
 /** A decorative QR look-alike. Not scannable: the prototype never makes real codes. */
@@ -77,4 +81,26 @@ export function relativeTime(iso: string, locale: Locale, justNow: string) {
   if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour')
   if (abs < 86400 * 30) return rtf.format(Math.round(diff / 86400), 'day')
   return rtf.format(Math.round(diff / (86400 * 30)), 'month')
+}
+
+export interface EmptyField { sectionId: string; itemId?: string; field: string }
+/**
+ * Text fields on visible sections that are still empty (they carry a `<field>Hint`).
+ * Local copy of the logic of emptyFields() in storefront/placeholders.ts (not there yet when written).
+ */
+export function findEmptyFields(doc: StoreDoc): EmptyField[] {
+  const out: EmptyField[] = []
+  const scan = (props: Record<string, any>, sectionId: string, itemId?: string) => {
+    for (const k of Object.keys(props)) {
+      if (!k.endsWith('Hint') || k.length <= 4) continue
+      const field = k.slice(0, -4)
+      if (field in props && typeof props[field] === 'string' && !props[field].trim()) out.push({ sectionId, itemId, field })
+    }
+  }
+  for (const s of doc.sections) {
+    if (s.hidden) continue
+    scan(s.props, s.id)
+    for (const it of s.items ?? []) scan(it.props, s.id, it.id)
+  }
+  return out
 }

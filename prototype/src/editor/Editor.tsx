@@ -28,15 +28,26 @@ export function Editor() {
   // PHN-05: the editor always opens on the canvas, no sheet open, scrolled to the top.
   useEffect(() => {
     useUi.getState().set({ sheet: 'closed', sheetPanel: undefined, page: 'home', editing: undefined, hover: undefined, priceNote: undefined, tryThemeId: undefined, restoreIdx: undefined, historyOpen: false })
+    // desktop width: open on the desktop device and the default tab (phone state must not carry over)
+    if (window.innerWidth >= 768) {
+      if (useApp.getState().device !== 'desktop') useApp.getState().setDevice('desktop')
+      useUi.getState().set({ leftTab: 'sections' })
+    }
     useApp.getState().select({})
     window.scrollTo(0, 0)
   }, [])
+  // Toasts sit at the top while a sheet or dialog is open, so they never cover it
+  const overlayOpen = ui.publishOpen || ui.restoreIdx !== undefined || ui.historyOpen || ui.addAt !== null || ui.sheet !== 'closed' || !!ui.sheetPanel
+  useEffect(() => {
+    document.body.toggleAttribute('data-ed-overlay', overlayOpen)
+    return () => document.body.removeAttribute('data-ed-overlay')
+  }, [overlayOpen])
   // URL switches: ?tab=style, ?publish=1
   useEffect(() => {
     if (route.query.get('tab') === 'style') ui.set({ leftTab: 'style' })
     if (route.query.get('publish') === '1') ui.set({ publishOpen: true })
   }, [route.path, route.query.toString()]) // eslint-disable-line
-  useEffect(() => { s.setDevice(phone ? 'phone' : s.device) }, [phone]) // eslint-disable-line
+  useEffect(() => { if (phone) s.setDevice('phone') }, [phone]) // eslint-disable-line
   useEffect(() => () => { useUi.getState().set({ hover: undefined, editing: undefined, tryThemeId: undefined, publishOpen: false }); commitEdit() }, [])
 
   // keyboard: undo/redo, escape, alt+arrows
@@ -126,7 +137,7 @@ function PhoneEditor({ readOnly, overlays }: { readOnly: boolean; overlays: JSX.
     <div className="ed ed-phone ui" lang={s.uiLocale}>
       <header className="tb tb-phone">
         <button className="btn btn-text btn-icon big" aria-label={t('core.back')} onClick={() => navigate('/dashboard')}><ArrowLeft size={20} /></button>
-        <button className="tb-name ellipsis btn btn-text" aria-label={t('editor.page')} onClick={() => ui.set({ sheetPanel: 'pages', sheet: 'full' })}>{t('editor.page.' + ui.page)} <ChevronDown size={14} /></button>
+        <button className="tb-name ellipsis btn btn-text" aria-label={t('editor.page')} onClick={() => ui.set({ sheetPanel: 'pages', sheet: 'full' })}><span>{t('editor.page.' + ui.page)}</span><ChevronDown size={14} /></button>
         <span className="spacer" />
         <button className="btn btn-text btn-icon big" aria-label={t('core.undo')} disabled={!s.past.length || readOnly} onClick={s.undo}><Undo2 size={18} /></button>
         <button className="btn btn-text btn-icon big" aria-label={t('core.redo')} disabled={!s.future.length || readOnly} onClick={s.redo}><Redo2 size={18} /></button>
