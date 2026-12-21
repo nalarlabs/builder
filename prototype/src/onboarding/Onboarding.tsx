@@ -1,28 +1,30 @@
 // Onboarding (PRD 6.1, 6.2; flows A): demo phone sign-in, at most 6 questions, optional first products,
 // then the ready-made store and the editor. Everything is fake: any 6-digit code works.
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, Check, Plus, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowLeft, Check, Plus, X, Smartphone, Shirt, Sparkles } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { UiLanguageSelect, Field, Segmented } from '../ui/kit'
 import { Art } from '../data/art'
-import { CATEGORY_THEME, generateStore, type Category } from '../data/sample'
-import { THEMES, themeById } from '../themes'
-import { StoreHome } from '../storefront/StoreHome'
-import '../storefront/sections'
+import { CATEGORY_THEME, type Category } from '../data/sample'
 import type { Country, Locale } from '../types'
 import { useD } from '../dashboard/dstore'
 import { normalizePhone } from '../dashboard/SetStore'
 import { applyDemoKit } from '../start/demoKit'
 import './onboarding.css'
 
-type Step = 'welcome' | 'code' | 'email' | 'name' | 'cat' | 'where' | 'chat' | 'lang' | 'style' | 'products' | 'building'
-const QUESTIONS: Step[] = ['name', 'cat', 'where', 'chat', 'lang', 'style']
-const ALL_STEPS: Step[] = [...QUESTIONS, 'products']
-const CATS: Category[] = ['beauty', 'fashion', 'home', 'food', 'modest']
-const CAT_ART: Record<Category, string> = { beauty: 'beauty-1', fashion: 'fashion-3', home: 'home-1', food: 'food-1', modest: 'modest-1' }
-const THEME_CAT: Record<string, Category> = Object.fromEntries(Object.entries(CATEGORY_THEME).map(([c, t]) => [t, c as Category]))
+type Step = 'welcome' | 'code' | 'email' | 'name' | 'cat' | 'where' | 'chat' | 'lang' | 'products' | 'building'
+type Channel = 'whatsapp' | 'sms'
+// One question per screen. The progress bar has exactly one segment per question (ONB-02, ONB-08).
+// No style/template step: the theme follows the category; the template gallery lives in the editor ("Change template").
+const QUESTIONS: Step[] = ['name', 'cat', 'where', 'chat', 'lang', 'products']
+const ALL_STEPS: Step[] = QUESTIONS
+const CATS: Category[] = ['beauty', 'fashion', 'home', 'food', 'modest', 'gadgets', 'homewear', 'other']
+const MAX_CATS = 2
+// Only categories with drawn sample art show a picture; the rest show an icon (never another product's photo).
+const CAT_ART: Partial<Record<Category, string>> = { beauty: 'beauty-1', fashion: 'fashion-3', home: 'home-1', food: 'food-1', modest: 'modest-1' }
+const CAT_ICON: Partial<Record<Category, typeof Shirt>> = { gadgets: Smartphone, homewear: Shirt, other: Sparkles }
 
 export function Onboarding() {
   const t = useT()
@@ -35,25 +37,48 @@ export function Onboarding() {
   const [phone, setPhone] = useState('')
   const [phoneErr, setPhoneErr] = useState('')
   const [email, setEmail] = useState('')
-  const [channel, setChannel] = useState<'whatsapp' | 'sms'>('whatsapp')
+  const [channel, setChannel] = useState<Channel>(TH ? 'sms' : 'whatsapp')
   const [name, setName] = useState('')
   const [nameErr, setNameErr] = useState(false)
-  const [cat, setCat] = useState<Category | ''>('')
+  const [cats, setCats] = useState<Category[]>([])
+  const [otherText, setOtherText] = useState('')
+  const [noChat, setNoChat] = useState(false)
   const [where, setWhere] = useState<string[]>([])
   const [handle, setHandle] = useState('')
   const [lang, setLang] = useState<Locale>(TH ? 'th' : 'id')
   const [alsoEn, setAlsoEn] = useState(false)
-  const [theme, setTheme] = useState('')
   const [prods, setProds] = useState<{ name: string; price: string }[]>([{ name: '', price: '' }])
 
   useEffect(() => { setD({ onboardingStartedAt: new Date().toISOString() }) }, [])
   useEffect(() => { setLang((l) => (l === 'en' ? l : TH ? 'th' : 'id')) }, [country])
   useEffect(() => { window.scrollTo(0, 0) }, [step])
 
-  const category: Category = cat || (TH ? 'beauty' : 'modest')
-  const themeId = theme || CATEGORY_THEME[category]
+  // Skipping the category question means neutral content, never another business's sample copy.
+  const category: Category = cats[0] ?? 'other'
+  const category2: Category | undefined = cats[1]
+  const themeId = CATEGORY_THEME[category]
   const qIndex = QUESTIONS.indexOf(step)
   const pIndex = ALL_STEPS.indexOf(step)
+  const rootRef = useRef<HTMLDivElement>(null)
+
+  // ONB-08: keep the focused input above the sticky Next bar and the keyboard.
+  useEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    const bar = () => root.querySelector<HTMLElement>('.onb-foot.sticky')
+    const setBarVar = () => root.style.setProperty('--onb-bar-h', `${bar()?.offsetHeight ?? 0}px`)
+    const reveal = () => {
+      const el = document.activeElement as HTMLElement | null
+      if (el && root.contains(el) && /^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+    }
+    setBarVar()
+    const ro = new ResizeObserver(setBarVar)
+    const b = bar(); if (b) ro.observe(b)
+    const onFocus = () => { setBarVar(); setTimeout(reveal, 50); setTimeout(reveal, 350) }
+    root.addEventListener('focusin', onFocus)
+    window.visualViewport?.addEventListener('resize', reveal)
+    return () => { ro.disconnect(); root.removeEventListener('focusin', onFocus); window.visualViewport?.removeEventListener('resize', reveal) }
+  }, [step])
 
   function chooseCountry(c: Country) {
     if (c === country) return
@@ -71,7 +96,7 @@ export function Onboarding() {
     if (n.startsWith('+62') && country !== 'ID') chooseCountry('ID')
     setD({ phone: n })
     setPhoneErr('')
-    setChannel('whatsapp')
+    setChannel(n.startsWith('+62') ? 'whatsapp' : n.startsWith('+66') ? 'sms' : TH ? 'sms' : 'whatsapp')
     setStep('code')
   }
 
@@ -85,11 +110,11 @@ export function Onboarding() {
   function finish() {
     setStep('building')
     const list = prods.filter((p) => p.name.trim() && Number(p.price) > 0).slice(0, 3).map((p) => ({ name: p.name.trim(), price: Number(p.price) }))
-    const h = handle.trim() ? (TH ? (handle.trim().startsWith('@') ? handle.trim() : '@' + handle.trim()) : normalizePhone('ID', handle)) : ''
+    const h = !noChat && handle.trim() ? (TH ? (handle.trim().startsWith('@') ? handle.trim() : '@' + handle.trim()) : normalizePhone('ID', handle)) : ''
     setTimeout(() => {
       const keepStart = useD.getState().onboardingStartedAt
       useD.getState().resetDash()
-      app.startStore({ storeName: name.trim() || (TH ? 'ร้านของฉัน' : 'Toko Saya'), category, country, language: lang, chatHandle: h, themeId, products: list })
+      app.startStore({ storeName: name.trim() || (TH ? 'ร้านของฉัน' : 'Toko Saya'), category, category2, country, language: lang, chatHandle: h, themeId, products: list })
       if (useD.getState().demoKit) applyDemoKit()
       if (alsoEn && lang !== 'en') useApp.getState().updateDraft((d) => { d.extraLanguage = 'en' }, { undoable: false })
       setD({ onboardingStartedAt: keepStart, signedIn: true })
@@ -98,13 +123,13 @@ export function Onboarding() {
   }
 
   const skipBtn = (onSkip?: () => void) => <button className="btn btn-text" onClick={onSkip ?? next}>{t('core.skip')}</button>
-  const progress = qIndex >= 0 || step === 'products' ? (
+  const progress = qIndex >= 0 ? (
     <div className="onb-prog">
       <button className="btn btn-text btn-icon" onClick={back} aria-label={t('core.back')}><ArrowLeft size={18} /></button>
-      <div className="onb-segs" role="progressbar" aria-valuemin={1} aria-valuemax={ALL_STEPS.length} aria-valuenow={pIndex + 1} aria-label={t('onb.progress')}>
-        {ALL_STEPS.map((s, i) => <i key={s} className={i <= pIndex ? 'on' : ''} />)}
+      <div className="onb-segs" role="progressbar" aria-valuemin={1} aria-valuemax={QUESTIONS.length} aria-valuenow={pIndex + 1} aria-label={t('onb.progress')}>
+        {QUESTIONS.map((s, i) => <i key={s} className={i <= pIndex ? 'on' : ''} />)}
       </div>
-      <span className="d-sub" style={{ whiteSpace: 'nowrap' }}>{step === 'products' ? t('onb.optional') : t('onb.qOf', { n: qIndex + 1, total: QUESTIONS.length })}</span>
+      <span className="d-sub" style={{ whiteSpace: 'nowrap' }}>{t('onb.qOf', { n: qIndex + 1, total: QUESTIONS.length })}{step === 'products' ? ` · ${t('onb.optional')}` : ''}</span>
     </div>
   ) : null
 
@@ -134,7 +159,7 @@ export function Onboarding() {
       )
       break
     case 'code':
-      body = <CodeStep phone={normalizePhone(country, phone)} channel={channel} onSms={() => { setChannel('sms'); app.toast(t('onb.smsSent')) }} onEmail={() => setStep('email')} onBack={() => setStep('welcome')} onDone={() => setStep('name')} />
+      body = <CodeStep phone={normalizePhone(country, phone)} channel={channel} onChannel={(c) => { setChannel(c); app.toast(t(c === 'sms' ? 'onb.smsSent' : 'onb.waSent')) }} onEmail={() => setStep('email')} onBack={() => setStep('welcome')} onDone={() => setStep('name')} />
       break
     case 'email':
       body = (
@@ -162,24 +187,33 @@ export function Onboarding() {
         </>
       )
       break
-    case 'cat':
+    case 'cat': {
+      const toggle = (c: Category) => setCats((cur) => (cur.includes(c) ? cur.filter((x) => x !== c) : cur.length >= MAX_CATS ? [...cur.slice(1), c] : [...cur, c]))
       body = (
         <>
           {progress}
           <div><h1 className="onb-h">{t('onb.cat.h')}</h1><p className="onb-lead">{t('onb.cat.lead')}</p></div>
-          <div className="onb-cats" role="radiogroup" aria-label={t('onb.cat.h')}>
-            {CATS.map((c) => (
-              <button key={c} role="radio" aria-checked={cat === c} className="onb-cat" onClick={() => { setCat(c); setTheme('') }}>
-                <span className="pic"><Art k={CAT_ART[c]} /></span>
-                <span className="lbl"><b>{t('onb.cat.' + c)}</b><span className="d-sub">{t('onb.cat.' + c + '.eg')}</span></span>
-                <span className="ck"><Check size={13} strokeWidth={3} /></span>
-              </button>
-            ))}
+          <div className="onb-cats" role="group" aria-label={t('onb.cat.h')}>
+            {CATS.map((c) => {
+              const Icon = CAT_ICON[c]
+              return (
+                <button key={c} aria-pressed={cats.includes(c)} className="onb-cat" onClick={() => toggle(c)}>
+                  <span className="pic">{CAT_ART[c] ? <Art k={CAT_ART[c]!} /> : <span className="ico">{Icon && <Icon size={28} strokeWidth={1.5} />}</span>}</span>
+                  <span className="lbl"><b>{t('onb.cat.' + c)}</b><span className="d-sub">{t('onb.cat.' + c + '.eg')}</span></span>
+                  <span className="ck"><Check size={13} strokeWidth={3} /></span>
+                </button>
+              )
+            })}
           </div>
-          <div className="onb-foot sticky">{skipBtn()}<span className="spacer" /><button className="btn btn-primary btn-lg" disabled={!cat} onClick={next}>{t('core.next')}</button></div>
+          {cats.includes('other') && (
+            <Field label={t('onb.cat.otherLabel')}><input className="input" style={{ minHeight: 44, fontSize: 16 }} value={otherText} onChange={(e) => setOtherText(e.target.value)} maxLength={40} placeholder={t('onb.cat.otherPh')} /></Field>
+          )}
+          <p className="t-helper" style={{ margin: 0 }}>{t('onb.cat.max')}</p>
+          <div className="onb-foot sticky">{skipBtn()}<span className="spacer" /><button className="btn btn-primary btn-lg" disabled={!cats.length} onClick={next}>{t('core.next')}</button></div>
         </>
       )
       break
+    }
     case 'where': {
       const opts = ['shopee', 'lazada', 'tiktok', ...(TH ? [] : ['tokopedia']), 'chat', 'social']
       body = (
@@ -194,6 +228,7 @@ export function Onboarding() {
             ))}
           </div>
           <p className="t-helper" style={{ margin: 0 }}>{t('onb.where.note')}</p>
+          <p className="onb-reassure">{t('onb.where.next')}</p>
           <div className="onb-foot sticky">{skipBtn()}<span className="spacer" /><button className="btn btn-primary btn-lg" onClick={next}>{t('core.next')}</button></div>
         </>
       )
@@ -205,8 +240,12 @@ export function Onboarding() {
           {progress}
           <div><h1 className="onb-h">{TH ? t('onb.chat.hTH') : t('onb.chat.hID')}</h1><p className="onb-lead">{t('onb.chat.lead', { app: chatApp })}</p></div>
           <Field label={TH ? t('onb.chat.lineLabel') : t('onb.chat.waLabel')} help={TH ? t('onb.chat.lineHelp') : t('onb.chat.waHelp')}>
-            <input className="input" style={{ minHeight: 48, fontSize: 17 }} value={handle} onChange={(e) => setHandle(e.target.value)} placeholder={TH ? '@yourshop' : '0812 3456 7890'} inputMode={TH ? 'text' : 'tel'} autoFocus />
+            <input className="input" style={{ minHeight: 48, fontSize: 17 }} value={handle} disabled={noChat} onChange={(e) => setHandle(e.target.value)} placeholder={TH ? '@yourshop' : '0812 3456 7890'} inputMode={TH ? 'text' : 'tel'} autoFocus />
           </Field>
+          <button className="onb-chip" style={{ alignSelf: 'flex-start' }} aria-pressed={noChat} onClick={() => { setNoChat((v) => !v); setHandle('') }}>
+            <span className="box">{noChat && <Check size={12} strokeWidth={3} />}</span>{t('onb.chat.none')}
+          </button>
+          <p className="t-helper" style={{ margin: 0 }}>{t('onb.chat.skipNote')}</p>
           <div className="onb-foot sticky">{skipBtn()}<span className="spacer" /><button className="btn btn-primary btn-lg" onClick={next}>{t('core.next')}</button></div>
         </>
       )
@@ -236,16 +275,6 @@ export function Onboarding() {
       )
       break
     }
-    case 'style':
-      body = (
-        <>
-          {progress}
-          <div><h1 className="onb-h">{t('onb.style.h')}</h1><p className="onb-lead">{t('onb.style.lead')}</p></div>
-          <StylePicker category={category} country={country} lang={lang} storeName={name || (TH ? 'ร้านของฉัน' : 'Toko Saya')} value={themeId} onChange={setTheme} recommended={CATEGORY_THEME[category]} />
-          <div className="onb-foot sticky">{skipBtn()}<span className="spacer" /><button className="btn btn-primary btn-lg" onClick={next}>{t('core.next')}</button></div>
-        </>
-      )
-      break
     case 'products':
       body = (
         <>
@@ -272,24 +301,24 @@ export function Onboarding() {
   }
 
   return (
-    <div className="onb ui">
+    <div className="onb ui" ref={rootRef}>
       <header className="onb-top">
         <span className="onb-brand"><span className="onb-mark" aria-hidden>P</span>{t('core.brand')}</span>
         <span className="spacer" />
         <UiLanguageSelect compact />
       </header>
       <main className="onb-main">
-        <div className={`onb-card ${step === 'style' ? 'wide' : ''} ${step === 'building' ? 'onb-build' : ''}`} key={step}>{body}</div>
+        <div className={`onb-card ${step === 'building' ? 'onb-build' : ''}`} key={step}>{body}</div>
       </main>
     </div>
   )
 }
 
-function CodeStep({ phone, channel, onSms, onEmail, onBack, onDone }: { phone: string; channel: 'whatsapp' | 'sms'; onSms: () => void; onEmail: () => void; onBack: () => void; onDone: () => void }) {
+function CodeStep({ phone, channel, onChannel, onEmail, onBack, onDone }: { phone: string; channel: Channel; onChannel: (c: Channel) => void; onEmail: () => void; onBack: () => void; onDone: () => void }) {
   const t = useT()
-  const country = useApp((s) => s.country)
   const [digits, setDigits] = useState<string[]>(['', '', '', '', '', ''])
   const [busy, setBusy] = useState(false)
+  const [more, setMore] = useState(false)
   const refs = useRef<(HTMLInputElement | null)[]>([])
   useEffect(() => { refs.current[0]?.focus() }, [])
   const put = (i: number, v: string) => {
@@ -302,7 +331,9 @@ function CodeStep({ phone, channel, onSms, onEmail, onBack, onDone }: { phone: s
     refs.current[target]?.focus()
     if (nd.every(Boolean)) { setBusy(true); setTimeout(onDone, 700) }
   }
-  const app = channel === 'whatsapp' ? (country === 'TH' ? 'WhatsApp' : 'WhatsApp') : 'SMS'
+  // Thailand: SMS first (many Thai sellers do not use WhatsApp). Indonesia: WhatsApp first. The screen names the channel used.
+  const app = channel === 'whatsapp' ? 'WhatsApp' : 'SMS'
+  const other: Channel = channel === 'whatsapp' ? 'sms' : 'whatsapp'
   return (
     <>
       <div>
@@ -319,57 +350,12 @@ function CodeStep({ phone, channel, onSms, onEmail, onBack, onDone }: { phone: s
       {busy && <div className="row" role="status"><span className="d-spin" />{t('onb.code.checking')}</div>}
       <span className="onb-demo">{t('onb.code.demo')}</span>
       <div className="row" style={{ flexWrap: 'wrap', gap: 4 }}>
-        {channel === 'whatsapp' && <button className="btn btn-secondary btn-sm" onClick={onSms}>{t('onb.code.sms')}</button>}
-        <button className="btn btn-secondary btn-sm" onClick={onEmail}>{t('onb.code.email')}</button>
+        {!more && <button className="btn btn-secondary btn-sm" aria-expanded={more} onClick={() => setMore(true)}>{t('onb.code.other')}</button>}
+        {more && <button className="btn btn-secondary btn-sm" onClick={() => { onChannel(other); setMore(false) }}>{t(other === 'sms' ? 'onb.code.viaSms' : 'onb.code.viaWa')}</button>}
+        {more && <button className="btn btn-secondary btn-sm" onClick={onEmail}>{t('onb.code.email')}</button>}
         <button className="btn btn-text btn-sm" onClick={onBack}>{t('onb.code.change')}</button>
       </div>
     </>
-  )
-}
-
-function useBoxWidth<T extends HTMLElement>() {
-  const ref = useRef<T>(null)
-  const [w, setW] = useState(0)
-  useLayoutEffect(() => {
-    if (!ref.current) return
-    const ro = new ResizeObserver(([e]) => setW(e.contentRect.width))
-    ro.observe(ref.current)
-    setW(ref.current.getBoundingClientRect().width)
-    return () => ro.disconnect()
-  }, [])
-  return [ref, w] as const
-}
-
-function StylePreview({ themeId, category, country, lang, storeName }: { themeId: string; category: Category; country: Country; lang: Locale; storeName: string }) {
-  const [ref, w] = useBoxWidth<HTMLDivElement>()
-  const doc = useMemo(() => generateStore({ storeName, category, country, language: lang, themeId }).doc, [themeId, category, country, lang, storeName])
-  const W = 1100
-  const scale = w ? w / W : 0.2
-  return (
-    <div className="shot" ref={ref} aria-hidden>
-      <div style={{ width: W, transform: `scale(${scale})` }}>
-        <StoreHome doc={doc} width={W} ctx={{ mode: 'preview', device: 'desktop', go: () => {} }} />
-      </div>
-    </div>
-  )
-}
-
-function StylePicker({ category, country, lang, storeName, value, onChange, recommended }: { category: Category; country: Country; lang: Locale; storeName: string; value: string; onChange: (id: string) => void; recommended: string }) {
-  const t = useT()
-  const list = [...THEMES].sort((a, b) => (a.id === recommended ? -1 : b.id === recommended ? 1 : 0))
-  return (
-    <div className="onb-styles" role="radiogroup" aria-label={t('onb.style.h')}>
-      {list.map((th) => (
-        <div key={th.id} role="radio" tabIndex={0} aria-checked={value === th.id} className="onb-style" onClick={() => onChange(th.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onChange(th.id) } }}>
-          <StylePreview themeId={th.id} category={category} country={country} lang={lang} storeName={storeName} />
-          <span className="cap">
-            <b style={{ fontWeight: 600 }}>{themeById(th.id).name}</b>
-            <span className="d-sub">{t('onb.style.' + THEME_CAT[th.id])}</span>
-            {th.id === recommended && <span className="badge badge-info" style={{ alignSelf: 'flex-start', marginTop: 2 }}>{t('onb.style.rec')}</span>}
-          </span>
-        </div>
-      ))}
-    </div>
   )
 }
 
