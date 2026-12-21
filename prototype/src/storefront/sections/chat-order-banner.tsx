@@ -37,16 +37,16 @@ function ChatBanner({ section }: { section: Section }) {
         {v === 'bar' ? (
           <>
             <div className="sf-cb-t">
-              <Txt as="h2" className="sf-h sf-h3" sectionId={section.id} field="heading" value={p.heading} />
-              <Txt as="p" sectionId={section.id} field="text" value={p.text} />
+              <Txt as="h2" className="sf-h sf-h3" sectionId={section.id} field="heading" value={p.heading} hint={p.headingHint} />
+              <Txt as="p" sectionId={section.id} field="text" value={p.text} hint={p.textHint} />
             </div>
             {btn}
           </>
         ) : (
           <div className="sf-cb-card">
             <span className="sf-cb-ic"><Icon name="chat" size={26} /></span>
-            <Txt as="h2" className="sf-h sf-h2" sectionId={section.id} field="heading" value={p.heading} />
-            <Txt as="p" sectionId={section.id} field="text" value={p.text} />
+            <Txt as="h2" className="sf-h sf-h2" sectionId={section.id} field="heading" value={p.heading} hint={p.headingHint} />
+            <Txt as="p" sectionId={section.id} field="text" value={p.text} hint={p.textHint} />
             {btn}
           </div>
         )}

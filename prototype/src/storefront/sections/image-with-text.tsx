@@ -3,15 +3,17 @@ import { SectionShell } from '../SectionShell'
 import { Txt } from '../Editable'
 import { useStore } from '../context'
 import { Img } from './common'
+import { hasContent } from '../placeholders'
 import type { Section } from '../../types'
 
 function ImageWithText({ section }: { section: Section }) {
   const ctx = useStore()
   const p = section.props
+  if (ctx.mode !== 'edit' && !hasContent(section)) return null
   const text = (
     <div className="sf-iwt-text">
-      <Txt as="h2" className="sf-h sf-h2" sectionId={section.id} field="heading" value={p.heading} />
-      <Txt as="p" className="sf-iwt-p" sectionId={section.id} field="text" value={p.text} />
+      <Txt as="h2" className="sf-h sf-h2" sectionId={section.id} field="heading" value={p.heading} hint={p.headingHint} />
+      <Txt as="p" className="sf-iwt-p" sectionId={section.id} field="text" value={p.text} hint={p.textHint} />
       {(p.buttonLabel || ctx.mode === 'edit') && (
         <button className="sf-btn2" onClick={() => ctx.go({ to: 'anchor', id: 'faq' })}><Txt sectionId={section.id} field="buttonLabel" value={p.buttonLabel} /></button>
       )}

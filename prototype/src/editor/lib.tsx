@@ -12,14 +12,8 @@ export function useWinWidth() {
   return w
 }
 
-export function slugify(name: string) {
-  const s = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-  if (s.length >= 3) return s
-  // Thai or very short names have no Latin letters: derive a stable short address from the name instead of one shared word.
-  let h = 0
-  for (const c of name.trim()) h = (Math.imul(h, 31) + c.codePointAt(0)!) >>> 0
-  return (s ? s + '-' : 'shop-') + h.toString(36).slice(0, 5)
-}
+import { storeSlug as slugify } from '../storefront/storeSlug'
+export { slugify }
 
 /** A decorative QR look-alike. Not scannable: the prototype never makes real codes. */
 export function FakeQr({ seed, size = 132 }: { seed: string; size?: number }) {

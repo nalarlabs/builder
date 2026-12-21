@@ -71,7 +71,7 @@ export function Checkout() {
       <button className="sf-btn2 lg" onClick={() => shopGo('/shop')}>{t('sf.backToStore')}</button>
     </div>
   )
-  const blockMsg = !lines.length ? 'sf.cartEmpty' : app.orderingMode === 'chat' || methods.length === 0 ? 'sf.co.noPay' : !app.delivery.set && !app.delivery.pickup ? 'sf.co.noDelivery' : ''
+  const blockMsg = !lines.length ? 'sf.cartEmpty' : app.orderingMode === 'chat' || methods.length === 0 ? (chat.ok ? 'sf.co.noPay' : 'sf.noOrderYet') : !app.delivery.set && !app.delivery.pickup ? (chat.ok ? 'sf.co.noDelivery' : 'sf.noOrderYet') : ''
   if (blockMsg)
     return (
       <ShopPage doc={doc} narrow>
@@ -115,7 +115,7 @@ export function Checkout() {
 
   const pmInfo = (m: PaymentMethod) => ({
     label: m === 'qr' ? (TH ? 'PromptPay QR' : 'QRIS') : t('sf.pm.' + m),
-    sub: m === 'qr' ? t(autoQr ? 'sf.pm.autoConfirm' : 'sf.pm.shopConfirms') : m === 'transfer' ? t('sf.pm.shopConfirms') : m === 'cod' ? t(TH ? 'sf.pm.codLine' : 'sf.pm.codWa') : m === 'va' ? t('sf.pm.autoConfirm') : t('sf.pm.cardSub'),
+    sub: m === 'qr' ? t(autoQr ? 'sf.pm.autoConfirm' : 'sf.pm.shopConfirms') : m === 'transfer' ? t('sf.pm.shopConfirms') : m === 'cod' ? t(!chat.ok ? 'sf.pm.codShop' : TH ? 'sf.pm.codLine' : 'sf.pm.codWa') : m === 'va' ? t('sf.pm.autoConfirm') : t('sf.pm.cardSub'),
     icon: m === 'qr' ? 'qr' : m === 'card' ? 'card' : m === 'cod' ? 'cash' : 'bank',
   })
   const needMore = app.delivery.freeAbove != null && ship === 'ship' && subtotal < app.delivery.freeAbove ? app.delivery.freeAbove - subtotal : 0

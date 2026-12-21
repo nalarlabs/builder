@@ -6,7 +6,7 @@ import { translate } from '../i18n'
 import { money, timeShort } from '../lib/format'
 import { PhoneFrame, shopPath } from './shopBase'
 import { Icon } from './sections/common'
-import { slugify } from '../editor/lib'
+import { storeSlug } from './storeSlug'
 import './shop.css'
 
 export function ChatSim() {
@@ -25,7 +25,7 @@ export function ChatSim() {
     const b = setTimeout(() => setStage(2), 2400)
     return () => { clearTimeout(a); clearTimeout(b) }
   }, [id])
-  const link = order ? `${slugify(app.draft.name)}.proseller.shop/o/${order.id}-${(order.number * 7919).toString(36)}` : ''
+  const link = order ? `${storeSlug(app.draft.name)}.proseller.shop/o/${order.id}-${(order.number * 7919).toString(36)}` : ''
   const m = (k: string, v: Record<string, string | number>) => t(k, v)
   const msg = order
     ? (() => {

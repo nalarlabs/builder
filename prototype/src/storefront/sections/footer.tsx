@@ -5,6 +5,7 @@ import { useStore } from '../context'
 import { useApp } from '../../state/store'
 import { useStoreT } from '../../i18n'
 import { Icon, useChat, useDoc, useMenuLinks } from './common'
+import { usePayMethods } from '../payMethods'
 import { FooterDetails } from '../shopInfo'
 import type { Section } from '../../types'
 
@@ -13,18 +14,11 @@ function Footer({ section }: { section: Section }) {
   const t = useStoreT()
   const doc = useDoc()
   const chat = useChat()
-  const pay = useApp((s) => s.payments)
-  const mode = useApp((s) => s.orderingMode)
   const plan = useApp((s) => s.plan)
   const country = useApp((s) => s.country)
   const v = section.variant
-  const methods = mode === 'chat' ? [] : [
-    (pay.qr || pay.direct) && (country === 'TH' ? 'PromptPay' : 'QRIS'),
-    pay.card && t('sf.pm.card'),
-    pay.va && t('sf.pm.va'),
-    pay.transfer && t('sf.pm.transfer'),
-    pay.cod && t('sf.pm.cod'),
-  ].filter(Boolean) as string[]
+  const keys = usePayMethods()
+  const methods = keys.map((k) => (k === 'qr' ? (country === 'TH' ? 'PromptPay' : 'QRIS') : t('sf.pm.' + k)))
   const hdr = doc.sections.find((s) => s.type === 'header')
   const menu = useMenuLinks((hdr?.props.menu as string[]) ?? [])
   const links = (
@@ -32,7 +26,7 @@ function Footer({ section }: { section: Section }) {
       {menu.map((m, i) => <button key={i} className="sf-nav-link" onClick={() => ctx.go({ to: 'anchor', id: m.anchor })}>{m.label}</button>)}
     </div>
   )
-  const about = <Txt as="p" className="sf-about" sectionId={section.id} field="about" value={section.props.about} />
+  const about = <Txt as="p" className="sf-about" sectionId={section.id} field="about" value={section.props.about} hint={section.props.aboutHint} />
   const pays = methods.length > 0 && (
     <div className="sf-pays" aria-label={t('sf.payWith')}>
       <span className="sf-muted">{t('sf.payWith')}</span>

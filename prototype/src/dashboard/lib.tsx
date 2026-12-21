@@ -9,10 +9,8 @@ import type { Order, OrderStatus } from '../types'
 import { Modal } from '../ui/kit'
 import { applyStatus, type ConfirmBy } from '../lib/orders'
 
-export function slugify(name: string) {
-  const s = name.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')
-  return s.length >= 3 ? s : 'my-store'
-}
+import { storeSlug } from '../storefront/storeSlug'
+export const slugify = storeSlug
 export const storeHost = (name: string) => `${slugify(name)}.proseller.shop`
 
 export function copyText(t: string) {

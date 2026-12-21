@@ -16,6 +16,7 @@ import type { Product } from '../types'
 import { chatAsksDetails, placeChatOrder, usePendingChat } from './chatOrder'
 import { ChatWho } from './ChatWho'
 import { variantPrice } from '../lib/payments'
+import { usePayMethods } from './payMethods'
 import { Reviews, TrustBadges } from './PageBits'
 import { pageSettings } from '../lib/pages'
 import { Checkout } from './Checkout'
@@ -142,16 +143,18 @@ function ProductPage({ id }: { id: string }) {
   const { doc, published } = useShopDoc()
   const t = useStoreT()
   const products = useVisibleProducts()
-  const pay = useApp((s) => s.payments)
   const mode = useApp((s) => s.orderingMode)
   const country = useApp((s) => s.country)
+  const chat = useChat()
   const p = products.find((x) => x.id === id)
   const cfg = pageSettings(doc).product
   const doShare = (app: string) => useApp.getState().toast(t('sf.shared', { app }))
   if (!p) return <ShopPage doc={doc}><h1 className="sf-h sf-h3">{t('sf.unavailable')}</h1><BackLink to="/shop" label={t('sf.backToStore')} /></ShopPage>
   const chatOnly = mode === 'chat'
   const ratio = doc.themeId === 'modest-elegant' ? '3:4' : doc.themeId === 'clean-minimal-fashion' || doc.themeId === 'calm-home-living' ? '4:5' : '1:1'
-  const direct = !!pay.direct
+  const keys = usePayMethods()
+  const delivery = useApp((s) => s.delivery)
+  const hasDelivery = delivery.set || delivery.pickup
   return (
     <ShopPage doc={doc}>
       <BackLink to="/shop" label={t('sf.backToStore')} />
@@ -163,14 +166,14 @@ function ProductPage({ id }: { id: string }) {
           <BuyBox product={p} qtyPicker buyNow={cfg.buyNow && !chatOnly} showPrice />
           <ReturnLine />
           {cfg.badges && <TrustBadges noShip={cfg.delivery} />}
-          {cfg.delivery && <ul className="sf-facts">
-            <li><Icon name="truck" size={18} />{t('sf.fact.ship')}</li>
-            {!chatOnly && pay.cod && <li><Icon name="cash" size={18} />{t('sf.fact.cod')}</li>}
-            {!chatOnly && (pay.qr || pay.transfer || direct) && <li><Icon name="qr" size={18} />{t(country === 'TH' ? 'sf.fact.qrTh' : 'sf.fact.qrId')}</li>}
+          {cfg.delivery && (hasDelivery || keys.includes('cod') || keys.includes('qr')) && <ul className="sf-facts">
+            {hasDelivery && <li><Icon name="truck" size={18} />{t('sf.fact.ship')}</li>}
+            {keys.includes('cod') && <li><Icon name="cash" size={18} />{t('sf.fact.cod')}</li>}
+            {keys.includes('qr') && <li><Icon name="qr" size={18} />{t(country === 'TH' ? 'sf.fact.qrTh' : 'sf.fact.qrId')}</li>}
           </ul>}
           <div className="sf-share">
             <span className="sf-label">{t('sf.share')}</span>
-            <button className="sf-btn2 sm" onClick={() => doShare(country === 'TH' ? 'LINE' : 'WhatsApp')}><Icon name="share" size={16} />{country === 'TH' ? 'LINE' : 'WhatsApp'}</button>
+            {chat.ok && <button className="sf-btn2 sm" onClick={() => doShare(chat.app)}><Icon name="share" size={16} />{chat.app}</button>}
             <button className="sf-btn2 sm" onClick={() => doShare('')}><Icon name="copy" size={16} />{t('sf.copyLink')}</button>
           </div>
         </div>
@@ -192,7 +195,6 @@ function CartPage() {
   const cart = useCart()
   const products = useVisibleProducts()
   const mode = useApp((s) => s.orderingMode)
-  const pay = useApp((s) => s.payments)
   const country = useApp((s) => s.country)
   const chat = useChat()
   const ctx = useStore()
@@ -200,7 +202,7 @@ function CartPage() {
   const freeAbove = useApp((s) => s.delivery.freeAbove)
   const rows = cart.lines.map((l, i) => ({ l, i, p: products.find((x) => x.id === l.productId) })).filter((r) => r.p)
   const subtotal = rows.reduce((n, r) => n + variantPrice(r.p!, r.l.variant) * r.l.qty, 0)
-  const canCheckout = mode !== 'chat' && (pay.qr || pay.card || pay.va || pay.transfer || pay.cod || !!pay.direct)
+  const canCheckout = usePayMethods().length > 0
   const chatOn = mode !== 'checkout' && chat.ok
   return (
     <ShopPage doc={doc} narrow>
@@ -226,7 +228,7 @@ function CartPage() {
                 </div>
                 <div className="sf-line-end">
                   <b>{money(variantPrice(p!, l.variant) * l.qty, country)}</b>
-                  <button className="sf-link sf-sm" onClick={() => cart.remove(i)}>{t('sf.remove')}</button>
+                  <button className="sf-link sf-sm sf-remove" onClick={() => cart.remove(i)}>{t('sf.remove')}</button>
                 </div>
               </li>
             ))}

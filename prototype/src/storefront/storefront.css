@@ -35,3 +35,8 @@
 
 /* Thai has no spaces between words: balance headings so they don't end on a one-word line. */
 .sf-root h1, .sf-root h2, .sf-root h3 { text-wrap: balance; line-break: strict; }
+
+/* Unwritten text field (edit mode only): the hint is drawn by CSS, so it can never become real text. */
+.sf-unwritten::before { content: attr(data-hint); color: #7a7a7a; font-style: italic; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.sf-unwritten { cursor: text; }
+.sf-unwritten:not(:empty)::before { display: none; }

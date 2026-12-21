@@ -7,6 +7,7 @@ import type { Product, StoreDoc } from '../../types'
 import { fromPrice, isVisibleProduct, variantPrice } from '../../lib/payments'
 import { Art } from '../../data/art'
 import { useStore } from '../context'
+import { hasContent, isBlank } from '../placeholders'
 
 export function useDoc(): StoreDoc {
   const ctx = useStore()
@@ -124,6 +125,7 @@ export function Price({ product, big, variant }: { product: Product; big?: boole
 export function ChatOnlyLine() {
   const t = useStoreT()
   const chat = useChat()
+  if (!chat.ok) return null
   return <p className="sf-chatonly"><Icon name="chat" size={18} />{t('sf.chatOnly', { app: chat.app })}</p>
 }
 
@@ -264,7 +266,9 @@ const MENU_ANCHORS = ['product-grid', 'image-with-text', 'faq']
 /** Menu entries whose target section exists and is visible (no "Questions" link when there is no FAQ). */
 export function useMenuLinks(menu: string[]): { label: string; anchor: string }[] {
   const doc = useDoc()
+  const ctx = useStore()
   return menu
     .map((label, i) => ({ label, anchor: MENU_ANCHORS[i] ?? 'product-grid' }))
-    .filter((m) => doc.sections.some((s) => s.type === m.anchor && !s.hidden))
+    .filter((m) => !isBlank(m.label))
+    .filter((m) => doc.sections.some((s) => s.type === m.anchor && !s.hidden && (ctx.mode === 'edit' || hasContent(s))))
 }

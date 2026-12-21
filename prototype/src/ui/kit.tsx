@@ -1,5 +1,6 @@
 // Small shared UI kit for owner screens (ui-system.md). Keep it tiny; screens add their own CSS.
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useRef, type ReactNode } from 'react'
+import { useRoute } from '../lib/router'
 import { X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
@@ -54,12 +55,30 @@ export function Modal({ title, onClose, children, footer, wide }: { title: strin
   )
 }
 
+/** Buyer routes: owner toasts never show there, and toasts do not follow the user to another route. */
+const isBuyerRoute = (first?: string) => first === 'shop' || first === 'chat'
+
 export function Toasts() {
   const toasts = useApp((s) => s.toasts)
   const dismiss = useApp((s) => s.dismissToast)
+  const { parts } = useRoute()
+  const route = parts.join('/')
+  const buyer = isBuyerRoute(parts[0])
+  // where each toast was first drawn: it belongs to that route and that side (owner or buyer)
+  const seen = useRef(new Map<number, { route: string; buyer: boolean }>())
+  for (const t of toasts) if (!seen.current.has(t.id)) seen.current.set(t.id, { route, buyer })
+  useEffect(() => {
+    const stale = useApp.getState().toasts.filter((t) => {
+      const at = seen.current.get(t.id)
+      return at && at.route !== route
+    })
+    if (stale.length) useApp.setState((s) => ({ toasts: s.toasts.filter((t) => !stale.some((x) => x.id === t.id)) }))
+    for (const id of seen.current.keys()) if (!useApp.getState().toasts.some((t) => t.id === id)) seen.current.delete(id)
+  }, [route])
+  const shown = toasts.filter((t) => (seen.current.get(t.id)?.buyer ?? buyer) === buyer)
   return (
     <div className="toasts" role="status" aria-live="polite">
-      {toasts.map((t) => (
+      {shown.map((t) => (
         <div key={t.id} className="toast">
           <span>{t.text}</span>
           {t.action && (

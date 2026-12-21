@@ -21,6 +21,7 @@ function Testimonials({ section }: { section: Section }) {
       <figcaption><Txt sectionId={section.id} itemId={it.id} field="name" value={it.props.name} /></figcaption>
     </figure>
   )
+  if (ctx.mode !== 'edit' && !items.length) return null
   const scroll = (d: number) => track.current?.scrollBy({ left: d * (track.current.clientWidth * 0.8), behavior: 'smooth' })
   return (
     <SectionShell section={section} className="sf-test">

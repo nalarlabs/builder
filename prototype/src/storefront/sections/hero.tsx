@@ -16,8 +16,8 @@ function Hero({ section }: { section: Section }) {
   const hr = theme.images.ratios.hero
   const text = (
     <div className="sf-hero-text">
-      <Txt as="h1" className="sf-h sf-display" sectionId={section.id} field="heading" value={p.heading} />
-      <Txt as="p" className="sf-hero-p" sectionId={section.id} field="text" value={p.text} />
+      <Txt as="h1" className="sf-h sf-display" sectionId={section.id} field="heading" value={p.heading} hint={p.headingHint} />
+      <Txt as="p" className="sf-hero-p" sectionId={section.id} field="text" value={p.text} hint={p.textHint} />
       {v === 'product-spotlight' && prod && <p className="sf-spot-price"><Price product={prod} big /></p>}
       <div className="sf-actions">
         {(p.buttonLabel || ctx.mode === 'edit') && (

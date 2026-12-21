@@ -6,6 +6,7 @@ import { useStore } from '../context'
 import { useApp } from '../../state/store'
 import { useStoreT } from '../../i18n'
 import { money } from '../../lib/format'
+import { isBlank } from '../placeholders'
 import type { Section } from '../../types'
 
 function Announcement({ section }: { section: Section }) {
@@ -16,7 +17,7 @@ function Announcement({ section }: { section: Section }) {
   // DLV-03: free-delivery text reads the saved rule. Rule off = no such text.
   const FREE = /free (delivery|shipping)|ส่งฟรี|ฟรีค่าส่ง|gratis ongkir|free ongkir|bebas ongkir/i
   const all = section.items ?? []
-  const items = all.filter((it) => !FREE.test(String(it.props.text ?? '')) || freeAbove != null)
+  const items = all.filter((it) => (!FREE.test(String(it.props.text ?? '')) || freeAbove != null) && (ctx.mode === 'edit' || !isBlank(it.props.text)))
   const hidden = all.length - items.length
   const freeText = (it: { props: Record<string, any> }) => (FREE.test(String(it.props.text ?? '')) ? t('sf.freeAbove', { amount: money(freeAbove!, country) }) : null)
   const [i, setI] = useState(0)
@@ -33,7 +34,7 @@ function Announcement({ section }: { section: Section }) {
       <div className="sf-container sf-ann-in">
         {hidden > 0 && ctx.mode === 'edit' && <p className="sf-ann-hint">{t('sf.freeOffHint')}</p>}
         {shown.map((it) => freeText(it) ? <p key={it.id} className="sf-ann-msg">{freeText(it)}</p> : (
-          <Txt key={it.id} as="p" className="sf-ann-msg" sectionId={section.id} itemId={it.id} field="text" value={it.props.text} />
+          <Txt key={it.id} as="p" className="sf-ann-msg" sectionId={section.id} itemId={it.id} field="text" value={it.props.text} hint={it.props.textHint} />
         ))}
       </div>
     </SectionShell>

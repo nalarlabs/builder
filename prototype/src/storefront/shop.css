@@ -50,6 +50,7 @@ body:has(.shop-stage), body:has(.shop-full) { background: #fff; }
 .sf-line { display: grid; grid-template-columns: 84px 1fr auto; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--s-border); }
 .sf-line-name { font-weight: 600; margin-bottom: 4px; }
 .sf-line-end { display: flex; flex-direction: column; align-items: flex-end; justify-content: space-between; }
+.sf-line-end .sf-remove { min-height: 44px; min-width: 44px; justify-content: flex-end; }
 .sf-qty.sm { margin-top: 8px; } .sf-qty.sm button { width: 44px; height: 44px; }
 .sf-sumrow { display: flex; justify-content: space-between; align-items: baseline; padding: 6px 0; }
 .sf-sumrow.big { font-size: 19px; border-top: 1px solid var(--s-border); margin-top: 8px; padding-top: 14px; }

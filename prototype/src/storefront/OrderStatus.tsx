@@ -51,7 +51,7 @@ function Inner({ order }: { order: Order }) {
   const st = buyerStatus(order.status)
   const amount = money(order.total, country)
   const setStatus = (s: Order['status']) => app.setOrderStatus(order.id, s)
-  const bankInfo = app.payments.bank ?? { bank: TH ? 'Kasikorn Bank' : 'BCA', accountName: app.payments.accountName || doc.name, accountNumber: TH ? '123-4-56789-0' : '812 345 6789' }
+  const bankInfo = { bank: app.payments.bank?.bank?.trim() ?? '', accountName: (app.payments.bank?.accountName || app.payments.accountName || '').trim(), accountNumber: app.payments.bank?.accountNumber?.trim() ?? '' } // only what the seller entered
   const mm = String(Math.floor(qr.left / 60)).padStart(2, '0') + ':' + String(qr.left % 60).padStart(2, '0')
   const vaNo = '8077 ' + String(1000 + order.number) + ' ' + String(order.number * 37 % 10000).padStart(4, '0')
   const waiting = order.status === 'waiting_payment'
@@ -171,9 +171,9 @@ function Inner({ order }: { order: Order }) {
           <p className="sf-payto">{payTo}</p>
           <p className="sf-sm sf-muted">{t('sf.tr.shopConfirms')}</p>
           <dl className="sf-dl">
-            <dt>{t('sf.tr.bank')}</dt><dd><b>{bankInfo.bank}</b></dd>
-            <dt>{t('sf.tr.name')}</dt><dd><b>{bankInfo.accountName}</b></dd>
-            <dt>{t('sf.tr.number')}</dt><dd><b className="mono">{bankInfo.accountNumber}</b><button className="sf-copy" onClick={() => copy('acc', bankInfo.accountNumber)}><Icon name={done === 'acc' ? 'check' : 'copy'} size={16} />{done === 'acc' ? t('sf.copied') : t('sf.copy')}</button></dd>
+            {bankInfo.bank && <><dt>{t('sf.tr.bank')}</dt><dd><b>{bankInfo.bank}</b></dd></>}
+            {bankInfo.accountName && <><dt>{t('sf.tr.name')}</dt><dd><b>{bankInfo.accountName}</b></dd></>}
+            {bankInfo.accountNumber && <><dt>{t('sf.tr.number')}</dt><dd><b className="mono">{bankInfo.accountNumber}</b><button className="sf-copy" onClick={() => copy('acc', bankInfo.accountNumber)}><Icon name={done === 'acc' ? 'check' : 'copy'} size={16} />{done === 'acc' ? t('sf.copied') : t('sf.copy')}</button></dd></>}
             <dt>{t('sf.amount')}</dt><dd><b>{amount}</b>{copyAmt}</dd>
           </dl>
           {order.uniqueAdd != null && <p className="sf-muted sf-sm">{t(TH ? 'sf.dq.exactTh' : 'sf.dq.exactId', { amount })}</p>}
@@ -185,7 +185,6 @@ function Inner({ order }: { order: Order }) {
           {order.status === 'slip_received' ? (
             <div className="sf-slip">
               <div className="sf-slip-img">{slip && slip !== 'demo' ? <img src={slip} alt={t('sf.tr.slip')} /> : <SlipMock />}</div>
-              <p><b>{t('sf.tr.received')}</b></p>
               {order.slipDuplicateOf != null && <p className="sf-dupe">{t('sf.tr.dupe', { n: order.slipDuplicateOf })}</p>}
             </div>
           ) : (
@@ -200,7 +199,7 @@ function Inner({ order }: { order: Order }) {
       )}
 
       {order.payment === 'cod' && order.status === 'to_confirm' && (
-        <section className="sf-card-box"><p>{t(TH ? 'sf.cod.line' : 'sf.cod.wa')}</p><p className="sf-muted sf-sm">{t('sf.cod.pay', { amount })}</p></section>
+        <section className="sf-card-box"><p>{t(chat.ok ? (TH ? 'sf.cod.line' : 'sf.cod.wa') : 'sf.cod.shop')}</p><p className="sf-muted sf-sm">{t('sf.cod.pay', { amount })}</p></section>
       )}
       {order.status === 'confirmed' && order.payment === 'cod' && (
         <section className="sf-card-box"><p>{t('sf.cod.confirmed')}</p><p className="sf-muted sf-sm">{t('sf.cod.pay', { amount })}</p></section>

@@ -10,10 +10,12 @@ interface Props {
   itemId?: string
   value: string
   className?: string
+  /** Instruction for an unwritten field (props.<field>Hint). Edit mode only: shown grey and italic, never saved as text. */
+  hint?: string
   placeholder?: string
 }
 
-export function Txt({ as: Tag = 'span', sectionId, field, itemId, value, className, placeholder }: Props) {
+export function Txt({ as: Tag = 'span', sectionId, field, itemId, value, className, hint, placeholder }: Props) {
   const ctx = useStore()
   const ref = useRef<HTMLElement>(null)
   const isEditing =
@@ -32,11 +34,15 @@ export function Txt({ as: Tag = 'span', sectionId, field, itemId, value, classNa
     }
   }, [isEditing])
 
-  if (!value && ctx.mode !== 'edit') return null
+  if (!value?.trim() && ctx.mode !== 'edit') return null
+  const empty = !value
+  const hintText = hint ?? placeholder
   return (
     <Tag
       ref={ref}
-      className={className}
+      className={empty && hintText ? `${className ?? ''} sf-unwritten` : className}
+      data-hint={empty ? hintText : undefined}
+      data-empty={empty || undefined}
       data-field={field}
       data-item-id={itemId}
       contentEditable={isEditing || undefined}
@@ -52,7 +58,7 @@ export function Txt({ as: Tag = 'span', sectionId, field, itemId, value, classNa
         if (isEditing && e.key === 'Escape') (e.currentTarget as HTMLElement).blur()
       }}
     >
-      {value || (ctx.mode === 'edit' ? placeholder ?? '' : '')}
+      {value}
     </Tag>
   )
 }

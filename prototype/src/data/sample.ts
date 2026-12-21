@@ -2,7 +2,8 @@
 // (PRD AC-ONB-2, AC-ONB-7: same answers give the same store). V1 rules (founder decisions 2, 3):
 //  - NO sample products, ever: a new store has only the products the seller adds.
 //  - NO claims in starter copy (no "homemade", delivery times, reply speed, guarantees) and NO reviews.
-//  - Anything the seller must fill in is a marked placeholder ("Write how long delivery takes").
+//  - Anything the seller must fill in is EMPTY text ('') plus a hint in the sibling prop `<field>Hint`
+//    (props.text = '', props.textHint = 'Write a few lines...'). The editor shows the hint; preview and live show nothing.
 import { themeById } from '../themes'
 import type { Country, Locale, Product, Section, StoreDoc } from '../types'
 
@@ -25,6 +26,9 @@ export const CATEGORY_THEME: Record<Category, string> = {
 type L3 = Record<Locale, string>
 const l3 = (en: string, th: string, id: string): L3 => ({ en, th, id })
 
+/** hint true = the answer is not written yet: the item ships with a = '' and aHint = the instruction. */
+interface FaqDef { q: L3; a: L3; hint?: boolean }
+
 interface CategoryContent {
   heroHeading: L3
   heroText: L3
@@ -32,25 +36,26 @@ interface CategoryContent {
   storyText: L3
   collections: L3[]
   reviews: { quote: L3; name: string }[] // always empty: no fake reviews (TRU-02)
-  faq: { q: L3; a: L3 }[]
+  faq: FaqDef[]
 }
 
 // Shared neutral copy. Nothing here says how the goods are made, who made them, how fast they ship or how fast we reply.
 const HERO_TEXT = l3('Browse the products and order in a few taps.', 'เลือกดูสินค้าและสั่งซื้อได้ในไม่กี่ขั้นตอน', 'Lihat produk dan pesan hanya dengan beberapa ketukan.')
 const STORY_HEADING = l3('About our shop', 'เกี่ยวกับร้านของเรา', 'Tentang toko kami')
-const STORY_TEXT = l3('Write a few lines about your shop: what you sell and who it is for.', 'เขียนสั้น ๆ เกี่ยวกับร้านของคุณ: ขายอะไร และเหมาะกับใคร', 'Tulis beberapa kalimat tentang tokomu: apa yang kamu jual dan untuk siapa.')
+/** Instruction, not content: ships as a hint, never as the text itself. */
+const STORY_HINT = l3('Write a few lines about your shop: what you sell and who it is for.', 'เขียนสั้น ๆ เกี่ยวกับร้านของคุณ: ขายอะไร และเหมาะกับใคร', 'Tulis beberapa kalimat tentang tokomu: apa yang kamu jual dan untuk siapa.')
 
-const FAQ_ORDER = { q: l3('How do I order?', 'สั่งซื้ออย่างไร', 'Bagaimana cara memesan?'), a: l3('Choose a product and follow the steps to place your order.', 'เลือกสินค้าแล้วทำตามขั้นตอนเพื่อสั่งซื้อ', 'Pilih produk lalu ikuti langkah-langkah untuk memesan.') }
-const FAQ_DELIVERY = { q: l3('How long does delivery take?', 'จัดส่งกี่วัน', 'Berapa lama pengirimannya?'), a: l3('Write how long delivery takes.', 'เขียนว่าจัดส่งกี่วัน', 'Tulis berapa lama pengiriman.') }
-const FAQ_RETURNS = { q: l3('Can I return or exchange an item?', 'คืนหรือเปลี่ยนสินค้าได้ไหม', 'Bisakah barang dikembalikan atau ditukar?'), a: l3('Write your return and exchange rules.', 'เขียนเงื่อนไขการคืนและเปลี่ยนสินค้าของคุณ', 'Tulis aturan pengembalian dan penukaran tokomu.') }
-const FAQ_SIZE = { q: l3('How do I choose my size?', 'เลือกไซซ์อย่างไร', 'Bagaimana memilih ukuran?'), a: l3('Write how buyers can find their size.', 'เขียนวิธีเลือกไซซ์สำหรับผู้ซื้อ', 'Tulis cara pembeli memilih ukuran.') }
-const FAQ_PAY = { q: l3('How can I pay?', 'ชำระเงินได้อย่างไร', 'Bagaimana cara membayar?'), a: l3('Write which payment methods you accept.', 'เขียนวิธีชำระเงินที่คุณรับ', 'Tulis metode pembayaran yang kamu terima.') }
+const FAQ_ORDER: FaqDef = { q: l3('How do I order?', 'สั่งซื้ออย่างไร', 'Bagaimana cara memesan?'), a: l3('Choose a product and follow the steps to place your order.', 'เลือกสินค้าแล้วทำตามขั้นตอนเพื่อสั่งซื้อ', 'Pilih produk lalu ikuti langkah-langkah untuk memesan.') }
+const FAQ_DELIVERY: FaqDef = { q: l3('How long does delivery take?', 'จัดส่งกี่วัน', 'Berapa lama pengirimannya?'), a: l3('Write how long delivery takes.', 'เขียนว่าจัดส่งกี่วัน', 'Tulis berapa lama pengiriman.'), hint: true }
+const FAQ_RETURNS: FaqDef = { q: l3('Can I return or exchange an item?', 'คืนหรือเปลี่ยนสินค้าได้ไหม', 'Bisakah barang dikembalikan atau ditukar?'), a: l3('Write your return and exchange rules.', 'เขียนเงื่อนไขการคืนและเปลี่ยนสินค้าของคุณ', 'Tulis aturan pengembalian dan penukaran tokomu.'), hint: true }
+const FAQ_SIZE: FaqDef = { q: l3('How do I choose my size?', 'เลือกไซซ์อย่างไร', 'Bagaimana memilih ukuran?'), a: l3('Write how buyers can find their size.', 'เขียนวิธีเลือกไซซ์สำหรับผู้ซื้อ', 'Tulis cara pembeli memilih ukuran.'), hint: true }
+const FAQ_PAY: FaqDef = { q: l3('How can I pay?', 'ชำระเงินได้อย่างไร', 'Bagaimana cara membayar?'), a: l3('Write which payment methods you accept.', 'เขียนวิธีชำระเงินที่คุณรับ', 'Tulis metode pembayaran yang kamu terima.'), hint: true }
 const FAQ_STD = [FAQ_ORDER, FAQ_DELIVERY, FAQ_RETURNS]
 const FAQ_SIZED = [FAQ_SIZE, FAQ_DELIVERY, FAQ_RETURNS]
 const FAQ_PAYING = [FAQ_ORDER, FAQ_PAY, FAQ_DELIVERY]
 
 const base = (heroHeading: L3, collections: L3[], faq = FAQ_STD): CategoryContent => ({
-  heroHeading, heroText: HERO_TEXT, storyHeading: STORY_HEADING, storyText: STORY_TEXT, collections, reviews: [], faq,
+  heroHeading, heroText: HERO_TEXT, storyHeading: STORY_HEADING, storyText: STORY_HINT, collections, reviews: [], faq,
 })
 
 export const CONTENT: Record<Category, CategoryContent> = {
@@ -78,7 +83,7 @@ const COMMON = {
   reviews: l3('From our buyers', 'จากผู้ซื้อของเรา', 'Dari pembeli kami'),
   faq: l3('Questions', 'คำถามที่พบบ่อย', 'Pertanyaan'),
   returnsHeading: l3('Returns and exchanges', 'การคืนและเปลี่ยนสินค้า', 'Pengembalian dan penukaran'),
-  returnsText: l3('Write your return and exchange rules here.', 'เขียนเงื่อนไขการคืนและเปลี่ยนสินค้าของคุณที่นี่', 'Tulis aturan pengembalian dan penukaran tokomu di sini.'),
+  returnsHint: l3('Write your return and exchange rules here.', 'เขียนเงื่อนไขการคืนและเปลี่ยนสินค้าของคุณที่นี่', 'Tulis aturan pengembalian dan penukaran tokomu di sini.'),
   chatHeading: l3('Prefer to order by chat?', 'อยากสั่งผ่านแชทไหม', 'Lebih suka pesan lewat chat?'),
   chatTextTH: l3('Send us your order on LINE.', 'ส่งออเดอร์มาทาง LINE ได้เลย', 'Kirim pesananmu lewat LINE.'),
   chatTextID: l3('Send us your order on WhatsApp.', 'ส่งออเดอร์มาทาง WhatsApp ได้เลย', 'Kirim pesananmu lewat WhatsApp.'),
@@ -92,6 +97,9 @@ const COMMON = {
   ],
   footerAbout: l3('Thank you for visiting our shop.', 'ขอบคุณที่แวะมาเยี่ยมร้านของเรา', 'Terima kasih sudah mampir ke toko kami.'),
 }
+
+/** FAQ item props: an unwritten answer is '' + aHint. */
+const faqProps = (f: FaqDef, L: Locale) => (f.hint ? { q: f.q[L], a: '', aHint: f.a[L] } : { q: f.q[L], a: f.a[L] })
 
 let n = 0
 const id = (p: string) => `${p}${++n}`
@@ -150,11 +158,11 @@ export function generateStore(input: GenerateInput): { doc: StoreDoc; products: 
       case 'collection-list':
         return { ...base, props: { heading: COMMON.shopBy[L] }, items: collections.map((c, i) => ({ id: id('it'), type: 'collection', props: { name: c[L], image: art('', i + 1) } })) }
       case 'image-with-text':
-        return { ...base, props: { heading: C.storyHeading[L], text: C.storyText[L], buttonLabel: COMMON.readStory[L], image: hasArt ? `story-${input.category}` : 'story-ph' } }
+        return { ...base, props: { heading: C.storyHeading[L], text: '', textHint: C.storyText[L], buttonLabel: COMMON.readStory[L], image: hasArt ? `story-${input.category}` : 'story-ph' } }
       case 'testimonials': // ships hidden and empty: no invented reviews
         return optional({ ...base, props: { heading: COMMON.reviews[L] }, items: [] })
       case 'faq':
-        return optional({ ...base, props: { heading: COMMON.faq[L] }, items: C.faq.map((f) => ({ id: id('it'), type: 'question', props: { q: f.q[L], a: f.a[L] } })) })
+        return optional({ ...base, props: { heading: COMMON.faq[L] }, items: C.faq.map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) })) })
       case 'chat-order-banner':
         return optional({ ...base, props: { heading: COMMON.chatHeading[L], text: (chat ? COMMON.chatTextTH : COMMON.chatTextID)[L], buttonLabel: (chat ? COMMON.chatBtnTH : COMMON.chatBtnID)[L] } })
       case 'gallery':
@@ -170,10 +178,10 @@ export function generateStore(input: GenerateInput): { doc: StoreDoc; products: 
   const extra: Section[] = []
   const mk = (type: Section['type'], props: Record<string, any>, items?: any[], scheme = 'scheme-1') =>
     optional({ id: id('sec'), type, variant: variantOf(type), scheme, props, ...(items ? { items } : {}) } as Section)
-  if (!sections.some((s) => s.type === 'faq')) extra.push(mk('faq', { heading: COMMON.faq[L] }, C.faq.map((f) => ({ id: id('it'), type: 'question', props: { q: f.q[L], a: f.a[L] } }))))
+  if (!sections.some((s) => s.type === 'faq')) extra.push(mk('faq', { heading: COMMON.faq[L] }, C.faq.map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) }))))
   if (!sections.some((s) => s.type === 'testimonials')) extra.push(mk('testimonials', { heading: COMMON.reviews[L] }, []))
   if (!sections.some((s) => s.type === 'chat-order-banner')) extra.push(mk('chat-order-banner', { heading: COMMON.chatHeading[L], text: (chat ? COMMON.chatTextTH : COMMON.chatTextID)[L], buttonLabel: (chat ? COMMON.chatBtnTH : COMMON.chatBtnID)[L] }, undefined, 'scheme-3'))
-  extra.push(mk('image-with-text', { heading: COMMON.returnsHeading[L], text: COMMON.returnsText[L], buttonLabel: '', image: '' }))
+  extra.push(mk('image-with-text', { heading: COMMON.returnsHeading[L], text: '', textHint: COMMON.returnsHint[L], buttonLabel: '', image: '' }))
   const footerAt = sections.findIndex((s) => s.type === 'footer')
   if (footerAt >= 0) sections.splice(footerAt, 0, ...extra)
   else sections.push(...extra)
