@@ -19,6 +19,7 @@ export function OrderDetail({ id }: { id: string }) {
   const t = useT()
   const app = useApp()
   const chatApp = useChatApp()
+  const hasChat = app.chatHandle !== ''
   const meta = useD((d) => d.orderMeta[id])
   const setMeta = useD((d) => d.setMeta)
   const o = app.orders.find((x) => x.id === id)
@@ -106,7 +107,7 @@ export function OrderDetail({ id }: { id: string }) {
 
           <section className={isCard()} aria-labelledby="od-buyer">
             <div className="d-between"><h2 id="od-buyer" className="t-title">{t('dash.od.buyer')}</h2>
-              <button className="btn btn-secondary btn-sm" onClick={() => navigate('/chat/' + o.id)}><MessageCircle size={14} />{t('dash.od.chatOn', { app: chatApp })}</button></div>
+              <button className="btn btn-secondary btn-sm" onClick={() => navigate('/chat/' + o.id)}><MessageCircle size={14} />{(hasChat ? t('dash.od.chatOn', { app: chatApp }) : t('dash.od.chatOnNo'))}</button></div>
             <dl className="d-kv">
               <dt>{t('dash.od.name')}</dt><dd>{o.buyer.name}</dd>
               <dt>{t('dash.od.phone')}</dt><dd>{o.buyer.phone || <span className="d-muted">—</span>}</dd>
@@ -128,7 +129,7 @@ export function OrderDetail({ id }: { id: string }) {
 
             {o.status === 'waiting_shop' && (
               <>
-                <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.chatLead', { app: chatApp })}</p>
+                <p className="t-warm" style={{ margin: 0 }}>{(hasChat ? t('dash.od.chatLead', { app: chatApp }) : t('dash.od.chatLeadNo'))}</p>
                 <div className="d-stack" role="radiogroup" aria-label={t('dash.od.howPay')} style={{ gap: 8 }}>
                   {methods.map((m) => (
                     <button key={m.key} role="radio" aria-checked={method === m.key} aria-disabled={!m.on} className="d-radio" style={{ padding: 12 }} onClick={() => m.on && setMethod(m.key)}>
@@ -187,10 +188,10 @@ export function OrderDetail({ id }: { id: string }) {
             {o.status === 'to_confirm' && (
               <>
                 <p className="t-warm" style={{ margin: 0 }}>{t('dash.od.codLead')}</p>
-                <ol className="d-steps">{[1, 2, 3].map((i) => <li key={i}>{t('dash.od.cod3.' + i, { app: chatApp })}</li>)}</ol>
+                <ol className="d-steps">{(hasChat ? [1, 2, 3] : [1, 2]).map((i) => <li key={i}>{hasChat ? t('dash.od.cod3.' + i, { app: chatApp }) : t('dash.od.cod3no.' + i)}</li>)}</ol>
                 <p className="t-helper" style={{ margin: 0 }}>{t('dash.od.cod3.note')}</p>
                 <div className="d-msg" aria-label={t('dash.od.msgTitle')}>{reconfirmMsg()}</div>
-                <button className="btn btn-primary" onClick={() => navigate('/chat/' + o.id + '?as=owner')}><MessageCircle size={16} />{t('dash.od.reconfirm', { app: chatApp })}</button>
+                <button className="btn btn-primary" onClick={() => navigate('/chat/' + o.id + '?as=owner')}><MessageCircle size={16} />{(hasChat ? t('dash.od.reconfirm', { app: chatApp }) : t('dash.od.reconfirmNo'))}</button>
                 <button className="btn btn-secondary" onClick={() => apply('confirmed', undefined, 'buyer')}><Check size={16} />{t('dash.od.buyerConfirmed')}</button>
                 <div className="row" style={{ flexWrap: 'wrap' }}>
                   <button className="btn btn-text btn-sm" onClick={() => { setMeta(id, { cancelReason: 'noreply' }); apply('cancelled') }}>{t('dash.od.noReply')}</button>
@@ -235,7 +236,7 @@ export function OrderDetail({ id }: { id: string }) {
               <p className="d-sub" style={{ margin: 0 }}>{t('dash.od.msgLead')}</p>
               <div className="d-msg">{buyerMsg()}</div>
               <div className="row" style={{ flexWrap: 'wrap' }}>
-                <button className="btn btn-primary btn-sm" onClick={() => navigate('/chat/' + o.id)}><MessageCircle size={14} />{t('dash.od.sendOn', { app: chatApp })}</button>
+                <button className="btn btn-primary btn-sm" onClick={() => navigate('/chat/' + o.id)}><MessageCircle size={14} />{(hasChat ? t('dash.od.sendOn', { app: chatApp }) : t('dash.od.sendOnNo'))}</button>
                 <button className="btn btn-secondary btn-sm" onClick={() => { copyText(buyerMsg()); app.toast(t('dash.toast.copied')) }}><Copy size={14} />{t('dash.od.copyMsg')}</button>
               </div>
             </section>

@@ -37,7 +37,7 @@ export function applyDemoKit(opts: { publish?: boolean } = {}) {
     p.gateway = undefined
     p.card = false
     p.va = false
-    p.bank = c === 'TH' ? { bank: 'Kasikorn', accountName: shop, accountNumber: '123-4-56789-0' } : { bank: 'BCA', accountName: shop, accountNumber: '1234567890' }
+    p.bank = c === 'TH' ? { bank: 'กสิกรไทย', accountName: shop, accountNumber: '123-4-56789-0' } : { bank: 'BCA', accountName: shop, accountNumber: '1234567890' }
   })
   st.setDelivery((d) => {
     d.set = true

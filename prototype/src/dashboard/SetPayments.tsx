@@ -20,7 +20,7 @@ const GATEWAYS: Record<'TH' | 'ID', GW[]> = {
   ],
 }
 const BANKS: Record<'TH' | 'ID', string[]> = {
-  TH: ['Kasikorn', 'SCB', 'Bangkok Bank', 'Krungthai', 'Krungsri', 'TTB'],
+  TH: ['กสิกรไทย', 'ไทยพาณิชย์', 'กรุงเทพ', 'กรุงไทย', 'กรุงศรีอยุธยา', 'ทีทีบี'],
   ID: ['BCA', 'Mandiri', 'BNI', 'BRI', 'CIMB Niaga'],
 }
 
@@ -271,7 +271,7 @@ export function SetPayments() {
           <span className="ic"><Banknote size={18} /></span>
           <div style={{ flex: 1, minWidth: 0 }}>
             <b id="cod-h" style={{ fontWeight: 600 }}>{t('dash.pm.cod')}</b> <span className="badge badge-neutral" style={{ marginLeft: 4 }}>{t('dash.pay.tagCod')}</span>
-            <div className="d-sub">{t('dash.pay.codLine', { app: TH ? 'LINE' : 'WhatsApp' })}</div>
+            <div className="d-sub">{s.chatHandle !== '' ? t('dash.pay.codLine', { app: TH ? 'LINE' : 'WhatsApp' }) : t('dash.pay.codLineNo')}</div>
           </div>
           <Switch on={p.cod} label={t('dash.pm.cod')} onChange={(v) => s.setPayments((x) => { x.cod = v; if (!v) x.codFee = undefined })} />
           {p.cod && (

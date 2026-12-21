@@ -18,7 +18,7 @@ const S = {
     demo: 'Demo settings',
     mode: 'Ordering mode for the buyer steps', reset: 'Reset everything', setupPay: 'Turn on demo payments and delivery',
     payOn: 'Demo payments and delivery are on', resetDone: 'Demo reset',
-    chatSwitch: 'Sample chat contact on the store', chatHelp: 'Off by default. Switch on to show the chat button and chat orders.',
+    chatSwitch: 'Sample chat contact on the store', chatHelp: 'Switch on to show the chat button and chat orders.', chatHelpOn: 'On: the store shows the chat button and chat orders.',
     s: ['Answer a few questions, get a store', 'Edit the store', 'Switch template', 'Add a product', 'Preview on a phone', 'Publish', 'Buy as a customer', 'See the order and orders counted', 'Get paid setup', 'Delivery prices (per parcel)', 'Plan page'],
     modes: { checkout_chat: 'Checkout + chat', checkout: 'Checkout only', chat: 'Chat only' },
   },
@@ -30,7 +30,7 @@ const S = {
     demo: 'ตั้งค่าเดโม',
     mode: 'วิธีสั่งซื้อสำหรับขั้นตอนลูกค้า', reset: 'เริ่มใหม่ทั้งหมด', setupPay: 'เปิดการชำระเงินและค่าส่งตัวอย่าง',
     payOn: 'เปิดการชำระเงินและค่าส่งตัวอย่างแล้ว', resetDone: 'เริ่มเดโมใหม่แล้ว',
-    chatSwitch: 'ช่องทางแชทตัวอย่างบนร้าน', chatHelp: 'ปิดไว้ก่อน เปิดเพื่อแสดงปุ่มแชทและออเดอร์ทางแชท',
+    chatSwitch: 'ช่องทางแชทตัวอย่างบนร้าน', chatHelp: 'เปิดเพื่อแสดงปุ่มแชทและออเดอร์ทางแชท', chatHelpOn: 'เปิดอยู่: ร้านแสดงปุ่มแชทและออเดอร์ทางแชท',
     s: ['ตอบคำถามไม่กี่ข้อ ได้ร้านพร้อมใช้', 'แก้ไขร้าน', 'เปลี่ยนเทมเพลต', 'เพิ่มสินค้า', 'ดูตัวอย่างบนมือถือ', 'เผยแพร่', 'ซื้อแบบลูกค้า', 'ดูออเดอร์และจำนวนออเดอร์ที่นับ', 'ตั้งค่ารับเงิน', 'ค่าส่ง (ต่อพัสดุ)', 'หน้าแพ็กเกจ'],
     modes: { checkout_chat: 'ชำระเงิน + แชท', checkout: 'ชำระเงินอย่างเดียว', chat: 'แชทอย่างเดียว' },
   },
@@ -42,7 +42,7 @@ const S = {
     demo: 'Pengaturan demo',
     mode: 'Cara pesan untuk langkah pembeli', reset: 'Ulang semua', setupPay: 'Aktifkan pembayaran dan ongkir contoh',
     payOn: 'Pembayaran dan ongkir contoh sudah aktif', resetDone: 'Demo diulang',
-    chatSwitch: 'Kontak chat contoh di toko', chatHelp: 'Mati secara bawaan. Aktifkan untuk menampilkan tombol chat dan pesanan lewat chat.',
+    chatSwitch: 'Kontak chat contoh di toko', chatHelp: 'Aktifkan untuk menampilkan tombol chat dan pesanan lewat chat.', chatHelpOn: 'Aktif: toko menampilkan tombol chat dan pesanan lewat chat.',
     s: ['Jawab beberapa pertanyaan, dapat toko', 'Ubah toko', 'Ganti template', 'Tambah produk', 'Pratinjau di HP', 'Terbitkan', 'Belanja sebagai pembeli', 'Lihat pesanan dan jumlah pesanan yang dihitung', 'Atur terima uang', 'Ongkir (per paket)', 'Halaman paket'],
     modes: { checkout_chat: 'Bayar di toko + chat', checkout: 'Bayar di toko saja', chat: 'Chat saja' },
   },
@@ -135,7 +135,7 @@ export function Start() {
             <span className="t-label">{s.chatSwitch}</span>
             <div className="row" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
               <Toggle checked={!!st.chatHandle} onChange={setSampleChat} label={s.chatSwitch} />
-              <span className="t-helper">{s.chatHelp}</span>
+              <span className="t-helper">{st.chatHandle ? s.chatHelpOn : s.chatHelp}</span>
             </div>
           </div>
           <button className="btn btn-secondary" onClick={() => { resetEverything(); useApp.getState().toast(s.resetDone) }}>{s.reset}</button>

@@ -19,6 +19,12 @@ export function copyText(t: string) {
   try { navigator.clipboard?.writeText(t) } catch { /* demo */ }
 }
 
+/** Number with the UI locale grouping: 2.000 in Indonesian, 2,000 elsewhere. */
+export const useNum = () => {
+  const l = useApp((s) => s.uiLocale)
+  return (n: number) => n.toLocaleString(l === 'id' ? 'id-ID' : 'en-US')
+}
+
 /** Chat app name for the owner's country. */
 export const useChatApp = () => useApp((s) => (s.country === 'TH' ? 'LINE' : 'WhatsApp'))
 export const useAnyPayment = () => useApp((s) => s.payments.qr || s.payments.card || s.payments.va || s.payments.transfer || s.payments.cod)

@@ -7,7 +7,7 @@ import { useT } from '../i18n'
 import { useRoute, navigate } from '../lib/router'
 import { dateShort, money } from '../lib/format'
 import type { Order, PaymentMethod } from '../types'
-import { Empty, PageHead, StatusBadge, WhatCountsLink, needsAction, notInCount } from './lib'
+import { Empty, PageHead, StatusBadge, WhatCountsLink, needsAction, notInCount, useNum } from './lib'
 import { OrderDetail } from './OrderDetail'
 import { ManualOrderDialog } from './ManualOrder'
 
@@ -32,6 +32,7 @@ export function OrdersRoute({ parts }: { parts: string[] }) {
 
 function OrderList() {
   const t = useT()
+  const num = useNum()
   const app = useApp()
   const { query } = useRoute()
   const [manual, setManual] = useState(false)
@@ -81,7 +82,7 @@ function OrderList() {
         </div>
       ) : (
         <>
-          <p className="d-sub" style={{ margin: 0 }}>{t('dash.orders.counter', { used, limit: PLAN_LIMITS[app.plan] })} · <WhatCountsLink /></p>
+          <p className="d-sub" style={{ margin: 0 }}>{t('dash.orders.counter', { used: num(used), limit: num(PLAN_LIMITS[app.plan]) })} · <WhatCountsLink /></p>
           {slips.length > 0 && f !== 'slips' && (
             <button className="d-banner" style={{ cursor: 'pointer', textAlign: 'left', width: '100%', font: 'inherit' }} onClick={() => navigate('/dashboard/orders?f=slips')}>
               <ReceiptText size={18} />

@@ -8,12 +8,13 @@ import { dateShort, money } from '../lib/format'
 import { monthBill } from '../lib/orders'
 import { PLAN_LIMITS, PLAN_PRICES } from '../data/sample'
 import { useD } from './dstore'
-import { Empty, PageHead, StatusBadge, WhatCountsLink, copyText, needsAction, nextMonthStart, setupChecklist, storeHost, useChatApp } from './lib'
+import { Empty, PageHead, StatusBadge, WhatCountsLink, copyText, needsAction, nextMonthStart, setupChecklist, storeHost, useChatApp, useNum } from './lib'
 
 export function UsageCard({ compact }: { compact?: boolean }) {
   const t = useT()
   const s = useApp()
   const used = useCheckoutsUsed()
+  const num = useNum()
   const dismissed = useD((d) => d.dismissed)
   const dismiss = useD((d) => d.dismiss)
   const limit = PLAN_LIMITS[s.plan]
@@ -31,10 +32,10 @@ export function UsageCard({ compact }: { compact?: boolean }) {
 
   const noticeText =
     s.plan === 'free'
-      ? level === 100 ? t('dash.usage.free100', { used, limit }) : t('dash.usage.free80', { used, limit })
+      ? level === 100 ? t('dash.usage.free100', { used: num(used), limit: num(limit) }) : t('dash.usage.free80', { used: num(used), limit: num(limit) })
       : s.plan === 'growth'
-        ? t('dash.usage.growth', { used, limit, price: money(P.above, s.country).replace(/\.0+$/, '') })
-        : t('dash.usage.notice', { used, limit, over: money(P.overage, s.country), cap: money(P[s.plan === 'starter' ? 'pro' : 'growth'], s.country) })
+        ? t('dash.usage.growth', { used: num(used), limit: num(limit), price: money(P.above, s.country).replace(/\.0+$/, '') })
+        : t('dash.usage.notice', { used: num(used), limit: num(limit), over: money(P.overage, s.country), cap: money(P[s.plan === 'starter' ? 'pro' : 'growth'], s.country) })
 
   return (
     <section className="d-card pad d-stack" aria-labelledby="usage-h" style={{ gap: 12 }}>
@@ -43,7 +44,7 @@ export function UsageCard({ compact }: { compact?: boolean }) {
         <span className="badge badge-neutral">{t('dash.plan.name.' + s.plan)}</span>
       </div>
       <div>
-        <div className="d-big">{t('dash.usage.of', { used, limit })}</div>
+        <div className="d-big">{t('dash.usage.of', { used: num(used), limit: num(limit) })}</div>
         <div className="d-sub">{t('dash.usage.resets', { date: resets })}</div>
       </div>
       <div className={`d-meter ${amber ? 'amber' : ''}`} role="progressbar" aria-valuemin={0} aria-valuemax={limit} aria-valuenow={Math.min(used, limit)} aria-label={t('dash.usage.title')}><i style={{ width: pct + '%' }} /></div>

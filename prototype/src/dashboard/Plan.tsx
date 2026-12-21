@@ -9,7 +9,7 @@ import { PLAN_LIMITS, PLAN_PRICES } from '../data/sample'
 import { Modal, Segmented, Toggle } from '../ui/kit'
 import type { PlanId } from '../types'
 import { useD } from './dstore'
-import { NeverHold, PageHead, WhatCountsLink, nextMonthStart } from './lib'
+import { NeverHold, useNum, PageHead, WhatCountsLink, nextMonthStart } from './lib'
 import { UsageCard } from './Home'
 
 const ORDER: PlanId[] = ['free', 'starter', 'pro', 'growth']
@@ -24,6 +24,7 @@ export function PlanBilling() {
   const t = useT()
   const s = useApp()
   const used = useCheckoutsUsed()
+  const num = useNum()
   const annual = useD((d) => d.annual)
   const billMethod = useD((d) => d.billMethod)
   const pending = useD((d) => d.pendingPlan)
@@ -56,7 +57,7 @@ export function PlanBilling() {
       const fee = TH ? 40 : 10000
       s.placeOrder({ source: 'checkout', lines: [{ productId: p.id, name: p.name, qty: 1, price: p.price }], deliveryFee: fee, total: p.price + fee, payment: 'qr', status: 'paid', buyer: { name: names[i % names.length], phone: (TH ? '089-000-' : '0813-000-') + (1000 + i) } })
     }
-    s.toast(t('dash.demo.added', { n: useApp.getState().orders.filter((o) => o.counted && !o.test).length, limit: PLAN_LIMITS[s.plan] }))
+    s.toast(t('dash.demo.added', { n: useApp.getState().orders.filter((o) => o.counted && !o.test).length, limit: num(PLAN_LIMITS[s.plan]) }))
   }
 
   const prorated = (to: PlanId) => Math.max(0, Math.round(((P[to] - P[s.plan]) * left) / daysInMonth))
@@ -113,7 +114,7 @@ export function PlanBilling() {
               <div>
                 <div className="d-price">{money(annual ? yearly(p) : P[p], c)}<small> {annual ? t('dash.plan.perYear') : t('dash.plan.perMonth')}</small></div>
                 <div className="d-sub">{t('dash.plan.sub.' + p)}</div>
-                <div style={{ marginTop: 6, fontWeight: 600 }}>{t('dash.plan.checkouts', { n: PLAN_LIMITS[p].toLocaleString('en-US') })}</div>
+                <div style={{ marginTop: 6, fontWeight: 600 }}>{t('dash.plan.checkouts', { n: num(PLAN_LIMITS[p]) })}</div>
               </div>
               <ul>
                 <li><Check size={14} aria-hidden /><span>{t('dash.plan.staff.' + p)}</span></li>
@@ -123,11 +124,10 @@ export function PlanBilling() {
               <div>
                 {p === 'free' && <><p className="d-rule"><b style={{ fontWeight: 600 }}>{t('dash.plan.free.nofee')}</b></p>
                   <p className="d-rule">{t('dash.plan.free.pct')}</p>
-                  <p className="d-rule">{t('dash.plan.free.eg', { amount: money(TH ? 10000 : 1000000, c), fee: money(TH ? 100 : 10000, c) })}</p>
-                  <p className="d-rule">{t('dash.plan.free.over', { limit: PLAN_LIMITS.free })}</p></>}
+                  <p className="d-rule">{t('dash.plan.free.over', { limit: num(PLAN_LIMITS.free) })}</p></>}
                 {(p === 'starter' || p === 'pro') && <><p className="d-rule">{t('dash.plan.rule.paid', { each, cap: money(P[p === 'starter' ? 'pro' : 'growth'], c) })}</p>
                   <p className="d-rule">{eg(p, p === 'starter' ? 180 : 700)}</p></>}
-                {p === 'growth' && <p className="d-rule">{t('dash.plan.rule.growth', { limit: PLAN_LIMITS.growth.toLocaleString('en-US'), each: money(P.above, c).replace(/\.0+$/, '') })}</p>}
+                {p === 'growth' && <p className="d-rule">{t('dash.plan.rule.growth', { limit: num(PLAN_LIMITS.growth), each: money(P.above, c).replace(/\.0+$/, '') })}</p>}
                 {p !== 'free' && <p className="d-rule">{t('dash.plan.pct0')}</p>}
               </div>
               {isCur ? <button className="btn btn-secondary" disabled>{t('dash.plan.current')}</button>
@@ -215,7 +215,7 @@ export function PlanBilling() {
         </div>
         <div className="row d-wrap">
           <button className="btn btn-secondary btn-sm" onClick={demoAdd}>{t('dash.demo.add12')}</button>
-          <span className="d-sub">{t('dash.usage.of', { used, limit: PLAN_LIMITS[s.plan] })}</span>
+          <span className="d-sub">{t('dash.usage.of', { used: num(used), limit: num(PLAN_LIMITS[s.plan]) })}</span>
         </div>
       </section>
 
