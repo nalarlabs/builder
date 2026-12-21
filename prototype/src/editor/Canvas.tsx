@@ -1,15 +1,17 @@
 // The canvas: the real store, drawn at true width and scaled to fit, with the editor's overlay on top.
 // The overlay is a separate layer: the store's own HTML is exactly what shoppers get.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, Copy, Eye, EyeOff, Plus, Trash2, Pencil, Image as ImageIcon, MoreHorizontal } from 'lucide-react'
+import { ArrowDown, ArrowUp, Bold, Check, Copy, Eye, EyeOff, Link2, Plus, Trash2, Pencil, Image as ImageIcon, MoreHorizontal } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
+import { navigate } from '../lib/router'
+import { Toggle } from '../ui/kit'
 import { StoreHome } from '../storefront/StoreHome'
 import { themeById } from '../themes'
 import type { Device, Section } from '../types'
 import { useUi } from './ui'
 import { SECTION_DEFS, isShared } from './catalog'
-import { applyTheme, canMove, deleteItem, deleteSection, duplicateItem, duplicateSection, insertBounds, moveSection, setCanvasText, toggleHidden, useTemplate } from './actions'
+import { namesList, planTemplate, canMove, deleteItem, deleteSection, duplicateItem, duplicateSection, insertBounds, moveSection, setCanvasText, toggleHidden, useTemplate } from './actions'
 
 interface Box { x: number; y: number; w: number; h: number }
 interface Target { sectionId: string; itemId?: string; field?: string }
@@ -42,6 +44,7 @@ function findEl(root: HTMLElement | null, t: Target | undefined, level: 'section
 }
 
 export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; readOnly?: boolean; bottomPad?: number }) {
+  // bottomPad = pixels at the bottom covered by the phone toolbar and sheet
   const t = useT()
   const draft = useApp((s) => s.draft)
   const storeDevice = useApp((s) => s.device)
@@ -50,7 +53,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   const ui = useUi()
   const device: Device = phone ? 'phone' : storeDevice
   const trying = !!ui.tryThemeId
-  const doc = trying ? applyTheme(draft, ui.tryThemeId!).doc : draft
+  const doc = trying ? planTemplate(draft, ui.tryThemeId!, ui.tryKeep).doc : draft
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -61,6 +64,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   const [h, setH] = useState(2000)
   const [tick, setTick] = useState(0)
   const [view, setView] = useState({ top: 0, bottom: 800 })
+  const [priceAt, setPriceAt] = useState<Box | null>(null)
 
   // laptop editor + phone size: a phone-shaped screen that scrolls inside the frame
   const phoneScreen = !phone && device === 'phone'
@@ -112,10 +116,24 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
     const el = findEl(storeRef.current, { sectionId: ui.scrollTo.id }, 'section')
     el?.scrollIntoView({ block: phone ? 'start' : 'center', behavior: 'smooth' })
   }, [ui.scrollTo, phone])
-  // phone: keep the selection visible above the sheet
+  // phone: keep the selected item fully visible above the sheet (EDT-02)
   useEffect(() => {
-    if (phone && selection.sectionId) findEl(storeRef.current, selection as Target, selection.itemId ? 'item' : 'section')?.scrollIntoView({ block: 'center', behavior: 'smooth' })
-  }, [phone, selection.sectionId, selection.itemId]) // eslint-disable-line
+    if (!phone || !selection.sectionId || ui.editing || trying) return
+    const lvl = selection.field ? 'field' : selection.itemId ? 'item' : 'section'
+    const id = setTimeout(() => {
+      const el = findEl(storeRef.current, selection as Target, lvl) ?? findEl(storeRef.current, selection as Target, 'section')
+      const sc = scrollRef.current
+      if (!el || !sc) return
+      const r = el.getBoundingClientRect()
+      const top = sc.getBoundingClientRect().top + 8
+      const bottom = window.innerHeight - bottomPad - 8
+      if (r.top >= top && r.bottom <= bottom) return
+      const avail = bottom - top
+      const delta = r.height >= avail ? r.top - top : r.top + r.height / 2 - (top + avail / 2)
+      sc.scrollBy({ top: delta, behavior: 'smooth' })
+    }, 80)
+    return () => clearTimeout(id)
+  }, [phone, selection.sectionId, selection.itemId, selection.field, bottomPad, ui.editing, trying]) // eslint-disable-line
 
   const setText = useCallback((sectionId: string, field: string, value: string, itemId?: string) => setCanvasText(sectionId, field, value, itemId), [])
   const interactive = !readOnly && !trying
@@ -128,14 +146,31 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
     e.preventDefault()
     e.stopPropagation()
     if (!interactive) return
+    setPriceAt(null)
     const tg = resolve(el)
-    if (!tg) return select({})
+    if (!tg) { ui.set({ priceNote: undefined, ...(phone ? { sheet: 'closed' as const, sheetPanel: undefined } : {}) }); return select({}) }
+    // PHN-04: prices are set in Products
+    const priceEl = el.closest('.sf-price, .sf-spot-price') as HTMLElement | null
+    if (priceEl) {
+      const products = useApp.getState().products
+      const card = priceEl.closest('.sf-card')
+      const cardName = card?.querySelector('.sf-card-name')?.textContent?.trim()
+      const sec = draft.sections.find((x) => x.id === tg.sectionId)
+      const p = (cardName && products.find((x) => x.name === cardName)) || products.find((x) => x.id === sec?.props.productId) || products[0]
+      select({ sectionId: tg.sectionId })
+      ui.set({ priceNote: { productId: p?.id, name: p?.name }, ...(phone ? { sheet: 'peek' as const, sheetPanel: undefined } : {}) })
+      setPriceAt(boxOf(priceEl))
+      return
+    }
+    ui.set({ priceNote: undefined })
+    const textField = !!tg.field && !/image/i.test(tg.field)
     const same = tg.field && selection.sectionId === tg.sectionId && selection.itemId === tg.itemId && selection.field === tg.field
-    if (same && !phone) ui.set({ editing: { sectionId: tg.sectionId, field: tg.field!, itemId: tg.itemId } })
-    else select(tg)
+    if (same && textField) ui.set({ editing: { sectionId: tg.sectionId, field: tg.field!, itemId: tg.itemId }, ...(phone ? { sheet: 'closed' as const, sheetPanel: undefined } : {}) })
+    else { select(tg); if (phone) ui.set({ sheet: 'peek', sheetPanel: undefined }) }
   }
   const onDouble = (e: React.MouseEvent) => {
     if (!interactive || phone) return
+    if ((e.target as Element).closest('.sf-price, .sf-spot-price')) return
     const tg = resolve(e.target as Element)
     if (tg?.field) { select(tg); ui.set({ editing: { sectionId: tg.sectionId, field: tg.field, itemId: tg.itemId } }) }
   }
@@ -205,8 +240,10 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   const bar = (() => {
     if (!boxes.sel || !selSection || !interactive || ui.editing) return null
     const bh = phone ? 52 : 40
-    let y = phone ? boxes.sel.y + boxes.sel.h + 8 : boxes.sel.y - bh - 6
-    if (!phone && y < view.top + 6) y = Math.max(boxes.sel.y + 6, view.top + 6)
+    // small selections (text, buttons): the bar goes below so it never hides the neighbours
+    const small = !!selection.field || !!selection.itemId
+    let y = phone || small ? boxes.sel.y + boxes.sel.h + 8 : boxes.sel.y - bh - 6
+    if (!phone && !small && y < view.top + 6) y = Math.max(boxes.sel.y + 6, view.top + 6)
     if (phone) y = Math.min(Math.max(y, boxes.sel.y + 8), view.bottom - bh - 8 - bottomPad)
     y = Math.max(y, 4)
     return { y, bh }
@@ -215,9 +252,8 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   const fieldSel = selection.field && selection.sectionId
   const itemDef = selSection && SECTION_DEFS[selSection.type].item
   const isImageField = !!selection.field && /image/i.test(selection.field)
-  const startEdit = () => selection.sectionId && selection.field && ui.set({ editing: { sectionId: selection.sectionId, field: selection.field, itemId: selection.itemId } })
+  const startEdit = () => selection.sectionId && selection.field && ui.set({ editing: { sectionId: selection.sectionId, field: selection.field, itemId: selection.itemId }, priceNote: undefined, ...(phone ? { sheet: 'closed' as const, sheetPanel: undefined } : {}) })
 
-  const themeName = trying ? t('editor.theme.' + ui.tryThemeId) : ''
   const scaleLabel = !phone && device === 'desktop' && scale < 1 ? t('editor.scaled', { n: Math.round(scale * 100) }) : ''
 
   const inner = (
@@ -226,7 +262,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
           <div className="cv-stage" ref={stageRef} data-tip="canvas" style={{ width: W * scale, height: h * scale, display: ui.page !== 'home' ? 'none' : undefined }}
             onClickCapture={onClickCapture} onDoubleClick={onDouble} onMouseMove={onMove} onMouseLeave={() => ui.hover && ui.set({ hover: undefined })}>
             <div ref={storeRef} className="cv-store" style={{ width: W, transform: scale === 1 ? undefined : `scale(${scale})`, transformOrigin: '0 0' }}>
-              <StoreHome doc={doc} width={W} ctx={{ mode: 'edit', device, go: () => {}, setText, editing: ui.editing }} />
+              <StoreHome doc={doc} width={W} ctx={{ mode: 'edit', device, go: () => {}, setText, editing: ui.editing, doc } as any} />
             </div>
 
             {interactive && (
@@ -242,7 +278,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
                 )}
                 {bar && boxes.sel && selSection && (
                   <div className={'ov-bar' + (phone ? ' ov-bar-phone' : '')} style={{ top: bar.y, ...(phone ? { left: 8 } : { right: Math.max(8, (stageRef.current?.clientWidth ?? 0) - (boxes.sel.x + boxes.sel.w)) }) }} onMouseDown={(e) => e.stopPropagation()}>
-                    {fieldSel && !isImageField && <Btn icon={Pencil} label={t('editor.bar.editText')} text={phone || undefined} onClick={startEdit} />}
+                    {fieldSel && !isImageField && <Btn icon={Pencil} label={t('editor.bar.editText')} text={phone || undefined} onClick={startEdit} primary={phone} />}
                     {fieldSel && isImageField && <Btn icon={ImageIcon} label={t('editor.bar.photo')} text={phone || undefined} onClick={() => ui.set({ picker: { sectionId: selection.sectionId!, itemId: selection.itemId, key: selection.field! } })} hint />}
                     {!selection.itemId && !selection.field && !isShared(selSection.type) && <>
                       <Btn icon={ArrowUp} label={t('editor.moveUp')} disabled={!canMove(draft.sections, selSection.id, -1)} onClick={() => moveSection(selSection.id, -1)} />
@@ -256,6 +292,19 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
                       <Btn icon={Trash2} label={t('core.delete')} danger disabled={(selSection.items?.length ?? 0) <= itemDef.min} onClick={() => deleteItem(selSection.id, selection.itemId!)} />
                     </>}
                     {phone && <PhoneMore section={selSection} />}
+                  </div>
+                )}
+                {phone && ui.editing && boxes.sel && (
+                  <div className="ov-bar ov-bar-phone ov-editbar" style={{ top: boxes.sel.y + boxes.sel.h + 8, left: 8 }}
+                    onMouseDown={(e) => e.preventDefault()} onPointerDown={(e) => e.preventDefault()}>
+                    <button className="ov-btn ov-done" onClick={() => (document.activeElement as HTMLElement | null)?.blur()}><Check size={16} /><span>{t('core.done')}</span></button>
+                    <button className="ov-btn" onClick={() => useApp.getState().toast(t('editor.edit.later'))}><Bold size={16} /><span>{t('editor.edit.bold')}</span></button>
+                    <button className="ov-btn" onClick={() => useApp.getState().toast(t('editor.edit.later'))}><Link2 size={16} /><span>{t('editor.edit.link')}</span></button>
+                  </div>
+                )}
+                {!phone && ui.priceNote && priceAt && (
+                  <div className="price-note" style={{ left: Math.max(8, priceAt.x), top: priceAt.y + priceAt.h + 8 }} onMouseDown={(e) => e.stopPropagation()}>
+                    <PriceNote />
                   </div>
                 )}
                 {uniq.map((p) => (
@@ -273,13 +322,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   return (
     <div className="cv" ref={scrollRef} onMouseDown={(e) => { if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('cv-center')) select({}) }}>
       <div className="cv-center" style={{ paddingBottom: bottomPad }}>
-        {trying && (
-          <div className="cv-try" role="status">
-            <span>{t('editor.try.banner', { name: themeName })}</span>
-            <button className="btn btn-secondary btn-sm" onClick={() => ui.set({ tryThemeId: undefined })}>{t('editor.try.stop')}</button>
-            <button className="btn btn-primary btn-sm" onClick={() => useTemplate(ui.tryThemeId!)}>{t('editor.tpl.use')}</button>
-          </div>
-        )}
+        {trying && !phone && <TryBanner />}
         {ui.page !== 'home' ? <div className="cv-label t-helper">{t('editor.pages.note')}</div> : scaleLabel && <div className="cv-label t-helper">{scaleLabel}</div>}
         <div className={'cv-frame' + (phone ? ' cv-frame-bare' : device === 'phone' ? ' cv-frame-phone' : '')} style={{ width: W * scale }}>
           {!phone && device === 'desktop' && (
@@ -321,9 +364,9 @@ function PageFrame({ page, W, scale, productId }: { page: string; W: number; sca
 
 function css(b: Box) { return { left: b.x, top: b.y, width: b.w, height: b.h } }
 
-function Btn({ icon: I, label, onClick, disabled, danger, text, hint }: { icon: any; label: string; onClick: () => void; disabled?: boolean; danger?: boolean; text?: boolean; hint?: boolean }) {
+function Btn({ icon: I, label, onClick, disabled, danger, text, hint, primary }: { icon: any; label: string; onClick: () => void; disabled?: boolean; danger?: boolean; text?: boolean; hint?: boolean; primary?: boolean }) {
   return (
-    <button className={'ov-btn' + (danger ? ' danger' : '')} title={label} aria-label={label} disabled={disabled} onClick={onClick} data-hint={hint ? '1' : undefined}>
+    <button className={'ov-btn' + (danger ? ' danger' : '') + (primary ? ' ov-edit' : '')} title={label} aria-label={label} disabled={disabled} onClick={onClick} data-hint={hint ? '1' : undefined}>
       <I size={16} />{text && <span>{label}</span>}
     </button>
   )
@@ -337,10 +380,6 @@ function PhoneMore({ section }: { section: Section }) {
   if (sel.itemId || sel.field) return null
   return (
     <>
-      {!isShared(section.type) && <>
-        <Btn icon={ArrowUp} label={t('editor.moveUp')} disabled={!canMove(sections, section.id, -1)} onClick={() => moveSection(section.id, -1)} />
-        <Btn icon={ArrowDown} label={t('editor.moveDown')} disabled={!canMove(sections, section.id, 1)} onClick={() => moveSection(section.id, 1)} />
-      </>}
       <Btn icon={MoreHorizontal} label={t('editor.more')} onClick={() => setOpen((o) => !o)} />
       {open && (
         <div className="ov-menu">
@@ -350,5 +389,44 @@ function PhoneMore({ section }: { section: Section }) {
         </div>
       )}
     </>
+  )
+}
+
+/** PHN-04 / PRD-price: prices live in Products. */
+export function PriceNote() {
+  const t = useT()
+  const n = useUi((s) => s.priceNote)
+  if (!n) return null
+  return (
+    <div className="price-card">
+      <b className="t-title">{t('editor.price.title')}</b>
+      <span className="t-helper">{n.name ? t('editor.price.for', { name: n.name }) : t('editor.price.help')}</span>
+      <button className="btn btn-primary btn-sm" onClick={() => navigate(n.productId ? '/dashboard/products/' + n.productId : '/dashboard/products')}>{t('editor.price.open')}</button>
+    </div>
+  )
+}
+
+/** TPL-01/03: what is being tried, "Keep my colours", and what that does, in one line. Nothing is saved while trying. */
+export function TryBanner({ phone }: { phone?: boolean }) {
+  const t = useT()
+  const ui = useUi()
+  const draft = useApp((s) => s.draft)
+  if (!ui.tryThemeId) return null
+  const plan = planTemplate(draft, ui.tryThemeId, ui.tryKeep)
+  const note = ui.tryKeep
+    ? plan.keptColours.length ? t('editor.try.kept', { names: namesList(plan.keptColours, 2) }) : ''
+    : plan.replacedColours.length ? t('editor.try.replaced', { names: namesList(plan.replacedColours, 2) }) : ''
+  return (
+    <div className={'cv-try' + (phone ? ' cv-try-phone' : '')} role="status">
+      <div className="cv-try-main">
+        <span>{t('editor.try.banner', { name: t('editor.theme.' + ui.tryThemeId) })}</span>
+        <label className="cv-try-keep"><Toggle label={t('editor.try.keep')} checked={ui.tryKeep} onChange={(v) => ui.set({ tryKeep: v })} /><span>{t('editor.try.keep')}</span></label>
+        {!phone && <>
+          <button className="btn btn-secondary btn-sm" onClick={() => ui.set({ tryThemeId: undefined })}>{t('editor.try.stop')}</button>
+          <button className="btn btn-primary btn-sm" onClick={() => useTemplate(ui.tryThemeId!, ui.tryKeep)}>{t('editor.tpl.use')}</button>
+        </>}
+      </div>
+      {note && <p className="cv-try-note t-helper">{note}</p>}
+    </div>
   )
 }

@@ -1,11 +1,12 @@
 // Right panel (or bottom sheet): Simple controls first, "More options" behind a disclosure.
 import { useState } from 'react'
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, CircleHelp, Copy, Eye, EyeOff, Plus, Trash2, Upload, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, Image as ImageIcon, Pencil, Plus, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { money } from '../lib/format'
 import { Segmented, Toggle, Modal } from '../ui/kit'
+import { setupChecklist } from '../dashboard/lib'
 import { themeById } from '../themes'
 import { Art } from '../data/art'
 import type { Item, Section } from '../types'
@@ -21,12 +22,12 @@ function layoutLabel(t: ReturnType<typeof useT>, type: string, id: string) {
   return a !== k ? a : t('editor.layout.' + id)
 }
 
-export function Inspector({ phone }: { phone?: boolean }) {
+export function Inspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
   const page = useUi((s) => s.page)
-  return page === 'home' ? <HomeInspector phone={phone} /> : <PageInspector />
+  return page === 'home' ? <HomeInspector phone={phone} peek={peek} /> : <PageInspector />
 }
 
-function HomeInspector({ phone }: { phone?: boolean }) {
+function HomeInspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
   const t = useT()
   const draft = useApp((s) => s.draft)
   const sel = useApp((s) => s.selection)
@@ -35,21 +36,32 @@ function HomeInspector({ phone }: { phone?: boolean }) {
   if (!section) return <EmptyInspector />
   const def = SECTION_DEFS[section.type]
   const item = sel.itemId ? section.items?.find((i) => i.id === sel.itemId) : undefined
+  const field = phone ? sel.field : undefined
+  const isImg = !!field && /image/i.test(field)
+  const title = field ? t('editor.f.' + field) : item ? t('editor.item.' + item.type) : t('editor.sec.' + section.type)
 
   return (
     <div className="insp">
       <div className="insp-head">
         <div className="row">
           <span className="insp-ico"><def.icon size={18} /></span>
-          <h2 className="t-title">{item ? t('editor.item.' + item.type) : t('editor.sec.' + section.type)}</h2>
+          <h2 className="t-title">{title}</h2>
         </div>
         <div className="crumbs">
           <button onClick={() => select({})}>{t('editor.crumb.home')}</button>
           <ChevronRight size={12} />
-          <button onClick={() => select({ sectionId: section.id })} aria-current={!item}>{t('editor.sec.' + section.type)}</button>
-          {item && <><ChevronRight size={12} /><span>{t('editor.item.' + item.type)}</span></>}
+          <button onClick={() => select({ sectionId: section.id })} aria-current={!item && !field}>{t('editor.sec.' + section.type)}</button>
+          {item && <><ChevronRight size={12} /><button onClick={() => select({ sectionId: section.id, itemId: item.id })} aria-current={!field}>{t('editor.item.' + item.type)}</button></>}
+          {field && <><ChevronRight size={12} /><span>{t('editor.f.' + field)}</span></>}
         </div>
       </div>
+      {phone && peek ? (
+        <div className="peek-actions">
+          {field && !isImg && <button className="btn btn-primary" onClick={() => useUi.getState().set({ editing: { sectionId: section.id, field, itemId: sel.itemId }, sheet: 'closed' })}><Pencil size={16} />{t('editor.bar.editText')}</button>}
+          {field && isImg && <button className="btn btn-primary" onClick={() => useUi.getState().set({ picker: { sectionId: section.id, itemId: sel.itemId, key: field } })}><ImageIcon size={16} />{t('editor.bar.photo')}</button>}
+          <button className="btn btn-secondary" onClick={() => useUi.getState().set({ sheet: 'half' })}><SlidersHorizontal size={16} />{t('editor.peek.settings')}</button>
+        </div>
+      ) : (<>
       <div className="insp-body">
         {item ? <ItemFields section={section} item={item} /> : <SectionFields section={section} phone={phone} />}
       </div>
@@ -57,16 +69,17 @@ function HomeInspector({ phone }: { phone?: boolean }) {
         {item ? (
           <>
             <button className="btn btn-secondary btn-sm" onClick={() => duplicateItem(section.id, item.id)}><Copy size={14} />{t('editor.duplicate')}</button>
-            <button className="btn btn-danger btn-sm" disabled={(section.items?.length ?? 0) <= (def.item?.min ?? 0)} onClick={() => deleteItem(section.id, item.id)}><Trash2 size={14} />{t('core.delete')}</button>
+            <button className="btn btn-danger btn-sm foot-danger" disabled={(section.items?.length ?? 0) <= (def.item?.min ?? 0)} onClick={() => deleteItem(section.id, item.id)}><Trash2 size={14} />{t('core.delete')}</button>
           </>
         ) : (
           <>
             {!isShared(section.type) && <button className="btn btn-secondary btn-sm" onClick={() => duplicateSection(section.id)}><Copy size={14} />{t('editor.duplicate')}</button>}
             {section.type !== 'header' && section.type !== 'footer' && <button className="btn btn-secondary btn-sm" onClick={() => toggleHidden(section.id)}>{section.hidden ? <Eye size={14} /> : <EyeOff size={14} />}{section.hidden ? t('editor.show') : t('editor.hide')}</button>}
-            {!isShared(section.type) && <button className="btn btn-danger btn-sm" onClick={() => deleteSection(section.id)}><Trash2 size={14} />{t('core.delete')}</button>}
+            {!isShared(section.type) && <button className="btn btn-danger btn-sm foot-danger" onClick={() => deleteSection(section.id)}><Trash2 size={14} />{t('core.delete')}</button>}
           </>
         )}
       </div>
+      </>)}
     </div>
   )
 }
@@ -78,7 +91,6 @@ function SectionFields({ section, phone }: { section: Section; phone?: boolean }
   const def = SECTION_DEFS[section.type]
   const allowed: string[] = (th.sectionVariants as any)[section.type]?.allowed ?? []
   const [more, setMore] = useState(false)
-  const [help, setHelp] = useState(false)
 
   return (
     <>
@@ -97,15 +109,17 @@ function SectionFields({ section, phone }: { section: Section; phone?: boolean }
       )}
       {section.type !== 'header' && (
         <div className="grp">
-          <div className="row"><span className="t-label">{t('editor.colours')}</span>
-            <button className="help" aria-label={t('editor.help')} onClick={() => setHelp((h) => !h)}><CircleHelp size={14} /></button></div>
-          {help && <p className="t-helper">{t('editor.colours.help')}</p>}
+          <span className="t-label">{t('editor.colours')}</span>
+          <p className="t-helper" style={{ margin: 0 }}>{t('editor.colours.hint')}</p>
           <div className="swatches">
             {th.schemes.map((sc) => (
-              <button key={sc.id} className="swatch" aria-pressed={section.scheme === sc.id} aria-label={sc.name} title={sc.name} onClick={() => setScheme(section.id, sc.id)}
-                style={{ background: sc.background }}><i style={{ background: sc.buttonPrimaryBg }} /><b style={{ background: sc.text }} /></button>
+              <button key={sc.id} className="swatch-wrap" aria-pressed={section.scheme === sc.id} onClick={() => setScheme(section.id, sc.id)}>
+                <span className="swatch" aria-hidden style={{ background: sc.background }}><i style={{ background: sc.buttonPrimaryBg }} /><b style={{ background: sc.text }} /></span>
+                <span className="swatch-name">{t('editor.scheme.' + sc.id)}</span>
+              </button>
             ))}
           </div>
+          {phone && <p className="t-helper" style={{ margin: 0 }}>{t('editor.style.ownPhone')}</p>}
         </div>
       )}
       {def.extra?.includes('name') && (
@@ -126,7 +140,7 @@ function SectionFields({ section, phone }: { section: Section; phone?: boolean }
         <div className="grp"><div className="t-label">{t('editor.columns')}</div>
           <Segmented label={t('editor.columns')} value={String(section.props.columns ?? 4)} options={['2', '3', '4'].map((v) => ({ value: v, label: v }))} onChange={(v) => setSectionProp(section.id, 'columns', Number(v))} /></div>
       )}
-      {def.item && <ItemList section={section} />}
+      {def.item && <ItemList section={section} phone={phone} />}
       {!phone && (
         <div className="grp more">
           <button className="more-btn" aria-expanded={more} onClick={() => setMore(!more)}>{more ? <ChevronDown size={16} /> : <ChevronRight size={16} />}{t('editor.moreOptions')}</button>
@@ -228,7 +242,7 @@ function MenuEditor({ section }: { section: Section }) {
   )
 }
 
-function ItemList({ section }: { section: Section }) {
+function ItemList({ section, phone }: { section: Section; phone?: boolean }) {
   const t = useT()
   const select = useApp((s) => s.select)
   const def = SECTION_DEFS[section.type].item!
@@ -241,13 +255,17 @@ function ItemList({ section }: { section: Section }) {
             <button className="irow-main" onClick={() => select({ sectionId: section.id, itemId: it.id })}>
               {def.summary === 'image' ? <span className="photo-thumb sm"><Art k={it.props.image} /></span> : null}
               <span className="ellipsis">{def.summary === 'image' ? `${t('editor.item.photo')} ${i + 1}` : String(it.props[def.summary] || t('editor.item.' + def.type))}</span>
+              <ChevronRight size={14} className="muted" />
             </button>
-            <button className="btn btn-text btn-icon" aria-label={t('editor.moveUp')} disabled={i === 0} onClick={() => moveItem(section.id, it.id, -1)}><ArrowUp size={14} /></button>
-            <button className="btn btn-text btn-icon" aria-label={t('editor.moveDown')} disabled={i === items.length - 1} onClick={() => moveItem(section.id, it.id, 1)}><ArrowDown size={14} /></button>
+            {!phone && <>
+              <button className="btn btn-text btn-icon" aria-label={t('editor.moveUp')} disabled={i === 0} onClick={() => moveItem(section.id, it.id, -1)}><ArrowUp size={14} /></button>
+              <button className="btn btn-text btn-icon" aria-label={t('editor.moveDown')} disabled={i === items.length - 1} onClick={() => moveItem(section.id, it.id, 1)}><ArrowDown size={14} /></button>
+            </>}
+            <button className="btn btn-text btn-icon irow-del" aria-label={t('core.delete')} title={t('core.delete')} disabled={items.length <= def.min} onClick={() => deleteItem(section.id, it.id)}><Trash2 size={14} /></button>
           </div>
         ))}
       </div>
-      {items.length < def.max && <button className="btn btn-ghost btn-sm" style={{ marginTop: 8 }} onClick={() => addItem(section.id)}><Plus size={14} />{t('editor.items.add.' + def.type)}</button>}
+      {items.length < def.max && <button className="btn btn-secondary btn-sm add-row" onClick={() => addItem(section.id)}><Plus size={14} />{t('editor.items.add.' + def.type)}</button>}
     </div>
   )
 }
@@ -263,17 +281,17 @@ function EmptyInspector() {
   const s = useApp()
   const ui = useUi()
   const hero = s.draft.sections.find((x) => x.type === 'hero')
-  const header = s.draft.sections.find((x) => x.type === 'header')
-  const heroOrig = hero && hero.props.image && /^hero-/.test(hero.props.image)
-  const anyPay = s.payments.qr || s.payments.card || s.payments.va || s.payments.transfer || s.payments.cod
-  const items: { key: string; done: boolean; run: () => void }[] = [
-    { key: 'logo', done: !!header?.props.logo, run: () => header && s.select({ sectionId: header.id }) },
-    { key: 'hero', done: !!hero && !heroOrig, run: () => hero && s.select({ sectionId: hero.id }) },
-    { key: 'products', done: s.products.filter((p) => !p.sample).length >= 3, run: () => navigate('/dashboard/products') },
-    { key: 'chat', done: !!s.chatHandle, run: () => ui.set({ publishOpen: true }) },
-    { key: 'pay', done: anyPay, run: () => navigate('/dashboard/settings') },
-    { key: 'publish', done: !!s.live, run: () => ui.set({ publishOpen: true }) },
-  ]
+  const chatApp = s.country === 'TH' ? 'LINE' : 'WhatsApp'
+  // Same helper as the dashboard Home, so both lists tick the same things (ONB-07).
+  const runs: Record<string, () => void> = {
+    products: () => navigate('/dashboard/products/new'),
+    payments: () => navigate('/dashboard/settings/payments'),
+    delivery: () => navigate('/dashboard/settings/delivery'),
+    chat: () => navigate('/dashboard/settings/store'),
+    look: () => hero && s.select({ sectionId: hero.id }),
+    publish: () => ui.set({ publishOpen: true }),
+  }
+  const items = setupChecklist(s)
   const done = items.filter((i) => i.done).length
   return (
     <div className="insp">
@@ -285,9 +303,9 @@ function EmptyInspector() {
           <ul>
             {items.map((i) => (
               <li key={i.key}>
-                <button onClick={i.run} className={i.done ? 'done' : ''}>
+                <button onClick={runs[i.key]} className={i.done ? 'done' : ''}>
                   <span className="tick" aria-hidden>{i.done ? '✓' : ''}</span>
-                  <span>{t('editor.check.' + i.key)}</span>
+                  <span>{t(i.labelKey, { app: chatApp, n: i.n ?? 0 })}</span>
                 </button>
               </li>
             ))}

@@ -9,6 +9,9 @@ export interface UiState {
   page: 'home' | 'product' | 'cart' | 'checkout'
   editing?: { sectionId: string; field: string; itemId?: string }
   tryThemeId?: string
+  tryKeep: boolean // 'Keep my colours' switch in the try banner
+  priceNote?: { productId?: string; name?: string } // PHN-04: a price was tapped on the canvas
+  restoreIdx?: number // version being previewed before 'Restore and publish'
   publishOpen: boolean
   historyOpen: boolean
   addAt: number | null // insert index while the Add section menu is open
@@ -26,6 +29,7 @@ export interface UiState {
 let n = 0
 export const useUi = create<UiState>((set) => ({
   leftTab: 'sections',
+  tryKeep: false,
   page: 'home',
   publishOpen: false,
   historyOpen: false,

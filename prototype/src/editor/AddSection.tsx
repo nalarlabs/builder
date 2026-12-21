@@ -46,7 +46,7 @@ export function AddSectionMenu() {
                 <Thumb type={ty} variant={(th.sectionVariants as any)[ty]?.default ?? 'default'} themeId={doc.themeId} />
                 <b className="t-title">{t('editor.sec.' + ty)}</b>
                 <span className="t-helper">{t('editor.secdesc.' + ty)}</span>
-                {ty === 'chat-order-banner' && has(ty) && <span className="badge badge-neutral">{t('editor.add.already')}</span>}
+                {(ty === 'chat-order-banner' || ty === 'faq') && has(ty) && <span className="badge badge-neutral">{t('editor.add.already')}</span>}
               </button>
             ))}
           </div>

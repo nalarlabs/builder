@@ -1,7 +1,7 @@
 // What the editor knows about each section type: owner-facing fields, items, groups, starter content.
 import type { LucideIcon } from 'lucide-react'
 import { Megaphone, PanelTop, Image as ImageIcon, ShieldCheck, LayoutGrid, Star, Shapes, Columns2, MessageSquareQuote, CircleHelp, MessageCircle, Images, PanelBottom } from 'lucide-react'
-import { CATEGORY_THEME, CONTENT, type Category } from '../data/sample'
+import { CATEGORY_THEME, type Category } from '../data/sample'
 import { themeById } from '../themes'
 import { uid } from '../lib/format'
 import type { Country, Locale, Product, Section, SectionType, StoreDoc } from '../types'
@@ -49,21 +49,21 @@ export const SECTION_DEFS: Record<SectionType, SectionDef> = {
   'featured-product': { icon: Star, group: 'products', fields: [f('productId', 'product')], synonyms: 'featured one product สินค้าแนะนำ unggulan' },
   'collection-list': {
     icon: Shapes, group: 'products', fields: [f('heading', 'text', 60)], synonyms: 'categories collections หมวด kategori koleksi',
-    item: { type: 'collection', fields: [f('name', 'text', 30), f('image', 'image')], summary: 'name', min: 1, max: 8, make: () => ({ name: '', image: 'beauty-1' }) },
+    item: { type: 'collection', fields: [f('name', 'text', 30), f('image', 'image')], summary: 'name', min: 1, max: 8, make: () => ({ name: '', image: 'ph-1' }) },
   },
   'image-with-text': { icon: Columns2, group: 'about', popular: true, fields: [f('heading', 'text', 80), f('text', 'long'), f('buttonLabel', 'text', 30), f('image', 'image')], synonyms: 'about story photo text เรื่องของเรา รูปพร้อมข้อความ cerita tentang' },
   testimonials: {
     icon: MessageSquareQuote, group: 'trust', popular: true, fields: [f('heading', 'text', 60)], synonyms: 'reviews testimonials รีวิว ลูกค้า ulasan testimoni',
-    item: { type: 'testimonial', fields: [f('quote', 'long'), f('name', 'text', 30)], summary: 'quote', min: 1, max: 8, make: (L) => ({ quote: l3('Great shop, fast reply.', 'ร้านดี ตอบไว', 'Tokonya bagus, balasnya cepat.')[L], name: l3('Customer', 'ลูกค้า', 'Pembeli')[L], rating: 5 }) },
+    item: { type: 'testimonial', fields: [f('quote', 'long'), f('name', 'text', 30)], summary: 'quote', min: 1, max: 8, make: (L) => ({ quote: l3('Write what a buyer said about you.', 'เขียนสิ่งที่ลูกค้าพูดถึงร้านคุณ', 'Tulis apa kata pembeli tentang tokomu.')[L], name: l3('Buyer', 'ลูกค้า', 'Pembeli')[L], rating: 5 }) },
   },
   faq: {
     icon: CircleHelp, group: 'questions', popular: true, fields: [f('heading', 'text', 60)], synonyms: 'faq accordion questions q&a คำถาม คำถามที่พบบ่อย tanya jawab pertanyaan',
-    item: { type: 'question', fields: [f('q', 'text', 100), f('a', 'long')], summary: 'q', min: 1, max: 12, make: (L) => ({ q: l3('New question', 'คำถามใหม่', 'Pertanyaan baru')[L], a: l3('Your answer here.', 'คำตอบของคุณ', 'Jawabanmu di sini.')[L] }) },
+    item: { type: 'question', fields: [f('q', 'text', 100), f('a', 'long')], summary: 'q', min: 1, max: 12, make: (L) => ({ q: l3('Write a question buyers ask', 'เขียนคำถามที่ลูกค้าถามบ่อย', 'Tulis pertanyaan yang sering ditanyakan pembeli')[L], a: l3('Write your answer here.', 'เขียนคำตอบของคุณที่นี่', 'Tulis jawabanmu di sini.')[L] }) },
   },
   'chat-order-banner': { icon: MessageCircle, group: 'chat', popular: true, fields: [f('heading', 'text', 60), f('text', 'long'), f('buttonLabel', 'text', 30)], synonyms: 'chat line whatsapp order แชท สั่ง pesan' },
   gallery: {
     icon: Images, group: 'photos', fields: [], synonyms: 'gallery photos instagram รูป แกลเลอรี galeri foto',
-    item: { type: 'photo', fields: [f('image', 'image')], summary: 'image', min: 1, max: 12, make: () => ({ image: 'home-1' }) },
+    item: { type: 'photo', fields: [f('image', 'image')], summary: 'image', min: 1, max: 12, make: () => ({ image: 'ph-2' }) },
   },
   footer: { icon: PanelBottom, group: 'shared', fields: [f('about', 'long')], synonyms: 'footer bottom' },
 }
@@ -75,37 +75,59 @@ export const isTopShared = (t: SectionType) => t === 'announcement-bar' || t ===
 export const isBottomShared = (t: SectionType) => t === 'footer'
 export const isShared = (t: SectionType) => isTopShared(t) || isBottomShared(t)
 
-export function categoryOf(themeId: string): Category {
-  return (Object.keys(CATEGORY_THEME) as Category[]).find((c) => CATEGORY_THEME[c] === themeId) ?? 'beauty'
+/**
+ * Several categories share a theme (for example gadgets and fashion), so a theme does not tell us the category.
+ * Returns the category only when exactly one category uses the theme; otherwise null and the copy stays neutral.
+ */
+export function categoryOf(themeId: string): Category | null {
+  const hits = (Object.keys(CATEGORY_THEME) as Category[]).filter((c) => CATEGORY_THEME[c] === themeId)
+  return hits.length === 1 ? hits[0] : null
 }
 
+/** Sample text that is a placeholder, in all three languages. The publish check looks for these. */
+export const PLACEHOLDER_TEXT: string[] = [
+  ...['A new message', 'ข้อความใหม่', 'Pesan baru'],
+  ...['Your good reason', 'จุดเด่นของร้าน', 'Keunggulan tokomu'],
+  ...['Write what a buyer said about you.', 'เขียนสิ่งที่ลูกค้าพูดถึงร้านคุณ', 'Tulis apa kata pembeli tentang tokomu.'],
+  ...['New question', 'คำถามใหม่', 'Pertanyaan baru'],
+  ...['Write a question buyers ask', 'เขียนคำถามที่ลูกค้าถามบ่อย', 'Tulis pertanyaan yang sering ditanyakan pembeli'],
+  ...['Your answer here.', 'คำตอบของคุณ', 'Jawabanmu di sini.'],
+  ...['Write your answer here.', 'เขียนคำตอบของคุณที่นี่', 'Tulis jawabanmu di sini.'],
+  ...['Tell buyers what you sell, in one sentence.', 'บอกลูกค้าสั้น ๆ ว่าคุณขายอะไร', 'Ceritakan dalam satu kalimat apa yang kamu jual.'],
+  ...['Tell your story here.', 'เล่าเรื่องของร้านคุณที่นี่', 'Ceritakan tokomu di sini.'],
+]
+
+/**
+ * Starter content for a section the owner adds. Sample text makes no promises (no delivery times,
+ * reply speed or guarantees) and does not assume a product category (decision 8).
+ */
 export function starterSection(type: SectionType, doc: StoreDoc, country: Country, products: Product[]): Section {
   const L = doc.language
   const cat = categoryOf(doc.themeId)
-  const C = CONTENT[cat]
   const th = themeById(doc.themeId)
   const variant = (th.sectionVariants as any)[type]?.default ?? 'default'
   const base = { id: uid('sec'), type, variant, scheme: 'scheme-1' } as Section
   const it = (t: string, props: Record<string, any>) => ({ id: uid('it'), type: t, props })
   const chat = country === 'TH' ? 'LINE' : 'WhatsApp'
+  const art = (i: number) => (cat ? `${cat}-${((i - 1) % 4) + 1}` : `ph-${((i - 1) % 4) + 1}`)
   switch (type) {
-    case 'hero': return { ...base, scheme: 'scheme-2', props: { heading: C.heroHeading[L], text: C.heroText[L], buttonLabel: l3('Shop now', 'เลือกซื้อเลย', 'Belanja sekarang')[L], image: `hero-${cat}`, height: 'm', productId: products[0]?.id } }
+    case 'hero': return { ...base, scheme: 'scheme-2', props: { heading: doc.name, text: l3('Tell buyers what you sell, in one sentence.', 'บอกลูกค้าสั้น ๆ ว่าคุณขายอะไร', 'Ceritakan dalam satu kalimat apa yang kamu jual.')[L], buttonLabel: l3('Shop now', 'เลือกซื้อเลย', 'Belanja sekarang')[L], image: cat ? `hero-${cat}` : 'hero-ph', height: 'm', productId: products[0]?.id } }
     case 'trust-strip': return { ...base, props: {}, items: [
-      it('point', { icon: 'truck', title: l3('Ships in 1–2 days', 'ส่งภายใน 1–2 วัน', 'Dikirim dalam 1–2 hari')[L] }),
-      it('point', { icon: 'chat', title: l3(`Real people on ${chat}`, `คุยกับคนจริงทาง ${chat}`, `Dibalas orang sungguhan di ${chat}`)[L] }),
       it('point', { icon: 'qr', title: l3('Easy payment', 'จ่ายง่าย', 'Bayar mudah')[L] }),
+      it('point', { icon: 'chat', title: l3(`Ask us on ${chat}`, `ทักถามได้ทาง ${chat}`, `Tanya lewat ${chat}`)[L] }),
+      it('point', { icon: 'truck', title: l3('Your good reason', 'จุดเด่นของร้าน', 'Keunggulan tokomu')[L] }),
     ] }
-    case 'product-grid': return { ...base, props: { heading: l3('Best sellers', 'สินค้าขายดี', 'Paling laris')[L], count: 4, columns: 4 } }
+    case 'product-grid': return { ...base, props: { heading: l3('Our products', 'สินค้าของเรา', 'Produk kami')[L], count: 4, columns: 4 } }
     case 'featured-product': return { ...base, scheme: 'scheme-2', props: { productId: products[0]?.id } }
-    case 'collection-list': return { ...base, props: { heading: l3('Shop by type', 'เลือกตามหมวด', 'Belanja per kategori')[L] }, items: C.collections.map((c, i) => it('collection', { name: c[L], image: `${cat}-${i + 1}` })) }
-    case 'image-with-text': return { ...base, props: { heading: C.storyHeading[L], text: C.storyText[L], buttonLabel: l3('Our story', 'เรื่องของเรา', 'Cerita kami')[L], image: `story-${cat}` } }
-    case 'testimonials': return { ...base, scheme: 'scheme-2', props: { heading: l3('What buyers say', 'เสียงจากลูกค้า', 'Kata pembeli')[L] }, items: C.reviews.map((r) => it('testimonial', { quote: r.quote[L], name: r.name, rating: 5 })) }
-    case 'faq': return { ...base, props: { heading: l3('Questions', 'คำถามที่พบบ่อย', 'Pertanyaan')[L] }, items: C.faq.map((q) => it('question', { q: q.q[L], a: q.a[L] })) }
+    case 'collection-list': return { ...base, props: { heading: l3('Shop by type', 'เลือกตามหมวด', 'Belanja per kategori')[L] }, items: [1, 2, 3].map((i) => it('collection', { name: `${l3('Category', 'หมวด', 'Kategori')[L]} ${i}`, image: art(i) })) }
+    case 'image-with-text': return { ...base, props: { heading: l3('About us', 'เกี่ยวกับเรา', 'Tentang kami')[L], text: l3('Tell your story here.', 'เล่าเรื่องของร้านคุณที่นี่', 'Ceritakan tokomu di sini.')[L], buttonLabel: '', image: cat ? `story-${cat}` : 'story-ph' } }
+    case 'testimonials': return { ...base, scheme: 'scheme-2', props: { heading: l3('From our buyers', 'จากลูกค้าของเรา', 'Dari pembeli kami')[L] }, items: [it('testimonial', { quote: l3('Write what a buyer said about you.', 'เขียนสิ่งที่ลูกค้าพูดถึงร้านคุณ', 'Tulis apa kata pembeli tentang tokomu.')[L], name: l3('Buyer', 'ลูกค้า', 'Pembeli')[L], rating: 5 })] }
+    case 'faq': return { ...base, props: { heading: l3('Questions', 'คำถามที่พบบ่อย', 'Pertanyaan')[L] }, items: [1, 2].map(() => it('question', { q: l3('Write a question buyers ask', 'เขียนคำถามที่ลูกค้าถามบ่อย', 'Tulis pertanyaan yang sering ditanyakan pembeli')[L], a: l3('Write your answer here.', 'เขียนคำตอบของคุณที่นี่', 'Tulis jawabanmu di sini.')[L] })) }
     case 'chat-order-banner': return { ...base, scheme: 'scheme-3', props: {
       heading: l3('Prefer to order by chat?', 'อยากสั่งผ่านแชทไหม', 'Lebih suka pesan lewat chat?')[L],
-      text: l3(`Send us your order on ${chat}. We reply within the hour.`, `ส่งออเดอร์มาทาง ${chat} เราตอบภายในหนึ่งชั่วโมง`, `Kirim pesananmu lewat ${chat}. Kami balas dalam satu jam.`)[L],
+      text: l3(`Send us your order on ${chat}.`, `ส่งออเดอร์มาทาง ${chat}`, `Kirim pesananmu lewat ${chat}.`)[L],
       buttonLabel: l3(`Order via ${chat}`, `สั่งผ่าน ${chat}`, `Pesan via ${chat}`)[L] } }
-    case 'gallery': return { ...base, props: {}, items: [1, 2, 3, 4, 5].map((i) => it('photo', { image: `${cat}-${((i - 1) % 4) + 1}` })) }
+    case 'gallery': return { ...base, props: {}, items: [1, 2, 3, 4, 5].map((i) => it('photo', { image: art(i) })) }
     default: return { ...base, props: {} }
   }
 }

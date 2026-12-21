@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { useApp } from '../state/store'
+import type { Locale } from '../types'
 
 export function useWinWidth() {
   const [w, setW] = useState(window.innerWidth)
@@ -38,4 +40,41 @@ export function FakeQr({ seed, size = 132 }: { seed: string; size?: number }) {
 
 export function copyText(t: string) {
   try { navigator.clipboard?.writeText(t) } catch { /* demo */ }
+}
+
+// ---------- live / draft state: one source for editor, preview and dashboard ----------
+export const sameDoc = (a: unknown, b: unknown) => a === b || JSON.stringify(a) === JSON.stringify(b)
+
+/** True when the draft differs from what buyers see (or nothing is live yet). */
+export function useDirty() {
+  const live = useApp((s) => s.live)
+  const draft = useApp((s) => s.draft)
+  return useMemo(() => !live || !sameDoc(live, draft), [live, draft])
+}
+/** Changes waiting to publish. Never 0 while the draft differs from live (undo after a publish). */
+export function useChangeCount() {
+  const n = useApp((s) => s.changesSincePublish)
+  const live = useApp((s) => s.live)
+  const dirty = useDirty()
+  return live && dirty ? Math.max(n, 1) : live ? 0 : n
+}
+export type LiveStatus = 'never' | 'live' | 'draft'
+export function useLiveStatus(): LiveStatus {
+  const live = useApp((s) => s.live)
+  const dirty = useDirty()
+  return !live ? 'never' : dirty ? 'draft' : 'live'
+}
+export function storeLink(name: string) { return `https://${slugify(name)}.proseller.shop` }
+
+/** "9 minutes ago" in the owner's language (past tense). */
+export function relativeTime(iso: string, locale: Locale, justNow: string) {
+  const diff = (new Date(iso).getTime() - Date.now()) / 1000
+  const abs = Math.abs(diff)
+  if (abs < 60) return justNow
+  const tag = locale === 'th' ? 'th-TH' : locale === 'id' ? 'id-ID' : 'en-GB'
+  const rtf = new Intl.RelativeTimeFormat(tag, { numeric: 'auto' })
+  if (abs < 3600) return rtf.format(Math.round(diff / 60), 'minute')
+  if (abs < 86400) return rtf.format(Math.round(diff / 3600), 'hour')
+  if (abs < 86400 * 30) return rtf.format(Math.round(diff / 86400), 'day')
+  return rtf.format(Math.round(diff / (86400 * 30)), 'month')
 }

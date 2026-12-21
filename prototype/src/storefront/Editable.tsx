@@ -24,7 +24,8 @@ export function Txt({ as: Tag = 'span', sectionId, field, itemId, value, classNa
       ref.current.focus()
       const r = document.createRange()
       r.selectNodeContents(ref.current)
-      r.collapse(false)
+      // Small screens: select everything so typing replaces the text (EDT-01). Laptops: cursor at the end.
+      if (window.innerWidth >= 768) r.collapse(false)
       const sel = window.getSelection()
       sel?.removeAllRanges()
       sel?.addRange(r)

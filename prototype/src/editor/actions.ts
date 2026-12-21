@@ -216,28 +216,66 @@ export function liveSectionProp(id: string, key: string, value: any, itemId?: st
 }
 
 // ---- templates ----
-export function applyTheme(doc: StoreDoc, themeId: string): { doc: StoreDoc; changed: number } {
-  const th = themeById(themeId)
-  let changed = 0
-  const next = structuredClone(doc)
-  next.themeId = themeId
-  for (const s of next.sections) {
-    const v = (th.sectionVariants as any)[s.type] as { allowed: string[]; default: string } | undefined
-    if (v && !v.allowed.includes(s.variant)) {
-      s.variant = v.default
-      changed++
-    }
-    if (!th.schemes.some((x) => x.id === s.scheme)) s.scheme = th.schemes[0].id
-  }
-  return { doc: next, changed }
+export interface TemplatePlan {
+  doc: StoreDoc
+  layoutChanged: SectionType[] // sections that got another layout because the template does not have the old one
+  keptColours: SectionType[] // sections where the seller's own colour set is kept (Keep my colours on)
+  replacedColours: SectionType[] // sections whose own colour set is replaced by the template's (Keep my colours off)
 }
 
-export function useTemplate(themeId: string) {
-  const { doc, changed } = applyTheme(app().draft, themeId)
+const defaultScheme = (themeId: string, type: SectionType): string | undefined =>
+  ((themeById(themeId) as any).homeSections as { section: string; scheme: string }[]).find((h) => h.section === type)?.scheme
+
+/**
+ * One function for both "Try" and "Use this template", so the result of Use always equals the try (TPL-01).
+ * keep=false: every section takes the template's own colour set. keep=true: sections the seller coloured keep their set.
+ */
+export function planTemplate(doc: StoreDoc, themeId: string, keep: boolean): TemplatePlan {
+  const th = themeById(themeId)
+  const next = structuredClone(doc)
+  next.themeId = themeId
+  const layoutChanged: SectionType[] = [], keptColours: SectionType[] = [], replacedColours: SectionType[] = []
+  for (const s of next.sections) {
+    const v = (th.sectionVariants as any)[s.type] as { allowed: string[]; default: string } | undefined
+    if (v && !v.allowed.includes(s.variant)) { s.variant = v.default; if (!layoutChanged.includes(s.type)) layoutChanged.push(s.type) }
+    const before = defaultScheme(doc.themeId, s.type)
+    const own = before !== undefined && s.scheme !== before
+    if (keep) { if (own) keptColours.push(s.type) }
+    else { const d = defaultScheme(themeId, s.type); if (own) replacedColours.push(s.type); if (d) s.scheme = d }
+    if (!th.schemes.some((x) => x.id === s.scheme)) s.scheme = th.schemes[0].id
+  }
+  return { doc: next, layoutChanged, keptColours, replacedColours }
+}
+
+export function namesList(types: SectionType[], max = 3) {
+  const names = types.map((x) => sectionName(x))
+  return names.length > max ? names.slice(0, max).join(', ') + ' +' + (names.length - max) : names.join(', ')
+}
+
+export function useTemplate(themeId: string, keep = useUi.getState().tryKeep) {
+  const plan = planTemplate(app().draft, themeId, keep)
   app().updateDraft((d) => {
-    d.themeId = doc.themeId
-    d.sections = doc.sections
+    d.themeId = plan.doc.themeId
+    d.sections = plan.doc.sections
   })
   useUi.getState().set({ tryThemeId: undefined })
-  app().toast(changed ? tt('editor.toast.template.changed', { n: changed }) : tt('editor.toast.template.ok'), { label: tt('core.undo'), run: () => app().undo() })
+  app().toast(plan.layoutChanged.length ? tt('editor.toast.template.changed', { names: namesList(plan.layoutChanged, 4) }) : tt('editor.toast.template.ok'), { label: tt('core.undo'), run: () => app().undo() })
+}
+
+/** PHN-02: switch on a section that shipped hidden. Undoable. */
+export function switchOn(id: string) {
+  const sec = app().draft.sections.find((s) => s.id === id)
+  if (!sec) return
+  app().updateDraft((d) => { const x = d.sections.find((y) => y.id === id); if (x) x.hidden = false })
+  app().select({ sectionId: id })
+  useUi.getState().requestScroll(id)
+  app().toast(tt('editor.toast.switchedOn', { name: sectionName(sec.type) }), { label: tt('core.undo'), run: () => app().undo() })
+}
+
+/** "FAQ", "FAQ 2": a repeated section type gets a number (EDT-04). */
+export function sectionLabel(sections: Section[], s: Section) {
+  const same = sections.filter((x) => x.type === s.type)
+  const n = same.findIndex((x) => x.id === s.id)
+  if (same.length > 1 && s.optional && typeof s.props.heading === 'string' && s.props.heading.trim()) return s.props.heading.trim()
+  return same.length > 1 ? `${tt('editor.sec.' + s.type)} ${n + 1}` : tt('editor.sec.' + s.type)
 }

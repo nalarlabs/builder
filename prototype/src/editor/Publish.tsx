@@ -1,6 +1,6 @@
 // Publish dialog (editor-spec 10.7) and the version history drawer (10.4).
-import { useMemo, useState } from 'react'
-import { Check, Copy, Link2, MessageCircle, QrCode, X } from 'lucide-react'
+import { useEffect, useMemo, useState } from 'react'
+import { Check, ChevronDown, ChevronRight, Copy, History as HistoryIcon, Link2, MessageCircle, QrCode, Undo2, X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -8,8 +8,10 @@ import { dateShort, timeShort } from '../lib/format'
 import { Modal } from '../ui/kit'
 import { StoreHome } from '../storefront/StoreHome'
 import type { StoreDoc } from '../types'
+import { CONTENT } from '../data/sample'
 import { useUi } from './ui'
-import { copyText, FakeQr, slugify } from './lib'
+import { PLACEHOLDER_TEXT } from './catalog'
+import { copyText, FakeQr, relativeTime, sameDoc, slugify, storeLink, useDirty } from './lib'
 import { commitEdit, sectionName } from './actions'
 
 type T = ReturnType<typeof useT>
@@ -47,11 +49,47 @@ export function diffDocs(live: StoreDoc | null, draft: StoreDoc, t: T): { page: 
   return { page, style }
 }
 
+/** A one-line "what changed" for the version list, built from the same diff the dialog shows (PUB-04). */
+export function changeSummary(live: StoreDoc | null, draft: StoreDoc, t: T): string {
+  if (!live) return t('editor.diff.first')
+  const d = diffDocs(live, draft, t)
+  const all = [...d.page, ...d.style]
+  return all.slice(0, 3).join(', ') + (all.length > 3 ? ` +${all.length - 3}` : '')
+}
+
+export interface Placeholder { sectionId: string; itemId?: string; label: string }
+const SAMPLE_ANSWERS = Object.values(CONTENT).flatMap((c) => c.faq.flatMap((f) => Object.values(f.a) as string[]))
+/** Sample or placeholder text that is still on a visible section (PUB-06). A warning, never a block. */
+export function findPlaceholders(doc: StoreDoc): Placeholder[] {
+  const out: Placeholder[] = []
+  const isPh = (v: unknown, faqAnswer = false) => typeof v === 'string' && !!v.trim() && (PLACEHOLDER_TEXT.includes(v.trim()) || (faqAnswer && SAMPLE_ANSWERS.includes(v.trim())))
+  for (const s of doc.sections) {
+    if (s.hidden) continue
+    for (const v of Object.values(s.props)) if (isPh(v)) out.push({ sectionId: s.id, label: `${sectionName(s.type)}: ${String(v)}` })
+    for (const it of s.items ?? []) {
+      const hit = Object.entries(it.props).find(([k, v]) => isPh(v, s.type === 'faq' && k === 'a'))
+      if (hit) out.push({ sectionId: s.id, itemId: it.id, label: `${sectionName(s.type)}: ${String(hit[1])}` })
+    }
+  }
+  return out
+}
+
 export function PhoneThumb({ doc, w = 390, zoom = 0.58, h = 420 }: { doc: StoreDoc; w?: number; zoom?: number; h?: number }) {
   return (
     <div className="pv" style={{ width: w * zoom + 16, height: h }}>
       <div style={{ width: w, zoom, pointerEvents: 'none' }} {...({ inert: '' } as any)}>
-        <StoreHome doc={doc} width={w} ctx={{ mode: 'preview', device: 'phone', go: () => {} }} />
+        <StoreHome doc={doc} width={w} ctx={{ mode: 'preview', device: 'phone', go: () => {}, doc } as any} />
+      </div>
+    </div>
+  )
+}
+
+/** Small live-rendered picture of a version, phone-size and scaled down (PUB-04). */
+export function VersionThumb({ doc }: { doc: StoreDoc }) {
+  return (
+    <div className="vthumb" aria-hidden>
+      <div style={{ width: 390, zoom: 0.2, pointerEvents: 'none' }} {...({ inert: '' } as any)}>
+        <StoreHome doc={doc} width={390} ctx={{ mode: 'preview', device: 'phone', go: () => {}, doc } as any} />
       </div>
     </div>
   )
@@ -62,20 +100,30 @@ export function PublishDialog() {
   const open = useUi((s) => s.publishOpen)
   const set = useUi((s) => s.set)
   const s = useApp()
+  const dirty = useDirty()
   const [done, setDone] = useState(false)
+  const [nameOpen, setNameOpen] = useState(false)
+  const [vname, setVname] = useState('')
   const shareOpen = useUi((x) => x.shareOpen)
   const [handle, setHandle] = useState('')
   const slug = slugify(s.draft.name)
   const first = !s.live
   const diff = useMemo(() => diffDocs(s.live, s.draft, t), [s.live, s.draft, t])
+  const ph = useMemo(() => findPlaceholders(s.draft), [s.draft])
   if (!open) return null
-  const close = () => { set({ publishOpen: false }); setTimeout(() => setDone(false), 200) }
-  const samples = s.products.filter((p) => p.sample).length
+  const close = () => { setDone(false); setNameOpen(false); setVname(''); set({ publishOpen: false, shareOpen: false }) }
+  const samples = s.products.filter((p) => p.sample)
   const hasChat = s.draft.sections.some((x) => x.type === 'chat-order-banner' && !x.hidden)
   const needChat = hasChat && !s.chatHandle
-  const empty = s.draft.sections.filter((x) => SECTION_EMPTY(x)).length
+  const empty = s.draft.sections.filter((x) => !x.hidden && SECTION_EMPTY(x)).length
   const chatName = s.country === 'TH' ? 'LINE' : 'WhatsApp'
-  const link = `https://${slug}.proseller.shop`
+  const link = storeLink(s.draft.name)
+  const review = (p: Placeholder) => {
+    close()
+    s.select({ sectionId: p.sectionId, itemId: p.itemId })
+    set({ page: 'home', sheet: 'peek', sheetPanel: undefined })
+    useUi.getState().requestScroll(p.sectionId)
+  }
 
   if (done) {
     return (
@@ -91,17 +139,20 @@ export function PublishDialog() {
             <button className="btn btn-secondary" onClick={() => useUi.getState().set({ shareOpen: true })}><QrCode size={14} />QR</button>
           </div>
           <button className="btn btn-primary btn-lg" onClick={() => { close(); navigate('/shop') }}>{t('editor.pub.open')}</button>
+          <button className="btn btn-text" onClick={close}>{t('core.close')}</button>
         </div>
         {shareOpen && <div className="qr-pop"><FakeQr seed={slug} /><span className="t-helper">{t('editor.qr.note')}</span><button className="btn btn-text btn-sm" onClick={() => useUi.getState().set({ shareOpen: false })}>{t('core.close')}</button></div>}
       </Modal>
     )
   }
 
+  const nothing = !!s.live && !dirty
   return (
     <Modal title={t('editor.pub.title')} wide onClose={close}
-      footer={<><button className="btn btn-secondary" onClick={close}>{t('core.cancel')}</button><button className="btn btn-primary" onClick={() => { commitEdit(); s.publish(); setDone(true) }}>{t('core.publish')}</button></>}>
+      footer={<><button className="btn btn-secondary" onClick={close}>{t('core.cancel')}</button><button className="btn btn-primary" disabled={nothing} onClick={() => { commitEdit(); s.publish({ summary: changeSummary(s.live, s.draft, t), name: vname.trim() || undefined }); setDone(true) }}>{t('core.publish')}</button></>}>
       <div className="pub">
         <div className="pub-main">
+          {s.live && dirty && s.changesSincePublish === 0 && <p className="t-helper" style={{ margin: '0 0 8px' }}>{t('editor.count.undone')}</p>}
           <h3 className="t-title">{t('editor.pub.changed')}</h3>
           <div className="t-label" style={{ marginTop: 8, color: 'var(--color-text-warm)' }}>{t('editor.page.home')}</div>
           <ul className="plain">{diff.page.length ? diff.page.map((x, i) => <li key={i}>{x}</li>) : <li>{t('editor.diff.none')}</li>}</ul>
@@ -109,7 +160,19 @@ export function PublishDialog() {
 
           <h3 className="t-title" style={{ marginTop: 16 }}>{t('editor.pub.checks')}</h3>
           <ul className="checks">
-            {samples > 0 && <li className="warn">{t('editor.chk.samples', { n: samples })}</li>}
+            {samples.length > 0 && (
+              <li className="warn block">
+                <div>{t('editor.chk.samples', { n: samples.length })} {samples.slice(0, 3).map((p) => p.name).join(', ')}</div>
+                <button className="btn btn-secondary btn-sm" style={{ marginTop: 6 }} onClick={() => { close(); navigate('/dashboard/products') }}>{t('editor.chk.reviewSamples')}</button>
+              </li>
+            )}
+            {ph.length > 0 && (
+              <li className="warn block">
+                <div>{t('editor.chk.placeholders', { n: ph.length })}</div>
+                <ul className="ph-list">{ph.slice(0, 3).map((p, i) => <li key={i}>{p.label}</li>)}{ph.length > 3 && <li>+{ph.length - 3}</li>}</ul>
+                <button className="btn btn-secondary btn-sm" style={{ marginTop: 6 }} onClick={() => review(ph[0])}>{t('editor.chk.review')}</button>
+              </li>
+            )}
             {empty > 0 && <li className="warn">{t('editor.chk.empty', { n: empty })}</li>}
             {needChat && (
               <li className="warn block">
@@ -121,8 +184,18 @@ export function PublishDialog() {
                 <span className="t-helper">{t(s.country === 'TH' ? 'editor.chk.addLine' : 'editor.chk.addWa')}</span>
               </li>
             )}
-            {!samples && !empty && !needChat && <li className="ok">{t('editor.chk.ok')}</li>}
+            {!samples.length && !ph.length && !empty && !needChat && <li className="ok">{t('editor.chk.ok')}</li>}
           </ul>
+
+          <div className="pub-name">
+            <button className="more-btn" aria-expanded={nameOpen} onClick={() => setNameOpen((o) => !o)}>{nameOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}{t('editor.ver.nameIt')}</button>
+            {nameOpen && <input className="input" value={vname} maxLength={40} placeholder={t('editor.ver.namePh')} aria-label={t('editor.ver.nameIt')} onChange={(e) => setVname(e.target.value)} />}
+          </div>
+
+          <div className="pub-links">
+            <button className="btn btn-text btn-sm" onClick={() => { close(); set({ historyOpen: true }) }}><HistoryIcon size={14} />{t('editor.history')}</button>
+            {s.versions.length >= 2 && <button className="btn btn-text btn-sm" onClick={() => { close(); set({ restoreIdx: 1 }) }}><Undo2 size={14} />{t('editor.back.last')}</button>}
+          </div>
 
           {first && (
             <div className="firstpub">
@@ -145,37 +218,89 @@ function SECTION_EMPTY(x: StoreDoc['sections'][number]) {
   return ['faq', 'testimonials', 'gallery', 'collection-list', 'trust-strip'].includes(x.type) && !(x.items?.length)
 }
 
+/** Version history (PUB-01..04): laptop drawer, full-screen sheet on a phone. */
 export function HistoryDrawer() {
   const t = useT()
   const open = useUi((s) => s.historyOpen)
   const set = useUi((s) => s.set)
   const versions = useApp((s) => s.versions)
-  const ui = useApp((s) => s.uiLocale)
-  const restore = useApp((s) => s.restoreVersion)
-  const toast = useApp((s) => s.toast)
+  const locale = useApp((s) => s.uiLocale)
   const live = useApp((s) => s.live)
   if (!open) return null
+  const liveIdx = versions.findIndex((v) => sameDoc(v.doc, live))
+  const close = () => set({ historyOpen: false })
   return (
-    <div className="scrim drawer-scrim" onMouseDown={(e) => e.target === e.currentTarget && set({ historyOpen: false })}>
+    <div className="scrim drawer-scrim" onMouseDown={(e) => e.target === e.currentTarget && close()}>
       <aside className="drawer" role="dialog" aria-label={t('editor.history')}>
+        <KeyClose onClose={close} />
         <div className="row between" style={{ padding: '16px 20px' }}>
           <h2 className="t-heading" style={{ fontSize: 18 }}>{t('editor.history')}</h2>
-          <button className="btn btn-text btn-icon" aria-label={t('core.close')} onClick={() => set({ historyOpen: false })}><X size={18} /></button>
+          <button className="btn btn-text btn-icon big" aria-label={t('core.close')} onClick={close}><X size={18} /></button>
         </div>
         <p className="t-helper" style={{ padding: '0 20px 12px', margin: 0 }}>{t('editor.history.help')}</p>
         <div className="vlist">
           {versions.length === 0 && <div className="empty-v">{t('editor.history.empty')}</div>}
-          {versions.map((v, i) => (
-            <div key={v.at} className="vrow">
-              <div>
-                <b className="t-title">{dateShort(v.at, ui)} · {timeShort(v.at, ui)}</b>
-                <div className="t-helper">{i === versions.length - 1 ? t('editor.history.first') : t('editor.history.pub')}{live === v.doc ? ` · ${t('editor.history.live')}` : ''}</div>
+          {versions.map((v, i) => {
+            const isLive = i === liveIdx
+            const summary = v.summary === 'restore' ? t('editor.ver.restored') : v.summary || (i === versions.length - 1 ? t('editor.diff.first') : '')
+            return (
+              <div key={v.at} className={'vcard' + (isLive ? ' live' : '')}>
+                {i < 10 ? <VersionThumb doc={v.doc} /> : <div className="vthumb none" aria-hidden />}
+                <div className="vbody">
+                  <div className="row" style={{ gap: 6, flexWrap: 'wrap' }}>
+                    <b className="t-title">{v.name || (i === versions.length - 1 ? t('editor.history.first') : t('editor.history.pub'))}</b>
+                    {isLive && <span className="badge badge-info">{t('editor.history.live')}</span>}
+                  </div>
+                  <div className="t-helper">{t('editor.ver.published', { when: relativeTime(v.at, locale, t('editor.ver.justNow')) })}</div>
+                  <div className="t-helper">{dateShort(v.at, locale)} · {timeShort(v.at, locale)} · {t('editor.ver.by')} {v.by === 'owner' ? t('editor.ver.you') : v.by}</div>
+                  {summary && <div className="vsum">{summary}</div>}
+                  <button className="btn btn-secondary btn-sm" style={{ marginTop: 8 }} onClick={() => set({ restoreIdx: i })}>{t('editor.history.restore')}</button>
+                </div>
               </div>
-              <button className="btn btn-secondary btn-sm" onClick={() => { restore(i); set({ historyOpen: false }); toast(t('editor.toast.restored')) }}>{t('editor.history.restore')}</button>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </aside>
     </div>
+  )
+}
+
+function KeyClose({ onClose }: { onClose: () => void }) {
+  useEffect(() => {
+    const k = (e: KeyboardEvent) => e.key === 'Escape' && onClose()
+    window.addEventListener('keydown', k)
+    return () => window.removeEventListener('keydown', k)
+  }, [onClose])
+  return null
+}
+
+/** PUB-02 / PUB-03: preview of a version and one confirm. "Restore and publish" is one step. */
+export function RestoreDialog() {
+  const t = useT()
+  const idx = useUi((s) => s.restoreIdx)
+  const set = useUi((s) => s.set)
+  const s = useApp()
+  if (idx === undefined) return null
+  const v = s.versions[idx]
+  if (!v) return null
+  const isLive = sameDoc(v.doc, s.live)
+  const close = () => set({ restoreIdx: undefined })
+  const go = () => {
+    if (idx === 1) s.backToLastVersion(); else s.restoreAndPublish(idx)
+    set({ restoreIdx: undefined, historyOpen: false, publishOpen: false })
+    s.toast(t('editor.toast.restoredLive'))
+  }
+  return (
+    <Modal title={isLive ? t('editor.restore.title') : t('editor.restore.confirmTitle')} onClose={close}
+      footer={<><button className="btn btn-secondary" onClick={close}>{t(isLive ? 'core.close' : 'core.cancel')}</button>{!isLive && <button className="btn btn-primary" onClick={go}>{t('editor.restore.go')}</button>}</>}>
+      <div className="restore">
+        <PhoneThumb doc={v.doc} zoom={0.5} h={340} />
+        <div className="col" style={{ gap: 8 }}>
+          {v.name && <b className="t-title">{v.name}</b>}
+          <p style={{ margin: 0 }}>{isLive ? t('editor.restore.isLive') : t('editor.restore.body')}</p>
+          {!isLive && <p className="t-helper" style={{ margin: 0 }}>{t('editor.restore.keep')}</p>}
+        </div>
+      </div>
+    </Modal>
   )
 }

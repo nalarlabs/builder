@@ -1,40 +1,86 @@
 // Top bar, notices (plan usage, late bill, read-only), first-visit tips, save status.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, CircleHelp, Clock, Eye, History, Monitor, Redo2, Smartphone, Undo2, X } from 'lucide-react'
+import { ArrowLeft, CircleHelp, Clock, Eye, History, Link2, Monitor, MoreHorizontal, Redo2, Settings, Smartphone, Undo2, X } from 'lucide-react'
 import { useApp, useCheckoutsUsed } from '../state/store'
+import { copyText, storeLink, useChangeCount, useDirty, useLiveStatus } from './lib'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { money } from '../lib/format'
 import { PLAN_LIMITS, PLAN_PRICES } from '../data/sample'
 import { useUi } from './ui'
 
-export function useSaveStatus() {
+/** Plain save state next to Publish (EDT-03) and what the number means (tap or hover). Reads the same draft-vs-live state as preview and dashboard. */
+export function SaveState({ compact }: { compact?: boolean }) {
+  const t = useT()
   const draft = useApp((s) => s.draft)
-  const changes = useApp((s) => s.changesSincePublish)
-  const live = useApp((s) => s.live)
+  const status = useLiveStatus()
+  const n = useChangeCount()
   const [saving, setSaving] = useState(false)
+  const [open, setOpen] = useState(false)
   const first = useRef(true)
   useEffect(() => {
     if (first.current) { first.current = false; return }
     setSaving(true)
-    const id = setTimeout(() => setSaving(false), 800)
+    const id = setTimeout(() => setSaving(false), 700)
     return () => clearTimeout(id)
   }, [draft])
-  return saving ? 'saving' : live && changes === 0 ? 'live' : 'draft'
+  const key = saving ? 'saving' : status === 'live' ? 'live' : 'draft'
+  const explain = status === 'live'
+    ? t('editor.count.none')
+    : status === 'draft' && n === 1 && useApp.getState().changesSincePublish === 0
+      ? t('editor.count.undone')
+      : t('editor.count.many', { n: Math.max(n, 1) })
+  return (
+    <span className={'savewrap' + (compact ? ' savewrap-compact' : '')} data-tip="save">
+      <button className={'save save-' + key} aria-expanded={open} title={explain} onClick={() => setOpen((o) => !o)}>
+        <span className="dot" />
+        <span>{t('editor.status.' + key)}</span>
+        {n > 0 && !saving && <span className="save-n">{t(n === 1 ? 'editor.count.chip1' : 'editor.count.chip', { n })}</span>}
+      </button>
+      <span className={'save-pop' + (open ? ' show' : '')} role="status">{explain}</span>
+    </span>
+  )
+}
+
+/** The ⋯ menu: version history, copy store link, settings and language (PUB-01, PUB-07, EDT-04). */
+export function MoreMenu({ phone }: { phone?: boolean }) {
+  const t = useT()
+  const s = useApp()
+  const set = useUi((x) => x.set)
+  const [open, setOpen] = useState(false)
+  const link = storeLink(s.draft.name)
+  const item = (I: any, label: string, run: () => void) => (
+    <button role="menuitem" onClick={() => { setOpen(false); run() }}><I size={16} />{label}</button>
+  )
+  return (
+    <span className="morewrap">
+      <button className={'btn btn-text btn-icon' + (phone ? ' big' : '')} aria-label={t('editor.more')} title={t('editor.more')} aria-expanded={open} onClick={() => setOpen((o) => !o)}><MoreHorizontal size={18} /></button>
+      {open && <div className="more-scrim" onMouseDown={() => setOpen(false)} />}
+      {open && (
+        <div className="more-menu" role="menu">
+          {item(History, t('editor.history'), () => set({ historyOpen: true }))}
+          {item(Link2, t('editor.copyLink'), () => { copyText(link); s.toast(t('editor.toast.copied')) })}
+          {item(Settings, t('editor.settings'), () => navigate('/dashboard/settings'))}
+          {phone && item(Eye, t('core.preview'), () => navigate('/preview?device=phone'))}
+        </div>
+      )}
+    </span>
+  )
 }
 
 export function TopBar({ readOnly }: { readOnly: boolean }) {
   const t = useT()
   const s = useApp()
   const ui = useUi()
-  const status = useSaveStatus()
-  const publishDisabled = readOnly || (!!s.live && s.changesSincePublish === 0)
-  const tip = readOnly ? t('editor.ro.short') : publishDisabled ? t('editor.noChanges') : undefined
+  const dirty = useDirty()
+  const n = useChangeCount()
+  const publishDisabled = readOnly || (!!s.live && !dirty)
+  const tip = readOnly ? t('editor.ro.short') : publishDisabled ? t('editor.noChanges') : n > 0 ? t('editor.count.many', { n }) : undefined
   return (
     <header className="tb">
       <button className="btn btn-text" onClick={() => navigate('/dashboard')}><ArrowLeft size={16} /><span className="tb-hide-s">{t('editor.back')}</span></button>
       <span className="tb-name ellipsis" title={s.draft.name}>{s.draft.name}</span>
-      <select className="select tb-page" aria-label={t('editor.page')} value={ui.page} onChange={(e) => { s.select({}); ui.set({ page: e.target.value as any, editing: undefined, hover: undefined }) }}>
+      <select className="select tb-page" aria-label={t('editor.page')} value={ui.page} onChange={(e) => { s.select({}); ui.set({ page: e.target.value as any, editing: undefined, hover: undefined, priceNote: undefined }) }}>
         <optgroup label={t('editor.pages.yours')}><option value="home">{t('editor.page.home')}</option></optgroup>
         <optgroup label={t('editor.pages.store')}>
           <option value="product">{t('editor.page.product')}</option><option value="cart">{t('editor.page.cart')}</option><option value="checkout">{t('editor.page.checkout')}</option>
@@ -47,15 +93,15 @@ export function TopBar({ readOnly }: { readOnly: boolean }) {
       <span className="spacer" />
       <button className="btn btn-text btn-icon" aria-label={t('core.undo')} title={t('core.undo')} disabled={!s.past.length || readOnly} onClick={s.undo}><Undo2 size={16} /></button>
       <button className="btn btn-text btn-icon" aria-label={t('core.redo')} title={t('core.redo')} disabled={!s.future.length || readOnly} onClick={s.redo}><Redo2 size={16} /></button>
-      <button className={'save save-' + status} data-tip="save" onClick={() => ui.set({ historyOpen: true })}>
-        <span className="dot" />{t('editor.status.' + status)}
-      </button>
+      <SaveState />
       <button className="btn btn-text btn-icon" aria-label={t('editor.history')} title={t('editor.history')} onClick={() => ui.set({ historyOpen: true })}><History size={16} /></button>
+      <button className="btn btn-text tb-settings" aria-label={t('editor.settings')} title={t('editor.settings')} onClick={() => navigate('/dashboard/settings')}><Settings size={16} /><span className="tb-hide-s">{t('editor.settings.short')}</span></button>
       <button className="btn btn-text btn-icon" aria-label={t('editor.tips.show')} title={t('editor.tips.show')} onClick={() => { localStorage.removeItem('proseller-tips'); ui.set({ tipsTick: ui.tipsTick + 1 }) }}><CircleHelp size={16} /></button>
+      <MoreMenu />
       <button className="btn btn-secondary" onClick={() => navigate('/preview')}><Eye size={16} /><span className="tb-hide-s">{t('core.preview')}</span></button>
       <span title={tip} data-tip="publish">
         <button className="btn btn-primary" disabled={publishDisabled} onClick={() => ui.set({ publishOpen: true })}>
-          {s.changesSincePublish > 0 ? t('editor.publishN', { n: s.changesSincePublish }) : t('core.publish')}
+          {n > 0 ? t('editor.publishN', { n }) : t('core.publish')}
         </button>
       </span>
     </header>
@@ -106,7 +152,7 @@ export function Tips() {
         const el = document.querySelector(`[data-tip="${tp.anchor}"]`) as HTMLElement | null
         if (!el) continue
         const r = el.getBoundingClientRect()
-        p[tp.id] = tp.place === 'canvas' ? { x: r.left + Math.min(r.width / 2, 300), y: r.top + 120 } : { x: tp.id === 'publish' ? r.right : r.left + r.width / 2, y: r.bottom + 10 }
+        p[tp.id] = tp.place === 'canvas' ? { x: r.left + Math.min(r.width / 2, 300), y: Math.min(r.bottom, window.innerHeight) - 72 } : { x: tp.id === 'publish' ? r.right : r.left + r.width / 2, y: r.bottom + 10 }
       }
       setPos(p)
     }
