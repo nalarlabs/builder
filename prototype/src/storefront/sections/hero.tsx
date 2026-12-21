@@ -2,15 +2,14 @@ import { registerSection } from '../registry'
 import { SectionShell } from '../SectionShell'
 import { Txt } from '../Editable'
 import { useStore } from '../context'
-import { useApp } from '../../state/store'
-import { Img, useChat, useTheme, Price, ChatHint, Icon } from './common'
+import { Img, ProductImg, useChat, useTheme, Price, ChatHint, Icon, useVisibleProducts } from './common'
 import type { Section } from '../../types'
 
 function Hero({ section }: { section: Section }) {
   const ctx = useStore()
   const chat = useChat()
   const theme = useTheme()
-  const products = useApp((s) => s.products)
+  const products = useVisibleProducts()
   const p = section.props
   const v = section.variant
   const prod = products.find((x) => x.id === p.productId) ?? products[0]
@@ -49,7 +48,7 @@ function Hero({ section }: { section: Section }) {
         <div className="sf-container sf-pad sf-hero-split">
           {text}
           <div className="sf-spot">
-            <div className="sf-spot-disc"><Img k={prod?.art ?? p.image} ratio="1:1" className="round" rounded={false} /></div>
+            <div className="sf-spot-disc">{prod ? <ProductImg product={prod} ratio="1:1" className="round" rounded={false} /> : <Img k={p.image} ratio="1:1" className="round" rounded={false} />}</div>
             <span className="sf-spot-tag">{prod?.name}</span>
           </div>
         </div>

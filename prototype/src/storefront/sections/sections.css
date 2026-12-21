@@ -280,3 +280,16 @@
 .sf-logo { display: inline-flex; align-items: center; justify-content: center; gap: 10px; }
 .sf-logo-mark { width: 36px; height: 36px; border-radius: 50%; overflow: hidden; display: inline-block; flex: none; }
 .sf-logo-mark svg { width: 100%; height: 100%; display: block; }
+
+/* V1: owner photos, chat-only line, empty product cards */
+.sf-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.sf-buy.compact > .sf-btn, .sf-buy.compact > .sf-btn2:not(.icon) { white-space: nowrap; min-width: 0; }
+.sf-chatonly { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-size: 15px; color: var(--s-muted); line-height: 1.45; }
+.sf-chatonly svg { flex: none; margin-top: 2px; }
+.sf-empty-card { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.sf-empty-media { aspect-ratio: 1 / 1; border: 1.5px dashed var(--s-border); border-radius: var(--t-r-image); display: flex; align-items: center; justify-content: center; color: var(--s-muted); background: color-mix(in srgb, var(--s-surface) 60%, transparent); }
+.sf-empty-card p { margin: 0; font-weight: 600; color: var(--s-muted); font-size: 15px; }
+.sf-soon { grid-column: 1 / -1; text-align: center; padding: 40px 16px; border: 1.5px dashed var(--s-border); border-radius: var(--t-r-card); color: var(--s-muted); }
+.sf-soon p { margin: 4px 0 0; }
+.sf-soon b { color: var(--s-heading); font-size: 18px; }
+.sf-ann-hint { font-size: 13px; color: var(--s-muted); border: 1px dashed var(--s-border); border-radius: 8px; padding: 4px 10px; }

@@ -1,9 +1,10 @@
-import { useState, type ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
 import { useApp } from '../../state/store'
 import { useStoreT } from '../../i18n'
 import { themeById } from '../../themes'
 import { money } from '../../lib/format'
 import type { Product, StoreDoc } from '../../types'
+import { fromPrice, isVisibleProduct, variantPrice } from '../../lib/payments'
 import { Art } from '../../data/art'
 import { useStore } from '../context'
 
@@ -70,14 +71,44 @@ export function Img({ k, ratio, className = '', rounded = true }: { k: string; r
   )
 }
 
-export function Price({ product, big }: { product: Product; big?: boolean }) {
+/** Products a buyer may see: no hidden, no sold-out-and-hidden, never the demo samples. */
+export function useVisibleProducts(): Product[] {
+  const products = useApp((s) => s.products)
+  return useMemo(() => products.filter(isVisibleProduct), [products])
+}
+
+/** Owner photo (first = cover) when there is one, else the placeholder art. */
+export function ProductImg({ product, ratio, className = '', rounded = true, photo = 0 }: { product: Product; ratio?: string; className?: string; rounded?: boolean; photo?: number }) {
+  const src = product.photos?.[photo] ?? product.photos?.[0]
+  if (!src) return <Img k={product.art} ratio={ratio} className={className} rounded={rounded} />
+  return (
+    <div className={`sf-img ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined}>
+      <img className="sf-photo" src={src} alt={product.name} loading="lazy" />
+    </div>
+  )
+}
+
+/** Price. Shows "From ฿120" when variant prices differ, unless a variant is given (then that variant's price). */
+export function Price({ product, big, variant }: { product: Product; big?: boolean; variant?: string }) {
   const country = useApp((s) => s.country)
+  const t = useStoreT()
+  const from = variant === undefined ? fromPrice(product) : null
+  const price = variant === undefined ? product.price : variantPrice(product, variant)
+  const differs = !!product.variantPrices && fromPrice(product) !== null
+  const sale = product.compareAt && !differs && product.compareAt > price
   return (
     <span className={`sf-price ${big ? 'big' : ''}`}>
-      <b className={product.compareAt ? 'sale' : ''}>{money(product.price, country)}</b>
-      {product.compareAt ? <s>{money(product.compareAt, country)}</s> : null}
+      <b className={sale ? 'sale' : ''}>{from !== null ? t('sf.from', { price: money(from, country) }) : money(price, country)}</b>
+      {sale ? <s>{money(product.compareAt!, country)}</s> : null}
     </span>
   )
+}
+
+/** The one honest line for Chat only mode (replaces every pay promise). */
+export function ChatOnlyLine() {
+  const t = useStoreT()
+  const chat = useChat()
+  return <p className="sf-chatonly"><Icon name="chat" size={18} />{t('sf.chatOnly', { app: chat.app })}</p>
 }
 
 export function ChatHint() {
@@ -105,14 +136,15 @@ export function BuyButtons({ product, variant, qty = 1, compact, buyNow }: { pro
   const checkout = mode !== 'chat'
   const chatOn = mode !== 'checkout' && chat.show
   const out = product.stock === 0
-  const chatGo = () => ctx.go({ to: 'chat-order', productId: product.id, variant, qty })
+  const pick = !!compact && !!product.options?.length // card: choose the option on the product page first
+  const chatGo = () => ctx.go(pick ? { to: 'product', productId: product.id } : { to: 'chat-order', productId: product.id, variant, qty })
   if (out) return <button className="sf-btn2" disabled>{t('sf.soldOut')}</button>
   if (!checkout && !chatOn) return compact ? null : <p className="sf-hint">{t('sf.noOrderYet')}</p>
   return (
     <div className={`sf-buy ${compact ? 'compact' : ''}`}>
       {checkout && (
-        <button className="sf-btn" onClick={() => ctx.go({ to: 'add-to-cart', productId: product.id, variant, qty })}>
-          <Icon name="cart" size={18} />{t('sf.addToCart')}
+        <button className="sf-btn" onClick={() => ctx.go(pick ? { to: 'product', productId: product.id } : { to: 'add-to-cart', productId: product.id, variant, qty })}>
+          <Icon name="cart" size={18} />{t(compact ? 'sf.addShort' : 'sf.addToCart')}
         </button>
       )}
       {checkout && buyNow && (
@@ -129,14 +161,16 @@ export function BuyButtons({ product, variant, qty = 1, compact, buyNow }: { pro
   )
 }
 
-/** Options + quantity + buttons, used by featured-product and the product page. */
-export function BuyBox({ product, qtyPicker, buyNow }: { product: Product; qtyPicker?: boolean; buyNow?: boolean }) {
+/** Options + quantity + buttons, used by featured-product and the product page. Shows the chosen variant's price. */
+export function BuyBox({ product, qtyPicker, buyNow, showPrice }: { product: Product; qtyPicker?: boolean; buyNow?: boolean; showPrice?: boolean }) {
   const t = useStoreT()
+  const mode = useApp((s) => s.orderingMode)
   const [sel, setSel] = useState<Record<string, string>>({})
   const [qty, setQty] = useState(1)
   const variant = product.options?.length ? product.options.map((o) => sel[o.name] ?? o.values[0]).join(' / ') : undefined
   return (
     <div className="sf-buybox">
+      {showPrice && <Price product={product} big variant={variant ?? ''} />}
       {product.options?.map((o) => (
         <div key={o.name} className="sf-opt">
           <span className="sf-label">{o.name}</span>
@@ -158,6 +192,7 @@ export function BuyBox({ product, qtyPicker, buyNow }: { product: Product; qtyPi
         </div>
       )}
       <BuyButtons product={product} variant={variant} qty={qty} buyNow={buyNow} />
+      {mode === 'chat' && <ChatOnlyLine />}
     </div>
   )
 }
@@ -171,7 +206,7 @@ export function ProductCard({ product }: { product: Product }) {
   return (
     <article className={`sf-card ${c.border ? 'bordered' : ''} ta-${c.textAlign}`}>
       <button className="sf-card-media" onClick={() => ctx.go({ to: 'product', productId: product.id })} aria-label={product.name}>
-        <Img k={product.art} ratio={c.imageRatio} />
+        <ProductImg product={product} ratio={c.imageRatio} />
         {pct > 0 && <span className={`sf-badge ${c.badgePosition}`}>-{pct}%</span>}
         {product.stock === 0 && <span className="sf-badge top-left">{t('sf.soldOut')}</span>}
       </button>
@@ -186,4 +221,34 @@ export function ProductCard({ product }: { product: Product }) {
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="sf-eyebrow">{children}</p>
+}
+
+/**
+ * What shows when the store has no visible product. Editor canvas: three "Add your product" hints.
+ * Live store or preview: one calm "New products coming soon". Never fake products (ONB-03).
+ */
+export function EmptyProducts({ count = 3 }: { count?: number }) {
+  const ctx = useStore()
+  const t = useStoreT()
+  if (ctx.mode !== 'edit')
+    return <div className="sf-soon" role="status"><b>{t('sf.soon.title')}</b><p>{t('sf.soon.text')}</p></div>
+  return (
+    <>
+      {Array.from({ length: Math.min(3, Math.max(1, count)) }).map((_, i) => (
+        <div key={i} className="sf-empty-card" aria-label={t('sf.addYourProduct')}>
+          <div className="sf-empty-media"><Icon name="plus" size={28} /></div>
+          <p>{t('sf.addYourProduct')}</p>
+        </div>
+      ))}
+    </>
+  )
+}
+
+const MENU_ANCHORS = ['product-grid', 'image-with-text', 'faq']
+/** Menu entries whose target section exists and is visible (no "Questions" link when there is no FAQ). */
+export function useMenuLinks(menu: string[]): { label: string; anchor: string }[] {
+  const doc = useDoc()
+  return menu
+    .map((label, i) => ({ label, anchor: MENU_ANCHORS[i] ?? 'product-grid' }))
+    .filter((m) => doc.sections.some((s) => s.type === m.anchor && !s.hidden))
 }

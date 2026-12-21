@@ -4,14 +4,18 @@ import { useApp } from '../state/store'
 import { useRoute, navigate } from '../lib/router'
 import { useStoreT } from '../i18n'
 import { money } from '../lib/format'
-import type { OrderLine, Product } from '../types'
 import { StoreContext, useStore, type StoreCtx, type StoreLink } from './context'
 import { StoreHome } from './StoreHome'
 import { StoreRoot } from './StoreRoot'
 import { useCart } from './cart'
 import { schemeVars } from '../themes'
 import { PhoneFrame, ShopPage, BackLink, shopGo, shopPath, useShopDoc, isPreview } from './shopBase'
-import { BuyBox, Icon, Img, Price, ProductCard, useChat } from './sections/common'
+import { BuyBox, ChatOnlyLine, Icon, Img, ProductCard, ProductImg, useChat, useVisibleProducts } from './sections/common'
+import { buildLines } from './orderLines'
+import type { Product } from '../types'
+import { chatAsksDetails, placeChatOrder, usePendingChat } from './chatOrder'
+import { ChatWho } from './ChatWho'
+import { variantPrice } from '../lib/payments'
 import { Reviews, TrustBadges } from './PageBits'
 import { pageSettings } from '../lib/pages'
 import { Checkout } from './Checkout'
@@ -19,12 +23,7 @@ import { OrderStatus } from './OrderStatus'
 import './sections'
 import './shop.css'
 
-export function buildLines(products: Product[], items: { productId: string; variant?: string; qty: number }[]): OrderLine[] {
-  return items.flatMap((it) => {
-    const p = products.find((x) => x.id === it.productId)
-    return p ? [{ productId: p.id, name: p.name, variant: it.variant, qty: it.qty, price: p.price }] : []
-  })
-}
+export { buildLines }
 
 export function Shop() {
   const { parts } = useRoute()
@@ -61,10 +60,11 @@ export function Shop() {
       }
       case 'chat-order': {
         const items = to.productId ? [{ productId: to.productId, variant: to.variant, qty: to.qty ?? 1 }] : cart.lines
-        const lines = buildLines(app.products, items)
-        if (!lines.length) return navigate('/chat/general')
-        const total = lines.reduce((n, l) => n + l.price * l.qty, 0)
-        const o = app.placeOrder({ source: 'chat', lines, deliveryFee: 0, total, payment: 'chat', status: 'waiting_shop', test: isPreview(), buyer: { name: t('sf.chatBuyer'), phone: '' } })
+        if (!buildLines(app.products, items).length) return navigate('/chat/general')
+        if (chatAsksDetails()) { usePendingChat.getState().set(items, !to.productId); return shopGo('/shop/who') }
+        const o = placeChatOrder(items, undefined, { test: isPreview(), defaultName: t('sf.chatBuyer'), pickupLabel: t('sf.pickup') })
+        if (!o) return navigate('/chat/general')
+        if (!to.productId) cart.clear()
         return navigate('/chat/' + o.id)
       }
       case 'chat': {
@@ -85,6 +85,7 @@ export function Shop() {
     case 'cart': page = <CartPage />; break
     case 'checkout': page = <Checkout />; break
     case 'order': page = <OrderStatus id={parts[2]} />; break
+    case 'who': page = <ChatWho />; break
     default:
       page = (
         <>
@@ -100,42 +101,67 @@ export function Shop() {
   )
 }
 
-function ProductPage({ id }: { id: string }) {
-  const { doc } = useShopDoc()
+/** Photo gallery: owner photos (first = cover) or the placeholder art. Swipe or tap a thumbnail. */
+function Gallery({ product, ratio }: { product: Product; ratio: string }) {
   const t = useStoreT()
-  const products = useApp((s) => s.products)
+  const [shot, setShot] = useState(0)
+  const [x0, setX0] = useState<number | null>(null)
+  const cat = product.art.split('-')[0] ?? 'beauty'
+  const photos = product.photos ?? []
+  const n = photos.length || 3
+  const art = [product.art, `story-${cat}`, `hero-${cat}`]
+  const go = (d: number) => setShot((i) => Math.min(n - 1, Math.max(0, i + d)))
+  const view = (i: number, r: string) => (photos.length ? <ProductImg product={product} photo={i} ratio={r} /> : <Img k={art[i]} ratio={r} />)
+  return (
+    <div className="sf-pp-gal">
+      <div className="sf-pp-main" onTouchStart={(e) => setX0(e.touches[0].clientX)} onTouchEnd={(e) => { if (x0 != null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1) } setX0(null) }}>
+        {view(shot, ratio)}
+        {n > 1 && (
+          <>
+            <button className="sf-gal-nav prev" aria-label={t('sf.prev')} disabled={shot === 0} onClick={() => go(-1)}><Icon name="left" size={20} /></button>
+            <button className="sf-gal-nav next" aria-label={t('sf.next')} disabled={shot === n - 1} onClick={() => go(1)}><Icon name="right" size={20} /></button>
+          </>
+        )}
+      </div>
+      {n > 1 && (
+        <div className="sf-thumbs">
+          {Array.from({ length: n }).map((_, i) => (
+            <button key={i} className="sf-thumb" aria-label={`${i + 1} / ${n}`} aria-current={i === shot} onClick={() => setShot(i)}>{view(i, '1:1')}</button>
+          ))}
+        </div>
+      )}
+    </div>
+  )
+}
+
+function ProductPage({ id }: { id: string }) {
+  const { doc, published } = useShopDoc()
+  const t = useStoreT()
+  const products = useVisibleProducts()
   const pay = useApp((s) => s.payments)
+  const mode = useApp((s) => s.orderingMode)
   const country = useApp((s) => s.country)
   const p = products.find((x) => x.id === id)
   const cfg = pageSettings(doc).product
-  const [shot, setShot] = useState(0)
-  const cat = p?.art.split('-')[0] ?? 'beauty'
-  const shots = useMemo(() => (p ? [p.art, `story-${cat}`, `hero-${cat}`] : []), [p, cat])
   const doShare = (app: string) => useApp.getState().toast(t('sf.shared', { app }))
-  if (!p) return <ShopPage doc={doc}><p className="sf-muted">{t('sf.notFound')}</p><BackLink to="/shop" label={t('sf.backToStore')} /></ShopPage>
+  if (!p) return <ShopPage doc={doc}><h1 className="sf-h sf-h3">{t('sf.unavailable')}</h1><BackLink to="/shop" label={t('sf.backToStore')} /></ShopPage>
+  const chatOnly = mode === 'chat'
   const ratio = doc.themeId === 'modest-elegant' ? '3:4' : doc.themeId === 'clean-minimal-fashion' || doc.themeId === 'calm-home-living' ? '4:5' : '1:1'
+  const direct = !!pay.direct
   return (
     <ShopPage doc={doc}>
       <BackLink to="/shop" label={t('sf.backToStore')} />
       <div className="sf-pp">
-        <div className="sf-pp-gal">
-          <Img k={shots[shot]} ratio={ratio} />
-          <div className="sf-thumbs">
-            {shots.map((s, i) => (
-              <button key={s} className="sf-thumb" aria-label={`${i + 1}`} aria-current={i === shot} onClick={() => setShot(i)}><Img k={s} ratio="1:1" /></button>
-            ))}
-          </div>
-        </div>
+        <Gallery product={p} ratio={ratio} />
         <div className="sf-pp-info">
           <h1 className="sf-h sf-h1">{p.name}</h1>
-          <Price product={p} big />
           <p className="sf-muted sf-pp-desc">{p.description || t('sf.noDesc')}</p>
-          <BuyBox product={p} qtyPicker buyNow={cfg.buyNow} />
-          {cfg.badges && <TrustBadges />}
+          <BuyBox product={p} qtyPicker buyNow={cfg.buyNow && !chatOnly} showPrice />
+          {cfg.badges && <TrustBadges noShip={cfg.delivery} />}
           {cfg.delivery && <ul className="sf-facts">
             <li><Icon name="truck" size={18} />{t('sf.fact.ship')}</li>
-            {pay.cod && <li><Icon name="cash" size={18} />{t('sf.fact.cod')}</li>}
-            {(pay.qr || pay.transfer) && <li><Icon name="qr" size={18} />{t(country === 'TH' ? 'sf.fact.qrTh' : 'sf.fact.qrId')}</li>}
+            {!chatOnly && pay.cod && <li><Icon name="cash" size={18} />{t('sf.fact.cod')}</li>}
+            {!chatOnly && (pay.qr || pay.transfer || direct) && <li><Icon name="qr" size={18} />{t(country === 'TH' ? 'sf.fact.qrTh' : 'sf.fact.qrId')}</li>}
           </ul>}
           <div className="sf-share">
             <span className="sf-label">{t('sf.share')}</span>
@@ -144,7 +170,7 @@ function ProductPage({ id }: { id: string }) {
           </div>
         </div>
       </div>
-      {cfg.reviews && <Reviews />}
+      {cfg.reviews && !published && <Reviews />}
       {cfg.related && products.filter((x) => x.id !== p.id).length > 0 && (
         <section className="sf-related" aria-label={t('sf.related')}>
           <h2 className="sf-h sf-h3">{t('sf.related')}</h2>
@@ -159,7 +185,7 @@ function CartPage() {
   const { doc } = useShopDoc()
   const t = useStoreT()
   const cart = useCart()
-  const products = useApp((s) => s.products)
+  const products = useVisibleProducts()
   const mode = useApp((s) => s.orderingMode)
   const pay = useApp((s) => s.payments)
   const country = useApp((s) => s.country)
@@ -168,8 +194,8 @@ function CartPage() {
   const cfg = pageSettings(doc).cart
   const freeAbove = useApp((s) => s.delivery.freeAbove)
   const rows = cart.lines.map((l, i) => ({ l, i, p: products.find((x) => x.id === l.productId) })).filter((r) => r.p)
-  const subtotal = rows.reduce((n, r) => n + r.p!.price * r.l.qty, 0)
-  const canCheckout = mode !== 'chat' && (pay.qr || pay.card || pay.va || pay.transfer || pay.cod)
+  const subtotal = rows.reduce((n, r) => n + variantPrice(r.p!, r.l.variant) * r.l.qty, 0)
+  const canCheckout = mode !== 'chat' && (pay.qr || pay.card || pay.va || pay.transfer || pay.cod || !!pay.direct)
   const chatOn = mode !== 'checkout' && chat.ok
   return (
     <ShopPage doc={doc} narrow>
@@ -183,7 +209,7 @@ function CartPage() {
           <ul className="sf-lines">
             {rows.map(({ l, i, p }) => (
               <li key={i} className="sf-line">
-                <div className="sf-line-img"><Img k={p!.art} ratio="1:1" /></div>
+                <div className="sf-line-img"><ProductImg product={p!} ratio="1:1" /></div>
                 <div className="sf-line-main">
                   <p className="sf-line-name">{p!.name}</p>
                   {l.variant && <p className="sf-muted sf-sm">{l.variant}</p>}
@@ -194,7 +220,7 @@ function CartPage() {
                   </div>
                 </div>
                 <div className="sf-line-end">
-                  <b>{money(p!.price * l.qty, country)}</b>
+                  <b>{money(variantPrice(p!, l.variant) * l.qty, country)}</b>
                   <button className="sf-link sf-sm" onClick={() => cart.remove(i)}>{t('sf.remove')}</button>
                 </div>
               </li>
@@ -207,7 +233,7 @@ function CartPage() {
             </div>
           )}
           <div className="sf-sumrow big"><span>{t('sf.subtotal')}</span><b>{money(subtotal, country)}</b></div>
-          <p className="sf-muted sf-sm">{t('sf.deliveryAtCheckout')}</p>
+          <p className="sf-muted sf-sm">{t(mode === 'chat' ? 'sf.deliveryByShop' : 'sf.deliveryAtCheckout')}</p>
           <div className="sf-stack">
             {canCheckout && <button className="sf-btn lg" onClick={() => shopGo('/shop/checkout')}>{t('sf.checkout')}</button>}
             {chatOn && <button className={canCheckout ? 'sf-btn2 lg' : 'sf-btn lg'} onClick={() => ctx.go({ to: 'chat-order' })}><Icon name="chat" size={18} />{chat.label}</button>}

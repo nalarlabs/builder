@@ -8,6 +8,9 @@ import type { Order } from '../types'
 import { pageSettings } from '../lib/pages'
 import { ShopPage, BackLink, shopGo, useShopDoc, useCopy } from './shopBase'
 import { FakeQR } from './qr'
+import { QRCodeSvg } from './PromptPayQR'
+import { promptpayPayload } from '../lib/promptpay'
+import { attachSlip, markPaidByItself, markPaidByShop, readFileAsDataUrl } from './orderActions'
 import { Icon, useChat } from './sections/common'
 
 const QR_SECONDS = 15 * 60
@@ -42,21 +45,38 @@ function Inner({ order }: { order: Order }) {
   const qr = useQr(order.id)
   const { done, copy } = useCopy()
   const [bank, setBank] = useState(BANKS[0])
-  const [slip, setSlip] = useState<string | null>(null)
   const [paying, setPaying] = useState(false)
   const [otherApp, setOtherApp] = useState(false)
   const file = useRef<HTMLInputElement>(null)
   const st = buyerStatus(order.status)
   const amount = money(order.total, country)
   const setStatus = (s: Order['status']) => app.setOrderStatus(order.id, s)
-  const bankInfo = app.payments.bank ?? { bank: TH ? 'Kasikorn Bank' : 'BCA', accountName: doc.name, accountNumber: TH ? '123-4-56789-0' : '812 345 6789' }
+  const bankInfo = app.payments.bank ?? { bank: TH ? 'Kasikorn Bank' : 'BCA', accountName: app.payments.accountName || doc.name, accountNumber: TH ? '123-4-56789-0' : '812 345 6789' }
   const mm = String(Math.floor(qr.left / 60)).padStart(2, '0') + ':' + String(qr.left % 60).padStart(2, '0')
   const vaNo = '8077 ' + String(1000 + order.number) + ' ' + String(order.number * 37 % 10000).padStart(4, '0')
   const waiting = order.status === 'waiting_payment'
   const tone = st === 'paid' || st === 'confirmed' || st === 'shipped' ? 'ok' : st === 'cancelled' ? 'bad' : 'wait'
 
-  const pay = () => { setPaying(true); setTimeout(() => { setPaying(false); setStatus('paid') }, 1400) }
-  const onSlip = (f?: File) => { if (f) setSlip(URL.createObjectURL(f)); else setSlip('sample'); setStatus('slip_received') }
+  const pay = () => { setPaying(true); setTimeout(() => { setPaying(false); markPaidByItself(order.id) }, 1400) }
+  const onSlip = async (f?: File) => { attachSlip(order.id, f ? await readFileAsDataUrl(f) : 'demo') }
+  const slip = order.slip
+  const payments = app.payments
+  const directQr = order.payment === 'qr' && order.uniqueAdd != null // seller's own PromptPay / QRIS, the shop confirms
+  const autoQr = order.payment === 'qr' && !directQr
+  const toShop = directQr || order.payment === 'transfer'
+  const accountName = payments.accountName?.trim() || payments.bank?.accountName
+  const payTo = accountName ? t('sf.payTo', { shop: doc.name, name: accountName }) : t('sf.payToShop', { shop: doc.name })
+  const exact = (
+    <>
+      <p className="sf-exact">{amount}</p>
+      {order.uniqueAdd != null && <p className="sf-muted sf-sm">{t(TH ? 'sf.dq.exactTh' : 'sf.dq.exactId', { amount })}</p>}
+    </>
+  )
+  const copyAmt = <button className="sf-copy" onClick={() => copy('amt', String(order.total))}><Icon name={done === 'amt' ? 'check' : 'copy'} size={16} />{done === 'amt' ? t('sf.copied') : t('sf.copyAmount')}</button>
+  const slipNeeded = toShop && (waiting || order.status === 'slip_received')
+  const placed = !['waiting_payment', 'slip_received', 'cancelled', 'expired'].includes(order.status) // one thank-you, only when the order is in
+  let ppPayload = ''
+  if (directQr && TH && payments.promptpay) { try { ppPayload = promptpayPayload(payments.promptpay, order.total) } catch { ppPayload = '' } }
 
   return (
     <ShopPage doc={doc} narrow>
@@ -69,9 +89,10 @@ function Inner({ order }: { order: Order }) {
         </div>
       </div>
       {order.test && <p className="sf-test-note">{t('sf.testOrder')}</p>}
-      {st !== 'cancelled' && <section className="sf-card-box"><p>{pageSettings(doc).checkout.thanks.trim() || t('sf.thanks.default')}</p></section>}
+      {placed && <section className="sf-card-box"><p>{pageSettings(doc).checkout.thanks.trim() || t(st === 'paid' || st === 'confirmed' || st === 'shipped' ? 'sf.paid.thanks' : 'sf.thanks.default')}</p></section>}
+      {order.confirmedBy?.by === 'owner' && <p className="sf-sm"><span className="sf-badge-shop"><Icon name="check" size={14} />{t('sf.confirmedByShop')}</span></p>}
 
-      {waiting && order.payment === 'qr' && (
+      {waiting && autoQr && (
         <section className="sf-card-box center">
           <p className="sf-sm">{t(TH ? 'sf.qr.scanTh' : 'sf.qr.scanId')}</p>
           {qr.left > 0 ? (
@@ -123,22 +144,53 @@ function Inner({ order }: { order: Order }) {
         </section>
       )}
 
-      {(order.payment === 'transfer') && (waiting || order.status === 'slip_received') && (
+      {directQr && (waiting || order.status === 'slip_received') && (
+        <section className="sf-card-box center">
+          <p className="sf-payto">{payTo}</p>
+          <span className="sf-badge-shop"><Icon name="shield" size={14} />{t('sf.confirmedByShop')}</span>
+          {TH && ppPayload ? (
+            <>
+              <p className="sf-sm">{t('sf.qr.scanTh')}</p>
+              <div className="sf-qrframe"><QRCodeSvg text={ppPayload} label={t('sf.dq.qrAlt')} /></div>
+              {exact}
+            </>
+          ) : !TH && payments.qrisImage ? (
+            <>
+              <p className="sf-sm">{t('sf.qr.scanId')}</p>
+              <div className="sf-qrframe"><img className="sf-qris-img" src={payments.qrisImage} alt={t('sf.dq.qrisAlt')} /></div>
+              <p className="sf-exact">{t('sf.dq.transferExactly', { amount })}</p>
+              {copyAmt}
+            </>
+          ) : <p className="sf-muted">{t('sf.dq.noQr')}</p>}
+          {TH && ppPayload && copyAmt}
+        </section>
+      )}
+
+      {order.payment === 'transfer' && (waiting || order.status === 'slip_received') && (
         <section className="sf-card-box">
+          <p className="sf-payto">{payTo}</p>
           <p className="sf-sm sf-muted">{t('sf.tr.shopConfirms')}</p>
           <dl className="sf-dl">
             <dt>{t('sf.tr.bank')}</dt><dd><b>{bankInfo.bank}</b></dd>
             <dt>{t('sf.tr.name')}</dt><dd><b>{bankInfo.accountName}</b></dd>
             <dt>{t('sf.tr.number')}</dt><dd><b className="mono">{bankInfo.accountNumber}</b><button className="sf-copy" onClick={() => copy('acc', bankInfo.accountNumber)}><Icon name={done === 'acc' ? 'check' : 'copy'} size={16} />{done === 'acc' ? t('sf.copied') : t('sf.copy')}</button></dd>
-            <dt>{t('sf.amount')}</dt><dd><b>{amount}</b><button className="sf-copy" onClick={() => copy('amt', String(order.total))}><Icon name={done === 'amt' ? 'check' : 'copy'} size={16} />{done === 'amt' ? t('sf.copied') : t('sf.copy')}</button></dd>
+            <dt>{t('sf.amount')}</dt><dd><b>{amount}</b>{copyAmt}</dd>
           </dl>
+          {order.uniqueAdd != null && <p className="sf-muted sf-sm">{t(TH ? 'sf.dq.exactTh' : 'sf.dq.exactId', { amount })}</p>}
+        </section>
+      )}
+
+      {slipNeeded && (
+        <section className="sf-card-box">
           {order.status === 'slip_received' ? (
             <div className="sf-slip">
-              <div className="sf-slip-img">{slip && slip !== 'sample' ? <img src={slip} alt={t('sf.tr.slip')} /> : <SlipMock />}</div>
+              <div className="sf-slip-img">{slip && slip !== 'demo' ? <img src={slip} alt={t('sf.tr.slip')} /> : <SlipMock />}</div>
               <p><b>{t('sf.tr.received')}</b></p>
+              {order.slipDuplicateOf != null && <p className="sf-dupe">{t('sf.tr.dupe', { n: order.slipDuplicateOf })}</p>}
             </div>
           ) : (
             <div className="sf-stack">
+              <p className="sf-sm">{t('sf.dq.sendSlip')}</p>
               <input ref={file} type="file" accept="image/*" hidden onChange={(e) => onSlip(e.target.files?.[0])} />
               <button className="sf-btn lg" onClick={() => file.current?.click()}><Icon name="upload" size={18} />{t('sf.tr.upload')}</button>
               <button className="sf-btn2" onClick={() => onSlip()}>{t('sf.tr.sample')}</button>
@@ -156,7 +208,6 @@ function Inner({ order }: { order: Order }) {
       {order.payment === 'chat' && order.status === 'waiting_shop' && (
         <section className="sf-card-box"><p>{t('sf.chatOrder.wait', { app: TH ? 'LINE' : 'WhatsApp' })}</p></section>
       )}
-      {order.status === 'paid' && <section className="sf-card-box"><p>{t('sf.paid.thanks')}</p></section>}
 
       <section className="sf-card-box">
         <h2 className="sf-h sf-h3">{t('sf.co.summary')}</h2>
@@ -165,6 +216,7 @@ function Inner({ order }: { order: Order }) {
         </ul>
         {order.source !== 'chat' && <div className="sf-sumrow"><span>{t('sf.co.deliveryFee')}</span><span>{order.deliveryFee ? money(order.deliveryFee, country) : t('sf.free')}</span></div>}
         {!!order.codFee && <div className="sf-sumrow"><span>{t('sf.co.codFee')}</span><span>{money(order.codFee, country)}</span></div>}
+        {order.uniqueAdd != null && <div className="sf-sumrow"><span>{t('sf.co.uniqueAmt')}</span><span>+{money(order.uniqueAdd, country)}</span></div>}
         <div className="sf-sumrow big"><span>{t('sf.total')}</span><b>{amount}</b></div>
         {order.buyer.address && <p className="sf-muted sf-sm"><Icon name="pin" size={14} /> {order.buyer.name}, {order.buyer.address}</p>}
       </section>
@@ -174,8 +226,8 @@ function Inner({ order }: { order: Order }) {
       <section className="sf-demo" aria-label={t('sf.demo.title')}>
         <p className="sf-demo-t">{t('sf.demo.title')}</p>
         <div className="sf-demo-b">
-          {(waiting || order.status === 'slip_received') && <button onClick={() => setStatus('paid')}>{t('sf.demo.paid')}</button>}
-          {waiting && order.payment === 'qr' && qr.left > 0 && <button onClick={qr.expire}>{t('sf.demo.expire')}</button>}
+          {(waiting || order.status === 'slip_received') && (toShop ? <button onClick={() => markPaidByShop(order.id)}>{t('sf.demo.shopPaid')}</button> : <button onClick={() => markPaidByItself(order.id)}>{t('sf.demo.paid')}</button>)}
+          {waiting && autoQr && qr.left > 0 && <button onClick={qr.expire}>{t('sf.demo.expire')}</button>}
           {(order.status === 'to_confirm' || order.status === 'waiting_shop') && <button onClick={() => setStatus('confirmed')}>{t('sf.demo.confirm')}</button>}
           {(order.status === 'paid' || order.status === 'confirmed') && <button onClick={() => setStatus('shipped')}>{t('sf.demo.ship')}</button>}
         </div>

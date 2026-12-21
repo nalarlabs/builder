@@ -10,7 +10,8 @@ import { slugify } from '../editor/lib'
 import './shop.css'
 
 export function ChatSim() {
-  const { parts } = useRoute()
+  const { parts, query } = useRoute()
+  const asOwner = query.get('as') === 'owner'
   const id = parts[1]
   const app = useApp()
   const L = app.draft.language
@@ -25,18 +26,30 @@ export function ChatSim() {
     return () => { clearTimeout(a); clearTimeout(b) }
   }, [id])
   const link = order ? `${slugify(app.draft.name)}.proseller.shop/o/${order.id}-${(order.number * 7919).toString(36)}` : ''
+  const m = (k: string, v: Record<string, string | number>) => t(k, v)
   const msg = order
-    ? [
-        t('sf.chat.hello'),
-        ...order.lines.map((l) => `${l.qty} × ${l.name}${l.variant ? ` (${l.variant})` : ''}`),
-        t('sf.chat.total', { total: money(order.total, app.country) }),
-        t('sf.chat.order', { n: order.number }),
-        link,
-      ]
+    ? (() => {
+        const sub = order.lines.reduce((n, l) => n + l.price * l.qty, 0)
+        const pickup = order.deliveryZone === t('sf.pickup')
+        const known = order.deliveryZone != null
+        const b = order.buyer
+        return [
+          t('sf.chat.hello'),
+          ...order.lines.map((l) => `${l.qty} × ${l.name}${l.variant ? ` (${l.variant})` : ''} = ${money(l.price * l.qty, app.country)}`),
+          m('sf.chat.sub', { amount: money(sub, app.country) }),
+          pickup ? t('sf.chat.pickup') : known ? m('sf.chat.delivery', { zone: order.deliveryZone!, amount: order.deliveryFee ? money(order.deliveryFee, app.country) : t('sf.free') }) : t('sf.chat.deliveryTbc'),
+          known ? t('sf.chat.total', { total: money(order.total, app.country) }) : t('sf.chat.totalTbc', { total: money(order.total, app.country) }),
+          ...(b.phone ? [m('sf.chat.name', { v: b.name }), m('sf.chat.phone', { v: b.phone })] : []),
+          ...(b.address ? [m('sf.chat.address', { v: b.address })] : []),
+          ...(b.note ? [m('sf.chat.note', { v: b.note })] : []),
+          t('sf.chat.order', { n: order.number }),
+          link,
+        ]
+      })()
     : [t('sf.chat.generic')]
   const now = new Date().toISOString()
   const reply = order ? t('sf.chat.reply', { n: order.number }) : t('sf.chat.replyGeneric')
-  const back = order ? shopPath('/shop/order/' + order.id) : shopPath('/shop')
+  const back = asOwner && order ? '/dashboard/orders/' + order.id : order ? shopPath('/shop/order/' + order.id) : shopPath('/shop')
   return (
     <PhoneFrame routeKey={'chat' + id}>
       <div className={`chatsim ${TH ? 'line' : 'wa'}`}>

@@ -2,10 +2,11 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 import { useApp } from '../state/store'
+import { isVisibleProduct } from '../lib/payments'
 
 // In the editor's page preview (an iframe) use a separate cart holding one sample item.
 const embedded = typeof window !== 'undefined' && window.self !== window.top
-const sample = (): CartLine[] => { const p = useApp.getState().products[0]; return p ? [{ productId: p.id, qty: 1 }] : [] }
+const sample = (): CartLine[] => { const p = useApp.getState().products.find(isVisibleProduct); return p ? [{ productId: p.id, qty: 1 }] : [] }
 
 export interface CartLine { productId: string; variant?: string; qty: number }
 interface CartState {

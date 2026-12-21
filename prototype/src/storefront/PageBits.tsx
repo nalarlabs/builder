@@ -1,13 +1,16 @@
 // Small blocks the owner can switch on or off on the store pages (see lib/pages.ts).
 import { useStoreT } from '../i18n'
+import { useApp } from '../state/store'
 import { Icon, Stars } from './sections/common'
 
-export function TrustBadges() {
+/** noShip: the page already shows a delivery time, so don't say a second one. Chat only: no pay promise. */
+export function TrustBadges({ noShip }: { noShip?: boolean }) {
   const t = useStoreT()
+  const chatOnly = useApp((s) => s.orderingMode) === 'chat'
   return (
-    <ul className="sf-badges" aria-label={t('sf.badge.secure')}>
-      <li><Icon name="shield" size={18} />{t('sf.badge.secure')}</li>
-      <li><Icon name="truck" size={18} />{t('sf.badge.ship')}</li>
+    <ul className="sf-badges" aria-label={t('sf.badge.chat')}>
+      {!chatOnly && <li><Icon name="shield" size={18} />{t('sf.badge.secure')}</li>}
+      {!noShip && <li><Icon name="truck" size={18} />{t('sf.badge.ship')}</li>}
       <li><Icon name="chat" size={18} />{t('sf.badge.chat')}</li>
     </ul>
   )
