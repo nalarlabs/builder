@@ -54,6 +54,12 @@ const P: Record<string, string> = {
   gift: 'M4 9h16v4H4zM6 13v7h12v-7M12 9v11M12 9c-3 0-4-4-1-4 2 0 1 4 1 4zm0 0c3 0 4-4 1-4-2 0-1 4-1 4z',
   pin: 'M12 21s6-5.5 6-10a6 6 0 00-12 0c0 4.5 6 10 6 10zM12 13a2 2 0 100-4 2 2 0 000 4z',
   user: 'M12 12a4 4 0 100-8 4 4 0 000 8zM4 20c0-4 4-6 8-6s8 2 8 6',
+  image: 'M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M9 10a1 1 0 100-2 1 1 0 000 2z',
+  instagram: 'M7 3h10a4 4 0 014 4v10a4 4 0 01-4 4H7a4 4 0 01-4-4V7a4 4 0 014-4zM12 16.5a4.5 4.5 0 100-9 4.5 4.5 0 000 9zM17.2 6.8h.01',
+  facebook: 'M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z',
+  shop: 'M4 9l1.5-5h13L20 9M4 9v11h16V9M4 9c0 2 3 2 4 0 1 2 3 2 4 0 1 2 3 2 4 0 1 2 4 2 4 0',
+  phone: 'M6 3h4l2 5-2.5 1.5a11 11 0 005 5L16 12l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 013-2z',
+  video: 'M5 6h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2zM17 10l4-2v8l-4-2',
 }
 export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   return (
@@ -77,9 +83,19 @@ export function useVisibleProducts(): Product[] {
   return useMemo(() => products.filter(isVisibleProduct), [products])
 }
 
+/** Neutral picture for a product with no photo yet: never another product's art. */
+export function ProductPlaceholder({ ratio, className = '', rounded = true }: { ratio?: string; className?: string; rounded?: boolean }) {
+  return (
+    <div className={`sf-img sf-ph ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined} aria-hidden="true">
+      <Icon name="image" size={32} />
+    </div>
+  )
+}
+
 /** Owner photo (first = cover) when there is one, else the placeholder art. */
 export function ProductImg({ product, ratio, className = '', rounded = true, photo = 0 }: { product: Product; ratio?: string; className?: string; rounded?: boolean; photo?: number }) {
   const src = product.photos?.[photo] ?? product.photos?.[0]
+  if (!src && !product.art) return <ProductPlaceholder ratio={ratio} className={className} rounded={rounded} />
   if (!src) return <Img k={product.art} ratio={ratio} className={className} rounded={rounded} />
   return (
     <div className={`sf-img ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined}>

@@ -13,6 +13,7 @@ import { ShopPage, BackLink, shopGo, useShopDoc, isPreview } from './shopBase'
 import { Icon, ProductImg, useChat } from './sections/common'
 import { useStore } from './context'
 import { buildLines } from './orderLines'
+import { ReturnLine } from './shopInfo'
 
 export function Checkout() {
   const { doc, preview } = useShopDoc()
@@ -234,6 +235,7 @@ export function Checkout() {
           <button className="sf-btn lg block" disabled={undeliverable || !method} onClick={submit}>
             {payLater && <Icon name="lock" size={18} />}{payLabel}
           </button>
+          <ReturnLine className="center" />
           <p className="sf-muted sf-sm center">{t('sf.co.secure')}</p>
           {pageSettings(doc).checkout.badges && <TrustBadges noShip />}
         </aside>

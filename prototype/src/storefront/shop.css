@@ -192,3 +192,7 @@ textarea.sf-in { resize: vertical; }
 .sf-exact { font-size: 20px; font-weight: 700; margin: 6px 0; }
 .sf-badge-shop { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--s-surface); border: 1px solid var(--s-border); }
 .sf-dupe { margin-top: 8px; font-size: 14px; }
+
+/* "Back to dashboard" bar when the store was opened from the phone dashboard */
+.shop-back-dash { background: #f6f5f4; border-bottom: 1px solid #e6e3df; padding: 8px 14px; position: sticky; top: 0; z-index: 31; font: 500 14px/1.4 Inter, 'IBM Plex Sans Thai', sans-serif; }
+.shop-back-dash a { color: #0075de; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }

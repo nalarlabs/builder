@@ -12,11 +12,28 @@ npm install
 npm start
 ```
 
-The browser opens at http://localhost:5173. The first screen is the **interviewer menu**. For an interview, pick the country in the **Start an interview** card and press **Start interview**: it resets everything, sets the country and screen language, turns on demo payments and delivery (not published yet), clears the buyer cart and opens step 1. Or use **Jump to a step** to open any step directly.
+The browser opens at http://localhost:5173. The first screen is the **interviewer menu**. For an interview, pick the country in the **Start an interview** card and press **Start interview**: it resets everything, sets the country and screen language, turns on demo "get paid directly" and per-parcel delivery rates (not published yet, **no chat contact**), clears the buyer cart and opens step 1. Or use **Jump to a step** to open any step directly.
 
 To open it on a phone on the same Wi-Fi, run `npm run dev -- --host` and open the "Network" address it prints.
 
 For a faster, fixed copy (e.g. before an interview day): `npm run build`, then `npm run preview`.
+
+## Tests
+
+```bash
+npm test          # vitest: orders, payments, delivery, sample data, and the language check
+npm run typecheck # tsc -b --noEmit
+```
+
+The language check (`src/i18n/__tests__/untranslated.test.ts`) fails when a Thai or Indonesian string is still the English text, contains an English word that has a local one, or uses the wrong number format (Indonesian `2.000`, Thai `2,000`). Brand and payment names (LINE, WhatsApp, PromptPay, QRIS, COD...) are allowed. The words sellers see are listed in `docs/design/glossary-v1.md`.
+
+## What is new in V1
+
+- **Get paid directly:** PromptPay number (TH) or QRIS picture (ID) and bank, buyers see "Paying to <your shop>"; slips, unique amounts, and a demo "Get paid automatically" (Free plan: 1%).
+- **Chat-style onboarding**, no sample products or reviews, optional hidden sections.
+- **Buyer store:** short checkout, per-parcel delivery, hidden products, photos or a neutral placeholder, return promise and shop details (name, city, phone, "Also on" links) in the footer, product page and checkout. Opening the store from the phone dashboard shows a "Back to dashboard" bar.
+- **Plan page** in seller words: orders counted per month, plan names Starter / Pro / Growth with a local subtitle.
+- **Language:** no leftover English in Thai or Indonesian screens; the screen-language list follows the country (TH: ไทย, English. ID: Bahasa Indonesia, English); one number format per language.
 
 ## What is in it
 
@@ -29,12 +46,18 @@ For a faster, fixed copy (e.g. before an interview day): `npm run build`, then `
 | 5. Phone preview | `#/preview?device=phone` |
 | 6. Publish | `#/editor?publish=1` |
 | 7. Buyer store and checkout | `#/shop` |
-| 8. Seller sees the order and the checkout counter | `#/dashboard/orders` |
+| 8. Seller sees the order and orders counted | `#/dashboard/orders` |
+| 9. Get paid setup | `#/dashboard/settings/payments` |
+| 10. Delivery prices (per parcel) | `#/dashboard/settings/delivery` |
+| 11. Plan page | `#/dashboard/plan` |
 
-- **Demo settings** on the interviewer menu (secondary to the interview card): "Turn on demo payments and delivery" connects a fake payment account, rates and a chat contact. The ordering-mode switch (Checkout + chat / Checkout only / Chat only) and "Reset everything" are there too.
+- **Demo settings** on the interviewer menu (secondary to the interview card):
+  - "Turn on demo payments and delivery": direct payment with the seller's own store name as the account name (PromptPay `0812345678` in TH, a drawn "QRIS demo" picture in ID, plus a bank), COD and per-parcel rates. It does not add a chat contact.
+  - "Sample chat contact on the store": off by default; switch on to show the chat button and chat orders.
+  - The ordering-mode switch (Checkout + chat / Checkout only / Chat only) and "Reset everything" (store, dashboard state, shop details and cart).
 - **Languages:** Thai, Indonesian and English. Use the language menu at the top of the owner screens. The store's own language follows the country.
 - **Dashed boxes** marked "Demo" are interviewer controls, for example "Mark as paid" on the buyer's order page or "Set days late" on the plan page. They are not part of the product.
-- **State** is saved in the browser's local storage. "Reset everything" clears it.
+- **State** is saved in the browser's local storage (store key `proseller-prototype-v1.1`, dashboard `proseller-dashboard-v1`, shop details `proseller-shop-details-v1`). "Reset everything" clears it.
 
 ## Code map
 
@@ -43,7 +66,8 @@ For a faster, fixed copy (e.g. before an interview day): `npm run build`, then `
 - `src/dashboard/`: dashboard
 - `src/onboarding/`: onboarding
 - `src/state/store.ts`: Zustand store
-- `src/lib/orders.ts`: checkout-counting rules
+- `src/lib/orders.ts`: orders-counted rules
+- `src/start/`: interviewer menu and demo kit
 - `src/themes/*.json`: copied from `docs/design/themes/`
 - `src/i18n/`: strings in en/th/id
 

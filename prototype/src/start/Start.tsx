@@ -4,48 +4,51 @@ import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { useState } from 'react'
-import { UiLanguageSelect, Segmented } from '../ui/kit'
-import { applyDemoKit, startInterview, clearInterviewFlag } from './demoKit'
+import { UiLanguageSelect, Segmented, Toggle } from '../ui/kit'
+import { applyDemoKit, startInterview, resetEverything, setSampleChat } from './demoKit'
 import type { Country, OrderingMode } from '../types'
 import './start.css'
 
 const S = {
   en: {
-    title: 'Prototype for seller interviews',
-    card: 'Start an interview', cardLead: 'Resets everything, turns on demo payments and delivery, and opens step 1. The store is not published.', startBtn: 'Start interview', jump: 'Jump to a step', jumpLead: 'Open any step directly, for example to continue after a break.',
+    title: 'Prototype V1 for seller interviews',
+    card: 'Start an interview', cardLead: 'Resets everything, turns on demo "get paid directly" and delivery rates (no chat contact), and opens step 1. The store is not published.', startBtn: 'Start interview', jump: 'Jump to a step', jumpLead: 'Open any step directly, for example to continue after a break.',
     lead: 'Everything here is fake: no real payments, no real messages.',
     country: 'Country', ui: 'Screen language', thailand: 'Thailand', indonesia: 'Indonesia',
     demo: 'Demo settings',
     mode: 'Ordering mode for the buyer steps', reset: 'Reset everything', setupPay: 'Turn on demo payments and delivery',
     payOn: 'Demo payments and delivery are on', resetDone: 'Demo reset',
-    s: ['Answer a few questions, get a store', 'Edit the store', 'Switch template', 'Add a product', 'Preview on a phone', 'Publish', 'Buy as a customer', 'See the order and checkout count'],
+    chatSwitch: 'Sample chat contact on the store', chatHelp: 'Off by default. Switch on to show the chat button and chat orders.',
+    s: ['Answer a few questions, get a store', 'Edit the store', 'Switch template', 'Add a product', 'Preview on a phone', 'Publish', 'Buy as a customer', 'See the order and orders counted', 'Get paid setup', 'Delivery prices (per parcel)', 'Plan page'],
     modes: { checkout_chat: 'Checkout + chat', checkout: 'Checkout only', chat: 'Chat only' },
   },
   th: {
-    title: 'โปรโตไทป์สำหรับสัมภาษณ์ผู้ขาย',
-    card: 'เริ่มสัมภาษณ์', cardLead: 'ล้างทุกอย่าง เปิดการชำระเงินและค่าส่งตัวอย่าง แล้วเปิดขั้นตอนที่ 1 ร้านจะยังไม่เผยแพร่', startBtn: 'เริ่มสัมภาษณ์', jump: 'ข้ามไปขั้นที่ต้องการ', jumpLead: 'เปิดขั้นตอนไหนก็ได้ เช่น เมื่อต้องการทำต่อหลังพัก',
+    title: 'โปรโตไทป์ V1 สำหรับสัมภาษณ์ผู้ขาย',
+    card: 'เริ่มสัมภาษณ์', cardLead: 'ล้างทุกอย่าง เปิดการรับเงินตรงและค่าส่งตัวอย่าง (ไม่มีช่องทางแชท) แล้วเปิดขั้นตอนที่ 1 ร้านจะยังไม่เผยแพร่', startBtn: 'เริ่มสัมภาษณ์', jump: 'ข้ามไปขั้นที่ต้องการ', jumpLead: 'เปิดขั้นตอนไหนก็ได้ เช่น เมื่อต้องการทำต่อหลังพัก',
     lead: 'ทุกอย่างในนี้เป็นข้อมูลสมมติ ไม่มีการจ่ายเงินหรือส่งข้อความจริง',
     country: 'ประเทศ', ui: 'ภาษาหน้าจอ', thailand: 'ไทย', indonesia: 'อินโดนีเซีย',
     demo: 'ตั้งค่าเดโม',
     mode: 'วิธีสั่งซื้อสำหรับขั้นตอนลูกค้า', reset: 'เริ่มใหม่ทั้งหมด', setupPay: 'เปิดการชำระเงินและค่าส่งตัวอย่าง',
     payOn: 'เปิดการชำระเงินและค่าส่งตัวอย่างแล้ว', resetDone: 'เริ่มเดโมใหม่แล้ว',
-    s: ['ตอบคำถามไม่กี่ข้อ ได้ร้านพร้อมใช้', 'แก้ไขร้าน', 'เปลี่ยนเทมเพลต', 'เพิ่มสินค้า', 'ดูตัวอย่างบนมือถือ', 'เผยแพร่', 'ซื้อแบบลูกค้า', 'ดูออเดอร์และจำนวนเช็กเอาต์'],
+    chatSwitch: 'ช่องทางแชทตัวอย่างบนร้าน', chatHelp: 'ปิดไว้ก่อน เปิดเพื่อแสดงปุ่มแชทและออเดอร์ทางแชท',
+    s: ['ตอบคำถามไม่กี่ข้อ ได้ร้านพร้อมใช้', 'แก้ไขร้าน', 'เปลี่ยนเทมเพลต', 'เพิ่มสินค้า', 'ดูตัวอย่างบนมือถือ', 'เผยแพร่', 'ซื้อแบบลูกค้า', 'ดูออเดอร์และจำนวนออเดอร์ที่นับ', 'ตั้งค่ารับเงิน', 'ค่าส่ง (ต่อพัสดุ)', 'หน้าแพ็กเกจ'],
     modes: { checkout_chat: 'ชำระเงิน + แชท', checkout: 'ชำระเงินอย่างเดียว', chat: 'แชทอย่างเดียว' },
   },
   id: {
-    title: 'Prototipe untuk wawancara penjual',
-    card: 'Mulai wawancara', cardLead: 'Hapus semua, aktifkan pembayaran dan ongkir contoh, lalu buka langkah 1. Toko belum diterbitkan.', startBtn: 'Mulai wawancara', jump: 'Langsung ke satu langkah', jumpLead: 'Buka langkah mana saja, misalnya untuk melanjutkan setelah jeda.',
+    title: 'Prototipe V1 untuk wawancara penjual',
+    card: 'Mulai wawancara', cardLead: 'Hapus semua, aktifkan terima uang langsung dan tarif ongkir contoh (tanpa kontak chat), lalu buka langkah 1. Toko belum diterbitkan.', startBtn: 'Mulai wawancara', jump: 'Langsung ke satu langkah', jumpLead: 'Buka langkah mana saja, misalnya untuk melanjutkan setelah jeda.',
     lead: 'Semua di sini data contoh: tidak ada pembayaran atau pesan sungguhan.',
     country: 'Negara', ui: 'Bahasa layar', thailand: 'Thailand', indonesia: 'Indonesia',
     demo: 'Pengaturan demo',
     mode: 'Cara pesan untuk langkah pembeli', reset: 'Ulang semua', setupPay: 'Aktifkan pembayaran dan ongkir contoh',
     payOn: 'Pembayaran dan ongkir contoh sudah aktif', resetDone: 'Demo diulang',
-    s: ['Jawab beberapa pertanyaan, dapat toko', 'Ubah toko', 'Ganti template', 'Tambah produk', 'Pratinjau di HP', 'Terbitkan', 'Belanja sebagai pembeli', 'Lihat pesanan dan jumlah checkout'],
-    modes: { checkout_chat: 'Checkout + chat', checkout: 'Checkout saja', chat: 'Chat saja' },
+    chatSwitch: 'Kontak chat contoh di toko', chatHelp: 'Mati secara bawaan. Aktifkan untuk menampilkan tombol chat dan pesanan lewat chat.',
+    s: ['Jawab beberapa pertanyaan, dapat toko', 'Ubah toko', 'Ganti template', 'Tambah produk', 'Pratinjau di HP', 'Terbitkan', 'Belanja sebagai pembeli', 'Lihat pesanan dan jumlah pesanan yang dihitung', 'Atur terima uang', 'Ongkir (per paket)', 'Halaman paket'],
+    modes: { checkout_chat: 'Bayar di toko + chat', checkout: 'Bayar di toko saja', chat: 'Chat saja' },
   },
 }
 
-const ROUTES = ['/onboarding', '/editor', '/editor?tab=style', '/dashboard/products/new', '/preview?device=phone', '/editor?publish=1', '/shop', '/dashboard/orders']
+const ROUTES = ['/onboarding', '/editor', '/editor?tab=style', '/dashboard/products/new', '/preview?device=phone', '/editor?publish=1', '/shop', '/dashboard/orders', '/dashboard/settings/payments', '/dashboard/settings/delivery', '/dashboard/plan']
 
 export function Start() {
   const t = useT()
@@ -57,7 +60,7 @@ export function Start() {
   const payments = useApp((st) => st.payments)
   const st = useApp()
 
-  const demoReady = payments.qr && st.delivery.set && !!st.chatHandle
+  const demoReady = !!payments.direct && st.delivery.set
   const [pick, setPick] = useState<Country>(country)
 
   function setupDemo() {
@@ -128,7 +131,14 @@ export function Start() {
               options={(['checkout_chat', 'checkout', 'chat'] as OrderingMode[]).map((m) => ({ value: m, label: s.modes[m] }))}
             />
           </div>
-          <button className="btn btn-secondary" onClick={() => { st.resetDemo(); clearInterviewFlag(); st.toast(s.resetDone) }}>{s.reset}</button>
+          <div className="field">
+            <span className="t-label">{s.chatSwitch}</span>
+            <div className="row" style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+              <Toggle checked={!!st.chatHandle} onChange={setSampleChat} label={s.chatSwitch} />
+              <span className="t-helper">{s.chatHelp}</span>
+            </div>
+          </div>
+          <button className="btn btn-secondary" onClick={() => { resetEverything(); useApp.getState().toast(s.resetDone) }}>{s.reset}</button>
         </section>
       </div>
     </main>

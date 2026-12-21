@@ -19,6 +19,8 @@ import { variantPrice } from '../lib/payments'
 import { Reviews, TrustBadges } from './PageBits'
 import { pageSettings } from '../lib/pages'
 import { Checkout } from './Checkout'
+import { ReturnLine, BackToDashboard } from './shopInfo'
+import { useShopDetails } from '../dashboard/shopDetails'
 import { OrderStatus } from './OrderStatus'
 import './sections'
 import './shop.css'
@@ -26,7 +28,7 @@ import './shop.css'
 export { buildLines }
 
 export function Shop() {
-  const { parts } = useRoute()
+  const { parts, query } = useRoute()
   const { doc, published, preview } = useShopDoc()
   const t = useStoreT()
   const chat = useChat()
@@ -36,7 +38,8 @@ export function Shop() {
   // Inside the editor canvas (an iframe): follow the owner's edits, which arrive as storage events.
   useEffect(() => {
     if (window.self === window.top) return
-    const on = (e: StorageEvent) => { if (e.key === 'proseller-prototype-v1.1') useApp.persist.rehydrate() }
+    const on = (e: StorageEvent) => { if (e.key === 'proseller-prototype-v1.1') useApp.persist.rehydrate()
+      if (e.key === 'proseller-shop-details-v1') useShopDetails.persist.rehydrate() }
     window.addEventListener('storage', on)
     return () => window.removeEventListener('storage', on)
   }, [])
@@ -96,7 +99,7 @@ export function Shop() {
   }
   return (
     <StoreContext.Provider value={ctx}>
-      <PhoneFrame fab={fab} routeKey={parts.join('/')}>{page}</PhoneFrame>
+      <PhoneFrame fab={fab} routeKey={parts.join('/')}>{query.get('from') === 'dashboard' && <BackToDashboard />}{page}</PhoneFrame>
     </StoreContext.Provider>
   )
 }
@@ -106,12 +109,13 @@ function Gallery({ product, ratio }: { product: Product; ratio: string }) {
   const t = useStoreT()
   const [shot, setShot] = useState(0)
   const [x0, setX0] = useState<number | null>(null)
-  const cat = product.art.split('-')[0] ?? 'beauty'
+  const cat = (product.art || '').split('-')[0]
   const photos = product.photos ?? []
-  const n = photos.length || 3
+  const noArt = !product.art || !['beauty', 'fashion', 'home', 'food', 'modest'].includes(cat)
+  const n = photos.length || (noArt ? 1 : 3)
   const art = [product.art, `story-${cat}`, `hero-${cat}`]
   const go = (d: number) => setShot((i) => Math.min(n - 1, Math.max(0, i + d)))
-  const view = (i: number, r: string) => (photos.length ? <ProductImg product={product} photo={i} ratio={r} /> : <Img k={art[i]} ratio={r} />)
+  const view = (i: number, r: string) => (photos.length || noArt ? <ProductImg product={product} photo={i} ratio={r} /> : <Img k={art[i]} ratio={r} />)
   return (
     <div className="sf-pp-gal">
       <div className="sf-pp-main" onTouchStart={(e) => setX0(e.touches[0].clientX)} onTouchEnd={(e) => { if (x0 != null) { const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1) } setX0(null) }}>
@@ -157,6 +161,7 @@ function ProductPage({ id }: { id: string }) {
           <h1 className="sf-h sf-h1">{p.name}</h1>
           <p className="sf-muted sf-pp-desc">{p.description || t('sf.noDesc')}</p>
           <BuyBox product={p} qtyPicker buyNow={cfg.buyNow && !chatOnly} showPrice />
+          <ReturnLine />
           {cfg.badges && <TrustBadges noShip={cfg.delivery} />}
           {cfg.delivery && <ul className="sf-facts">
             <li><Icon name="truck" size={18} />{t('sf.fact.ship')}</li>

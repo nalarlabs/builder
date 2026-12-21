@@ -184,19 +184,21 @@ export function generateStore(input: GenerateInput): { doc: StoreDoc; products: 
   }
 }
 
-/** Default delivery zones per country (PRD AC-DLV-1, shipping.md 7). */
+/** Default delivery zones per country (PRD AC-DLV-1, shipping.md 7). V1 default is one flat price per parcel (founder decision 12). */
 export function defaultZones(country: Country, L: Locale) {
+  // No delivery-time promise in starter data: the seller writes it (DLV copy, no invented claims).
+  const eta = l3('Ask the shop for the delivery time', 'สอบถามระยะเวลาจัดส่งกับร้าน', 'Tanyakan lama pengiriman ke toko')[L]
   if (country === 'TH')
     return [
-      { id: 'z-a', name: l3('Bangkok and vicinity', 'กรุงเทพฯ และปริมณฑล', 'Bangkok dan sekitarnya')[L], covers: 'BKK', firstKg: 40, extraKg: 10, eta: l3('1–2 days', '1–2 วัน', '1–2 hari')[L], on: true },
-      { id: 'z-b', name: l3('Rest of Thailand', 'ต่างจังหวัด', 'Wilayah Thailand lainnya')[L], covers: 'TH', firstKg: 60, extraKg: 15, eta: l3('2–3 days', '2–3 วัน', '2–3 hari')[L], on: true },
-      { id: 'z-c', name: l3('Islands and remote', 'เกาะและพื้นที่ห่างไกล', 'Pulau dan daerah terpencil')[L], covers: 'REMOTE', firstKg: 90, extraKg: 20, eta: l3('3–5 days', '3–5 วัน', '3–5 hari')[L], on: false },
+      { id: 'z-a', name: l3('Bangkok and vicinity', 'กรุงเทพฯ และปริมณฑล', 'Bangkok dan sekitarnya')[L], covers: 'BKK', price: 40, firstKg: 40, extraKg: 10, eta, on: true },
+      { id: 'z-b', name: l3('Rest of Thailand', 'ต่างจังหวัด', 'Wilayah Thailand lainnya')[L], covers: 'TH', price: 60, firstKg: 60, extraKg: 15, eta, on: true },
+      { id: 'z-c', name: l3('Islands and remote', 'เกาะและพื้นที่ห่างไกล', 'Pulau dan daerah terpencil')[L], covers: 'REMOTE', price: 80, firstKg: 90, extraKg: 20, eta, on: false },
     ]
   return [
-    { id: 'z-a', name: l3('Same city', 'ในเมืองเดียวกัน', 'Dalam kota')[L], covers: 'CITY', firstKg: 10000, extraKg: 5000, eta: l3('1 day', '1 วัน', '1 hari')[L], on: true },
-    { id: 'z-b', name: l3('Same island', 'ในเกาะเดียวกัน', 'Satu pulau')[L], covers: 'ISLAND', firstKg: 15000, extraKg: 7000, eta: l3('2–3 days', '2–3 วัน', '2–3 hari')[L], on: true },
-    { id: 'z-c', name: l3('Other islands', 'ต่างเกาะ', 'Pulau lain')[L], covers: 'OTHER', firstKg: 30000, extraKg: 15000, eta: l3('3–6 days', '3–6 วัน', '3–6 hari')[L], on: true },
-    { id: 'z-d', name: l3('Remote (Papua, Maluku, NTT)', 'พื้นที่ห่างไกล (ปาปัว มาลูกู NTT)', 'Terpencil (Papua, Maluku, NTT)')[L], covers: 'REMOTE', firstKg: 50000, extraKg: 25000, eta: l3('5–10 days', '5–10 วัน', '5–10 hari')[L], on: false },
+    { id: 'z-a', name: l3('Same city', 'ในเมืองเดียวกัน', 'Dalam kota')[L], covers: 'CITY', price: 10000, firstKg: 10000, extraKg: 5000, eta, on: true },
+    { id: 'z-b', name: l3('Same island', 'ในเกาะเดียวกัน', 'Satu pulau')[L], covers: 'ISLAND', price: 15000, firstKg: 15000, extraKg: 7000, eta, on: true },
+    { id: 'z-c', name: l3('Other islands', 'ต่างเกาะ', 'Pulau lain')[L], covers: 'OTHER', price: 30000, firstKg: 30000, extraKg: 15000, eta, on: true },
+    { id: 'z-d', name: l3('Remote (Papua, Maluku, NTT)', 'พื้นที่ห่างไกล (ปาปัว มาลูกู NTT)', 'Terpencil (Papua, Maluku, NTT)')[L], covers: 'REMOTE', price: 50000, firstKg: 50000, extraKg: 25000, eta, on: false },
   ]
 }
 

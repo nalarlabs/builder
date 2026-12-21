@@ -3,7 +3,7 @@ import { useEffect, type ReactNode } from 'react'
 import { X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
-import type { Locale } from '../types'
+import type { Country, Locale } from '../types'
 
 export function Toggle({ checked, onChange, label, disabled }: { checked: boolean; onChange: (v: boolean) => void; label: string; disabled?: boolean }) {
   return <button type="button" role="switch" aria-checked={checked} aria-label={label} disabled={disabled} className="toggle" onClick={() => onChange(!checked)} />
@@ -71,20 +71,24 @@ export function Toasts() {
   )
 }
 
-const LANGS: { value: Locale; label: string }[] = [
-  { value: 'th', label: 'ไทย' },
-  { value: 'id', label: 'Indonesia' },
-  { value: 'en', label: 'English' },
-]
+/** The screen-language list follows the country pack: TH = ไทย + English, ID = Bahasa Indonesia + English. */
+const LANGS: Record<Country, { value: Locale; label: string }[]> = {
+  TH: [{ value: 'th', label: 'ไทย' }, { value: 'en', label: 'English' }],
+  ID: [{ value: 'id', label: 'Bahasa Indonesia' }, { value: 'en', label: 'English' }],
+}
 
 /** Owner UI language. Changing it never changes the store's own content language. */
 export function UiLanguageSelect({ compact }: { compact?: boolean }) {
   const t = useT()
   const l = useApp((s) => s.uiLocale)
   const set = useApp((s) => s.setUiLocale)
+  const country = useApp((s) => s.country)
+  const opts = LANGS[country] ?? LANGS.TH
+  // a language outside the pack (e.g. left over from another country) stays selectable until changed
+  const all = opts.some((o) => o.value === l) ? opts : [...opts, ...Object.values(LANGS).flat().filter((o) => o.value === l).slice(0, 1)]
   return (
-    <select className="select ui-lang-select" style={{ width: compact ? 110 : 160 }} aria-label={t('core.language')} value={l} onChange={(e) => set(e.target.value as Locale)}>
-      {LANGS.map((o) => (
+    <select className="select ui-lang-select" style={{ width: compact ? 120 : 170 }} aria-label={t('core.language')} value={l} onChange={(e) => set(e.target.value as Locale)}>
+      {all.map((o) => (
         <option key={o.value} value={o.value}>{o.label}</option>
       ))}
     </select>

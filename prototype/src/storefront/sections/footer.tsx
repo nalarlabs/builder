@@ -5,6 +5,7 @@ import { useStore } from '../context'
 import { useApp } from '../../state/store'
 import { useStoreT } from '../../i18n'
 import { Icon, useChat, useDoc, useMenuLinks } from './common'
+import { FooterDetails } from '../shopInfo'
 import type { Section } from '../../types'
 
 function Footer({ section }: { section: Section }) {
@@ -38,6 +39,7 @@ function Footer({ section }: { section: Section }) {
       {methods.map((m) => <span key={m} className="sf-chip">{m}</span>)}
     </div>
   )
+  const details = <FooterDetails editing={ctx.mode === 'edit'} />
   const contact = chat.show && (
     <button className="sf-link" onClick={() => ctx.go({ to: 'chat' })}><Icon name="chat" size={16} /> {chat.app}{chat.ok ? ` ${chat.handle}` : ''}</button>
   )
@@ -48,12 +50,12 @@ function Footer({ section }: { section: Section }) {
           <div className="sf-fcols">
             <div><p className="sf-h sf-h3 sf-fname">{doc.name}</p>{about}</div>
             <div>{links}</div>
-            <div>{contact}{pays}</div>
+            <div>{contact}{details}{pays}</div>
           </div>
         ) : v === 'simple' ? (
-          <div className="sf-fsimple"><p className="sf-h sf-h3 sf-fname">{doc.name}</p>{links}{contact}{pays}</div>
+          <div className="sf-fsimple"><p className="sf-h sf-h3 sf-fname">{doc.name}</p>{links}{contact}{details}{pays}</div>
         ) : (
-          <div className="sf-fcenter"><p className="sf-h sf-h2 sf-fname">{doc.name}</p>{about}{links}{contact}{pays}</div>
+          <div className="sf-fcenter"><p className="sf-h sf-h2 sf-fname">{doc.name}</p>{about}{links}{contact}{details}{pays}</div>
         )}
         <div className="sf-fbase">
           <span className="sf-muted">© {doc.name}</span>

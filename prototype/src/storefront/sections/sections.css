@@ -293,3 +293,20 @@
 .sf-soon p { margin: 4px 0 0; }
 .sf-soon b { color: var(--s-heading); font-size: 18px; }
 .sf-ann-hint { font-size: 13px; color: var(--s-muted); border: 1px dashed var(--s-border); border-radius: 8px; padding: 4px 10px; }
+
+/* neutral picture for a product with no photo yet */
+.sf-img.sf-ph { display: flex; align-items: center; justify-content: center; color: var(--s-muted); min-height: 48px; }
+.sf-img.sf-ph svg { position: static; width: 32px; height: 32px; opacity: .55; }
+
+/* seller details in the footer */
+.sf-fdet { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; font-size: 14px; }
+.sf-fcenter .sf-fdet { align-items: center; text-align: center; }
+.sf-fdet-lines { margin: 0; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.sf-fdet-lines span { display: inline-flex; align-items: center; gap: 6px; }
+.sf-also { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sf-fcenter .sf-also { justify-content: center; }
+.sf-chip-link { display: inline-flex; align-items: center; gap: 6px; color: inherit; text-decoration: none; }
+a.sf-chip-link:hover { background: var(--s-surface); }
+.sf-ret { margin: 0; display: flex; gap: 8px; align-items: flex-start; font-size: 14px; color: var(--s-muted); line-height: 1.5; }
+.sf-ret svg { flex: none; margin-top: 2px; }
+.sf-ret.center { justify-content: center; text-align: center; }
