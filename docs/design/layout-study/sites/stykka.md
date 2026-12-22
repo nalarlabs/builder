@@ -1,0 +1,8 @@
+# Stykka (home)
+https://stykka.com/, seen 2026-12-22
+
+- Not usable: the page did not load, so nothing could be seen.
+
+```json
+{"slug":"stykka","type":"home","country":"","usable":false,"photos":"ordinary","order":[],"header":[],"promo":[],"hero":[],"categories":[],"featured":[],"grid":[],"grid-phone":[],"card":[],"product":[],"story":[],"reviews":[],"questions":[],"chat":[],"footer":[],"new":[]}
+```

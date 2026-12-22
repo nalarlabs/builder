@@ -40,8 +40,9 @@ const hideOverlays = () => {
 /** One product-list link and one product link from the page's own public links. */
 const findLinks = () => {
   const L = [...document.querySelectorAll('a[href]')].map((a) => a.href.split('#')[0]).filter((h) => h.startsWith(location.origin) && !/login|account|cart|checkout|gift-?card|blog|journal|policy|page\/|\.(jpg|png|pdf)/i.test(h))
-  const product = L.find((h) => /\/(products?|p|item|produk|dp)\/[^/?]{4,}/i.test(new URL(h).pathname))
-  const list = L.find((h) => h !== product && /\/(collections?|category|categories|shop|c|kategori|product-category|catalog|koleksi|products?)(\/|$)/i.test(new URL(h).pathname) && new URL(h).pathname.length > 4)
+  const isProduct = (h) => /\/(products?|p|item|produk|dp)\/[^/?]{4,}/i.test(new URL(h).pathname) && !/\/products?\/(all|category|cat|list)/i.test(h)
+  const product = L.find(isProduct)
+  const list = L.find((h) => !isProduct(h) && /\/(collections?|category|categories|shop|c|kategori|product-category|catalog|koleksi|products?)(\/|$)/i.test(new URL(h).pathname) && new URL(h).pathname.length > 4)
   return { product, list }
 }
 async function visit(browser, p, [name, opt]) {
@@ -65,21 +66,23 @@ async function visit(browser, p, [name, opt]) {
     return `OK ${id}`
   } catch (e) { return `FAILED ${id} ${e.message.split('\n')[0].slice(0, 100)}` } finally { await ctx.close() }
 }
+// A page that hangs must not hold up the run.
+const limited = (...a) => Promise.race([visit(...a), new Promise((r) => setTimeout(() => r(`BLOCKED ${a[1].slug} no answer in 75 s`), 75000))])
 ;(async () => {
   fs.mkdirSync(OUT, { recursive: true })
   const browser = await chromium.launch(), queue = [...pages]
   // Different sites run side by side; one site's visits run one after the other.
-  await Promise.all(Array.from({ length: 5 }, async () => { let p; while ((p = queue.shift())) {
+  await Promise.all(Array.from({ length: 8 }, async () => { let p; while ((p = queue.shift())) {
     if (p.find && fs.existsSync(path.join(OUT, p.slug + '-done'))) { console.log('SKIP ' + p.slug); continue } // already visited: a run can resume
     let last = ''
-    for (const s of SIZES) { last = await visit(browser, p, s); console.log(last); if (last.startsWith('BLOCKED')) break }
+    for (const s of SIZES) { last = await limited(browser, p, s); console.log(last); if (last.startsWith('BLOCKED')) break }
     if (p.find && !last.startsWith('BLOCKED')) {
       for (const kind of ['list', 'product']) {
         const url = p.links?.[kind] ?? (kind === 'product' && p.found); if (!url) { console.log(`NOLINK ${p.slug} ${kind}`); continue }
-        for (const s of SIZES) { const sub = { slug: p.slug, url, page: kind, find: true }; if (kind === 'list') sub.grab = p; last = await visit(browser, sub, s); console.log(last); if (last.startsWith('BLOCKED')) break }
+        for (const s of SIZES) { const sub = { slug: p.slug, url, page: kind, find: true }; if (kind === 'list') sub.grab = p; last = await limited(browser, sub, s); console.log(last); if (last.startsWith('BLOCKED')) break }
       }
       fs.writeFileSync(path.join(OUT, p.slug + '-done'), '')
     }
   } }))
-  await browser.close()
+  await browser.close(); process.exit(0)
 })()
