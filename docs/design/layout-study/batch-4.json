@@ -1,0 +1,154 @@
+[
+ {
+  "slug": "adam-lippes",
+  "name": "Adam Lippes",
+  "url": "https://adamlippes.com/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "freitag",
+  "name": "Freitag",
+  "url": "https://freitag.ch/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "modest-essentials",
+  "name": "Modest Essentials",
+  "url": "https://www.modestessential.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "emma-lewisham",
+  "name": "Emma Lewisham",
+  "url": "https://emmalewisham.co.uk/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "busy-bee-honey",
+  "name": "Busy Bee Honey",
+  "url": "https://www.busybeehoney.com/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "bella-kitchen",
+  "name": "bella Kitchen Appliances",
+  "url": "https://bellakitchenware.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "symbol-audio",
+  "name": "Symbol Audio",
+  "url": "https://www.symbolaudio.com/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "present-and-correct",
+  "name": "Present & Correct",
+  "url": "https://www.presentandcorrect.com/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "aligne",
+  "name": "ALIGNE",
+  "url": "https://aligne.co/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "shupatto",
+  "name": "Shupatto",
+  "url": "https://www.shupatto.com/en",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "eastessence",
+  "name": "EastEssence",
+  "url": "https://eastessence.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "aesop",
+  "name": "Aesop",
+  "url": "https://aesop.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "mr-pops",
+  "name": "Mr. Pops",
+  "url": "https://mrpops.ua/en",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "diabla",
+  "name": "Diabla",
+  "url": "https://www.diablaoutdoor.com/en",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "nomad-goods",
+  "name": "Nomad Goods",
+  "url": "https://nomadgoods.com/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "couverture-and-the-garbstore",
+  "name": "Couverture & The Garbstore",
+  "url": "https://couvertureandthegarbstore.com/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "blp-beauty",
+  "name": "BLP Beauty",
+  "url": "https://blpbeauty.com/",
+  "country": "ID",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "karmakamet",
+  "name": "Karmakamet",
+  "url": "https://karmakamet.co.th/",
+  "country": "TH",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "tanamera",
+  "name": "Tanamera Coffee",
+  "url": "https://www.tanameracoffee.co.id/",
+  "country": "ID",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "kitt-ta-khon",
+  "name": "Kitt.Ta.Khon",
+  "url": "https://www.kitt-ta-khon.com/",
+  "country": "TH",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "jenggala",
+  "name": "Jenggala",
+  "url": "https://jenggala.com/",
+  "country": "ID",
+  "type": "home",
+  "find": true
+ }
+]

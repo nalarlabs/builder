@@ -6,6 +6,9 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 // The editor shows store pages in an iframe. That copy reads saved state but never writes it,
 // so it can't overwrite an edit made in the editor at the same moment.
 const inEditorFrame = typeof window !== 'undefined' && window.self !== window.top
+/** The test bench (#/lab) never reads or writes the saved store. */
+const inLab = typeof window !== 'undefined' && window.location.hash.startsWith('#/lab')
+const noStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
 const readOnlyStorage = { getItem: (k: string) => localStorage.getItem(k), setItem: () => {}, removeItem: () => {} }
 import { produce } from 'immer'
 import type {
@@ -238,7 +241,7 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'proseller-prototype-v1.1', // V1 data model: new key so old saved state is not reused
-      ...(inEditorFrame ? { storage: createJSONStorage(() => readOnlyStorage) } : {}),
+      ...(inLab ? { storage: createJSONStorage(() => noStorage) } : inEditorFrame ? { storage: createJSONStorage(() => readOnlyStorage) } : {}),
       partialize: (s) => {
         const { toasts, past, future, selection, ...rest } = s
         return rest as any

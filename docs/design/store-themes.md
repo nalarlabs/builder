@@ -763,6 +763,8 @@ Coverage gaps to close first: **mom and baby**, **electronics and accessories** 
 
 ## 8. Template switching rules
 
+> **Update 2026-12-22 (founder decision):** a template now carries a layout for each section, so switching applies the new template's section layouts and colours ("Keep my colours" keeps the palette). The variant mapping below is only for sections the template has no layout for. Content is always kept.
+
 Principle: **owner content is stored apart from the theme** (editor-ux recommendation R11). Switching a template changes only how content looks. It never deletes content.
 
 | Item | When the owner switches template |
@@ -816,6 +818,7 @@ What is on the buying pages is fixed in `editor-spec.md` section 17. Themes cont
 - **Buttons:** the main pay button uses the theme's primary button style, full width on phones, minimum 48px tall.
 - **Payment method rows:** radio rows with the method's own logo (PromptPay, QRIS, bank logos) on a neutral background; we never recolour payment logos.
 - **Status colours** (waiting, paid) come from fixed semantic colours, not the theme palette, so "Paid" is always green.
+- **Launch update 2026-12-22: all templates are free; the premium rule below is for later.**
 - **Premium templates:** a template marked `premium: true` in `theme.json` can be tried by everyone; using it needs the Pro plan or a one-off purchase (฿990 / Rp349,000).
 
 ## 10. Founder decisions and open questions

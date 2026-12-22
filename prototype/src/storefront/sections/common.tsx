@@ -71,10 +71,13 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   )
 }
 
+/** Address of a real photo: the owner's own (data URL) or one of our stand-in phone photos ("photo:food"). */
+export const photoSrc = (k?: string) => (k?.startsWith('data:') ? k : k?.startsWith('photo:') ? `${import.meta.env.BASE_URL}demo-photos/${k.slice(6)}.jpg` : undefined)
+
 export function Img({ k, ratio, className = '', rounded = true }: { k: string; ratio?: string; className?: string; rounded?: boolean }) {
   return (
     <div className={`sf-img ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined}>
-      <Art k={k} />
+      {photoSrc(k) ? <img className="sf-photo" src={photoSrc(k)} alt="" /> : <Art k={k} />}
     </div>
   )
 }
@@ -101,7 +104,7 @@ export function ProductImg({ product, ratio, className = '', rounded = true, pho
   if (!src) return <Img k={product.art} ratio={ratio} className={className} rounded={rounded} />
   return (
     <div className={`sf-img ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined}>
-      <img className="sf-photo" src={src} alt={product.name} loading="lazy" />
+      <img className="sf-photo" src={photoSrc(src) ?? src} alt={product.name} loading="lazy" />
     </div>
   )
 }

@@ -1,0 +1,154 @@
+[
+ {
+  "slug": "adanola",
+  "name": "Adanola",
+  "url": "https://adanola.com/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "filling-pieces",
+  "name": "Filling Pieces",
+  "url": "https://www.fillingpieces.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "aab",
+  "name": "Aab",
+  "url": "https://aabcollection.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "glossier",
+  "name": "Glossier",
+  "url": "https://glossier.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "graza",
+  "name": "Graza",
+  "url": "https://graza.co/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "bongusta",
+  "name": "Bongusta",
+  "url": "https://bongusta.dk/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "analogue",
+  "name": "Analogue",
+  "url": "https://analogue.co/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "ssense",
+  "name": "SSENSE",
+  "url": "https://ssense.com/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "allbirds",
+  "name": "Allbirds",
+  "url": "https://allbirds.com/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "baggu",
+  "name": "Baggu",
+  "url": "https://baggu.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "haute-hijab",
+  "name": "Haute Hijab",
+  "url": "https://hautehijab.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "isla-beauty",
+  "name": "Isla Beauty",
+  "url": "https://isla-beauty.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "olipop",
+  "name": "Olipop",
+  "url": "https://drinkolipop.com/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "relieve-furniture",
+  "name": "Relieve Furniture",
+  "url": "https://relievefurniture.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "peak-design",
+  "name": "Peak Design",
+  "url": "https://peakdesign.com/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "basic-space",
+  "name": "Basic.Space",
+  "url": "https://basic.space/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "gentlewoman",
+  "name": "GENTLEWOMAN",
+  "url": "https://www.gentlewomanonline.com/",
+  "country": "TH",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "cottonink",
+  "name": "Cottonink",
+  "url": "https://cottonink.co.id/",
+  "country": "ID",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "sretsis",
+  "name": "Sretsis",
+  "url": "https://sretsis.com/",
+  "country": "TH",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "erigo",
+  "name": "Erigo",
+  "url": "https://erigostore.co.id/",
+  "country": "ID",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "matter-makers",
+  "name": "Matter Makers",
+  "url": "https://matter-makers.com/",
+  "country": "TH",
+  "type": "streetwear",
+  "find": true
+ }
+]

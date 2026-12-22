@@ -11,7 +11,8 @@ Decided: decisions 1, 2, 3 and 14. Open questions 1, 2 and 3 are closed.
 
 **V1**
 - **Thai sign-in code by SMS first**; WhatsApp first in Indonesia; screen names the channel. (5)
-- **Chat-style questions** for onboarding. The template gallery appears only under "Change template".
+- **Chat-style questions** for onboarding, then **3 suggested templates** that fit the seller type, with **"See all"** opening the template gallery (founder decision 2026-12-22; replaces "gallery only under Change template").
+- Picking a template saves a draft. Nothing goes live until Publish.
 - **No sample products, ever.** The grid shows empty "Add your product" cards until the seller adds one. Replaces items 1 and 4's sample removal.
 - No fake reviews; neutral copy with no claims. (2)
 - No photo of another product type; "Add your photo" placeholder. (3)
@@ -86,7 +87,7 @@ AC-ONB-1, -2, -4, -5, -7 in prd.md stay as written. AC-ONB-3 and AC-ONB-6 are ti
 ## Open questions
 
 1. **Founder decision: SMS first in Thailand?** Already prd.md open question 1; the synthetic study adds 6 of 6 Thai personas against WhatsApp, one of whom (noi) would be fully blocked. Cost: Thai SMS at about $0.0305 a message (`summary.md` 6). No Decisions log entry is contradicted (the log sets LINE for chat hand-off, not the code channel).
-2. **Founder decision: chat-style onboarding vs template gallery (H10, prd.md open question 6).** These findings don't settle it, but they show that whichever wins, the result must use the seller's own name, products and category.
+2. **Closed 2026-12-22: both. Chat-style questions first, then 3 suggested templates and "See all".** Was: **chat-style onboarding vs template gallery (H10, prd.md open question 6).** These findings don't settle it, but they show that whichever wins, the result must use the seller's own name, products and category.
 3. Should sample products be shown at all when the seller adds none, or should the grid show empty "Add your product" cards? Test both with real sellers.
 4. Which extra categories matter most per country? Check the 15 + 15 interviews before adding more than the two above.
 5. Should "no chat orders" also switch the ordering mode to Checkout only automatically, or just leave it for the seller?

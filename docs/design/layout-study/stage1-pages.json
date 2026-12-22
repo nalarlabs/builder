@@ -1,0 +1,13 @@
+[
+  { "slug": "adanola", "url": "https://adanola.com/", "type": "fashion" },
+  { "slug": "filling-pieces", "url": "https://www.fillingpieces.com/", "type": "streetwear and accessories" },
+  { "slug": "baggu", "url": "https://baggu.com/", "type": "streetwear and accessories" },
+  { "slug": "glossier", "url": "https://www.glossier.com/", "type": "beauty" },
+  { "slug": "graza", "url": "https://graza.co/", "type": "food and snacks" },
+  { "slug": "olipop", "url": "https://drinkolipop.com/", "type": "food and snacks" },
+  { "slug": "bongusta", "url": "https://bongusta.dk/", "type": "home and living" },
+  { "slug": "relieve-furniture", "url": "https://relievefurniture.com/", "type": "home and living" },
+  { "slug": "analogue", "url": "https://www.analogue.co/", "type": "gadgets and electronics" },
+  { "slug": "peak-design", "url": "https://www.peakdesign.com/", "type": "gadgets and electronics" },
+  { "slug": "allbirds", "url": "https://www.allbirds.com/", "type": "fashion" }
+]

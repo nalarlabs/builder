@@ -5,8 +5,9 @@
 //   #/preview               Full preview with device switch and share
 //   #/dashboard[/...]       Owner dashboard: home, products, orders, settings, plan
 //   #/shop[/...]            The store as a buyer sees it: product, cart, checkout, order status
+//   #/lab                   Test bench for layouts and templates (not part of the product)
 //   #/chat/:orderId         Simulated LINE / WhatsApp chat opened by chat orders
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { useRoute } from './lib/router'
 import { useApp } from './state/store'
 import { Toasts } from './ui/kit'
@@ -18,6 +19,8 @@ import { Dashboard } from './dashboard/Dashboard'
 import { Shop } from './storefront/Shop'
 import { ChatSim } from './storefront/ChatSim'
 import './storefront/sections'
+
+const Lab = lazy(() => import('./lab/Lab').then((m) => ({ default: m.Lab }))) // test bench, loaded only when opened
 
 export function App() {
   const { parts } = useRoute()
@@ -34,6 +37,7 @@ export function App() {
     case 'dashboard': page = <Dashboard />; break
     case 'shop': page = <Shop />; break
     case 'chat': page = <ChatSim />; break
+    case 'lab': page = <Suspense fallback={null}><Lab /></Suspense>; break
     default: page = <Start />
   }
   return (
