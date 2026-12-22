@@ -39,7 +39,7 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 
 # Template gallery: progress
 
-Branch `template-gallery` (from `prototype-v1`). Don't merge. Resume from here after a usage limit.
+Branch `template-gallery` (from `prototype-v1`), merged into `prototype-v1` on 2026-12-22 after the founder's ok. Resume from here after a usage limit.
 Founder, 2026-12-22 night: don't wait for "go" between stages; agents check each stage; no live deploy until the founder says ok; write a brief with a preview link.
 
 Preview (this branch): https://template-gallery-builder-prototype.dika-460.workers.dev
@@ -49,7 +49,7 @@ Preview (this branch): https://template-gallery-builder-prototype.dika-460.worke
 | 1 | Hero test: 11 shops, 5 heroes → `docs/design/layout-study/hero.md` | Done (65671dd) |
 | 2 | Full study: 104 shops visited, 92 usable → `sites.md`, `sites/`, `patterns.md` | Done (6f5581a) |
 | 3 | Framework + 24 templates → `docs/design/template-framework.md`, `docs/design/themes/` | Done (0581085) |
-| 4 | Gallery, live demo, Layout picker, onboarding "Pick a look", all 24 templates | Done: design review and shop-owner test finished, all blockers and should-fix items fixed. Waiting for the founder's ok to deploy |
+| 4 | Gallery, live demo, Layout picker, onboarding "Pick a look", all 24 templates | Done: design review and shop-owner test finished, all blockers and should-fix items fixed. Founder's ok given 2026-12-22 |
 
 ## How it works
 - Design data: `prototype/scripts/templates.mjs` → `build-templates.mjs` (JSON files) → `template-tables.mjs` (tables in the framework doc) → `template-pictures.mjs <url>` (gallery pictures). Run in that order after a change.
@@ -66,4 +66,5 @@ Preview (this branch): https://template-gallery-builder-prototype.dika-460.worke
 - 2026-12-22: Design review and shop-owner test. Two blockers fixed: restoring an old version kept today's look; the browser's Back button in the gallery left the editor for the sign-up questions. Also fixed: product page in the editor with no products, long words widening the cart, hero shelf different in editor and live, phone toolbar covering the hero, made-up sample reviews removed.
 - 2026-12-22: Added: upload your own hero photo and logo; a sixth product layout "Colour block" (`campaign`), not used by a template yet.
 - 2026-12-22: Final check: 144 pictures of the 24 templates without layout problems, 1,533 texts readable, 136 tests pass. Not tested: real phones, Safari.
+- 2026-12-22: Founder said ok to merge and deploy. Screens now open in English (they opened in Thai); the store itself still follows the country. Browsers that saved the old Thai default switch to English once.
 - Known limits: demo photos are computer-made; one product card and one product page layout apply to the whole shop; Footer "Simple" hides the shop description; "Side by side" promo shows only the first message on phones; shelf and one-product heroes hide the banner photo (kept, not deleted).

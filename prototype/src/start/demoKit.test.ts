@@ -1,12 +1,26 @@
 import { describe, expect, it } from 'vitest'
 import { defaultZones } from '../data/sample'
-import { applyDemoKit, DEMO_PROMPTPAY } from './demoKit'
+import { applyDemoKit, DEMO_PROMPTPAY, startInterview } from './demoKit'
 import { useApp } from '../state/store'
 
 describe('default delivery zones (per parcel)', () => {
   it('TH: 40 / 60 / 80', () => expect(defaultZones('TH', 'en').map((z) => z.price)).toEqual([40, 60, 80]))
   it('ID: 10.000 / 15.000 / 30.000 / 50.000', () => expect(defaultZones('ID', 'en').map((z) => z.price)).toEqual([10000, 15000, 30000, 50000]))
   it('no invented delivery-time promise', () => defaultZones('TH', 'en').forEach((z) => expect(z.eta).not.toMatch(/\d/)))
+})
+
+describe('screen language', () => {
+  const app = () => useApp.getState()
+  it('opens in English and stays English when the country changes', () => {
+    expect(app().uiLocale).toBe('en')
+    startInterview('ID')
+    expect(app().uiLocale).toBe('en')
+  })
+  it('a local language follows the country', () => {
+    app().setUiLocale('th')
+    startInterview('ID')
+    expect(app().uiLocale).toBe('id')
+  })
 })
 
 describe('interview demo kit', () => {

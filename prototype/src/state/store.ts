@@ -47,6 +47,8 @@ export interface AppState {
   toasts: Toast[]
 
   setUiLocale: (l: Locale) => void
+  /** After a country change: English stays English, a local language becomes that country's language. */
+  matchUiLocale: (c: Country) => void
   setCountry: (c: Country) => void
   startStore: (input: GenerateInput) => void
   updateDraft: (recipe: (d: StoreDoc) => void, opts?: { undoable?: boolean }) => void
@@ -82,7 +84,7 @@ export interface AppState {
 
 const MAX_UNDO = 100
 
-function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
+function initial(country: Country = 'TH', uiLocale: Locale = 'en') {
   const language: Locale = country === 'TH' ? 'th' : 'id'
   const { doc, products } = generateStore({
     storeName: country === 'TH' ? 'ร้านของฉัน' : 'Toko Saya', // V1: neutral name until onboarding; never another shop's name
@@ -131,6 +133,7 @@ export const useApp = create<AppState>()(
       ...initial(),
 
       setUiLocale: (uiLocale) => set({ uiLocale }),
+      matchUiLocale: (c) => { if (get().uiLocale !== 'en') set({ uiLocale: c === 'TH' ? 'th' : 'id' }) },
       setCountry: (country) => set({ ...initial(country, get().uiLocale) }),
 
       startStore: (input) => {
@@ -257,6 +260,8 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'proseller-prototype-v1.1', // V1 data model: new key so old saved state is not reused
+      version: 1, // 1: screens open in English; browsers that saved the old Thai default switch once
+      migrate: (saved: any, from) => (from < 1 && saved ? { ...saved, uiLocale: 'en' } : saved),
       ...(inLab ? { storage: createJSONStorage(() => noStorage) } : inEditorFrame ? { storage: createJSONStorage(() => readOnlyStorage) } : {}),
       partialize: (s) => {
         const { toasts, past, future, selection, ...rest } = s

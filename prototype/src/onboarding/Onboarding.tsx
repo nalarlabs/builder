@@ -84,7 +84,7 @@ export function Onboarding() {
   function chooseCountry(c: Country) {
     if (c === country) return
     app.setCountry(c)
-    app.setUiLocale(c === 'TH' ? 'th' : 'id')
+    app.matchUiLocale(c)
     setPhone(''); setPhoneErr('')
   }
 

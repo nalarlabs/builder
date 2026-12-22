@@ -79,7 +79,7 @@ export function Start() {
         <span className="start-mark" aria-hidden>P</span>
         <span className="t-title">{t('core.brand')}</span>
         <span className="spacer" />
-        <UiLanguageSelect />
+        <UiLanguageSelect country={pick} />
       </header>
       <div className="start-body">
         <section className="start-intro">
