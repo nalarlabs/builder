@@ -1,7 +1,7 @@
 // Onboarding (PRD 6.1, 6.2; flows A): demo phone sign-in, at most 6 questions, optional first products,
-// then the ready-made store and the editor. Everything is fake: any 6-digit code works.
+// then the ready-made store, one "Pick a look" screen and the editor. Everything is fake: any 6-digit code works.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Check, Plus, X, Smartphone, Shirt, Sparkles } from 'lucide-react'
+import { ArrowLeft, Check, Plus, X, Smartphone, Shirt, Sparkles, Watch } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -12,19 +12,20 @@ import type { Country, Locale } from '../types'
 import { useD } from '../dashboard/dstore'
 import { normalizePhone } from '../dashboard/SetStore'
 import { applyDemoKit } from '../start/demoKit'
+import { Look } from './Look'
 import './onboarding.css'
 
-type Step = 'welcome' | 'code' | 'email' | 'name' | 'cat' | 'where' | 'chat' | 'lang' | 'products' | 'building'
+type Step = 'welcome' | 'code' | 'email' | 'name' | 'cat' | 'where' | 'chat' | 'lang' | 'products' | 'building' | 'look'
 type Channel = 'whatsapp' | 'sms'
 // One question per screen. The progress bar has exactly one segment per question (ONB-02, ONB-08).
-// No style/template step: the theme follows the category; the template gallery lives in the editor ("Change template").
+// No style question: the theme follows the category. After the store is built, "Pick a look" (not a question) offers 3 templates.
 const QUESTIONS: Step[] = ['name', 'cat', 'where', 'chat', 'lang', 'products']
 const ALL_STEPS: Step[] = QUESTIONS
-const CATS: Category[] = ['beauty', 'fashion', 'home', 'food', 'modest', 'gadgets', 'homewear', 'other']
+const CATS: Category[] = ['beauty', 'fashion', 'streetwear', 'home', 'food', 'modest', 'gadgets', 'homewear', 'other']
 const MAX_CATS = 2
 // Only categories with drawn sample art show a picture; the rest show an icon (never another product's photo).
 const CAT_ART: Partial<Record<Category, string>> = { beauty: 'beauty-1', fashion: 'fashion-3', home: 'home-1', food: 'food-1', modest: 'modest-1' }
-const CAT_ICON: Partial<Record<Category, typeof Shirt>> = { gadgets: Smartphone, homewear: Shirt, other: Sparkles }
+const CAT_ICON: Partial<Record<Category, typeof Shirt>> = { streetwear: Watch, gadgets: Smartphone, homewear: Shirt, other: Sparkles }
 
 export function Onboarding() {
   const t = useT()
@@ -119,7 +120,7 @@ export function Onboarding() {
       if (noChat) useApp.getState().setOrderingMode('checkout') // "I don't take orders by chat": no chat buttons anywhere
       if (alsoEn && lang !== 'en') useApp.getState().updateDraft((d) => { d.extraLanguage = 'en' }, { undoable: false })
       setD({ onboardingStartedAt: keepStart, signedIn: true })
-      navigate('/editor')
+      setStep('look')
     }, 2000)
   }
 
@@ -299,6 +300,9 @@ export function Onboarding() {
     case 'building':
       body = <Building />
       break
+    case 'look':
+      body = <Look category={category} category2={category2} />
+      break
   }
 
   return (
@@ -309,7 +313,7 @@ export function Onboarding() {
         <UiLanguageSelect compact />
       </header>
       <main className="onb-main">
-        <div className={`onb-card ${step === 'building' ? 'onb-build' : ''}`} key={step}>{body}</div>
+        <div className={`onb-card ${step === 'building' ? 'onb-build' : ''} ${step === 'look' ? 'onb-wide' : ''}`} key={step}>{body}</div>
       </main>
     </div>
   )

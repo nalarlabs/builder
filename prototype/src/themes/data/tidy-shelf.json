@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "tidy-shelf",
+ "name": {
+  "en": "Tidy Shelf",
+  "th": "ชั้นวางเรียบร้อย",
+  "id": "Rak Rapi"
+ },
+ "type": "general",
+ "mood": "calm",
+ "suits": {
+  "en": "A bit of everything, easy to scan",
+  "th": "มีของหลายอย่าง ดูง่าย",
+  "id": "Serba ada, mudah dilihat"
+ },
+ "style": {
+  "palette": {
+   "primary": "#1F7A5C",
+   "accent": "#F4B942",
+   "background": "#FFFFFF",
+   "text": "#1F2A24",
+   "sale": "#B3261E"
+  },
+  "heading": {
+   "font": "Krub",
+   "weight": 700,
+   "scale": 1
+  },
+  "body": {
+   "font": "Krub"
+  },
+  "corners": "soft",
+  "spacing": "compact",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-left",
+  "hero": "words",
+  "collection-list": "tiles",
+  "product-grid": "grid",
+  "card": "plain",
+  "featured-product": "side-by-side",
+  "image-with-text": "image-right",
+  "product-page": "side",
+  "footer": "simple",
+  "chat-order-banner": "card",
+  "trust-strip": "compact-bar",
+  "testimonials": "quote-single",
+  "faq": "two-column",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-2"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FFFFFF",
+   "surface": "#FFFFFF",
+   "text": "#1F2A24",
+   "textMuted": "#626A66",
+   "heading": "#1F2A24",
+   "buttonPrimaryBg": "#1F7A5C",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1F2A24",
+   "buttonSecondaryBorder": "#1F2A24",
+   "border": "#DBDDDC",
+   "inputBorder": "#8F9592",
+   "link": "#1F7A5C",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#EFF6F4",
+   "surface": "#FAFCFC",
+   "text": "#1F2A24",
+   "textMuted": "#5D6762",
+   "heading": "#1F2A24",
+   "buttonPrimaryBg": "#1F7A5C",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1F2A24",
+   "buttonSecondaryBorder": "#1F2A24",
+   "border": "#CED5D3",
+   "inputBorder": "#828B87",
+   "link": "#1F7A5C",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#1F7A5C",
+   "surface": "#1C6E53",
+   "text": "#FFFFFF",
+   "textMuted": "#EFF6F4",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#1F7A5C",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#438F76",
+   "inputBorder": "#A9CCC1",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#1F7A5C",
+   "saleText": "#FBEAE9"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#14251E",
+   "surface": "#24342E",
+   "text": "#FFFFFF",
+   "textMuted": "#A6ACAA",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#F4B942",
+   "buttonPrimaryText": "#14251E",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#3A4842",
+   "inputBorder": "#8A928F",
+   "link": "#F4B942",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E87E78"
+  }
+ ]
+}

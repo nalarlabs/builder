@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 2,
+ "id": "concrete",
+ "name": {
+  "en": "Concrete",
+  "th": "คอนกรีต",
+  "id": "Beton"
+ },
+ "type": "streetwear",
+ "mood": "calm",
+ "suits": {
+  "en": "Streetwear and bags with a quiet look",
+  "th": "สตรีทและกระเป๋าโทนเรียบ",
+  "id": "Streetwear dan tas bergaya tenang"
+ },
+ "style": {
+  "palette": {
+   "primary": "#2F3331",
+   "accent": "#8FB3C2",
+   "background": "#E9EAE8",
+   "text": "#1D1F1E",
+   "sale": "#A3341F"
+  },
+  "heading": {
+   "font": "Bai Jamjuree",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "Bai Jamjuree"
+  },
+  "corners": "sharp",
+  "spacing": "airy",
+  "photos": "4:5",
+  "titles": "left",
+  "line": "thin",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-left",
+  "hero": "frame",
+  "collection-list": "tiles",
+  "product-grid": "grid-large",
+  "card": "caption",
+  "featured-product": "band",
+  "image-with-text": "overlay",
+  "product-page": "wall",
+  "footer": "columns",
+  "chat-order-banner": "floating-button",
+  "trust-strip": "icons-row",
+  "testimonials": "quote-single",
+  "faq": "two-column",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-4"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#E9EAE8",
+   "surface": "#F7F8F7",
+   "text": "#1D1F1E",
+   "textMuted": "#5A5C5B",
+   "heading": "#1D1F1E",
+   "buttonPrimaryBg": "#2F3331",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1D1F1E",
+   "buttonSecondaryBorder": "#1D1F1E",
+   "border": "#C8CAC8",
+   "inputBorder": "#838583",
+   "link": "#2F3331",
+   "badgeBg": "#A3341F",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A3341F"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#DADBD9",
+   "surface": "#F4F4F4",
+   "text": "#1D1F1E",
+   "textMuted": "#565756",
+   "heading": "#1D1F1E",
+   "buttonPrimaryBg": "#2F3331",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1D1F1E",
+   "buttonSecondaryBorder": "#1D1F1E",
+   "border": "#BCBDBB",
+   "inputBorder": "#777877",
+   "link": "#2F3331",
+   "badgeBg": "#A3341F",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A3341F"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#2F3331",
+   "surface": "#2A2E2C",
+   "text": "#FFFFFF",
+   "textMuted": "#B0B1B1",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#2F3331",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#505452",
+   "inputBorder": "#979998",
+   "link": "#FFFFFF",
+   "badgeBg": "#A3341F",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E3806D"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#1B1D1C",
+   "surface": "#2B2D2C",
+   "text": "#E9EAE8",
+   "textMuted": "#9B9C9A",
+   "heading": "#E9EAE8",
+   "buttonPrimaryBg": "#8FB3C2",
+   "buttonPrimaryText": "#1B1D1C",
+   "buttonSecondaryText": "#E9EAE8",
+   "buttonSecondaryBorder": "#E9EAE8",
+   "border": "#3C3E3D",
+   "inputBorder": "#828482",
+   "link": "#8FB3C2",
+   "badgeBg": "#A3341F",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E27965"
+  }
+ ]
+}

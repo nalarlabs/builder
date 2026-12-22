@@ -9,7 +9,9 @@ import { Toggle } from '../ui/kit'
 import type { PageSettings as PageDoc } from '../types'
 import { useUi } from './ui'
 import { commitEdit, liveEdit } from './actions'
-import { TextField } from './Inspector'
+import { LayoutPicker, TextField } from './Inspector'
+import { PRODUCT_LAYOUTS, productLayout } from '../storefront/layouts'
+import { themeById } from '../themes'
 
 export type StorePage = 'product' | 'cart' | 'checkout'
 export const PAGE_ICON = { product: ShoppingBag, cart: ShoppingCart, checkout: CreditCard } as const
@@ -75,6 +77,7 @@ export function PageInspector() {
       </div>
       <div className="insp-body">
         {page === 'product' && <>
+          <LayoutPicker label={t('editor.layout')} type="product-page" ids={PRODUCT_LAYOUTS} value={productLayout(doc, themeById(doc.themeId))} onPick={(v) => { commitEdit(); setPage('product', 'layout', v) }} />
           <Row label={t('editor.pg.reviews')} help={t('editor.pg.reviews.help')} checked={pr.reviews} onChange={(v) => setPage('product', 'reviews', v)} />
           <Row label={t('editor.pg.badges')} help={t('editor.pg.badges.help')} checked={pr.badges} onChange={(v) => setPage('product', 'badges', v)} />
           <Row label={t('editor.pg.buyNow')} checked={pr.buyNow} onChange={(v) => setPage('product', 'buyNow', v)} />

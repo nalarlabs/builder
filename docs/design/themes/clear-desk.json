@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 2,
+ "id": "clear-desk",
+ "name": {
+  "en": "Clear Desk",
+  "th": "โต๊ะโล่ง",
+  "id": "Meja Rapi"
+ },
+ "type": "gadgets",
+ "mood": "calm",
+ "suits": {
+  "en": "Chargers, cables and desk gear",
+  "th": "ที่ชาร์จ สาย และของบนโต๊ะทำงาน",
+  "id": "Charger, kabel, dan alat meja kerja"
+ },
+ "style": {
+  "palette": {
+   "primary": "#245B6B",
+   "accent": "#F08A3C",
+   "background": "#F3F6F7",
+   "text": "#14242B",
+   "sale": "#B3261E"
+  },
+  "heading": {
+   "font": "IBM Plex Sans Thai",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "IBM Plex Sans Thai"
+  },
+  "corners": "soft",
+  "spacing": "comfortable",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "thin",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-left",
+  "hero": "product-spotlight",
+  "collection-list": "tiles",
+  "product-grid": "grid",
+  "card": "boxed",
+  "featured-product": "band",
+  "image-with-text": "image-left",
+  "product-page": "side",
+  "footer": "columns",
+  "chat-order-banner": "card",
+  "trust-strip": "icons-row",
+  "testimonials": "quote-single",
+  "faq": "two-column",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#F3F6F7",
+   "surface": "#FBFCFC",
+   "text": "#14242B",
+   "textMuted": "#576368",
+   "heading": "#14242B",
+   "buttonPrimaryBg": "#245B6B",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#14242B",
+   "buttonSecondaryBorder": "#14242B",
+   "border": "#CFD4D6",
+   "inputBorder": "#848D91",
+   "link": "#245B6B",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E2EAEC",
+   "surface": "#F6F9F9",
+   "text": "#14242B",
+   "textMuted": "#525F65",
+   "heading": "#14242B",
+   "buttonPrimaryBg": "#245B6B",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#14242B",
+   "buttonSecondaryBorder": "#14242B",
+   "border": "#C1CACD",
+   "inputBorder": "#7B878C",
+   "link": "#245B6B",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#245B6B",
+   "surface": "#205260",
+   "text": "#FFFFFF",
+   "textMuted": "#BDCED3",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#245B6B",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#477583",
+   "inputBorder": "#92ADB5",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#245B6B",
+   "saleText": "#F4C0BD"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#102128",
+   "surface": "#213137",
+   "text": "#F3F6F7",
+   "textMuted": "#9DA5A8",
+   "heading": "#F3F6F7",
+   "buttonPrimaryBg": "#F08A3C",
+   "buttonPrimaryText": "#102128",
+   "buttonSecondaryText": "#F3F6F7",
+   "buttonSecondaryBorder": "#F3F6F7",
+   "border": "#344349",
+   "inputBorder": "#828C90",
+   "link": "#F08A3C",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E7756F"
+  }
+ ]
+}

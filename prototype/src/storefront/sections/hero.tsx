@@ -3,7 +3,7 @@ import { registerSection } from '../registry'
 import { SectionShell } from '../SectionShell'
 import { Txt } from '../Editable'
 import { useStore } from '../context'
-import { Img, ProductImg, ProductPlaceholder, photoSrc, useChat, useTheme, Price, ChatHint, Icon, useVisibleProducts } from './common'
+import { Img, isPh, ProductImg, ProductPlaceholder, photoSrc, useChat, Price, ChatHint, Icon, useVisibleProducts } from './common'
 import type { Section } from '../../types'
 
 /** Longer words get a smaller step, so a heading always fits its box (Thai included). */
@@ -16,19 +16,18 @@ export const wordsSize = (s: string) => {
 function Hero({ section }: { section: Section }) {
   const ctx = useStore()
   const chat = useChat()
-  const theme = useTheme()
   const products = useVisibleProducts()
   const [tall, setTall] = useState(false)
   const p = section.props
   const v = section.variant
   const edit = ctx.mode === 'edit'
   const prod = products.find((x) => x.id === p.productId) ?? products[0]
-  const hr = theme.images.ratios.hero
-  const hasPhoto = !!p.image && p.image !== 'hero-ph'
+  const hasPhoto = !isPh(p.image)
   const showPhoto = hasPhoto || edit // a buyer never sees an empty photo box
   const photo = (cls: string, ratio?: string) => <Img k={p.image || 'hero-ph'} ratio={ratio} className={cls} rounded={cls.includes('rnd')} />
 
-  const heading = <Txt as="h1" className="sf-h sf-display" sectionId={section.id} field="heading" value={p.heading} hint={p.headingHint} />
+  const len = (p.heading ?? '').length
+  const heading = <Txt as="h1" className={`sf-h sf-display ${len > 70 ? 'long2' : len > 40 ? 'long' : ''}`} sectionId={section.id} field="heading" value={p.heading} hint={p.headingHint} />
   const para = <Txt as="p" className="sf-hero-p" sectionId={section.id} field="text" value={p.text} hint={p.textHint} />
   const actions = (
     <>
@@ -59,12 +58,12 @@ function Hero({ section }: { section: Section }) {
     const src = photoSrc(p.image)
     return (
       <SectionShell section={section} className="sf-hero">
-        <div className={`hv-cover ${showPhoto ? '' : 'bare'} ${tall ? 'tall' : ''}`}>
+        <div className={`hv-cover ${showPhoto ? '' : 'bare'} ${hasPhoto ? '' : 'empty'} ${tall ? 'tall' : ''}`}>
           {showPhoto && src && <img className="hv-cover-blur" src={src} alt="" aria-hidden="true" />}
           {showPhoto && (src
             ? <img className="hv-cover-photo" src={src} alt="" onLoad={(e) => setTall(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)} />
             : <div className="hv-cover-photo">{photo('fill')}</div>)}
-          <div className="hv-cover-in sf-container">{text}</div>
+          <div className="hv-cover-fade"><div className="hv-cover-in sf-container">{text}</div></div>
         </div>
       </SectionShell>
     )
@@ -90,10 +89,11 @@ function Hero({ section }: { section: Section }) {
     )
   }
   if (v === 'shelf') {
-    const shown = products.slice(0, 4)
+    // Buyers only see products that have a picture here; the editor shows them all, so the owner knows what to add.
+    const shown = (ctx.mode === 'live' ? products.filter((x) => x.photos?.length || !isPh(x.art)) : products).slice(0, 4)
     return (
       <SectionShell section={section} className="sf-hero">
-        <div className={`hv-shelf ${shown.length === 1 ? 'one' : ''}`}>
+        <div className={`hv-shelf ${shown.length === 1 ? 'one' : ''} ${shown.length || edit ? '' : 'bare'}`}>
           <div className="sf-container hv-shelf-top">{text}</div>
           {(shown.length > 0 || edit) && (
             <div className={`hv-shelf-row n${shown.length || 3}`}>
@@ -127,32 +127,20 @@ function Hero({ section }: { section: Section }) {
     )
   }
 
+  // One product: round photo with a name tag, its price in the text. No photo yet: buyers see the words alone.
+  const pic = !!prod && (!!prod.photos?.length || (!isPh(prod.art)))
+  const spot = edit || pic || hasPhoto
   return (
     <SectionShell section={section} className="sf-hero">
-      {v === 'full-image' ? (
-        <div className="sf-hero-full" style={{ ['--hr-d' as any]: hr.desktop.replace(':', '/'), ['--hr-m' as any]: hr.mobile.replace(':', '/') }}>
-          <div className="sf-hero-bg"><Img k={p.image} rounded={false} className="fill" /></div>
-          <div className="sf-container sf-hero-over"><div className="sf-hero-panel">{text}</div></div>
-        </div>
-      ) : v === 'centered-text' ? (
-        <div className="sf-container sf-pad sf-hero-center">
-          {text}
-          <Img k={p.image} ratio={hr.desktop} className="sf-hero-wide" />
-        </div>
-      ) : v === 'product-spotlight' ? (
-        <div className="sf-container sf-pad sf-hero-split">
-          {text}
+      <div className={`sf-container sf-pad sf-hero-split ${spot ? '' : 'bare'}`}>
+        {text}
+        {spot && (
           <div className="sf-spot">
-            <div className="sf-spot-disc">{prod ? <ProductImg product={prod} ratio="1:1" className="round" rounded={false} /> : <Img k={p.image} ratio="1:1" className="round" rounded={false} />}</div>
+            <div className="sf-spot-disc">{prod && (pic || !hasPhoto) ? <ProductImg product={prod} ratio="1:1" className="round" rounded={false} /> : <Img k={p.image} ratio="1:1" className="round" rounded={false} />}</div>
             {prod && <span className="sf-spot-tag">{prod.name}</span>}
           </div>
-        </div>
-      ) : (
-        <div className="sf-container sf-pad sf-hero-split">
-          {text}
-          <Img k={p.image} ratio="4:5" className="sf-hero-img" />
-        </div>
-      )}
+        )}
+      </div>
     </SectionShell>
   )
 }

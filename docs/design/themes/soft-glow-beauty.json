@@ -1,508 +1,173 @@
 {
-  "schemaVersion": "1.0",
-  "id": "soft-glow-beauty",
-  "name": "Soft Glow Beauty",
-  "category": "beauty-skincare",
-  "personas": [
-    "Ploy (TH)",
-    "Sekar (ID)"
-  ],
-  "mood": "gentle, clean, trustworthy, a little luxurious",
+ "schemaVersion": 2,
+ "id": "soft-glow-beauty",
+ "name": {
+  "en": "Soft Glow",
+  "th": "เรืองนุ่ม",
+  "id": "Cahaya Lembut"
+ },
+ "type": "beauty",
+ "mood": "calm",
+ "suits": {
+  "en": "Skincare with a few products",
+  "th": "สกินแคร์ที่มีสินค้าไม่กี่ตัว",
+  "id": "Skincare dengan sedikit produk"
+ },
+ "style": {
   "palette": {
-    "primary": "#B76E79",
-    "accent": "#8A9A5B",
-    "background": "#FBF6F3",
-    "text": "#2D2326",
-    "sale": "#B3261E"
+   "primary": "#B76E79",
+   "accent": "#8A9A5B",
+   "background": "#FBF6F3",
+   "text": "#2D2326",
+   "sale": "#B3261E"
   },
-  "schemesMode": "generated",
-  "schemes": [
-    {
-      "id": "scheme-1",
-      "name": "Base",
-      "background": "#FBF6F3",
-      "surface": "#FEFCFB",
-      "text": "#2D2326",
-      "textMuted": "#6B6263",
-      "heading": "#2D2326",
-      "buttonPrimaryBg": "#AD5A66",
-      "buttonPrimaryText": "#FFFFFF",
-      "buttonSecondaryText": "#2D2326",
-      "buttonSecondaryBorder": "#2D2326",
-      "border": "#DED8D6",
-      "inputBorder": "#948C8C",
-      "link": "#A5525F",
-      "badgeBg": "#B3261E",
-      "badgeText": "#FFFFFF",
-      "saleText": "#B3261E",
-      "autoFixedButton": true,
-      "contrast": {
-        "text_on_background": 14.19,
-        "text_on_surface": 14.88,
-        "muted_on_background": 5.51,
-        "muted_on_surface": 5.78,
-        "button_text_on_button": 4.74,
-        "link_on_background": 4.93,
-        "badge_text_on_badge": 6.54,
-        "sale_on_background": 6.09,
-        "input_border_on_background": 3.06,
-        "button_bg_on_background": 4.42
-      }
-    },
-    {
-      "id": "scheme-2",
-      "name": "Soft tint",
-      "background": "#F7EEEC",
-      "surface": "#FDFAF9",
-      "text": "#2D2326",
-      "textMuted": "#6A6061",
-      "heading": "#2D2326",
-      "buttonPrimaryBg": "#AD5A66",
-      "buttonPrimaryText": "#FFFFFF",
-      "buttonSecondaryText": "#2D2326",
-      "buttonSecondaryBorder": "#2D2326",
-      "border": "#DBD2D0",
-      "inputBorder": "#928889",
-      "link": "#A5525F",
-      "badgeBg": "#B3261E",
-      "badgeText": "#FFFFFF",
-      "saleText": "#B3261E",
-      "autoFixedButton": true,
-      "contrast": {
-        "text_on_background": 13.33,
-        "text_on_surface": 14.65,
-        "muted_on_background": 5.32,
-        "muted_on_surface": 5.85,
-        "button_text_on_button": 4.74,
-        "link_on_background": 4.63,
-        "badge_text_on_badge": 6.54,
-        "sale_on_background": 5.73,
-        "input_border_on_background": 3.01,
-        "button_bg_on_background": 4.15
-      }
-    },
-    {
-      "id": "scheme-3",
-      "name": "Brand",
-      "background": "#AD5A66",
-      "surface": "#9C515C",
-      "text": "#FFFFFF",
-      "textMuted": "#FFFFFF",
-      "heading": "#FFFFFF",
-      "buttonPrimaryBg": "#FFFFFF",
-      "buttonPrimaryText": "#AD5A66",
-      "buttonSecondaryText": "#FFFFFF",
-      "buttonSecondaryBorder": "#FFFFFF",
-      "border": "#B8717B",
-      "inputBorder": "#E5CBCF",
-      "link": "#FFFFFF",
-      "badgeBg": "#FFFFFF",
-      "badgeText": "#AD5A66",
-      "saleText": "#FFFFFF",
-      "autoFixedButton": false,
-      "contrast": {
-        "text_on_background": 4.74,
-        "text_on_surface": 5.61,
-        "muted_on_background": 4.74,
-        "muted_on_surface": 5.61,
-        "button_text_on_button": 4.74,
-        "link_on_background": 4.74,
-        "badge_text_on_badge": 4.74,
-        "sale_on_background": 4.74,
-        "input_border_on_background": 3.11,
-        "button_bg_on_background": 4.74
-      }
-    },
-    {
-      "id": "scheme-4",
-      "name": "Dark",
-      "background": "#211719",
-      "surface": "#312729",
-      "text": "#FBF6F3",
-      "textMuted": "#A8A1A0",
-      "heading": "#FBF6F3",
-      "buttonPrimaryBg": "#8A9A5B",
-      "buttonPrimaryText": "#2D2326",
-      "buttonSecondaryText": "#FBF6F3",
-      "buttonSecondaryBorder": "#FBF6F3",
-      "border": "#403638",
-      "inputBorder": "#8E8686",
-      "link": "#B76E79",
-      "badgeBg": "#B3261E",
-      "badgeText": "#FFFFFF",
-      "saleText": "#E1544C",
-      "autoFixedButton": false,
-      "contrast": {
-        "text_on_background": 16.3,
-        "text_on_surface": 13.48,
-        "muted_on_background": 6.88,
-        "muted_on_surface": 5.69,
-        "button_text_on_button": 4.97,
-        "link_on_background": 4.6,
-        "badge_text_on_badge": 6.54,
-        "sale_on_background": 4.64,
-        "input_border_on_background": 4.92,
-        "button_bg_on_background": 5.71
-      }
-    }
-  ],
-  "typography": {
-    "heading": {
-      "latin": "Cormorant Garamond",
-      "thai": "Noto Serif Thai",
-      "weights": [
-        500,
-        600
-      ],
-      "vietnamese": true,
-      "stack": "'Cormorant Garamond', 'Noto Serif Thai', Georgia, serif",
-      "note": "Cormorant is thin: never below weight 500. Heading size min 24px on mobile."
-    },
-    "body": {
-      "latin": "DM Sans",
-      "thai": "IBM Plex Sans Thai",
-      "weights": [
-        400,
-        600
-      ],
-      "vietnamese": true,
-      "stack": "'DM Sans', 'IBM Plex Sans Thai', system-ui, sans-serif",
-      "note": ""
-    },
-    "scale": {
-      "mobile": {
-        "display": 34,
-        "h1": 28,
-        "h2": 24,
-        "h3": 20,
-        "h4": 18,
-        "bodyLg": 18,
-        "body": 16,
-        "small": 14,
-        "caption": 12
-      },
-      "desktop": {
-        "display": 56,
-        "h1": 44,
-        "h2": 34,
-        "h3": 26,
-        "h4": 20,
-        "bodyLg": 19,
-        "body": 16,
-        "small": 14,
-        "caption": 12
-      }
-    },
-    "lineHeight": {
-      "latin": {
-        "body": 1.5,
-        "heading": 1.2
-      },
-      "thai": {
-        "body": 1.7,
-        "heading": 1.4
-      }
-    },
-    "letterSpacing": {
-      "latinHeading": "0em",
-      "latinBody": "0em",
-      "thai": "0em"
-    },
-    "textTransform": {
-      "latinEyebrow": "uppercase",
-      "thai": "none"
-    },
-    "minBodySizeMobilePx": 16,
-    "thaiSizeAdjust": 1.06
+  "heading": {
+   "font": "Cormorant Garamond",
+   "weight": 600,
+   "scale": 1
   },
-  "radius": {
-    "default": "round",
-    "presets": {
-      "sharp": {
-        "button": 2,
-        "input": 2,
-        "card": 0,
-        "image": 0,
-        "badge": 2
-      },
-      "soft": {
-        "button": 8,
-        "input": 8,
-        "card": 12,
-        "image": 8,
-        "badge": 6
-      },
-      "round": {
-        "button": 9999,
-        "input": 14,
-        "card": 24,
-        "image": 20,
-        "badge": 9999
-      }
-    }
+  "body": {
+   "font": "DM Sans"
   },
-  "spacing": {
-    "default": "airy",
-    "unit": 4,
-    "scale": [
-      4,
-      8,
-      12,
-      16,
-      24,
-      32,
-      48,
-      64,
-      96,
-      128
-    ],
-    "containerMax": 1200,
-    "gutter": {
-      "mobile": 16,
-      "desktop": 24
-    },
-    "presets": {
-      "compact": {
-        "sectionY": {
-          "mobile": 32,
-          "desktop": 56
-        },
-        "gridGap": {
-          "mobile": 8,
-          "desktop": 16
-        }
-      },
-      "comfortable": {
-        "sectionY": {
-          "mobile": 48,
-          "desktop": 80
-        },
-        "gridGap": {
-          "mobile": 12,
-          "desktop": 24
-        }
-      },
-      "airy": {
-        "sectionY": {
-          "mobile": 72,
-          "desktop": 120
-        },
-        "gridGap": {
-          "mobile": 16,
-          "desktop": 32
-        }
-      }
-    },
-    "sectionPaddingSteps": {
-      "S": 0.5,
-      "M": 1,
-      "L": 1.5
-    }
+  "corners": "round",
+  "spacing": "airy",
+  "photos": "1:1",
+  "titles": "center",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-center",
+  "hero": "product-spotlight",
+  "collection-list": "circles",
+  "product-grid": "grid",
+  "card": "center",
+  "featured-product": "side-by-side",
+  "image-with-text": "window",
+  "product-page": "side",
+  "footer": "centered",
+  "chat-order-banner": "card",
+  "trust-strip": "icons-row",
+  "testimonials": "quote-single",
+  "faq": "accordion",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-2"
   },
-  "buttons": {
-    "filled": true,
-    "outline": true,
-    "sizes": {
-      "sm": 38,
-      "md": 46,
-      "lg": 54
-    },
-    "uppercaseLatin": false
+  {
+   "section": "header",
+   "scheme": "scheme-1"
   },
-  "cards": {
-    "imageRatio": "1:1",
-    "border": false,
-    "textAlign": "center",
-    "badgePosition": "top-left",
-    "showSecondImageOnHover": false
+  {
+   "section": "hero",
+   "scheme": "scheme-2"
   },
-  "images": {
-    "ratios": {
-      "product": "1:1",
-      "collection": "4:5",
-      "hero": {
-        "mobile": "4:5",
-        "desktop": "16:9"
-      },
-      "gallery": "1:1"
-    },
-    "objectFit": "cover",
-    "focalPoint": "owner-set per image, default center",
-    "missingImage": "neutral surface with product initial",
-    "photography": "Bright, soft light, product on plain tinted surface, close-up texture shots (cream, droplet). Show the bottle size. Same 1:1 crop for all products."
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-1"
   },
-  "motion": {
-    "durationMs": 150,
-    "easing": "ease-out",
-    "hover": "opacity or underline only",
-    "autoplayCarousel": false,
-    "respectReducedMotion": true
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
   },
-  "price": {
-    "weight": 600,
-    "saleColor": "saleText",
-    "compareAtStyle": "line-through, textMuted",
-    "currencyFormat": "from country pack (THB: ฿1,290, IDR: Rp 129.000, no decimals)"
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
   },
-  "sectionVariants": {
-    "announcement-bar": {
-      "allowed": [
-        "static",
-        "rotating"
-      ],
-      "default": "static"
-    },
-    "header": {
-      "allowed": [
-        "logo-center",
-        "logo-left"
-      ],
-      "default": "logo-center"
-    },
-    "hero": {
-      "allowed": [
-        "split",
-        "centered-text",
-        "full-image"
-      ],
-      "default": "split"
-    },
-    "product-grid": {
-      "allowed": [
-        "grid",
-        "grid-large"
-      ],
-      "default": "grid"
-    },
-    "featured-product": {
-      "allowed": [
-        "side-by-side",
-        "stacked"
-      ],
-      "default": "side-by-side"
-    },
-    "collection-list": {
-      "allowed": [
-        "tiles",
-        "circles"
-      ],
-      "default": "tiles"
-    },
-    "image-with-text": {
-      "allowed": [
-        "image-left",
-        "image-right"
-      ],
-      "default": "image-left"
-    },
-    "testimonials": {
-      "allowed": [
-        "quote-single",
-        "cards"
-      ],
-      "default": "quote-single"
-    },
-    "trust-strip": {
-      "allowed": [
-        "icons-row",
-        "compact-bar"
-      ],
-      "default": "icons-row"
-    },
-    "faq": {
-      "allowed": [
-        "accordion",
-        "two-column"
-      ],
-      "default": "accordion"
-    },
-    "chat-order-banner": {
-      "allowed": [
-        "card",
-        "bar"
-      ],
-      "default": "card"
-    },
-    "gallery": {
-      "allowed": [
-        "grid",
-        "strip"
-      ],
-      "default": "grid"
-    },
-    "footer": {
-      "allowed": [
-        "centered",
-        "columns"
-      ],
-      "default": "centered"
-    }
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-2"
   },
-  "homeSections": [
-    {
-      "section": "announcement-bar",
-      "variant": "rotating",
-      "scheme": "scheme-3"
-    },
-    {
-      "section": "header",
-      "variant": "logo-center",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "hero",
-      "variant": "split",
-      "scheme": "scheme-2"
-    },
-    {
-      "section": "trust-strip",
-      "variant": "icons-row",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "product-grid",
-      "variant": "grid",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "featured-product",
-      "variant": "side-by-side",
-      "scheme": "scheme-2"
-    },
-    {
-      "section": "image-with-text",
-      "variant": "image-right",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "testimonials",
-      "variant": "quote-single",
-      "scheme": "scheme-2"
-    },
-    {
-      "section": "faq",
-      "variant": "accordion",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "chat-order-banner",
-      "variant": "card",
-      "scheme": "scheme-3"
-    },
-    {
-      "section": "footer",
-      "variant": "centered",
-      "scheme": "scheme-4"
-    }
-  ],
-  "copyDirection": "Plain claims only. No medical promises. Show ingredients, skin type, how to use, expiry. Example direction: 'For dry skin', 'Ask us which one suits you'.",
-  "fonts": {
-    "licence": "OFL / Google Fonts",
-    "subsets": [
-      "latin",
-      "thai",
-      "vietnamese"
-    ],
-    "display": "swap"
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-2"
   }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FBF6F3",
+   "surface": "#FEFCFB",
+   "text": "#2D2326",
+   "textMuted": "#6B6264",
+   "heading": "#2D2326",
+   "buttonPrimaryBg": "#AD5A66",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2D2326",
+   "buttonSecondaryBorder": "#2D2326",
+   "border": "#DAD4D2",
+   "inputBorder": "#948D8D",
+   "link": "#A95460",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#F6EBE9",
+   "surface": "#FCF9F8",
+   "text": "#2D2326",
+   "textMuted": "#695F61",
+   "heading": "#2D2326",
+   "buttonPrimaryBg": "#AD5A66",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2D2326",
+   "buttonSecondaryBorder": "#2D2326",
+   "border": "#D6CBCA",
+   "inputBorder": "#8D8283",
+   "link": "#A2505D",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#AD5A66",
+   "surface": "#9C515C",
+   "text": "#FFFFFF",
+   "textMuted": "#FFFFFF",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#AD5A66",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#BA747E",
+   "inputBorder": "#E4C8CC",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#AD5A66",
+   "saleText": "#FFFFFF"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#211719",
+   "surface": "#312729",
+   "text": "#FBF6F3",
+   "textMuted": "#A8A1A0",
+   "heading": "#FBF6F3",
+   "buttonPrimaryBg": "#8A9A5B",
+   "buttonPrimaryText": "#211719",
+   "buttonSecondaryText": "#FBF6F3",
+   "buttonSecondaryBorder": "#FBF6F3",
+   "border": "#443B3C",
+   "inputBorder": "#8E8786",
+   "link": "#8A9A5B",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E56D66"
+  }
+ ]
 }

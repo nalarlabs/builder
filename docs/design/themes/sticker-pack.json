@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "sticker-pack",
+ "name": {
+  "en": "Sticker Pack",
+  "th": "แผ่นสติกเกอร์",
+  "id": "Paket Stiker"
+ },
+ "type": "streetwear",
+ "mood": "playful",
+ "suits": {
+  "en": "Accessories, pins and small gifts",
+  "th": "เครื่องประดับ เข็มกลัด ของขวัญชิ้นเล็ก",
+  "id": "Aksesori, pin, dan kado kecil"
+ },
+ "style": {
+  "palette": {
+   "primary": "#5B2BE0",
+   "accent": "#FFB23E",
+   "background": "#EFEAFF",
+   "text": "#1E1038",
+   "sale": "#C7254E"
+  },
+  "heading": {
+   "font": "Kodchasan",
+   "weight": 700,
+   "scale": 1
+  },
+  "body": {
+   "font": "K2D"
+  },
+  "corners": "round",
+  "spacing": "comfortable",
+  "photos": "1:1",
+  "titles": "center",
+  "line": "thick",
+  "pattern": "dots",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-center",
+  "hero": "product-spotlight",
+  "collection-list": "circles",
+  "product-grid": "grid-large",
+  "card": "boxed",
+  "featured-product": "stacked",
+  "image-with-text": "window",
+  "product-page": "center",
+  "footer": "centered",
+  "chat-order-banner": "card",
+  "trust-strip": "icons-row",
+  "testimonials": "cards",
+  "faq": "accordion",
+  "gallery": "strip"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#EFEAFF",
+   "surface": "#F9F8FF",
+   "text": "#1E1038",
+   "textMuted": "#6D6384",
+   "heading": "#1E1038",
+   "buttonPrimaryBg": "#5B2BE0",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1E1038",
+   "buttonSecondaryBorder": "#1E1038",
+   "border": "#CEC7DF",
+   "inputBorder": "#877D9C",
+   "link": "#5B2BE0",
+   "badgeBg": "#C7254E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C7254E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E3DBFD",
+   "surface": "#F7F4FE",
+   "text": "#1E1038",
+   "textMuted": "#695D83",
+   "heading": "#1E1038",
+   "buttonPrimaryBg": "#5B2BE0",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1E1038",
+   "buttonSecondaryBorder": "#1E1038",
+   "border": "#C3BBDD",
+   "inputBorder": "#81769B",
+   "link": "#5B2BE0",
+   "badgeBg": "#C7254E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B62247"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#5B2BE0",
+   "surface": "#5227CA",
+   "text": "#FFFFFF",
+   "textMuted": "#DBD0F8",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#5B2BE0",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#754DE5",
+   "inputBorder": "#B49EF1",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#5B2BE0",
+   "saleText": "#F4C4D0"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#150B2D",
+   "surface": "#251C3C",
+   "text": "#EFEAFF",
+   "textMuted": "#9C95AF",
+   "heading": "#EFEAFF",
+   "buttonPrimaryBg": "#FFB23E",
+   "buttonPrimaryText": "#150B2D",
+   "buttonSecondaryText": "#EFEAFF",
+   "buttonSecondaryBorder": "#EFEAFF",
+   "border": "#382F4F",
+   "inputBorder": "#827B96",
+   "link": "#FFB23E",
+   "badgeBg": "#C7254E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E15D7E"
+  }
+ ]
+}

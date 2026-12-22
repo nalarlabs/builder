@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import { useApp } from '../state/store'
 import { navigate, currentPath } from '../lib/router'
 import { useStoreT } from '../i18n'
+import { useStore } from './context'
 import { StoreRoot } from './StoreRoot'
 import { SectionView } from './registry'
 import { schemeVars } from '../themes'
@@ -15,10 +16,12 @@ export const shopGo = (p: string) => navigate(shopPath(p))
 
 /** The doc a buyer sees: the live copy when published, the draft otherwise (or in ?mode=preview). */
 export function useShopDoc(): { doc: StoreDoc; published: boolean; preview: boolean } {
+  const given = useStore().doc // a template demo brings its own document
   const draft = useApp((s) => s.draft)
   const live = useApp((s) => s.live)
   const preview = isPreview()
   const published = !!live && !preview
+  if (given) return { doc: given, published: false, preview: true }
   return { doc: published ? live! : draft, published, preview }
 }
 
@@ -74,8 +77,9 @@ export function ShopPage({ doc, children, narrow }: { doc: StoreDoc; children: R
 }
 
 export function BackLink({ to, label }: { to: string; label: string }) {
+  const ctx = useStore()
   return (
-    <button className="sf-link sf-back" onClick={() => shopGo(to)}><Icon name="left" size={16} />{label}</button>
+    <button className="sf-link sf-back" onClick={() => (ctx.doc ? ctx.go({ to: 'home' }) : shopGo(to))}><Icon name="left" size={16} />{label}</button>
   )
 }
 

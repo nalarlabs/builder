@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 2,
+ "id": "pasir",
+ "name": {
+  "en": "Pink Sand",
+  "th": "ทรายชมพู",
+  "id": "Pasir Merah Muda"
+ },
+ "type": "modest",
+ "mood": "warm",
+ "suits": {
+  "en": "Soft daily hijabs and long dresses",
+  "th": "ฮิญาบและเดรสยาวใส่ทุกวัน",
+  "id": "Hijab harian dan gamis lembut"
+ },
+ "style": {
+  "palette": {
+   "primary": "#8C3F4D",
+   "accent": "#7F9C86",
+   "background": "#F8E9E4",
+   "text": "#34181D",
+   "sale": "#A8231F"
+  },
+  "heading": {
+   "font": "Taviraj",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "Niramit"
+  },
+  "corners": "round",
+  "spacing": "airy",
+  "photos": "4:5",
+  "titles": "center",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "logo-left",
+  "hero": "frame",
+  "collection-list": "circles",
+  "product-grid": "carousel",
+  "card": "caption",
+  "featured-product": "stacked",
+  "image-with-text": "letter",
+  "product-page": "center",
+  "footer": "simple",
+  "chat-order-banner": "floating-button",
+  "trust-strip": "icons-row",
+  "testimonials": "cards",
+  "faq": "accordion",
+  "gallery": "strip"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#F8E9E4",
+   "surface": "#FDF7F6",
+   "text": "#34181D",
+   "textMuted": "#6F5759",
+   "heading": "#34181D",
+   "buttonPrimaryBg": "#8C3F4D",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#34181D",
+   "buttonSecondaryBorder": "#34181D",
+   "border": "#D9C8C4",
+   "inputBorder": "#968181",
+   "link": "#8C3F4D",
+   "badgeBg": "#A8231F",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A8231F"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#EFDBD8",
+   "surface": "#FAF4F3",
+   "text": "#34181D",
+   "textMuted": "#6C5355",
+   "heading": "#34181D",
+   "buttonPrimaryBg": "#8C3F4D",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#34181D",
+   "buttonSecondaryBorder": "#34181D",
+   "border": "#D1BCBA",
+   "inputBorder": "#8D7475",
+   "link": "#8C3F4D",
+   "badgeBg": "#A8231F",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A8231F"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#8C3F4D",
+   "surface": "#7E3945",
+   "text": "#FFFFFF",
+   "textMuted": "#E6D5D8",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#8C3F4D",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#9E5E69",
+   "inputBorder": "#C69FA6",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#8C3F4D",
+   "saleText": "#F5C8C7"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#271215",
+   "surface": "#362325",
+   "text": "#F8E9E4",
+   "textMuted": "#A99795",
+   "heading": "#F8E9E4",
+   "buttonPrimaryBg": "#7F9C86",
+   "buttonPrimaryText": "#271215",
+   "buttonSecondaryText": "#F8E9E4",
+   "buttonSecondaryBorder": "#F8E9E4",
+   "border": "#483436",
+   "inputBorder": "#907E7D",
+   "link": "#7F9C86",
+   "badgeBg": "#A8231F",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E36C68"
+  }
+ ]
+}

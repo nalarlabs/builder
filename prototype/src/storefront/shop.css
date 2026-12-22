@@ -35,7 +35,6 @@ body:has(.shop-stage), body:has(.shop-full) { background: #fff; }
 .sf-test-note { background: #FFF4D6; color: #8a5a00; border: 1px solid #E89D01; border-radius: 8px; padding: 8px 12px; font-size: 14px; margin-bottom: 12px; }
 
 /* product page */
-.sf-pp { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 16px 0 0; align-items: start; }
 .sf-thumbs { display: flex; gap: 10px; margin-top: 10px; }
 .sf-thumb { width: 72px; padding: 0; border: 2px solid transparent; background: none; border-radius: var(--t-r-image); cursor: pointer; min-height: 44px; }
 .sf-thumb[aria-current='true'] { border-color: var(--s-heading); }
@@ -43,7 +42,7 @@ body:has(.shop-stage), body:has(.shop-full) { background: #fff; }
 .sf-facts { list-style: none; margin: 0; padding: 16px 0 0; border-top: 1px solid var(--s-border); display: flex; flex-direction: column; gap: 10px; color: var(--s-muted); font-size: 15px; }
 .sf-facts li { display: flex; gap: 10px; align-items: center; }
 .sf-share { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-@container store (max-width: 767px) { .sf-pp { grid-template-columns: 1fr; gap: 24px; } .sf-page-in { padding-top: 12px; } }
+@container store (max-width: 767px) { .sf-page-in { padding-top: 12px; } }
 
 /* cart */
 .sf-lines { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--s-border); }
@@ -177,7 +176,7 @@ textarea.sf-in { resize: vertical; }
 /* V1: gallery arrows, chat step, checkout extras */
 .sf-pp-main { position: relative; }
 .sf-gal-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; border: 0; background: color-mix(in srgb, var(--s-bg) 88%, transparent); color: var(--s-text); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
-.sf-gal-nav.prev { left: 8px; } .sf-gal-nav.next { right: 8px; }
+.sf-gal-nav.prev { left: 8px; min-height: 0; } .sf-gal-nav.next { right: 8px; }
 .sf-gal-nav:disabled { opacity: .35; cursor: default; }
 .sf-thumbs { overflow-x: auto; }
 .sf-thumb { flex: none; }

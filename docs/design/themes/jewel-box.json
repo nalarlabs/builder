@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 2,
+ "id": "jewel-box",
+ "name": {
+  "en": "Jewel Box",
+  "th": "กล่องอัญมณี",
+  "id": "Kotak Permata"
+ },
+ "type": "modest",
+ "mood": "bold",
+ "suits": {
+  "en": "Festive sets and rich colours",
+  "th": "ชุดเทศกาลและสีเข้ม",
+  "id": "Setelan hari raya dan warna pekat"
+ },
+ "style": {
+  "palette": {
+   "primary": "#4B1D6B",
+   "accent": "#E0B04C",
+   "background": "#F7F1FB",
+   "text": "#25102F",
+   "sale": "#A3154A"
+  },
+  "heading": {
+   "font": "Trirong",
+   "weight": 700,
+   "scale": 1.15
+  },
+  "body": {
+   "font": "Krub"
+  },
+  "corners": "soft",
+  "spacing": "comfortable",
+  "photos": "3:4",
+  "titles": "left",
+  "line": "thin",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "stacked",
+  "hero": "half",
+  "collection-list": "panels",
+  "product-grid": "lead",
+  "card": "plain",
+  "featured-product": "band",
+  "image-with-text": "overlay",
+  "product-page": "sheet",
+  "footer": "columns",
+  "chat-order-banner": "card",
+  "trust-strip": "icons-row",
+  "testimonials": "carousel",
+  "faq": "two-column",
+  "gallery": "mosaic"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-4"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#F7F1FB",
+   "surface": "#FCFAFE",
+   "text": "#25102F",
+   "textMuted": "#75667D",
+   "heading": "#25102F",
+   "buttonPrimaryBg": "#4B1D6B",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#25102F",
+   "buttonSecondaryBorder": "#25102F",
+   "border": "#D5CDDA",
+   "inputBorder": "#8E8195",
+   "link": "#4B1D6B",
+   "badgeBg": "#A3154A",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A3154A"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E9E0EF",
+   "surface": "#F8F6FA",
+   "text": "#25102F",
+   "textMuted": "#6F5F78",
+   "heading": "#25102F",
+   "buttonPrimaryBg": "#4B1D6B",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#25102F",
+   "buttonSecondaryBorder": "#25102F",
+   "border": "#CABFD0",
+   "inputBorder": "#87788F",
+   "link": "#4B1D6B",
+   "badgeBg": "#A3154A",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A3154A"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#4B1D6B",
+   "surface": "#441A60",
+   "text": "#FFFFFF",
+   "textMuted": "#BBA9C7",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#4B1D6B",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#684183",
+   "inputBorder": "#A58EB5",
+   "link": "#FFFFFF",
+   "badgeBg": "#A3154A",
+   "badgeText": "#FFFFFF",
+   "saleText": "#EE78A4"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#200E2A",
+   "surface": "#301F39",
+   "text": "#F7F1FB",
+   "textMuted": "#A59BAC",
+   "heading": "#F7F1FB",
+   "buttonPrimaryBg": "#E0B04C",
+   "buttonPrimaryText": "#200E2A",
+   "buttonSecondaryText": "#F7F1FB",
+   "buttonSecondaryBorder": "#F7F1FB",
+   "border": "#42324B",
+   "inputBorder": "#8C8093",
+   "link": "#E0B04C",
+   "badgeBg": "#A3154A",
+   "badgeText": "#FFFFFF",
+   "saleText": "#EA5D91"
+  }
+ ]
+}

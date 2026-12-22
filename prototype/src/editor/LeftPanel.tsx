@@ -7,14 +7,13 @@ import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Eye, EyeOff, FileText, G
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { Segmented } from '../ui/kit'
-import { THEMES, themeById, type Theme } from '../themes'
-import { Art } from '../data/art'
-import { translate } from '../i18n'
+import { paletteTheme, themeById } from '../themes'
+import { templatePicture } from '../gallery/Gallery'
 import type { Section } from '../types'
 import { useUi, type LeftTab } from './ui'
 import { StorePageInfo } from './PageSettings'
 import { SECTION_DEFS } from './catalog'
-import { canMove, insertBounds, moveItem, moveSection, reorderItems, reorderSections, sectionLabel, switchOn, toggleHidden, useTemplate } from './actions'
+import { canMove, insertBounds, moveItem, moveSection, reorderItems, reorderSections, sectionLabel, switchOn, toggleHidden } from './actions'
 
 export function LeftPanel({ phone }: { phone?: boolean }) {
   const t = useT()
@@ -33,7 +32,7 @@ export function LeftPanel({ phone }: { phone?: boolean }) {
       <div className="lp-body">
         {tab === 'pages' && <PagesTab phone={phone} />}
         {tab === 'sections' && <OutlineTab phone={phone} />}
-        {tab === 'style' && <StyleTab />}
+        {tab === 'style' && <StyleTab phone={phone} />}
       </div>
     </div>
   )
@@ -209,75 +208,31 @@ function HomeOutline({ phone }: { phone?: boolean }) {
 }
 
 // ---------- Style ----------
-/** A template card drawn with the seller's own store name and products, in the store language (TPL-04). */
-function TemplateCard({ x, cur, trying, onTry, onUse, phone }: { x: Theme; cur: boolean; trying: boolean; onTry: () => void; onUse: () => void; phone?: boolean }) {
-  const t = useT()
-  const doc = useApp((s) => s.draft)
-  const products = useApp((s) => s.products).filter((p) => !p.hidden).slice(0, 3)
-  const s1 = x.schemes[0], s2 = x.schemes[1] ?? x.schemes[0]
-  const pill = (x.radius.presets as any)[x.radius.default].button > 20 ? 99 : 4
-  return (
-    <div className={'tpl' + (cur ? ' cur' : '') + (trying ? ' trying' : '')}>
-      <div className="tpl-pic" style={{ background: s1.background, color: s1.text }}>
-        <div className="tpl-top"><b style={{ fontFamily: x.typography.heading.stack, color: s1.heading }}>{doc.name}</b><span className="tpl-menu" style={{ background: s1.text }} /></div>
-        <div className="tpl-hero" style={{ background: s2.background }}>
-          <b style={{ fontFamily: x.typography.heading.stack, color: s2.heading }}>Aa</b>
-          <i style={{ background: s2.buttonPrimaryBg, borderRadius: pill }} />
-        </div>
-        {products.length ? (
-          <div className="tpl-prods">{products.map((p) => <div key={p.id}><span className="tpl-img" style={{ borderRadius: Math.min(8, (x.radius.presets as any)[x.radius.default].card / 3) }}>{p.photos?.[0] ? <img src={p.photos[0]} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <Art k={p.art} />}</span><em style={{ fontFamily: x.typography.body.stack }}>{p.name}</em></div>)}</div>
-        ) : (
-          <p className="tpl-empty" style={{ fontFamily: x.typography.body.stack }}>{translate(doc.language, 'editor.tpl.noProducts')}</p>
-        )}
-      </div>
-      <div className="tpl-info">
-        <div className="row between"><b className="t-title">{t('editor.theme.' + x.id)}</b>{cur && <span className="badge badge-info">{t('editor.tpl.current')}</span>}</div>
-        <span className="t-helper">{t('editor.mood.' + x.id)}</span>
-        {!cur && (
-          <div className="row tpl-actions">
-            <button className={'btn btn-secondary btn-sm' + (phone ? ' big' : '')} onClick={onTry}>{trying ? t('editor.try.stop') : t('editor.tpl.try')}</button>
-            <button className={'btn btn-ghost btn-sm' + (phone ? ' big' : '')} onClick={onUse}>{t('editor.tpl.use')}</button>
-          </div>
-        )}
-      </div>
-    </div>
-  )
-}
-
 export function StyleTab({ phone }: { phone?: boolean }) {
   const t = useT()
   const doc = useApp((s) => s.draft)
   const update = useApp((s) => s.updateDraft)
-  const select = useApp((s) => s.select)
-  const ui = useUi()
-  const [gallery, setGallery] = useState(false)
+  const country = useApp((s) => s.country)
+  const set = useUi((s) => s.set)
   const th = themeById(doc.themeId)
   const corners = doc.corners ?? (th.radius.default as any)
   const spacing = doc.spacing ?? (th.spacing.default as any)
   const buttons = doc.buttons ?? 'filled'
-  const p = th.palette
-  const startTry = (id: string) => {
-    if (phone) { select({}); ui.set({ tryThemeId: id, tryKeep: false, sheetPanel: undefined, sheet: 'closed' }) }
-    else ui.set({ tryThemeId: ui.tryThemeId === id ? undefined : id, tryKeep: ui.tryThemeId ? ui.tryKeep : false })
-  }
-  const open = gallery || !!ui.tryThemeId
+  const p = paletteTheme(doc).palette
   return (
     <div className="pad style">
       <div className="lp-h">{t('editor.style.template')}</div>
-      <div className="tpl-list">
-        <TemplateCard x={th} cur trying={false} onTry={() => {}} onUse={() => {}} phone={phone} />
-        {!open && <button className={'btn btn-secondary btn-block' + (phone ? ' big' : '')} onClick={() => setGallery(true)}>{t('editor.tpl.change')}</button>}
-        {open && THEMES.filter((x) => x.id !== doc.themeId).map((x) => (
-          <TemplateCard key={x.id} x={x} cur={false} trying={ui.tryThemeId === x.id} phone={phone} onTry={() => startTry(x.id)} onUse={() => useTemplate(x.id, false)} />
-        ))}
-        {open && !ui.tryThemeId && <button className="btn btn-text btn-sm" onClick={() => setGallery(false)}>{t('editor.tpl.hide')}</button>}
+      <div className="tpl-now">
+        <img src={templatePicture(doc.themeId, country, 'd')} width={720} height={630} alt="" decoding="async" />
+        <b className="t-title">{t('editor.theme.' + doc.themeId)}</b>
+        <button className={'btn btn-secondary btn-block' + (phone ? ' big' : '')} onClick={() => set({ gallery: true })}>{t('gal.change')}</button>
       </div>
 
       <div className="lp-h">{t('editor.style.colours')}</div>
-      <div className="palette" aria-label={t('editor.style.colours')}>
+      <div className="palette" role="img" aria-label={t('editor.style.colours')}>
         {[p.background, p.primary, p.accent, p.text].map((c, i) => <i key={i} style={{ background: c }} />)}
-        <span className="badge badge-info" style={{ marginLeft: 'auto' }}>{t('editor.tpl.current')}</span>
       </div>
+      {doc.paletteId && <button className={'btn btn-ghost btn-sm' + (phone ? ' big' : '')} onClick={() => update((d) => { delete d.paletteId })}>{t('gal.ownColours')}</button>}
       <p className="t-helper" style={{ margin: 0 }}>{t(phone ? 'editor.style.ownPhone' : 'editor.style.ownLater')}</p>
 
       <div className="lp-h">{t('editor.style.fonts')}</div>

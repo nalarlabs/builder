@@ -21,7 +21,7 @@ function Header({ section }: { section: Section }) {
     <button key={i} className="sf-nav-link" onClick={() => { setOpen(false); ctx.go({ to: 'anchor', id: m.anchor }) }}>{m.label}</button>
   ))
   return (
-    <SectionShell section={section} as="header" className={`sf-hdr ${ctx.mode === 'live' ? 'sticky' : ''}`}>
+    <SectionShell section={section} as="header" className={`sf-hdr ${ctx.mode === 'live' ? 'sticky' : ''} ${mode === 'chat' ? 'nocart' : ''}`}>
       <div className="sf-container sf-hdr-in">
         <button className="sf-iconbtn sf-burger" aria-label={t('sf.menu')} aria-expanded={open} onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} size={22} /></button>
         <button className="sf-logo sf-h" onClick={() => ctx.go({ to: 'home' })}>{section.props.logo && <span className="sf-logo-mark"><Art k={section.props.logo} /></span>}{doc.name}</button>

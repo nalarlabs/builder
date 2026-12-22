@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 2,
+ "id": "soft-glow-beauty",
+ "name": {
+  "en": "Soft Glow",
+  "th": "เรืองนุ่ม",
+  "id": "Cahaya Lembut"
+ },
+ "type": "beauty",
+ "mood": "calm",
+ "suits": {
+  "en": "Skincare with a few products",
+  "th": "สกินแคร์ที่มีสินค้าไม่กี่ตัว",
+  "id": "Skincare dengan sedikit produk"
+ },
+ "style": {
+  "palette": {
+   "primary": "#B76E79",
+   "accent": "#8A9A5B",
+   "background": "#FBF6F3",
+   "text": "#2D2326",
+   "sale": "#B3261E"
+  },
+  "heading": {
+   "font": "Cormorant Garamond",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "DM Sans"
+  },
+  "corners": "round",
+  "spacing": "airy",
+  "photos": "1:1",
+  "titles": "center",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-center",
+  "hero": "product-spotlight",
+  "collection-list": "circles",
+  "product-grid": "grid",
+  "card": "center",
+  "featured-product": "side-by-side",
+  "image-with-text": "window",
+  "product-page": "side",
+  "footer": "centered",
+  "chat-order-banner": "card",
+  "trust-strip": "icons-row",
+  "testimonials": "quote-single",
+  "faq": "accordion",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-2"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FBF6F3",
+   "surface": "#FEFCFB",
+   "text": "#2D2326",
+   "textMuted": "#6B6264",
+   "heading": "#2D2326",
+   "buttonPrimaryBg": "#AD5A66",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2D2326",
+   "buttonSecondaryBorder": "#2D2326",
+   "border": "#DAD4D2",
+   "inputBorder": "#948D8D",
+   "link": "#A95460",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#F6EBE9",
+   "surface": "#FCF9F8",
+   "text": "#2D2326",
+   "textMuted": "#695F61",
+   "heading": "#2D2326",
+   "buttonPrimaryBg": "#AD5A66",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2D2326",
+   "buttonSecondaryBorder": "#2D2326",
+   "border": "#D6CBCA",
+   "inputBorder": "#8D8283",
+   "link": "#A2505D",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#AD5A66",
+   "surface": "#9C515C",
+   "text": "#FFFFFF",
+   "textMuted": "#FFFFFF",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#AD5A66",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#BA747E",
+   "inputBorder": "#E4C8CC",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#AD5A66",
+   "saleText": "#FFFFFF"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#211719",
+   "surface": "#312729",
+   "text": "#FBF6F3",
+   "textMuted": "#A8A1A0",
+   "heading": "#FBF6F3",
+   "buttonPrimaryBg": "#8A9A5B",
+   "buttonPrimaryText": "#211719",
+   "buttonSecondaryText": "#FBF6F3",
+   "buttonSecondaryBorder": "#FBF6F3",
+   "border": "#443B3C",
+   "inputBorder": "#8E8786",
+   "link": "#8A9A5B",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E56D66"
+  }
+ ]
+}

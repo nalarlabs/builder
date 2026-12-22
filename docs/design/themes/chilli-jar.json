@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 2,
+ "id": "chilli-jar",
+ "name": {
+  "en": "Chilli Jar",
+  "th": "กระปุกพริก",
+  "id": "Toples Sambal"
+ },
+ "type": "food",
+ "mood": "bold",
+ "suits": {
+  "en": "Sauces, snacks and strong flavours",
+  "th": "น้ำพริก ของกินเล่น รสจัด",
+  "id": "Sambal, camilan, dan rasa kuat"
+ },
+ "style": {
+  "palette": {
+   "primary": "#C81E1E",
+   "accent": "#FFC531",
+   "background": "#FFFFFF",
+   "text": "#2A0B08",
+   "sale": "#A31212"
+  },
+  "heading": {
+   "font": "Chonburi",
+   "weight": 400,
+   "scale": 1.15
+  },
+  "body": {
+   "font": "Prompt"
+  },
+  "corners": "sharp",
+  "spacing": "compact",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "none",
+  "pattern": "none",
+  "edge": "zigzag"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-left",
+  "hero": "cover",
+  "collection-list": "tiles",
+  "product-grid": "grid",
+  "card": "strip",
+  "featured-product": "poster",
+  "image-with-text": "overlay",
+  "product-page": "sheet",
+  "footer": "simple",
+  "chat-order-banner": "bar",
+  "trust-strip": "compact-bar",
+  "testimonials": "carousel",
+  "faq": "two-column",
+  "gallery": "mosaic"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-4"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FFFFFF",
+   "surface": "#FFFFFF",
+   "text": "#2A0B08",
+   "textMuted": "#7B6866",
+   "heading": "#2A0B08",
+   "buttonPrimaryBg": "#C81E1E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2A0B08",
+   "buttonSecondaryBorder": "#2A0B08",
+   "border": "#DDD8D7",
+   "inputBorder": "#958584",
+   "link": "#C81E1E",
+   "badgeBg": "#A31212",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A31212"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#FAEBEB",
+   "surface": "#FEF9F9",
+   "text": "#2A0B08",
+   "textMuted": "#79605E",
+   "heading": "#2A0B08",
+   "buttonPrimaryBg": "#C81E1E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2A0B08",
+   "buttonSecondaryBorder": "#2A0B08",
+   "border": "#D9C7C7",
+   "inputBorder": "#927B7A",
+   "link": "#C81E1E",
+   "badgeBg": "#A31212",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A31212"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#C81E1E",
+   "surface": "#B41B1B",
+   "text": "#FFFFFF",
+   "textMuted": "#F7E0E0",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#C81E1E",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#D14242",
+   "inputBorder": "#ECB0B0",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#C81E1E",
+   "saleText": "#FCE1E1"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#300A08",
+   "surface": "#3E1B19",
+   "text": "#FFFFFF",
+   "textMuted": "#B0A2A1",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFC531",
+   "buttonPrimaryText": "#300A08",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#513130",
+   "inputBorder": "#988584",
+   "link": "#FFC531",
+   "badgeBg": "#A31212",
+   "badgeText": "#FFFFFF",
+   "saleText": "#ED6161"
+  }
+ ]
+}

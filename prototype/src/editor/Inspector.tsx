@@ -1,25 +1,55 @@
 // Right panel (or bottom sheet): Simple controls first, "More options" behind a disclosure.
-import { useState } from 'react'
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, Image as ImageIcon, Pencil, Plus, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, Image as ImageIcon, LayoutTemplate, Pencil, Plus, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
 import { money } from '../lib/format'
 import { Segmented, Toggle, Modal } from '../ui/kit'
 import { setupChecklist } from '../dashboard/lib'
-import { themeById } from '../themes'
+import { themeById, paletteTheme } from '../themes'
+import { CARD_LAYOUTS, LAYOUTS, cardLayout, layoutId } from '../storefront/layouts'
 import { Art } from '../data/art'
 import type { Item, Section } from '../types'
 import { useUi } from './ui'
 import { PageInspector } from './PageSettings'
 import { ART_KEYS, SECTION_DEFS, isShared, type FieldDef } from './catalog'
 import { Thumb } from './Thumb'
+import './layout-picker.css'
 import { addItem, canMove, commitEdit, deleteItem, deleteSection, duplicateItem, duplicateSection, liveEdit, liveSectionProp, moveItem, moveSection, setScheme, setSectionProp, setShowOn, setVariant, toggleHidden } from './actions'
 
-function layoutLabel(t: ReturnType<typeof useT>, type: string, id: string) {
-  const k = `editor.layout.${type}.${id}`
-  const a = t(k)
-  return a !== k ? a : t('editor.layout.' + id)
+/** Small pictures of layouts; one tap changes it. Also used for product cards and the product page. */
+export function LayoutPicker({ label, type, ids, value, scheme, note, onPick }: { label: string; type: string; ids: readonly string[]; value: string; scheme?: string; note?: string; onPick: (v: string) => void }) {
+  const t = useT()
+  const themeId = useApp((s) => paletteTheme(s.draft).id)
+  const row = useRef<HTMLDivElement>(null)
+  // phone: the row is swiped sideways, so bring the current layout into sight when it opens
+  useEffect(() => {
+    const el = row.current, on = el?.querySelector<HTMLElement>('[aria-pressed="true"]')
+    if (el && on && el.scrollWidth > el.clientWidth) el.scrollLeft += on.getBoundingClientRect().left - el.getBoundingClientRect().left - (el.clientWidth - on.clientWidth) / 2
+  }, [type])
+  return (
+    <div className="grp" role="group" aria-label={label}>
+      <div className="t-label">{label}</div>
+      <div className="lay-row" ref={row}>
+        {ids.map((v) => (
+          <button key={v} type="button" className="tile" data-layout={v} aria-pressed={value === v} onClick={() => { if (value !== v) onPick(v) }}>
+            <Thumb type={type} variant={v} themeId={themeId} scheme={scheme} />
+            <span>{t(`editor.layout.${type}.${v}`)}</span>
+          </button>
+        ))}
+      </div>
+      {note && <p className="t-helper lay-note">{note}</p>}
+    </div>
+  )
+}
+
+/** What a layout does not show, so the seller knows their words are kept. */
+function hiddenNote(section: Section, v: string) {
+  if (section.type === 'footer' && v === 'simple' && section.props.about) return 'editor.lay.hidesAbout'
+  if (section.type === 'chat-order-banner' && v === 'floating-button') return 'editor.lay.hidesChat'
+  if (section.type === 'announcement-bar' && v === 'static' && (section.items?.length ?? 0) > 1) return 'editor.lay.phoneFirst'
+  return undefined
 }
 
 export function Inspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
@@ -59,6 +89,7 @@ function HomeInspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
         <div className="peek-actions">
           {field && !isImg && <button className="btn btn-primary" onClick={() => useUi.getState().set({ editing: { sectionId: section.id, field, itemId: sel.itemId }, sheet: 'closed' })}><Pencil size={16} />{t('editor.bar.editText')}</button>}
           {field && isImg && <button className="btn btn-primary" onClick={() => useUi.getState().set({ picker: { sectionId: section.id, itemId: sel.itemId, key: field } })}><ImageIcon size={16} />{t('editor.bar.photo')}</button>}
+          {LAYOUTS[section.type].length > 1 && <button className="btn btn-secondary peek-layout" onClick={() => { select({ sectionId: section.id }); useUi.getState().set({ sheet: 'half' }) }}><LayoutTemplate size={16} />{t('editor.layout')}</button>}
           <button className="btn btn-secondary" onClick={() => useUi.getState().set({ sheet: 'half' })}><SlidersHorizontal size={16} />{t('editor.peek.settings')}</button>
         </div>
       ) : (<>
@@ -87,25 +118,21 @@ function HomeInspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
 function SectionFields({ section, phone }: { section: Section; phone?: boolean }) {
   const t = useT()
   const doc = useApp((s) => s.draft)
-  const th = themeById(doc.themeId)
+  const th = paletteTheme(doc)
   const def = SECTION_DEFS[section.type]
-  const allowed: string[] = (th.sectionVariants as any)[section.type]?.allowed ?? []
+  const allowed: string[] = LAYOUTS[section.type]
+  const variant = layoutId(section.type, section.variant)
+  // these two hero layouts show products instead of the banner photo
+  const fromProducts = section.type === 'hero' && (variant === 'shelf' || variant === 'product-spotlight')
+  const note = hiddenNote(section, variant)
   const [more, setMore] = useState(false)
 
   return (
     <>
-      {allowed.length > 1 && (
-        <div className="grp">
-          <div className="t-label">{t('editor.layout')}</div>
-          <div className="tiles">
-            {allowed.map((v) => (
-              <button key={v} className="tile" aria-pressed={section.variant === v} onClick={() => setVariant(section.id, v)}>
-                <Thumb type={section.type} variant={v} themeId={doc.themeId} scheme={section.scheme} />
-                <span>{layoutLabel(t, section.type, v)}</span>
-              </button>
-            ))}
-          </div>
-        </div>
+      {allowed.length > 1 && <LayoutPicker key={section.id} label={t('editor.layout')} type={section.type} ids={allowed} value={variant} scheme={section.scheme} note={note && t(note)} onPick={(v) => setVariant(section.id, v)} />}
+      {section.type === 'product-grid' && (
+        <LayoutPicker label={t('editor.lay.card')} type="card" ids={CARD_LAYOUTS} value={cardLayout(doc, themeById(doc.themeId))} scheme={section.scheme} note={t('editor.lay.card.all')}
+          onPick={(v) => useApp.getState().updateDraft((d) => { d.card = v as typeof d.card })} />
       )}
       {section.type !== 'header' && (
         <div className="grp">
@@ -127,8 +154,10 @@ function SectionFields({ section, phone }: { section: Section; phone?: boolean }
       )}
       {def.extra?.includes('logo') && <LogoRow section={section} />}
       {def.extra?.includes('menu') && <MenuEditor section={section} />}
-      {def.fields.map((fd) => <Field key={fd.key} fd={fd} section={section} />)}
-      {def.extra?.includes('height') && (
+      {def.fields.filter((fd) => !(fromProducts && fd.key === 'image')).map((fd) => <Field key={fd.key} fd={fd} section={section} />)}
+      {fromProducts && <div className="grp"><p className="t-helper lay-note">{t(variant === 'shelf' ? 'editor.lay.shelfPics' : 'editor.lay.spotPics')}</p></div>}
+      {fromProducts && variant === 'product-spotlight' && <Field fd={{ key: 'productId', label: 'editor.f.productId', kind: 'product' }} section={section} />}
+      {def.extra?.includes('height') && !fromProducts && variant !== 'frame' && (
         <div className="grp"><div className="t-label">{t('editor.height')}</div>
           <Segmented label={t('editor.height')} value={section.props.height ?? 'm'} options={[{ value: 's', label: t('editor.size.s') }, { value: 'm', label: t('editor.size.m') }, { value: 'l', label: t('editor.size.l') }]} onChange={(v) => setSectionProp(section.id, 'height', v)} /></div>
       )}
@@ -136,7 +165,7 @@ function SectionFields({ section, phone }: { section: Section; phone?: boolean }
         <div className="grp"><div className="t-label">{t('editor.howMany')}</div>
           <Segmented label={t('editor.howMany')} value={String(section.props.count ?? 4)} options={['4', '6', '8'].map((v) => ({ value: v, label: v }))} onChange={(v) => setSectionProp(section.id, 'count', Number(v))} /></div>
       )}
-      {def.extra?.includes('columns') && (
+      {def.extra?.includes('columns') && variant !== 'list' && variant !== 'carousel' && (
         <div className="grp"><div className="t-label">{t('editor.columns')}</div>
           <Segmented label={t('editor.columns')} value={String(section.props.columns ?? 4)} options={['2', '3', '4'].map((v) => ({ value: v, label: v }))} onChange={(v) => setSectionProp(section.id, 'columns', Number(v))} /></div>
       )}

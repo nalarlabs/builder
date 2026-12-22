@@ -6,13 +6,11 @@ import { ArrowDown, ArrowUp, Bold, Check, Copy, Eye, EyeOff, Link2, Plus, Trash2
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
-import { Toggle } from '../ui/kit'
 import { StoreHome } from '../storefront/StoreHome'
-import { themeById } from '../themes'
 import type { Device, Section } from '../types'
 import { useUi } from './ui'
 import { SECTION_DEFS, isShared } from './catalog'
-import { namesList, planTemplate, canMove, deleteItem, deleteSection, duplicateItem, duplicateSection, insertBounds, moveSection, setCanvasText, toggleHidden, useTemplate } from './actions'
+import { namesList, canMove, deleteItem, deleteSection, duplicateItem, duplicateSection, insertBounds, moveSection, setCanvasText, toggleHidden } from './actions'
 
 interface Box { x: number; y: number; w: number; h: number }
 interface Target { sectionId: string; itemId?: string; field?: string }
@@ -53,8 +51,6 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   const select = useApp((s) => s.select)
   const ui = useUi()
   const device: Device = phone ? 'phone' : storeDevice
-  const trying = !!ui.tryThemeId
-  const doc = trying ? planTemplate(draft, ui.tryThemeId!, ui.tryKeep).doc : draft
 
   const scrollRef = useRef<HTMLDivElement>(null)
   const stageRef = useRef<HTMLDivElement>(null)
@@ -111,6 +107,8 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
     return { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height }
   }, [])
 
+  // another page (product, cart) starts at its top
+  useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); screenRef.current?.scrollTo({ top: 0 }) }, [ui.page])
   // scroll request from the outline
   useEffect(() => {
     if (!ui.scrollTo) return
@@ -119,7 +117,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   }, [ui.scrollTo, phone])
   // phone: keep the selected item fully visible above the sheet (EDT-02)
   useEffect(() => {
-    if (!phone || !selection.sectionId || ui.editing || trying) return
+    if (!phone || !selection.sectionId || ui.editing) return
     const lvl = selection.field ? 'field' : selection.itemId ? 'item' : 'section'
     const id = setTimeout(() => {
       const el = findEl(storeRef.current, selection as Target, lvl) ?? findEl(storeRef.current, selection as Target, 'section')
@@ -134,10 +132,10 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
       sc.scrollBy({ top: delta, behavior: 'smooth' })
     }, 80)
     return () => clearTimeout(id)
-  }, [phone, selection.sectionId, selection.itemId, selection.field, bottomPad, ui.editing, trying]) // eslint-disable-line
+  }, [phone, selection.sectionId, selection.itemId, selection.field, bottomPad, ui.editing]) // eslint-disable-line
 
   const setText = useCallback((sectionId: string, field: string, value: string, itemId?: string) => setCanvasText(sectionId, field, value, itemId), [])
-  const interactive = !readOnly && !trying
+  const interactive = !readOnly
 
   // ------ pointer ------
   const onClickCapture = (e: React.MouseEvent) => {
@@ -265,7 +263,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
           <div className="cv-stage" ref={stageRef} data-tip="canvas" style={{ width: W * scale, height: h * scale, display: ui.page !== 'home' ? 'none' : undefined }}
             onClickCapture={onClickCapture} onDoubleClick={onDouble} onMouseMove={onMove} onMouseLeave={() => ui.hover && ui.set({ hover: undefined })}>
             <div ref={storeRef} className="cv-store" style={{ width: W, transform: scale === 1 ? undefined : `scale(${scale})`, transformOrigin: '0 0' }}>
-              <StoreHome doc={doc} width={W} ctx={{ mode: 'edit', device, go: () => {}, setText, editing: ui.editing, doc } as any} />
+              <StoreHome doc={draft} width={W} ctx={{ mode: 'edit', device, go: () => {}, setText, editing: ui.editing, doc: draft } as any} />
             </div>
 
             {interactive && (
@@ -325,11 +323,10 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   return (
     <div className="cv" ref={scrollRef} onMouseDown={(e) => { if (e.target === e.currentTarget || (e.target as HTMLElement).classList.contains('cv-center')) select({}) }}>
       <div className="cv-center" style={{ paddingBottom: bottomPad }}>
-        {trying && !phone && <TryBanner />}
         {ui.page !== 'home' ? <div className="cv-label t-helper">{t('editor.pages.note')}</div> : scaleLabel && <div className="cv-label t-helper">{scaleLabel}</div>}
         <div className={'cv-frame' + (phone ? ' cv-frame-bare' : device === 'phone' ? ' cv-frame-phone' : '')} style={{ width: W * scale }}>
           {!phone && device === 'desktop' && (
-            <div className="cv-chrome" aria-hidden><i /><i /><i /><span>{slugify(doc.name)}.proseller.shop</span></div>
+            <div className="cv-chrome" aria-hidden><i /><i /><i /><span>{slugify(draft.name)}.proseller.shop</span></div>
           )}
           {phoneScreen ? <div className="cv-screen" ref={screenRef} style={{ height: screenH }}>{inner}</div> : inner}
         </div>
@@ -405,31 +402,6 @@ export function PriceNote() {
       <b className="t-title">{t('editor.price.title')}</b>
       <span className="t-helper">{n.name ? t('editor.price.for', { name: n.name }) : t('editor.price.help')}</span>
       <button className="btn btn-primary btn-sm" onClick={() => navigate(n.productId ? '/dashboard/products/' + n.productId : '/dashboard/products')}>{t('editor.price.open')}</button>
-    </div>
-  )
-}
-
-/** TPL-01/03: what is being tried, "Keep my colours", and what that does, in one line. Nothing is saved while trying. */
-export function TryBanner({ phone }: { phone?: boolean }) {
-  const t = useT()
-  const ui = useUi()
-  const draft = useApp((s) => s.draft)
-  if (!ui.tryThemeId) return null
-  const plan = planTemplate(draft, ui.tryThemeId, ui.tryKeep)
-  const note = ui.tryKeep
-    ? plan.keptColours.length ? t('editor.try.kept', { names: namesList(plan.keptColours, 2) }) : ''
-    : plan.replacedColours.length ? t('editor.try.replaced', { names: namesList(plan.replacedColours, 2) }) : ''
-  return (
-    <div className={'cv-try' + (phone ? ' cv-try-phone' : '')} role="status">
-      <div className="cv-try-main">
-        <span>{t('editor.try.banner', { name: t('editor.theme.' + ui.tryThemeId) })}</span>
-        <label className="cv-try-keep"><Toggle label={t('editor.try.keep')} checked={ui.tryKeep} onChange={(v) => ui.set({ tryKeep: v })} /><span>{t('editor.try.keep')}</span></label>
-        {!phone && <>
-          <button className="btn btn-secondary btn-sm" onClick={() => ui.set({ tryThemeId: undefined })}>{t('editor.try.stop')}</button>
-          <button className="btn btn-primary btn-sm" onClick={() => useTemplate(ui.tryThemeId!, ui.tryKeep)}>{t('editor.tpl.use')}</button>
-        </>}
-      </div>
-      {note && <p className="cv-try-note t-helper">{note}</p>}
     </div>
   )
 }

@@ -1,509 +1,173 @@
 {
-  "schemaVersion": "1.0",
-  "id": "calm-home-living",
-  "name": "Calm Home Living",
-  "category": "home-living",
-  "personas": [
-    "Ning (TH)",
-    "Khun Pete (TH)",
-    "Bu Rina (ID)"
-  ],
-  "mood": "calm, natural, tidy, a bit of wood and green",
+ "schemaVersion": 2,
+ "id": "calm-home-living",
+ "name": {
+  "en": "Calm Home",
+  "th": "บ้านสงบ",
+  "id": "Rumah Tenang"
+ },
+ "type": "home",
+ "mood": "calm",
+ "suits": {
+  "en": "Furniture, linen and tableware",
+  "th": "เฟอร์นิเจอร์ ผ้า และของบนโต๊ะอาหาร",
+  "id": "Furnitur, linen, dan alat makan"
+ },
+ "style": {
   "palette": {
-    "primary": "#5C7F67",
-    "accent": "#C08A4B",
-    "background": "#F4F1EA",
-    "text": "#23261F",
-    "sale": "#B3261E"
+   "primary": "#5C7F67",
+   "accent": "#C08A4B",
+   "background": "#F4F1EA",
+   "text": "#23261F",
+   "sale": "#B3261E"
   },
-  "schemesMode": "generated",
-  "schemes": [
-    {
-      "id": "scheme-1",
-      "name": "Base",
-      "background": "#F4F1EA",
-      "surface": "#FBFAF8",
-      "text": "#23261F",
-      "textMuted": "#62635C",
-      "heading": "#23261F",
-      "buttonPrimaryBg": "#567660",
-      "buttonPrimaryText": "#FFFFFF",
-      "buttonSecondaryText": "#23261F",
-      "buttonSecondaryBorder": "#23261F",
-      "border": "#D7D5CE",
-      "inputBorder": "#8C8B84",
-      "link": "#4F6D59",
-      "badgeBg": "#B3261E",
-      "badgeText": "#FFFFFF",
-      "saleText": "#B3261E",
-      "autoFixedButton": true,
-      "contrast": {
-        "text_on_background": 13.6,
-        "text_on_surface": 14.71,
-        "muted_on_background": 5.38,
-        "muted_on_surface": 5.82,
-        "button_text_on_button": 5.05,
-        "link_on_background": 5.08,
-        "badge_text_on_badge": 6.54,
-        "sale_on_background": 5.79,
-        "input_border_on_background": 3.03,
-        "button_bg_on_background": 4.48
-      }
-    },
-    {
-      "id": "scheme-2",
-      "name": "Soft tint",
-      "background": "#EBEAE2",
-      "surface": "#F9F9F6",
-      "text": "#23261F",
-      "textMuted": "#5F615A",
-      "heading": "#23261F",
-      "buttonPrimaryBg": "#567660",
-      "buttonPrimaryText": "#FFFFFF",
-      "buttonSecondaryText": "#23261F",
-      "buttonSecondaryBorder": "#23261F",
-      "border": "#CFCFC7",
-      "inputBorder": "#7F8078",
-      "link": "#4F6D59",
-      "badgeBg": "#B3261E",
-      "badgeText": "#FFFFFF",
-      "saleText": "#B3261E",
-      "autoFixedButton": true,
-      "contrast": {
-        "text_on_background": 12.71,
-        "text_on_surface": 14.55,
-        "muted_on_background": 5.2,
-        "muted_on_surface": 5.95,
-        "button_text_on_button": 5.05,
-        "link_on_background": 4.75,
-        "badge_text_on_badge": 6.54,
-        "sale_on_background": 5.42,
-        "input_border_on_background": 3.31,
-        "button_bg_on_background": 4.19
-      }
-    },
-    {
-      "id": "scheme-3",
-      "name": "Brand",
-      "background": "#567660",
-      "surface": "#4D6A56",
-      "text": "#FFFFFF",
-      "textMuted": "#F3F5F4",
-      "heading": "#FFFFFF",
-      "buttonPrimaryBg": "#FFFFFF",
-      "buttonPrimaryText": "#567660",
-      "buttonSecondaryText": "#FFFFFF",
-      "buttonSecondaryBorder": "#FFFFFF",
-      "border": "#6E8976",
-      "inputBorder": "#C4D0C8",
-      "link": "#FFFFFF",
-      "badgeBg": "#FFFFFF",
-      "badgeText": "#567660",
-      "saleText": "#FEF7F6",
-      "autoFixedButton": false,
-      "contrast": {
-        "text_on_background": 5.05,
-        "text_on_surface": 5.98,
-        "muted_on_background": 4.61,
-        "muted_on_surface": 5.46,
-        "button_text_on_button": 5.05,
-        "link_on_background": 5.05,
-        "badge_text_on_badge": 5.05,
-        "sale_on_background": 4.78,
-        "input_border_on_background": 3.18,
-        "button_bg_on_background": 5.05
-      }
-    },
-    {
-      "id": "scheme-4",
-      "name": "Dark",
-      "background": "#1A1F19",
-      "surface": "#2A2F29",
-      "text": "#F4F1EA",
-      "textMuted": "#A1A19B",
-      "heading": "#F4F1EA",
-      "buttonPrimaryBg": "#C08A4B",
-      "buttonPrimaryText": "#23261F",
-      "buttonSecondaryText": "#F4F1EA",
-      "buttonSecondaryBorder": "#F4F1EA",
-      "border": "#393C36",
-      "inputBorder": "#878882",
-      "link": "#699175",
-      "badgeBg": "#B3261E",
-      "badgeText": "#FFFFFF",
-      "saleText": "#E36059",
-      "autoFixedButton": false,
-      "contrast": {
-        "text_on_background": 14.85,
-        "text_on_surface": 12.11,
-        "muted_on_background": 6.45,
-        "muted_on_surface": 5.26,
-        "button_text_on_button": 5.1,
-        "link_on_background": 4.71,
-        "badge_text_on_badge": 6.54,
-        "sale_on_background": 4.85,
-        "input_border_on_background": 4.68,
-        "button_bg_on_background": 5.57
-      }
-    }
-  ],
-  "typography": {
-    "heading": {
-      "latin": "Plus Jakarta Sans",
-      "thai": "IBM Plex Sans Thai",
-      "weights": [
-        600,
-        700
-      ],
-      "vietnamese": true,
-      "stack": "'Plus Jakarta Sans', 'IBM Plex Sans Thai', system-ui, sans-serif",
-      "note": "Plus Jakarta Sans was designed in Indonesia and covers Vietnamese (unverified: check the subset)."
-    },
-    "body": {
-      "latin": "Plus Jakarta Sans",
-      "thai": "IBM Plex Sans Thai",
-      "weights": [
-        400,
-        600
-      ],
-      "vietnamese": true,
-      "stack": "'Plus Jakarta Sans', 'IBM Plex Sans Thai', system-ui, sans-serif",
-      "note": ""
-    },
-    "scale": {
-      "mobile": {
-        "display": 34,
-        "h1": 28,
-        "h2": 24,
-        "h3": 20,
-        "h4": 18,
-        "bodyLg": 18,
-        "body": 16,
-        "small": 14,
-        "caption": 12
-      },
-      "desktop": {
-        "display": 56,
-        "h1": 44,
-        "h2": 34,
-        "h3": 26,
-        "h4": 20,
-        "bodyLg": 19,
-        "body": 16,
-        "small": 14,
-        "caption": 12
-      }
-    },
-    "lineHeight": {
-      "latin": {
-        "body": 1.5,
-        "heading": 1.25
-      },
-      "thai": {
-        "body": 1.7,
-        "heading": 1.4
-      }
-    },
-    "letterSpacing": {
-      "latinHeading": "0em",
-      "latinBody": "0em",
-      "thai": "0em"
-    },
-    "textTransform": {
-      "latinEyebrow": "uppercase",
-      "thai": "none"
-    },
-    "minBodySizeMobilePx": 16,
-    "thaiSizeAdjust": 1.06
+  "heading": {
+   "font": "Plus Jakarta Sans",
+   "weight": 700,
+   "scale": 1
   },
-  "radius": {
-    "default": "soft",
-    "presets": {
-      "sharp": {
-        "button": 2,
-        "input": 2,
-        "card": 0,
-        "image": 0,
-        "badge": 2
-      },
-      "soft": {
-        "button": 8,
-        "input": 8,
-        "card": 12,
-        "image": 8,
-        "badge": 6
-      },
-      "round": {
-        "button": 9999,
-        "input": 14,
-        "card": 24,
-        "image": 20,
-        "badge": 9999
-      }
-    }
+  "body": {
+   "font": "Plus Jakarta Sans"
   },
-  "spacing": {
-    "default": "comfortable",
-    "unit": 4,
-    "scale": [
-      4,
-      8,
-      12,
-      16,
-      24,
-      32,
-      48,
-      64,
-      96,
-      128
-    ],
-    "containerMax": 1200,
-    "gutter": {
-      "mobile": 16,
-      "desktop": 24
-    },
-    "presets": {
-      "compact": {
-        "sectionY": {
-          "mobile": 32,
-          "desktop": 56
-        },
-        "gridGap": {
-          "mobile": 8,
-          "desktop": 16
-        }
-      },
-      "comfortable": {
-        "sectionY": {
-          "mobile": 48,
-          "desktop": 80
-        },
-        "gridGap": {
-          "mobile": 12,
-          "desktop": 24
-        }
-      },
-      "airy": {
-        "sectionY": {
-          "mobile": 72,
-          "desktop": 120
-        },
-        "gridGap": {
-          "mobile": 16,
-          "desktop": 32
-        }
-      }
-    },
-    "sectionPaddingSteps": {
-      "S": 0.5,
-      "M": 1,
-      "L": 1.5
-    }
+  "corners": "soft",
+  "spacing": "comfortable",
+  "photos": "4:5",
+  "titles": "left",
+  "line": "thin",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-left",
+  "hero": "half",
+  "collection-list": "tiles",
+  "product-grid": "lead",
+  "card": "plain",
+  "featured-product": "stacked",
+  "image-with-text": "overlay",
+  "product-page": "wall",
+  "footer": "columns",
+  "chat-order-banner": "card",
+  "trust-strip": "icons-row",
+  "testimonials": "quote-single",
+  "faq": "two-column",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-3"
   },
-  "buttons": {
-    "filled": true,
-    "outline": true,
-    "sizes": {
-      "sm": 36,
-      "md": 44,
-      "lg": 52
-    },
-    "uppercaseLatin": false
+  {
+   "section": "header",
+   "scheme": "scheme-1"
   },
-  "cards": {
-    "imageRatio": "4:5",
-    "border": true,
-    "textAlign": "left",
-    "badgePosition": "top-right",
-    "showSecondImageOnHover": false
+  {
+   "section": "hero",
+   "scheme": "scheme-2"
   },
-  "images": {
-    "ratios": {
-      "product": "4:5",
-      "collection": "4:5",
-      "hero": {
-        "mobile": "4:5",
-        "desktop": "16:9"
-      },
-      "gallery": "1:1"
-    },
-    "objectFit": "cover",
-    "focalPoint": "owner-set per image, default center",
-    "missingImage": "neutral surface with product initial",
-    "photography": "Room-scene photos plus plain product shots. Show size next to a hand or a known object. Soft daylight, natural materials."
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
   },
-  "motion": {
-    "durationMs": 150,
-    "easing": "ease-out",
-    "hover": "opacity or underline only",
-    "autoplayCarousel": false,
-    "respectReducedMotion": true
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
   },
-  "price": {
-    "weight": 600,
-    "saleColor": "saleText",
-    "compareAtStyle": "line-through, textMuted",
-    "currencyFormat": "from country pack (THB: ฿1,290, IDR: Rp 129.000, no decimals)"
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
   },
-  "sectionVariants": {
-    "announcement-bar": {
-      "allowed": [
-        "static",
-        "rotating"
-      ],
-      "default": "static"
-    },
-    "header": {
-      "allowed": [
-        "logo-left",
-        "logo-center"
-      ],
-      "default": "logo-left"
-    },
-    "hero": {
-      "allowed": [
-        "split",
-        "full-image"
-      ],
-      "default": "split"
-    },
-    "product-grid": {
-      "allowed": [
-        "grid",
-        "grid-large"
-      ],
-      "default": "grid"
-    },
-    "featured-product": {
-      "allowed": [
-        "side-by-side",
-        "stacked"
-      ],
-      "default": "side-by-side"
-    },
-    "collection-list": {
-      "allowed": [
-        "tiles",
-        "list"
-      ],
-      "default": "tiles"
-    },
-    "image-with-text": {
-      "allowed": [
-        "overlay",
-        "image-left",
-        "image-right"
-      ],
-      "default": "overlay"
-    },
-    "testimonials": {
-      "allowed": [
-        "cards",
-        "quote-single"
-      ],
-      "default": "cards"
-    },
-    "trust-strip": {
-      "allowed": [
-        "icons-row",
-        "compact-bar"
-      ],
-      "default": "icons-row"
-    },
-    "faq": {
-      "allowed": [
-        "two-column",
-        "accordion"
-      ],
-      "default": "two-column"
-    },
-    "chat-order-banner": {
-      "allowed": [
-        "card",
-        "bar"
-      ],
-      "default": "card"
-    },
-    "gallery": {
-      "allowed": [
-        "grid",
-        "strip"
-      ],
-      "default": "grid"
-    },
-    "footer": {
-      "allowed": [
-        "columns",
-        "simple"
-      ],
-      "default": "columns"
-    }
+  {
+   "section": "featured-product",
+   "scheme": "scheme-2"
   },
-  "homeSections": [
-    {
-      "section": "announcement-bar",
-      "variant": "static",
-      "scheme": "scheme-3"
-    },
-    {
-      "section": "header",
-      "variant": "logo-left",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "hero",
-      "variant": "split",
-      "scheme": "scheme-2"
-    },
-    {
-      "section": "collection-list",
-      "variant": "tiles",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "product-grid",
-      "variant": "grid",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "image-with-text",
-      "variant": "overlay",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "featured-product",
-      "variant": "stacked",
-      "scheme": "scheme-2"
-    },
-    {
-      "section": "trust-strip",
-      "variant": "icons-row",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "faq",
-      "variant": "two-column",
-      "scheme": "scheme-1"
-    },
-    {
-      "section": "chat-order-banner",
-      "variant": "card",
-      "scheme": "scheme-3"
-    },
-    {
-      "section": "footer",
-      "variant": "columns",
-      "scheme": "scheme-4"
-    }
-  ],
-  "copyDirection": "Practical and clear. Size, material, care, delivery weight. Example direction: 'Fits a 3-seater sofa', 'Ships in 2 days'.",
-  "fonts": {
-    "licence": "OFL / Google Fonts",
-    "subsets": [
-      "latin",
-      "thai",
-      "vietnamese"
-    ],
-    "display": "swap"
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
   }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#F4F1EA",
+   "surface": "#FBFAF8",
+   "text": "#23261F",
+   "textMuted": "#62635C",
+   "heading": "#23261F",
+   "buttonPrimaryBg": "#587962",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#23261F",
+   "buttonSecondaryBorder": "#23261F",
+   "border": "#D3D1CA",
+   "inputBorder": "#8C8C85",
+   "link": "#53735D",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E8E8E0",
+   "surface": "#F8F8F6",
+   "text": "#23261F",
+   "textMuted": "#5E6059",
+   "heading": "#23261F",
+   "buttonPrimaryBg": "#587962",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#23261F",
+   "buttonSecondaryBorder": "#23261F",
+   "border": "#C8C9C1",
+   "inputBorder": "#81827B",
+   "link": "#4F6D59",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#587962",
+   "surface": "#4F6D58",
+   "text": "#FFFFFF",
+   "textMuted": "#FFFFFF",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#587962",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#738E7B",
+   "inputBorder": "#C8D3CC",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#587962",
+   "saleText": "#FFFFFF"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#1A1F19",
+   "surface": "#2A2F29",
+   "text": "#F4F1EA",
+   "textMuted": "#A1A19B",
+   "heading": "#F4F1EA",
+   "buttonPrimaryBg": "#C08A4B",
+   "buttonPrimaryText": "#1A1F19",
+   "buttonSecondaryText": "#F4F1EA",
+   "buttonSecondaryBorder": "#F4F1EA",
+   "border": "#3D413A",
+   "inputBorder": "#878882",
+   "link": "#C08A4B",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E7756F"
+  }
+ ]
 }
