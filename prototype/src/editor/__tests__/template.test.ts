@@ -125,3 +125,17 @@ describe('sample text makes no promises', () => {
     vi.useRealTimers()
   })
 })
+
+describe('restoring an old version', () => {
+  it('brings back its whole look, not only the parts it names', () => {
+    const app = useApp.getState
+    app().startStore({ storeName: 'Rin', category: 'fashion', country: 'TH', language: 'th' } as never)
+    const first = JSON.stringify(app().draft)
+    app().publish()
+    useTemplate('jewel-box', false)
+    app().updateDraft((d) => { d.card = 'boxed'; d.pages = { ...d.pages, product: { ...d.pages?.product, layout: 'wall' } } })
+    app().publish()
+    app().restoreAndPublish(app().versions.length - 1)
+    expect(JSON.parse(JSON.stringify(app().live))).toEqual(JSON.parse(first))
+  })
+})

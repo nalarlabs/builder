@@ -8,6 +8,7 @@ import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { Segmented, Toggle } from '../ui/kit'
 import { useWinWidth } from '../editor/lib'
+import { useBackCloses } from '../lib/router'
 import { isVisibleProduct } from '../lib/payments'
 import './gallery.css'
 
@@ -66,6 +67,8 @@ export function Gallery({ current, type, onClose, onUse }: GalleryProps) {
   }, [openId])
 
   const back = () => (openId ? setOpenId(undefined) : onClose())
+  // Back in the browser: from a demo to the list, from the list out of the gallery
+  useBackCloses(() => { back(); return !openId })
 
   const card = (th: Theme) => (
     <li key={th.id}>

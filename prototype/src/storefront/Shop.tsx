@@ -19,7 +19,9 @@ import { chatAsksDetails, placeChatOrder, usePendingChat } from './chatOrder'
 import { ChatWho } from './ChatWho'
 import { variantPrice } from '../lib/payments'
 import { usePayMethods } from './payMethods'
-import { Reviews, TrustBadges } from './PageBits'
+import { demoProducts } from '../data/demo'
+import type { Category } from '../data/sample'
+import { TrustBadges } from './PageBits'
 import { pageSettings } from '../lib/pages'
 import { Checkout } from './Checkout'
 import { ReturnLine, BackToDashboard } from './shopInfo'
@@ -147,14 +149,20 @@ function PhotoWall({ product, ratio }: { product: Product; ratio: string }) {
   return <div className="sf-pp-wall">{Array.from({ length: n }).map((_, i) => <ProductImg key={i} product={product} photo={i} ratio={ratio} />)}</div>
 }
 
+export const EXAMPLE = 'example'
+
 export function ProductPage({ id }: { id: string }) {
   const { doc, published } = useShopDoc()
   const t = useStoreT()
-  const products = useVisibleProducts()
+  const own = useVisibleProducts()
   const mode = useApp((s) => s.orderingMode)
   const country = useApp((s) => s.country)
   const chat = useChat()
-  const p = products.find((x) => x.id === id)
+  const keys = usePayMethods()
+  const delivery = useApp((s) => s.delivery)
+  // the editor shows this page with example products while the seller has none
+  const products = id === EXAMPLE && !published ? demoProducts((doc.category ?? 'other') as Category, doc.language, country, 5) : own
+  const p = id === EXAMPLE && !published ? products[0] : products.find((x) => x.id === id)
   const cfg = pageSettings(doc).product
   const doShare = (app: string) => useApp.getState().toast(t('sf.shared', { app }))
   if (!p) return <ShopPage doc={doc}><h1 className="sf-h sf-h3">{t('sf.unavailable')}</h1><BackLink to="/shop" label={t('sf.backToStore')} /></ShopPage>
@@ -162,8 +170,6 @@ export function ProductPage({ id }: { id: string }) {
   const theme = themeById(doc.themeId)
   const ratio = theme.images.ratios.product
   const v = productLayout(doc, theme)
-  const keys = usePayMethods()
-  const delivery = useApp((s) => s.delivery)
   const hasDelivery = delivery.set || delivery.pickup
   const title = <h1 className={`sf-h ${p.name.length > 48 ? 'sf-h2' : 'sf-h1'}`}>{p.name}</h1>
   const desc = p.description ? <p className="sf-muted sf-pp-desc">{p.description}</p> : null
@@ -190,7 +196,6 @@ export function ProductPage({ id }: { id: string }) {
           </div>
         </div>
       </div>
-      {cfg.reviews && !published && <Reviews />}
       {cfg.related && products.filter((x) => x.id !== p.id).length > 0 && (
         <section className="sf-related" aria-label={t('sf.related')}>
           <h2 className="sf-h sf-h3">{t('sf.related')}</h2>

@@ -60,6 +60,9 @@ export interface AppState {
   restoreAndPublish: (index: number) => void
   /** V1: phone Publish sheet "Back to last version" = restoreAndPublish(1). */
   backToLastVersion: () => void
+  /** The seller's own page photos. Stores keep only the key ('own:…'), so old versions do not copy the picture. */
+  photos: Record<string, string>
+  addPhoto: (dataUrl: string) => string
   setProductHidden: (id: string, hidden: boolean) => void
   setChatHandle: (h: string) => void
   upsertProduct: (p: Product) => void
@@ -99,6 +102,7 @@ function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
     changesSincePublish: 0,
     versions: [] as AppState['versions'],
     products,
+    photos: {} as Record<string, string>,
     orderingMode: 'chat' as OrderingMode,
     orderingModeByHand: false,
     payments: { qr: false, card: false, va: false, transfer: false, cod: false } as PaymentSettings,
@@ -114,6 +118,12 @@ function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
 }
 
 let toastId = 0
+
+/** Put another document in place of this one. Keys it does not have must go too, or the old look stays. */
+export function replaceDoc(d: StoreDoc, next: StoreDoc) {
+  for (const k of Object.keys(d)) delete (d as any)[k]
+  Object.assign(d, structuredClone(next))
+}
 
 export const useApp = create<AppState>()(
   persist(
@@ -174,17 +184,23 @@ export const useApp = create<AppState>()(
       restoreAndPublish: (index) => {
         const v = get().versions[index]
         if (!v) return
-        get().updateDraft((d) => { Object.assign(d, structuredClone(v.doc)) })
+        get().updateDraft((d) => replaceDoc(d, v.doc))
         get().publish({ summary: 'restore', name: v.name })
       },
 
       backToLastVersion: () => get().restoreAndPublish(1),
 
+      addPhoto: (dataUrl) => {
+        const id = Date.now().toString(36) + Object.keys(get().photos).length
+        set((s) => ({ photos: { ...s.photos, [id]: dataUrl } }))
+        return 'own:' + id
+      },
+
       setProductHidden: (id, hidden) => set((s) => ({ products: s.products.map((p) => (p.id === id ? { ...p, hidden } : p)) })),
 
       restoreVersion: (index) => {
         const v = get().versions[index]
-        if (v) get().updateDraft((d) => { Object.assign(d, structuredClone(v.doc)) })
+        if (v) get().updateDraft((d) => replaceDoc(d, v.doc))
       },
 
       setChatHandle: (chatHandle) => set({ chatHandle }),

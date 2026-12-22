@@ -61,6 +61,7 @@ const DRAW: Record<string, (k: Kit) => ReactNode> = {
   'product-grid:grid-large': (k) => <>{k.head(27, 3, 26, 3)}{[4, 42].map((x) => <g key={x}>{k.photo(x, 10, 34, 38)}{k.line(x, 51, 26)}{k.line(x, 55, 12, k.ink)}</g>)}</>,
   'product-grid:carousel': (k) => <>{k.head(4, 5, 26, 3)}{[4, 32, 60].map((x) => <g key={x}>{k.photo(x, 13, 25, 31)}{k.line(x, 47, 18)}{k.line(x, 51, 10, k.ink)}</g>)}{k.dot(72, 29, 5.5, k.brand)}{k.path('M70.8 26L74 29L70.8 32Z', k.on)}</>,
   'product-grid:lead': (k) => <>{k.photo(4, 4, 36, 43)}{k.head(4, 50, 24, 2.6)}{k.line(4, 55, 12, k.ink)}{[43, 62].map((x) => [4, 32].map((y) => <g key={x + '-' + y}>{k.photo(x, y, 15, 19)}{k.line(x, y + 21, 13)}{k.line(x, y + 24, 8, k.ink)}</g>))}</>,
+  'product-grid:campaign': (k) => <>{k.R(3, 8, 74, 44, k.brand, 2)}{k.head(8, 15, 17, 3.4, k.on)}{k.head(8, 21, 11, 3.4, k.on)}{[30, 51, 72].map((x, i) => <g key={x}>{k.R(x, 13, i === 2 ? 5 : 18, 34, k.bg, 1)}{i < 2 && <>{k.photo(x, 13, 18, 21, 1)}{k.line(x + 2, 38, 12)}{k.line(x + 2, 42, 7, k.ink)}</>}</g>)}</>,
   'product-grid:list': (k) => <>{[5, 23, 41].map((y) => <g key={y}>{k.photo(4, y, 13, 13)}{k.head(21, y + 1, 30, 2.6)}{k.line(21, y + 5.8, 38)}{k.line(21, y + 10, 12, k.ink)}{k.dot(70, y + 6.5, 4.5, k.brand)}{k.R(67.6, y + 6, 4.8, 1, k.on)}{k.R(69.5, y + 4.1, 1, 4.8, k.on)}{k.R(4, y + 15.5, 72, 0.6, k.edge)}</g>)}</>,
 
   'featured-product:side-by-side': (k) => <>{k.photo(5, 7, 33, 46)}{k.head(44, 14, 30, 3.6)}{k.line(44, 22, 30)}{k.line(44, 26, 24)}{k.head(44, 32, 12, 3, k.brand)}{k.btn(44, 40, 30, 6)}</>,

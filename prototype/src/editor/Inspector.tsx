@@ -10,6 +10,8 @@ import { setupChecklist } from '../dashboard/lib'
 import { themeById, paletteTheme } from '../themes'
 import { CARD_LAYOUTS, LAYOUTS, cardLayout, layoutId } from '../storefront/layouts'
 import { Art } from '../data/art'
+import { isPh, Pic } from '../storefront/sections/common'
+import { downscale } from '../dashboard/ProductForm'
 import type { Item, Section } from '../types'
 import { useUi } from './ui'
 import { PageInspector } from './PageSettings'
@@ -76,6 +78,8 @@ function HomeInspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
         <div className="row">
           <span className="insp-ico"><def.icon size={18} /></span>
           <h2 className="t-title">{title}</h2>
+          {phone && !item && !field && !isShared(section.type) && <span className="insp-move">{([-1, 1] as const).map((d) =>
+            <button key={d} className="btn btn-secondary btn-icon" aria-label={t(d < 0 ? 'editor.moveUp' : 'editor.moveDown')} disabled={!canMove(useApp.getState().draft.sections, section.id, d)} onClick={() => moveSection(section.id, d)}>{d < 0 ? <ArrowUp size={18} /> : <ArrowDown size={18} />}</button>)}</span>}
         </div>
         <div className="crumbs">
           <button onClick={() => select({})}>{t('editor.crumb.home')}</button>
@@ -232,7 +236,7 @@ function PhotoRow({ label, value, onPick }: { label: string; value: string; onPi
   return (
     <div className="grp"><div className="t-label">{label}</div>
       <div className="photo-row">
-        <div className="photo-thumb">{value ? <Art k={value} /> : null}</div>
+        <div className="photo-thumb">{isPh(value) ? null : <Pic k={value} />}</div>
         <button className="btn btn-secondary btn-sm" onClick={onPick}>{t('editor.choosePhoto')}</button>
       </div>
     </div>
@@ -245,7 +249,7 @@ function LogoRow({ section }: { section: Section }) {
   return (
     <div className="grp"><div className="t-label">{t('editor.logo')}</div>
       <div className="photo-row">
-        <div className="photo-thumb">{v ? <Art k={v} /> : <span className="t-helper" style={{ padding: 4 }}>{t('editor.noLogo')}</span>}</div>
+        <div className="photo-thumb">{v ? <Pic k={v} /> : <span className="t-helper" style={{ padding: 4 }}>{t('editor.noLogo')}</span>}</div>
         <button className="btn btn-secondary btn-sm" onClick={() => useUi.getState().set({ picker: { sectionId: section.id, key: 'logo' } })}>{t('editor.addLogo')}</button>
       </div>
     </div>
@@ -282,7 +286,7 @@ function ItemList({ section, phone }: { section: Section; phone?: boolean }) {
         {items.map((it, i) => (
           <div key={it.id} className="irow">
             <button className="irow-main" onClick={() => select({ sectionId: section.id, itemId: it.id })}>
-              {def.summary === 'image' ? <span className="photo-thumb sm"><Art k={it.props.image} /></span> : null}
+              {def.summary === 'image' ? <span className="photo-thumb sm">{isPh(it.props.image) ? null : <Pic k={it.props.image} />}</span> : null}
               <span className="ellipsis">{def.summary === 'image' ? `${t('editor.item.photo')} ${i + 1}` : String(it.props[def.summary] || t('editor.item.' + def.type))}</span>
               <ChevronRight size={14} className="muted" />
             </button>
@@ -356,7 +360,22 @@ export function PhotoPicker() {
   const cur = p.itemId ? sec?.items?.find((i) => i.id === p.itemId)?.props[p.key] : sec?.props[p.key]
   return (
     <Modal title={t('editor.choosePhoto')} onClose={() => set({ picker: undefined })} wide
-      footer={<><span className="t-helper" style={{ marginRight: 'auto' }}><Upload size={12} style={{ verticalAlign: -2 }} /> {t('editor.upload.no')}</span><button className="btn btn-secondary" onClick={() => set({ picker: undefined })}>{t('core.close')}</button></>}>
+      footer={<><button className="btn btn-secondary" onClick={() => set({ picker: undefined })}>{t('core.close')}</button></>}>
+      <label className="btn btn-primary btn-lg pick-up">
+        <Upload size={16} />{t('editor.upload')}
+        <input type="file" accept="image/*" className="sr-only" onChange={async (e) => {
+          const file = e.target.files?.[0]
+          e.target.value = ''
+          if (!file) return
+          try {
+            // a logo keeps its see-through background; photos become small JPEGs
+            const key = useApp.getState().addPhoto(p.key === 'logo' ? await downscale(file, 320, 'image/png') : await downscale(file, 1200))
+            setSectionProp(p.sectionId, p.key, key, p.itemId)
+            set({ picker: undefined })
+          } catch { useApp.getState().toast(t('editor.upload.bad')) }
+        }} />
+      </label>
+      <p className="t-label" style={{ margin: '20px 0 8px' }}>{t('editor.upload.or')}</p>
       <div className="art-grid">
         {ART_KEYS.map((k) => (
           <button key={k} className="art-tile" aria-pressed={cur === k} onClick={() => { setSectionProp(p.sectionId, p.key, k, p.itemId); set({ picker: undefined }) }}>

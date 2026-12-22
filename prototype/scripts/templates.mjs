@@ -70,7 +70,7 @@ export const TEMPLATES = [
   // ---------- gadgets and electronics ----------
   { id: 'clear-desk', type: 'gadgets', mood: 'calm', name: ['Clear Desk', 'โต๊ะโล่ง', 'Meja Rapi'], suits: ['Chargers, cables and desk gear', 'ที่ชาร์จ สาย และของบนโต๊ะทำงาน', 'Charger, kabel, dan alat meja kerja'],
     pal: { primary: '#245B6B', accent: '#F08A3C', background: '#F3F6F7', text: '#14242B', sale: '#B3261E' }, head: ['IBM Plex Sans Thai', 600], body: 'IBM Plex Sans Thai', corners: 'soft', spacing: 'comfortable', photos: '1:1', titles: 'left', line: 'thin',
-    l: L('logo-left product-spotlight tiles grid boxed band image-left side columns card'), home: O('P2 H1 h2 t1 g1 f1 c1 s2 F4') },
+    l: L('logo-left product-spotlight tiles grid boxed band image-left side columns card'), home: O('P2 H1 h2 t1 g1 f3 c1 s2 F4') },
   { id: 'power-up', type: 'gadgets', mood: 'bold', name: ['Power Up', 'เพิ่มพลัง', 'Tambah Daya'], suits: ['Gaming, audio and lights', 'เกมมิ่ง เครื่องเสียง และไฟ', 'Gaming, audio, dan lampu'],
     pal: { primary: '#FFC83D', accent: '#8FA2FF', background: '#1B1546', text: '#F4F1FF', sale: '#FF9A8A' }, head: ['Chakra Petch', 700], body: 'Bai Jamjuree', corners: 'sharp', spacing: 'comfortable', photos: '1:1', titles: 'left', line: 'thin', scale: 1.2,
     l: L('stacked half panels lead tag poster letter center simple bar'), home: O('P3 H1 h1 g2 f3 c1 s1 F2') },

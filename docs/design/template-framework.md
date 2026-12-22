@@ -37,7 +37,7 @@ A seller can change the layout of one section and keep everything else.
 | Words (`words`) | Heading | Not needed (small photo is optional) | Heading 35 | Letters get smaller for long words |
 | Spotlight (`product-spotlight`) | One product | Words only | Heading 40 | Product circle first, then words and price |
 
-## Product grid (5)
+## Product grid (6)
 ```
 ▯▯▯▯    ▭▭▭    ▯▯▯→   ███▯▯   ▫ name  price ○
 ▯▯▯▯    ▭▭▭    swipe  ███▯▯   ▫ name  price ○
@@ -50,6 +50,7 @@ A seller can change the layout of one section and keep everything else.
 | Swipe (`carousel`) | 1 product (3 or more to swipe) | Letter tile | Swipe, next card peeks in |
 | Lead (`lead`) | 3 products (with 1 or 2 they share the row) | Letter tile | First one full width, the rest 2 across |
 | List (`list`) | 1 product | Letter tile | Rows. **Our own idea**: only 1 shop in the study did it |
+| Colour block (`campaign`) | 1 product | Letter tile | Heading on top, products swipe below. Joins two learned patterns (one big item among small ones, swipe row). No template uses it yet: sellers pick it for a sale or a new collection |
 
 ## Product card (6): one choice for the whole shop
 | Layout | What it looks like | Order button | Text |

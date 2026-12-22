@@ -1,5 +1,5 @@
 // Every change the editor makes to the draft goes through here, so each is one undo step.
-import { useApp } from '../state/store'
+import { replaceDoc, useApp } from '../state/store'
 import { uid } from '../lib/format'
 import { planTemplate } from './templates'
 import { cardLayout } from '../storefront/layouts'
@@ -230,7 +230,7 @@ export function namesList(types: SectionType[], max = 3) {
 
 export function useTemplate(themeId: string, keep: boolean) {
   const plan = planTemplate(app().draft, themeId, keep)
-  app().updateDraft((d) => { for (const k of Object.keys(d)) delete (d as any)[k]; Object.assign(d, plan.doc) })
+  app().updateDraft((d) => replaceDoc(d, plan.doc))
   useUi.getState().set({ gallery: false })
   app().toast(tt('editor.toast.template.ok', { name: tt('editor.theme.' + themeId) }), { label: tt('core.undo'), run: () => app().undo() })
 }

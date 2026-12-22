@@ -4,6 +4,7 @@ import { SectionShell } from '../SectionShell'
 import { Txt } from '../Editable'
 import { useStore } from '../context'
 import { Img, isPh, ProductImg, ProductPlaceholder, photoSrc, useChat, Price, ChatHint, Icon, useVisibleProducts } from './common'
+import { useStoreT } from '../../i18n'
 import type { Section } from '../../types'
 
 /** Longer words get a smaller step, so a heading always fits its box (Thai included). */
@@ -16,6 +17,7 @@ export const wordsSize = (s: string) => {
 function Hero({ section }: { section: Section }) {
   const ctx = useStore()
   const chat = useChat()
+  const t = useStoreT()
   const products = useVisibleProducts()
   const [tall, setTall] = useState(false)
   const p = section.props
@@ -89,11 +91,12 @@ function Hero({ section }: { section: Section }) {
     )
   }
   if (v === 'shelf') {
-    // Buyers only see products that have a picture here; the editor shows them all, so the owner knows what to add.
-    const shown = (ctx.mode === 'live' ? products.filter((x) => x.photos?.length || !isPh(x.art)) : products).slice(0, 4)
+    // Products with a photo first; one without shows the first letter of its name, in the editor and live alike.
+    const seen = (x: typeof products[number]) => !!x.photos?.length || !isPh(x.art)
+    const shown = [...products].sort((a, b) => Number(seen(b)) - Number(seen(a))).slice(0, 4)
     return (
       <SectionShell section={section} className="sf-hero">
-        <div className={`hv-shelf ${shown.length === 1 ? 'one' : ''} ${shown.length || edit ? '' : 'bare'}`}>
+        <div className={`hv-shelf ${shown.length === 1 || shown.length === 2 ? 'one' : ''} ${shown.length || edit ? '' : 'bare'}`}>
           <div className="sf-container hv-shelf-top">{text}</div>
           {(shown.length > 0 || edit) && (
             <div className={`hv-shelf-row n${shown.length || 3}`}>
@@ -104,7 +107,7 @@ function Hero({ section }: { section: Section }) {
                   <Price product={x} />
                 </button>
               ))}
-              {!shown.length && [0, 1, 2].map((i) => <div key={i} className="hv-shelf-item"><ProductPlaceholder ratio="4:5" rounded={false} /></div>)}
+              {!shown.length && [0, 1, 2].map((i) => <div key={i} className="hv-shelf-item"><ProductPlaceholder ratio="4:5" rounded={false} note={t('sf.addYourProduct')} /></div>)}
             </div>
           )}
         </div>

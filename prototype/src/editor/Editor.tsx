@@ -1,6 +1,6 @@
 // #/editor — laptop shell (top bar, left panel, canvas, inspector) and the phone editor.
 import { useEffect, useState } from 'react'
-import { ChevronDown, FileText, Eye, Layers, Palette, Undo2, Redo2, ArrowLeft, X } from 'lucide-react'
+import { ChevronDown, FileText, Eye, Layers, Palette, Undo2, ArrowLeft, X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useRoute, navigate } from '../lib/router'
 import { useT } from '../i18n'
@@ -132,9 +132,7 @@ function PhoneEditor({ readOnly, overlays }: { readOnly: boolean; overlays: JSX.
       <header className="tb tb-phone">
         <button className="btn btn-text btn-icon big" aria-label={t('core.back')} onClick={() => navigate('/dashboard')}><ArrowLeft size={20} /></button>
         <button className="tb-name ellipsis btn btn-text" aria-label={t('editor.page')} onClick={() => ui.set({ sheetPanel: 'pages', sheet: 'full' })}><span>{t('editor.page.' + ui.page)}</span><ChevronDown size={14} /></button>
-        <span className="spacer" />
         <button className="btn btn-text btn-icon big" aria-label={t('core.undo')} disabled={!s.past.length || readOnly} onClick={s.undo}><Undo2 size={18} /></button>
-        <button className="btn btn-text btn-icon big" aria-label={t('core.redo')} disabled={!s.future.length || readOnly} onClick={s.redo}><Redo2 size={18} /></button>
         <MoreMenu phone />
         <button className="btn btn-primary big" disabled={publishDisabled} onClick={() => ui.set({ publishOpen: true })}>{n > 0 ? t('editor.publishN', { n }) : t('core.publish')}</button>
       </header>

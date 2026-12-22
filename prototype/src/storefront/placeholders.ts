@@ -33,8 +33,8 @@ export const completeFaqItems = (s: Section) => (s.items ?? []).filter((it) => !
 /** Would a buyer see anything in this section? (Edit mode always draws it.) Used by menus too. */
 export function hasContent(s: Section): boolean {
   if (s.type === 'faq') return completeFaqItems(s).length > 0
-  // a lone heading is not content: the text must be written
-  if (s.type === 'image-with-text') return !isBlank(s.props.text)
+  // a lone heading is not content: it needs a text or a photo
+  if (s.type === 'image-with-text') return !isBlank(s.props.text) || (!!s.props.image && !/^ph-|-ph$/.test(s.props.image) && !isBlank(s.props.heading))
   if (s.type === 'testimonials') return (s.items ?? []).length > 0
   return true
 }

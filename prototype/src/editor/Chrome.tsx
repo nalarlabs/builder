@@ -58,6 +58,7 @@ export function MoreMenu({ phone }: { phone?: boolean }) {
       {open && <div className="more-scrim" onMouseDown={() => setOpen(false)} />}
       {open && (
         <div className="more-menu" role="menu">
+          {phone && s.future.length > 0 && item(Redo2, t('core.redo'), s.redo)}
           {item(History, t('editor.history'), () => set({ historyOpen: true }))}
           {s.versions.length >= 2 && item(Undo2, t('editor.back.last'), () => set({ restoreIdx: 1 }))}
           {item(Link2, t('editor.copyLink'), () => { copyText(link); s.toast(t('editor.toast.copied')) })}

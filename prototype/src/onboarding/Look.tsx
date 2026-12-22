@@ -3,12 +3,12 @@
 // "Use this template", but with no undo step and no toast: it is part of creating the store, not an edit.
 import { useState } from 'react'
 import { Check } from 'lucide-react'
-import { useApp } from '../state/store'
+import { replaceDoc, useApp } from '../state/store'
 import { useUi } from '../editor/ui'
 import { planTemplate } from '../editor/templates'
 import { Gallery, templatePicture } from '../gallery/Gallery'
 import { useT } from '../i18n'
-import { navigate } from '../lib/router'
+import { goInstead } from '../lib/router'
 import { CATEGORY_THEME, CATEGORY_TYPE, type Category } from '../data/sample'
 import { suggestedThemes, themeById, type Theme } from '../themes'
 
@@ -23,7 +23,7 @@ export function lookChoices(category: Category, category2?: Category): Theme[] {
 export function applyLook(themeId: string, keepColours = false) {
   const { draft, updateDraft } = useApp.getState()
   const plan = planTemplate(draft, themeId, keepColours)
-  updateDraft((d) => { for (const k of Object.keys(d)) delete (d as any)[k]; Object.assign(d, plan.doc) }, { undoable: false })
+  updateDraft((d) => replaceDoc(d, plan.doc), { undoable: false })
   useUi.getState().set({ gallery: false })
 }
 
@@ -37,7 +37,8 @@ export function Look({ category, category2 }: { category: Category; category2?: 
 
   const done = (themeId: string, keepColours = false) => {
     applyLook(themeId, keepColours)
-    navigate('/editor')
+    // the browser's Back button must not return to the questions: they would build a new store
+    goInstead('/editor')
   }
 
   return (

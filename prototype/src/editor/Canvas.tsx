@@ -10,6 +10,7 @@ import { StoreHome } from '../storefront/StoreHome'
 import type { Device, Section } from '../types'
 import { useUi } from './ui'
 import { SECTION_DEFS, isShared } from './catalog'
+import { isVisibleProduct } from '../lib/payments'
 import { namesList, canMove, deleteItem, deleteSection, duplicateItem, duplicateSection, insertBounds, moveSection, setCanvasText, toggleHidden } from './actions'
 
 interface Box { x: number; y: number; w: number; h: number }
@@ -238,8 +239,8 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
   // floating bar position: above the selection, clamped to what is visible
   const bar = (() => {
     if (!boxes.sel || !selSection || !interactive || ui.editing) return null
-    // phone: when the sheet already offers Edit text / Photo, the floating pill would only duplicate it and cover the text
-    if (phone && selection.field && selection.sectionId && ui.sheet !== 'closed') return null
+    // phone with the sheet open: the sheet has the same buttons, so nothing covers the section
+    if (phone && ui.sheet !== 'closed') return null
     const bh = phone ? 52 : 40
     // small selections (text, buttons): the bar goes below so it never hides the neighbours
     const small = !!selection.field || !!selection.itemId
@@ -259,7 +260,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
 
   const inner = (
     <>
-          {ui.page !== 'home' && <PageFrame page={ui.page} W={W} scale={scale} productId={useApp.getState().products[0]?.id} />}
+          {ui.page !== 'home' && <PageFrame page={ui.page} W={W} scale={scale} productId={useApp.getState().products.find(isVisibleProduct)?.id ?? 'example'} />}
           <div className="cv-stage" ref={stageRef} data-tip="canvas" style={{ width: W * scale, height: h * scale, display: ui.page !== 'home' ? 'none' : undefined }}
             onClickCapture={onClickCapture} onDoubleClick={onDouble} onMouseMove={onMove} onMouseLeave={() => ui.hover && ui.set({ hover: undefined })}>
             <div ref={storeRef} className="cv-store" style={{ width: W, transform: scale === 1 ? undefined : `scale(${scale})`, transformOrigin: '0 0' }}>

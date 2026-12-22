@@ -42,11 +42,28 @@ Defaults used for pending decisions: D1 "Who is this for?" on by default; D5 opt
 Branch `template-gallery` (from `prototype-v1`). Don't merge. Resume from here after a usage limit.
 Founder, 2026-12-22 night: don't wait for "go" between stages; agents check each stage; no live deploy until the founder says ok; write a brief with a preview link.
 
+Preview (this branch): https://template-gallery-builder-prototype.dika-460.workers.dev
+
 | Stage | What | Status |
 |---|---|---|
-| 1 | Hero test: 11 shops, 5 heroes → `docs/design/layout-study/hero.md` | Built; agent check running |
-| 2 | Full study: 104 shops in 5 batches → `sites.md`, `sites/`, `patterns.md` | Page visits running |
-| 3 | Framework + 24 templates | — |
-| 4 | Gallery, Layout picker, onboarding, templates in 2 waves | — |
+| 1 | Hero test: 11 shops, 5 heroes → `docs/design/layout-study/hero.md` | Done (65671dd) |
+| 2 | Full study: 104 shops visited, 92 usable → `sites.md`, `sites/`, `patterns.md` | Done (6f5581a) |
+| 3 | Framework + 24 templates → `docs/design/template-framework.md`, `docs/design/themes/` | Done (0581085) |
+| 4 | Gallery, live demo, Layout picker, onboarding "Pick a look", all 24 templates | Done: design review and shop-owner test finished, all blockers and should-fix items fixed. Waiting for the founder's ok to deploy |
 
-Tools: `spikes/layout-study/capture.cjs` (visit shops, resumes by itself), `shoot.cjs` (pictures of our layouts), test bench `#/lab?sec=hero&v=cover&lang=th&cat=food`.
+## How it works
+- Design data: `prototype/scripts/templates.mjs` → `build-templates.mjs` (JSON files) → `template-tables.mjs` (tables in the framework doc) → `template-pictures.mjs <url>` (gallery pictures). Run in that order after a change.
+- Switching: `prototype/src/editor/templates.ts` (`planTemplate`). It changes the look, never the content.
+- Test bench: `#/lab?theme=jelly&sec=hero&v=cover&lang=th&cat=food&n=1&long=1&gap=1&photo=none&page=product`.
+- Live demo page used by the gallery: `#/demo?theme=jelly&with=examples`.
+- Study tools: `spikes/layout-study/` (`capture.cjs`, `shoot.cjs`, `count.cjs`). `phone-photos.cjs` draws the stand-in photos: computer-made, not real shops' photos.
+
+## Log
+- 2026-12-22: Study done. Aesop and BLP Beauty blocked us: skipped, not worked around. No shop used only phone photos.
+- 2026-12-22: Checked 24 templates at 390 and 1440 in Thai and Indonesian with long names, no photos and 1 product. Contrast measured on 1,618 texts.
+- 2026-12-22: Bugs found and fixed: the editor's styles stretched the "previous photo" button over the whole product page (also in V1); promo bar landed mid-page in templates without one; a section the seller hid came back with the next template; pale outline buttons; huge empty photo block on a new shop.
+- 2026-12-22: Originality check: all 24 fine. Corner Shop redesigned because it looked like Sunday Market.
+- 2026-12-22: Design review and shop-owner test. Two blockers fixed: restoring an old version kept today's look; the browser's Back button in the gallery left the editor for the sign-up questions. Also fixed: product page in the editor with no products, long words widening the cart, hero shelf different in editor and live, phone toolbar covering the hero, made-up sample reviews removed.
+- 2026-12-22: Added: upload your own hero photo and logo; a sixth product layout "Colour block" (`campaign`), not used by a template yet.
+- 2026-12-22: Final check: 144 pictures of the 24 templates without layout problems, 1,533 texts readable, 136 tests pass. Not tested: real phones, Safari.
+- Known limits: demo photos are computer-made; one product card and one product page layout apply to the whole shop; Footer "Simple" hides the shop description; "Side by side" promo shows only the first message on phones; shelf and one-product heroes hide the banner photo (kept, not deleted).

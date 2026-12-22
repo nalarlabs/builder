@@ -72,7 +72,10 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
 }
 
 /** Address of a real photo: the owner's own (data URL) or one of our stand-in phone photos ("photo:food"). */
-export const photoSrc = (k?: string) => (k?.startsWith('data:') ? k : k?.startsWith('photo:') ? `${import.meta.env.BASE_URL}demo-photos/${k.slice(6)}.jpg` : undefined)
+export const photoSrc = (k?: string) => (k?.startsWith('data:') ? k : k?.startsWith('own:') ? useApp.getState().photos[k.slice(4)] : k?.startsWith('photo:') ? `${import.meta.env.BASE_URL}demo-photos/${k.slice(6)}.jpg` : undefined)
+
+/** Any picture key: a photo when there is one, else our drawn art. */
+export const Pic = ({ k }: { k: string }) => (photoSrc(k) ? <img className="sf-photo" src={photoSrc(k)} alt="" /> : <Art k={k} />)
 
 /** A picture key that only marks "nothing here yet". */
 export const isPh = (k?: string) => !k || /^ph-|-ph$/.test(k)
@@ -83,7 +86,7 @@ export function Img({ k, ratio, className = '', rounded = true, name }: { k: str
   if (isPh(k)) return <ProductPlaceholder ratio={ratio} className={className} rounded={rounded} name={name} note={ctx.mode === 'edit' ? t('sf.addPhoto') : undefined} />
   return (
     <div className={`sf-img ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined}>
-      {photoSrc(k) ? <img className="sf-photo" src={photoSrc(k)} alt="" /> : <Art k={k} />}
+      <Pic k={k} />
     </div>
   )
 }

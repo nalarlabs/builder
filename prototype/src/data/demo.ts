@@ -36,10 +36,15 @@ const STORY: Record<Locale, string> = {
 /** Fills the empty picture places and the unwritten story with stand-ins. What the seller added stays. */
 export function withDemoPhotos(doc: StoreDoc, cat: Category): StoreDoc {
   const d: StoreDoc = structuredClone(doc)
-  const empty = (k?: string) => !k?.startsWith('data:') && !k?.startsWith('photo:')
+  const empty = (k?: string) => !/^(data|photo|own):/.test(k ?? '')
+  let story = false
   for (const s of d.sections) {
+    // only the first story gets a stand-in text; later ones (returns, the seller's own) stay as they are
+    const first = s.type === 'image-with-text' && !story
+    if (first) story = true
+    else if (s.type === 'image-with-text' && s.hidden) continue
     if ('image' in s.props && empty(s.props.image)) s.props.image = demoPhoto(cat)
-    if (s.type === 'image-with-text') { s.props.text ||= STORY[doc.language]; if (s.hidden && themeById(doc.themeId).home.some((h) => h.section === s.type)) s.hidden = false }
+    if (first) { s.props.text ||= STORY[doc.language]; if (s.hidden && themeById(doc.themeId).home.some((h) => h.section === s.type)) s.hidden = false }
     s.items?.forEach((it, i) => { if ('image' in it.props && empty(it.props.image)) it.props.image = demoPhoto(cat, (i % 4) + 1) })
   }
   return d

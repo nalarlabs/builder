@@ -8,7 +8,7 @@ export const LAYOUTS: Record<SectionType, string[]> = {
   header: ['logo-left', 'logo-center', 'stacked'],
   hero: ['half', 'cover', 'frame', 'shelf', 'words', 'product-spotlight'],
   'trust-strip': ['icons-row', 'compact-bar'],
-  'product-grid': ['grid', 'grid-large', 'carousel', 'lead', 'list'],
+  'product-grid': ['grid', 'grid-large', 'carousel', 'lead', 'list', 'campaign'],
   'featured-product': ['side-by-side', 'stacked', 'band', 'poster'],
   'collection-list': ['tiles', 'panels', 'circles'],
   'image-with-text': ['image-left', 'image-right', 'overlay', 'overlap', 'window', 'letter'],

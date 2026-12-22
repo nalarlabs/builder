@@ -77,14 +77,15 @@
   /* one product: it stands beside the words instead of leaving an empty row */
   .hv-shelf.one { display: grid; grid-template-columns: 1.2fr 1fr; align-items: center; max-width: var(--t-container); margin: 0 auto; }
   .hv-shelf.one .sf-hero-text { display: flex; align-items: flex-start; }
+  .hv-shelf.one:has(.n2) { grid-template-columns: 1fr 1.2fr; } .hv-shelf.one .hv-shelf-row.n2 { grid-template-columns: 1fr 1fr; }
   .hv-shelf.one .hv-shelf-row { grid-template-columns: 1fr; margin: 0; padding-left: 0; }
 }
 @container store (min-width: 1024px) {
   .hv-cover.tall .hv-cover-blur { display: block; }
-  .hv-cover.tall .hv-cover-photo { left: auto; right: 0; width: 56%; -webkit-mask-image: linear-gradient(to right, transparent, #000 38%); mask-image: linear-gradient(to right, transparent, #000 38%); object-position: 50% 62%; }
+  .hv-cover.tall .hv-cover-photo { left: auto; right: 0; width: 56%; -webkit-mask-image: linear-gradient(to right, transparent, #000 20%); mask-image: linear-gradient(to right, transparent, #000 20%); object-position: 50% 62%; }
   .hv-cover.tall { align-items: center; }
   .hv-cover.tall .hv-cover-fade { padding-top: 0; background: none; position: static; } .hv-cover.tall .hv-cover-in { padding-top: 56px; }
-  .hv-cover.tall::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(12,9,6,.74) 0 48%, rgba(12,9,6,0) 72%); }
+  .hv-cover.tall::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to right, rgba(12,9,6,.74) 0 46%, rgba(12,9,6,0) 62%); }
   .hv-cover.tall .sf-hero-text { max-width: 46%; }
 }
 /* phone and tablet: the photo stays whole on top and melts into a dark ground that carries the words */

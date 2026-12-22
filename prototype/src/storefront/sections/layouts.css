@@ -48,6 +48,14 @@
 .sf-grid.g-lead > :first-child { grid-column: span 2; grid-row: span 2; }
 .sf-grid.g-lead > :first-child .sf-card-pic { flex: 1; } .sf-grid.g-lead > :first-child .sf-card-body { flex: none; }
 .sf-grid.g-lead > :first-child :is(.sf-card-media, .sf-img) { height: 100%; } .sf-grid.g-lead > :first-child .sf-card-name { font-size: 20px; } .sf-grid.g-lead > :first-child .sf-price { font-size: 20px; }
+/* campaign: a solid block in the shop's colour; each card gets its own ground so the words stay readable */
+.sf-camp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 32px; background: var(--s-btn-border); border-radius: var(--t-r-card); padding: 32px 0 32px 36px; overflow: hidden; }
+.sf-camp.few { grid-template-columns: minmax(0, 1fr) auto; }
+.sf-camp .sf-sec-title { color: var(--s-on-brand); margin: 0; text-align: left; overflow-wrap: anywhere; align-self: center; }
+.sf-camp-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-right: 32px; scrollbar-width: none; min-width: 0; }
+.sf-camp-row > * { flex: 0 0 240px; scroll-snap-align: start; border-radius: var(--t-r-card); overflow: hidden; }
+.sf-camp-row > :not(.k-strip):not(.k-boxed) { background: var(--s-bg); } .sf-camp-row .sf-img { border-radius: 0; border: 0 !important; }
+.sf-camp-row .sf-card-body { padding: 12px 14px 14px; } .sf-camp-row .k-caption .sf-card-body { flex-direction: column; gap: 2px; } .sf-camp-row .k-caption .sf-price { justify-content: flex-start; text-align: left; }
 .sf-rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: 64px; }
 .sf-row { display: grid; grid-template-columns: 96px 1fr auto; gap: 18px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--s-border); min-width: 0; }
 .sf-row-pic { padding: 0; border: 0; background: none; cursor: pointer; } .sf-row-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; }
@@ -61,11 +69,13 @@
 .v-side-by-side .sf-feat-img { max-width: 520px; justify-self: end; width: 100%; }
 .v-stacked .sf-feat-in { display: flex; flex-direction: column; gap: 28px; }
 .v-stacked .sf-feat-img { width: min(100%, 460px); } .v-stacked .sf-feat-text { align-items: center; text-align: center; max-width: 620px; } .v-stacked :is(.sf-buybox, .sf-opt) { align-items: center; } .v-stacked .sf-pills { justify-content: center; }
+/* band on a plain section: a light tint, or the band would be invisible */
+.sf-feat.v-band[data-scheme='scheme-1'] { --band: color-mix(in srgb, var(--s-btn-border) 9%, var(--s-bg)); }
 /* band: the section colour starts lower than the photo, so the photo stands out of it */
-.sf-feat.v-band { background: linear-gradient(to bottom, var(--t-page) 0 120px, var(--s-bg) 120px); }
+.sf-feat.v-band { background: linear-gradient(to bottom, var(--t-page) 0 120px, var(--band, var(--s-bg)) 120px); }
 .v-band .sf-pad { padding-top: 40px !important; } .v-band .sf-feat-in { grid-template-columns: 5fr 6fr; align-items: start; } .v-band .sf-feat-text { padding-top: 136px; }
 /* poster */
-.sf-poster { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 64px; align-items: end; }
+.sf-poster { display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px 64px; align-items: center; }
 .sf-poster-name { grid-column: 1 / -1; font-size: min(9.5cqw, 132px); line-height: 1.02; } .sf-poster-name.long { font-size: min(5.6cqw, 80px); line-height: 1.1; }
 .sf-root:lang(th) .sf-poster-name { line-height: 1.32; font-size: min(7.6cqw, 104px); } .sf-root:lang(th) .sf-poster-name.long { font-size: min(5cqw, 68px); }
 .sf-sticker { position: absolute; right: -14px; bottom: 28px; background: var(--s-accent); color: #14121A; padding: 12px 22px; border-radius: var(--t-r-badge); transform: rotate(-5deg); font-size: 20px; } .sf-sticker .sf-price { font-size: 22px; } .sf-sticker .sf-price :is(b.sale, s) { color: inherit; }
@@ -78,7 +88,7 @@
 .c-circles { display: flex; justify-content: center; gap: 28px 48px; flex-wrap: wrap; } .tt-left .c-circles { justify-content: flex-start; } .c-circles .sf-coltile { width: 150px; } .c-circles .sf-coltile-name { text-align: center; }
 /* panels: tall blocks that touch each other, name on a solid label so any photo works */
 .c-panels { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-radius: var(--t-r-card); overflow: hidden; }
-.c-panels .sf-coltile { position: relative; aspect-ratio: 3 / 4; max-height: 560px; width: 100%; } .c-panels .sf-coltile-btn { position: absolute; inset: 0; height: 100%; } .c-panels .sf-img { border-radius: 0; border: 0 !important; }
+.c-panels .sf-coltile + .sf-coltile .sf-ph { box-shadow: inset 2px 0 0 var(--s-bg); } .c-panels .sf-coltile { position: relative; aspect-ratio: 3 / 4; max-height: 560px; width: 100%; } .c-panels .sf-coltile-btn { position: absolute; inset: 0; height: 100%; } .c-panels .sf-img { border-radius: 0; border: 0 !important; }
 .sf-root .c-panels .sf-coltile-name { position: absolute; left: 0; bottom: 28px; margin: 0; background: var(--s-bg); color: var(--s-heading); padding: 10px 22px 10px 20px; font-size: var(--t-fs-h3-d); max-width: 90%; text-align: left; }
 
 /* ---------- story ---------- */
@@ -111,6 +121,7 @@
   .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--t-gap-m) * 1.8) var(--t-gap-m); }
   .sf-grid.g-grid-large { grid-template-columns: 1fr; gap: 28px; } .sf-grid.g-few { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
   .sf-grid.g-carousel { margin: 0 calc(var(--t-gutter-m) * -1); padding: 0 var(--t-gutter-m) 8px; scroll-padding-left: var(--t-gutter-m); scrollbar-width: none; } .sf-grid.g-carousel > * { flex-basis: 62%; }
+  .sf-camp, .sf-camp.few { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 calc(var(--t-gutter-m) * -1); border-radius: 0; padding: 24px 0 24px var(--t-gutter-m); } .sf-camp-row { gap: 10px; padding-right: var(--t-gutter-m); } .sf-camp-row > * { flex-basis: 58%; }
   .k-boxed .sf-card-body, .k-strip .sf-card-body { padding: 10px 12px 12px; }
   .g-grid .k-caption .sf-card-body, .g-lead > :not(:first-child).k-caption .sf-card-body, .sf-related .k-caption .sf-card-body { flex-direction: column; gap: 2px; } .g-grid .k-caption .sf-price, .g-lead > :not(:first-child).k-caption .sf-price { justify-content: flex-start; text-align: left; }
   .sf-buy.compact > .sf-btn { min-height: 44px; } .g-grid .sf-buy.compact, .g-lead > :not(:first-child) .sf-buy.compact { gap: 6px; } .g-grid .sf-buy.compact > .sf-btn svg, .g-lead > :not(:first-child) .sf-buy.compact > .sf-btn svg { display: none; }
