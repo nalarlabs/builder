@@ -1,0 +1,154 @@
+[
+ {
+  "slug": "knickey",
+  "name": "Subset (knickey.com)",
+  "url": "https://knickey.com/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "entire-studios",
+  "name": "entire studios",
+  "url": "https://entirestudios.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "niswa-fashion",
+  "name": "Niswa Fashion",
+  "url": "https://www.niswafashion.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "leif",
+  "name": "Leif Products",
+  "url": "https://leifproducts.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "hungry-tiger",
+  "name": "Hungry Tiger",
+  "url": "https://www.eathungrytiger.com/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "anuc-home",
+  "name": "Anuc Home",
+  "url": "https://www.anuchome.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "teenage-engineering",
+  "name": "teenage engineering",
+  "url": "https://teenage.engineering/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "counterprint",
+  "name": "Counter-Print",
+  "url": "https://www.counter-print.co.uk/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "cos",
+  "name": "COS",
+  "url": "https://cos.com/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "visionnaire",
+  "name": "VISIONNAIRE",
+  "url": "https://vision-naire.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "adlina-anis",
+  "name": "Adlina Anis",
+  "url": "https://adlinaanis.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "ashley-and-co",
+  "name": "Ashley&Co",
+  "url": "https://ashleyandco.co/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "yellowbird",
+  "name": "Yellowbird",
+  "url": "https://www.yellowbirdfoods.com/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "houseplant",
+  "name": "Houseplant",
+  "url": "https://www.houseplant.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "elektron",
+  "name": "Elektron",
+  "url": "https://elektron.se/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "palette-supply",
+  "name": "Palette Supply",
+  "url": "https://palette.supply/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "maternal-disaster",
+  "name": "Maternal Disaster",
+  "url": "https://www.maternaldisaster.com/",
+  "country": "ID",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "soi39",
+  "name": "Soi39 Collective",
+  "url": "https://soi39.com/",
+  "country": "TH",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "buttonscarves",
+  "name": "Buttonscarves",
+  "url": "https://www.buttonscarves.com/",
+  "country": "ID",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "ingu",
+  "name": "INGU Skin",
+  "url": "https://inguskin.com/",
+  "country": "TH",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "heaven-lights",
+  "name": "Heaven Lights",
+  "url": "https://heavenlights.id/",
+  "country": "ID",
+  "type": "modest",
+  "find": true
+ }
+]

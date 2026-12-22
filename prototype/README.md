@@ -12,7 +12,7 @@ npm install
 npm start
 ```
 
-The browser opens at http://localhost:5173. The first screen is the **interviewer menu**. For an interview, pick the country in the **Start an interview** card and press **Start interview**: it resets everything, sets the country and screen language, turns on demo "get paid directly" and per-parcel delivery rates (not published yet, **no chat contact**), clears the buyer cart and opens step 1. Or use **Jump to a step** to open any step directly.
+The browser opens at http://localhost:5173. The first screen is the **interviewer menu**. For an interview, pick the country in the **Start an interview** card and press **Start interview**: it resets everything, sets the country, turns on demo "get paid directly" and per-parcel delivery rates (not published yet, **no chat contact**), clears the buyer cart and opens step 1. Or use **Jump to a step** to open any step directly. Screens open in **English**; to interview in Thai or Indonesian, pick the country and then the language in the menu at the top right before you press Start.
 
 To open it on a phone on the same Wi-Fi, run `npm run dev -- --host` and open the "Network" address it prints.
 

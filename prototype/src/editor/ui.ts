@@ -1,4 +1,4 @@
-// Editor-only UI state (not part of the store document): hover, open dialogs, "try template".
+// Editor-only UI state (not part of the store document): hover, open dialogs, template gallery.
 import { create } from 'zustand'
 
 export type LeftTab = 'pages' | 'sections' | 'style'
@@ -8,8 +8,7 @@ export interface UiState {
   leftTab: LeftTab
   page: 'home' | 'product' | 'cart' | 'checkout'
   editing?: { sectionId: string; field: string; itemId?: string }
-  tryThemeId?: string
-  tryKeep: boolean // 'Keep my colours' switch in the try banner
+  gallery: boolean // the template gallery is open
   priceNote?: { productId?: string; name?: string } // PHN-04: a price was tapped on the canvas
   restoreIdx?: number // version being previewed before 'Restore and publish'
   publishOpen: boolean
@@ -29,7 +28,7 @@ export interface UiState {
 let n = 0
 export const useUi = create<UiState>((set) => ({
   leftTab: 'sections',
-  tryKeep: false,
+  gallery: false,
   page: 'home',
   publishOpen: false,
   historyOpen: false,

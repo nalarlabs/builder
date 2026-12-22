@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { emptyFields } from '../../storefront/placeholders'
 import { storeSlug } from '../../storefront/storeSlug'
-import { CATEGORY_THEME, generateStore, type Category } from '../sample'
+import { themeById } from '../../themes'
+import { CATEGORY_THEME, CATEGORY_TYPE, generateStore, type Category } from '../sample'
 
 const BANNED = /homemade|handmade|hand-made|family kitchen|artisan|small batch|tailor|made by us|same day|1[–-]3 days|within the hour|real people|guarantee|ทำเอง|ทำมือ|ครัวของครอบครัว|วันเดียวกัน|คนจริง|ภายในหนึ่งชั่วโมง|buatan|dapur keluarga|hari yang sama|orang sungguhan|dalam satu jam/i
 
@@ -52,5 +53,13 @@ describe('generateStore starter content', () => {
     expect(storeSlug('ร้านมะลิ')).toBe(storeSlug('ร้านมะลิ'))
     expect(storeSlug('ร้านมะลิ')).not.toBe(storeSlug('ร้านกุหลาบ'))
     expect(storeSlug('')).toMatch(/^shop-/)
+  })
+})
+
+describe('streetwear', () => {
+  it('starts with a streetwear template', () => {
+    expect(CATEGORY_TYPE.streetwear).toBe('streetwear')
+    expect(themeById(CATEGORY_THEME.streetwear).type).toBe('streetwear')
+    for (const [category, id] of Object.entries(CATEGORY_THEME)) expect(themeById(id).id, category).toBe(id)
   })
 })

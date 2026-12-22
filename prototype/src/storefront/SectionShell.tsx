@@ -17,6 +17,7 @@ export function SectionShell({ section, children, className = '', as: Tag = 'sec
     <Tag
       data-section-id={section.id}
       data-section-type={section.type}
+      data-scheme={section.scheme}
       data-sa={section.props?.spaceAbove}
       data-sb={section.props?.spaceBelow}
       data-h={section.props?.height}

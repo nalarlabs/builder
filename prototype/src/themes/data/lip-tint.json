@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "lip-tint",
+ "name": {
+  "en": "Lip Tint",
+  "th": "ลิปทินท์",
+  "id": "Warna Bibir"
+ },
+ "type": "beauty",
+ "mood": "bold",
+ "suits": {
+  "en": "Make-up with many shades",
+  "th": "เครื่องสำอางหลายเฉดสี",
+  "id": "Makeup dengan banyak warna"
+ },
+ "style": {
+  "palette": {
+   "primary": "#D6104E",
+   "accent": "#FFB3C7",
+   "background": "#FFFFFF",
+   "text": "#2B0612",
+   "sale": "#9E0B38"
+  },
+  "heading": {
+   "font": "Prompt",
+   "weight": 700,
+   "scale": 1.2
+  },
+  "body": {
+   "font": "Prompt"
+  },
+  "corners": "round",
+  "spacing": "compact",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "logo-left",
+  "hero": "half",
+  "collection-list": "panels",
+  "product-grid": "carousel",
+  "card": "tag",
+  "featured-product": "poster",
+  "image-with-text": "image-right",
+  "product-page": "sheet",
+  "footer": "simple",
+  "chat-order-banner": "bar",
+  "trust-strip": "compact-bar",
+  "testimonials": "carousel",
+  "faq": "two-column",
+  "gallery": "mosaic"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FFFFFF",
+   "surface": "#FFFFFF",
+   "text": "#2B0612",
+   "textMuted": "#7C656C",
+   "heading": "#2B0612",
+   "buttonPrimaryBg": "#D6104E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2B0612",
+   "buttonSecondaryBorder": "#2B0612",
+   "border": "#DDD7D9",
+   "inputBorder": "#958389",
+   "link": "#D6104E",
+   "badgeBg": "#9E0B38",
+   "badgeText": "#FFFFFF",
+   "saleText": "#9E0B38"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#FAE2EA",
+   "surface": "#FEF6F9",
+   "text": "#2B0612",
+   "textMuted": "#7A5A64",
+   "heading": "#2B0612",
+   "buttonPrimaryBg": "#D6104E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2B0612",
+   "buttonSecondaryBorder": "#2B0612",
+   "border": "#D9BFC7",
+   "inputBorder": "#93747E",
+   "link": "#CD0F4B",
+   "badgeBg": "#9E0B38",
+   "badgeText": "#FFFFFF",
+   "saleText": "#9E0B38"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#D6104E",
+   "surface": "#C10E46",
+   "text": "#FFFFFF",
+   "textMuted": "#FCEEF3",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#D6104E",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#DD366A",
+   "inputBorder": "#F4BCCE",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#D6104E",
+   "saleText": "#FEF1F5"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#330514",
+   "surface": "#411724",
+   "text": "#FFFFFF",
+   "textMuted": "#B1A0A6",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFB3C7",
+   "buttonPrimaryText": "#330514",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#542D3A",
+   "inputBorder": "#99828A",
+   "link": "#FFB3C7",
+   "badgeBg": "#9E0B38",
+   "badgeText": "#FFFFFF",
+   "saleText": "#F34F81"
+  }
+ ]
+}

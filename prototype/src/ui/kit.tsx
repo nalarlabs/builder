@@ -97,11 +97,12 @@ const LANGS: Record<Country, { value: Locale; label: string }[]> = {
 }
 
 /** Owner UI language. Changing it never changes the store's own content language. */
-export function UiLanguageSelect({ compact }: { compact?: boolean }) {
+export function UiLanguageSelect({ compact, country: forCountry }: { compact?: boolean; country?: Country }) {
   const t = useT()
   const l = useApp((s) => s.uiLocale)
   const set = useApp((s) => s.setUiLocale)
-  const country = useApp((s) => s.country)
+  const saved = useApp((s) => s.country)
+  const country = forCountry ?? saved
   const opts = LANGS[country] ?? LANGS.TH
   // a language outside the pack (e.g. left over from another country) stays selectable until changed
   const all = opts.some((o) => o.value === l) ? opts : [...opts, ...Object.values(LANGS).flat().filter((o) => o.value === l).slice(0, 1)]

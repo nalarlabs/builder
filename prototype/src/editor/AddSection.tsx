@@ -9,7 +9,8 @@ import { useUi } from './ui'
 import { ADDABLE, GROUPS, SECTION_DEFS } from './catalog'
 import { Thumb } from './Thumb'
 import { insertSection } from './actions'
-import { themeById } from '../themes'
+import { themeById, paletteTheme } from '../themes'
+import { layoutId } from '../storefront/layouts'
 
 export function AddSectionMenu() {
   const t = useT()
@@ -43,7 +44,7 @@ export function AddSectionMenu() {
             {list.length === 0 && <p className="t-helper" style={{ gridColumn: '1/-1' }}>{t('editor.add.none')}</p>}
             {list.map((ty) => (
               <button key={ty} className="add-tile" onClick={() => { insertSection(at, ty); set({ addAt: null }) }}>
-                <Thumb type={ty} variant={(th.sectionVariants as any)[ty]?.default ?? 'default'} themeId={doc.themeId} />
+                <Thumb type={ty} variant={layoutId(ty, th.layouts[ty])} themeId={paletteTheme(doc).id} />
                 <b className="t-title">{t('editor.sec.' + ty)}</b>
                 <span className="t-helper">{t('editor.secdesc.' + ty)}</span>
                 {(ty === 'chat-order-banner' || ty === 'faq') && has(ty) && <span className="badge badge-neutral">{t('editor.add.already')}</span>}

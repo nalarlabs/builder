@@ -5,22 +5,29 @@
 //  - Anything the seller must fill in is EMPTY text ('') plus a hint in the sibling prop `<field>Hint`
 //    (props.text = '', props.textHint = 'Write a few lines...'). The editor shows the hint; preview and live show nothing.
 import { themeById } from '../themes'
-import type { Country, Locale, Product, Section, StoreDoc } from '../types'
+import type { Country, Locale, Product, Section, SectionType, StoreDoc } from '../types'
+import type { SellerType } from '../themes'
 
-export type Category = 'beauty' | 'fashion' | 'home' | 'food' | 'modest' | 'gadgets' | 'homewear' | 'other'
+export type Category = 'beauty' | 'fashion' | 'home' | 'food' | 'modest' | 'gadgets' | 'homewear' | 'streetwear' | 'other'
 
 /** Categories with drawn sample art. The others get a plain placeholder picture (never another product's photo). */
 export const ART_CATEGORIES: Category[] = ['beauty', 'fashion', 'home', 'food', 'modest']
 
+/** Which group of templates fits what the seller sells. */
+export const CATEGORY_TYPE: Record<Category, SellerType> = {
+  beauty: 'beauty', fashion: 'fashion', home: 'home', food: 'food', modest: 'modest', gadgets: 'gadgets', homewear: 'fashion', streetwear: 'streetwear', other: 'general',
+}
+/** The template a store starts with when the seller does not pick one. */
 export const CATEGORY_THEME: Record<Category, string> = {
   beauty: 'soft-glow-beauty',
   fashion: 'clean-minimal-fashion',
   home: 'calm-home-living',
   food: 'warm-kitchen-food',
   modest: 'modest-elegant',
-  gadgets: 'clean-minimal-fashion',
-  homewear: 'calm-home-living',
-  other: 'clean-minimal-fashion',
+  gadgets: 'clear-desk',
+  homewear: 'sunday-market',
+  streetwear: 'concrete',
+  other: 'tidy-shelf',
 }
 
 type L3 = Record<Locale, string>
@@ -64,8 +71,9 @@ export const CONTENT: Record<Category, CategoryContent> = {
   home: base(l3('Things for your home', 'ของใช้สำหรับบ้านคุณ', 'Barang untuk rumahmu'), [l3('Kitchen', 'ครัว', 'Dapur'), l3('Living room', 'ห้องนั่งเล่น', 'Ruang tamu'), l3('Gifts', 'ของขวัญ', 'Hadiah')]),
   food: base(l3('Snacks and pantry', 'ขนมและของกิน', 'Camilan dan makanan'), [l3('Sauces', 'น้ำพริก', 'Sambal'), l3('Snacks', 'ขนม', 'Camilan'), l3('Drinks', 'เครื่องดื่ม', 'Minuman')]),
   modest: base(l3('Modest fashion', 'แฟชั่นมุสลิม', 'Busana muslim'), [l3('Hijab', 'ผ้าคลุม', 'Hijab'), l3('Tunics', 'เสื้อยาว', 'Tunik'), l3('Skirts', 'กระโปรง', 'Rok')], FAQ_SIZED),
-  gadgets: base(l3('Phone accessories and gadgets', 'อุปกรณ์เสริมมือถือและแกดเจ็ต', 'Aksesori HP dan gadget'), [l3('Cases', 'เคส', 'Casing'), l3('Chargers and cables', 'ที่ชาร์จและสายชาร์จ', 'Charger dan kabel'), l3('Accessories', 'อุปกรณ์เสริม', 'Aksesori')], FAQ_PAYING),
+  gadgets: base(l3('Phone accessories and gadgets', 'อุปกรณ์เสริมมือ⁠ถือและแกดเจ็ต', 'Aksesori HP dan gadget'), [l3('Cases', 'เคส', 'Casing'), l3('Chargers and cables', 'ที่ชาร์จและสายชาร์จ', 'Charger dan kabel'), l3('Accessories', 'อุปกรณ์เสริม', 'Aksesori')], FAQ_PAYING),
   homewear: base(l3('Clothes for home and kids', 'เสื้อผ้าสำหรับใส่อยู่บ้านและเด็ก', 'Pakaian rumah dan anak'), [l3('Home dresses', 'ชุดอยู่บ้าน', 'Daster'), l3('Kids', 'เด็ก', 'Anak'), l3('Sets', 'ชุดเซ็ต', 'Setelan')], FAQ_SIZED),
+  streetwear: base(l3('Wear it your way', 'ใส่ในแบบของคุณ', 'Pakai dengan gayamu'), [l3('Tees', 'เสื้อยืด', 'Kaos'), l3('Caps', 'หมวก', 'Topi'), l3('Accessories', 'เครื่องประดับ', 'Aksesori')], FAQ_SIZED),
   other: base(l3('Welcome to our shop', 'ยินดีต้อนรับสู่ร้านของเรา', 'Selamat datang di toko kami'), [l3('New', 'ใหม่', 'Baru'), l3('All products', 'สินค้าทั้งหมด', 'Semua produk'), l3('Gifts', 'ของขวัญ', 'Hadiah')]),
 }
 
@@ -118,6 +126,9 @@ export interface GenerateInput {
 /** Section types that ship hidden + optional; the phone editor can switch them on (PHN-02, decision 6, D5). */
 export const OPTIONAL_TYPES = ['faq', 'testimonials', 'chat-order-banner'] as const
 
+/** Sections that come and go with a template: see editor/templates.ts. */
+const SWITCHABLE: SectionType[] = ['featured-product', 'collection-list', 'trust-strip', 'image-with-text']
+
 export function generateStore(input: GenerateInput): { doc: StoreDoc; products: Product[] } {
   n = 0
   const L = input.language
@@ -137,57 +148,40 @@ export function generateStore(input: GenerateInput): { doc: StoreDoc; products: 
 
   const collections = C2 ? [C.collections[0], C.collections[1], C2.collections[0]] : C.collections
   const chat = country === 'TH'
-  const optional = (s: Section): Section => ({ ...s, hidden: true, optional: true })
-  const variantOf = (type: string) => (theme.sectionVariants as any)[type]?.default ?? 'default'
 
-  const sections: Section[] = theme.homeSections.map((hs: any) => {
-    const base = { id: id('sec'), type: hs.section, variant: hs.variant, scheme: hs.scheme } as Section
-    switch (hs.section) {
-      case 'announcement-bar':
-        return { ...base, props: {}, items: COMMON.announce.map((m) => ({ id: id('it'), type: 'message', props: { text: m[L] } })) }
-      case 'header':
-        return { ...base, props: { menu: COMMON.menu.map((m) => m[L]) } }
-      case 'hero':
-        return { ...base, props: { heading: C.heroHeading[L], text: C.heroText[L], buttonLabel: COMMON.shopNow[L], ...(hasChat ? { button2Label: COMMON.chatUs[L] } : {}), image: hasArt ? `hero-${input.category}` : 'hero-ph', productId: products[0]?.id } }
-      case 'trust-strip':
-        return { ...base, props: {}, items: COMMON.trust.map((p) => ({ id: id('it'), type: 'point', props: { icon: p.icon, title: p.title[L] } })) }
-      case 'product-grid':
-        return { ...base, props: { heading: COMMON.products[L], count: 4, columns: 4 } }
-      case 'featured-product':
-        return { ...base, props: { productId: products[0]?.id } }
-      case 'collection-list':
-        return { ...base, props: { heading: COMMON.shopBy[L] }, items: collections.map((c, i) => ({ id: id('it'), type: 'collection', props: { name: c[L], image: art('', i + 1) } })) }
-      case 'image-with-text':
-        return { ...base, props: { heading: C.storyHeading[L], text: '', textHint: C.storyText[L], buttonLabel: COMMON.readStory[L], image: hasArt ? `story-${input.category}` : 'story-ph' } }
-      case 'testimonials': // ships hidden and empty: no invented reviews
-        return optional({ ...base, props: { heading: COMMON.reviews[L] }, items: [] })
-      case 'faq':
-        return optional({ ...base, props: { heading: COMMON.faq[L] }, items: C.faq.map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) })) })
-      case 'chat-order-banner':
-        return optional({ ...base, props: { heading: COMMON.chatHeading[L], text: (chat ? COMMON.chatTextTH : COMMON.chatTextID)[L], buttonLabel: (chat ? COMMON.chatBtnTH : COMMON.chatBtnID)[L] } })
-      case 'gallery':
-        return { ...base, props: {}, items: [1, 2, 3, 4, 5].map((i) => ({ id: id('it'), type: 'photo', props: { image: art('', ((i - 1) % 4) + 1) } })) }
-      case 'footer':
-        return { ...base, props: { about: COMMON.footerAbout[L] } }
-      default:
-        return { ...base, props: {} }
-    }
-  })
+  // Starter content for every section type. Text the seller must write is '' + a hint, so buyers never see it.
+  const content: Partial<Record<SectionType, () => { props: Record<string, any>; items?: Section['items'] }>> = {
+    'announcement-bar': () => ({ props: {}, items: COMMON.announce.map((m) => ({ id: id('it'), type: 'message', props: { text: m[L] } })) }),
+    header: () => ({ props: { menu: COMMON.menu.map((m) => m[L]) } }),
+    hero: () => ({ props: { heading: C.heroHeading[L], text: C.heroText[L], buttonLabel: COMMON.shopNow[L], ...(hasChat ? { button2Label: COMMON.chatUs[L] } : {}), image: hasArt ? `hero-${input.category}` : 'hero-ph', productId: products[0]?.id } }),
+    'trust-strip': () => ({ props: {}, items: COMMON.trust.map((p) => ({ id: id('it'), type: 'point', props: { icon: p.icon, title: p.title[L] } })) }),
+    'product-grid': () => ({ props: { heading: COMMON.products[L], count: 8, columns: 4 } }),
+    'featured-product': () => ({ props: { productId: products[0]?.id } }),
+    'collection-list': () => ({ props: { heading: COMMON.shopBy[L] }, items: collections.map((c, i) => ({ id: id('it'), type: 'collection', props: { name: c[L], image: art('', i + 1) } })) }),
+    'image-with-text': () => ({ props: { heading: C.storyHeading[L], text: '', textHint: C.storyText[L], buttonLabel: COMMON.readStory[L], image: hasArt ? `story-${input.category}` : 'story-ph' } }),
+    testimonials: () => ({ props: { heading: COMMON.reviews[L] }, items: [] }), // no invented reviews
+    faq: () => ({ props: { heading: COMMON.faq[L] }, items: C.faq.map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) })) }),
+    'chat-order-banner': () => ({ props: { heading: COMMON.chatHeading[L], text: (chat ? COMMON.chatTextTH : COMMON.chatTextID)[L], buttonLabel: (chat ? COMMON.chatBtnTH : COMMON.chatBtnID)[L] } }),
+    footer: () => ({ props: { about: COMMON.footerAbout[L] } }),
+  }
+  const mk = (type: SectionType, scheme: string, hidden: boolean, c = content[type]!()): Section =>
+    ({ id: id('sec'), type, variant: theme.layouts[type], scheme, ...(hidden ? { hidden: true, optional: true } : {}), ...c })
 
-  // Make sure the optional sections exist whatever the theme lists, then the Returns text section, all before the footer.
-  const extra: Section[] = []
-  const mk = (type: Section['type'], props: Record<string, any>, items?: any[], scheme = 'scheme-1') =>
-    optional({ id: id('sec'), type, variant: variantOf(type), scheme, props, ...(items ? { items } : {}) } as Section)
-  if (!sections.some((s) => s.type === 'faq')) extra.push(mk('faq', { heading: COMMON.faq[L] }, C.faq.map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) }))))
-  if (!sections.some((s) => s.type === 'testimonials')) extra.push(mk('testimonials', { heading: COMMON.reviews[L] }, []))
-  if (!sections.some((s) => s.type === 'chat-order-banner')) extra.push(mk('chat-order-banner', { heading: COMMON.chatHeading[L], text: (chat ? COMMON.chatTextTH : COMMON.chatTextID)[L], buttonLabel: (chat ? COMMON.chatBtnTH : COMMON.chatBtnID)[L] }, undefined, 'scheme-3'))
-  extra.push(mk('image-with-text', { heading: COMMON.returnsHeading[L], text: '', textHint: COMMON.returnsHint[L], buttonLabel: '', image: '' }))
+  // The template's sections in its order. The rest ship hidden and optional, so the phone can switch them on
+  // and another template can use them later without losing or inventing anything.
+  const home = theme.home.filter((h) => !(OPTIONAL_TYPES as readonly string[]).includes(h.section))
+  const sections = home.map((h) => mk(h.section, h.scheme, false))
+  // a section a template turned on, not the seller: the next template may turn it off again
+  for (const s of sections) if (SWITCHABLE.includes(s.type)) s.auto = JSON.stringify([s.props, s.items ?? []])
+  const off = (Object.keys(content) as SectionType[]).filter((k) => !home.some((h) => h.section === k))
+  const extra = off.map((k) => mk(k, k === 'chat-order-banner' ? 'scheme-3' : 'scheme-1', true))
+  extra.push(mk('image-with-text', 'scheme-1', true, { props: { heading: COMMON.returnsHeading[L], text: '', textHint: COMMON.returnsHint[L], buttonLabel: '', image: '' } }))
   const footerAt = sections.findIndex((s) => s.type === 'footer')
-  if (footerAt >= 0) sections.splice(footerAt, 0, ...extra)
-  else sections.push(...extra)
+  sections.splice(footerAt < 0 ? sections.length : footerAt, 0, ...extra)
+  sections.sort((a, b) => Number(b.type === 'announcement-bar') - Number(a.type === 'announcement-bar')) // the promo bar is always on top
 
   return {
-    doc: { name: input.storeName, themeId, language: L, sections },
+    doc: { name: input.storeName, themeId, category: input.category, language: L, sections },
     products,
   }
 }

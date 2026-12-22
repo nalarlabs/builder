@@ -1,0 +1,16 @@
+{
+  "header": ["logo-left", "logo-center", "over-photo", "two-rows", "search-bar"],
+  "promo": ["one-line", "rotating", "moving", "none"],
+  "hero": ["photo-text-on-top", "text-card-on-photo", "colour-block-beside-photo", "photos-side-by-side", "slides", "video", "framed-or-boxed", "words-only-or-big-words", "products-in-hero", "one-product", "none"],
+  "categories": ["photo-tiles", "circles", "swipe-row", "big-panels", "text-links", "name-on-photo", "none"],
+  "featured": ["photo-beside-details", "wide-banner", "photo-with-points", "none"],
+  "grid": ["even-grid", "swipe-row", "banner-tile-mixed-in", "tabs-by-type", "mixed-sizes", "list-rows", "one-big-plus-small", "none"],
+  "grid-phone": ["2-columns", "1-column", "swipe"],
+  "card": ["square-photo", "tall-photo", "no-border", "border-or-box", "tinted-photo-ground", "centered-text", "left-text", "buy-button", "small-plus-button", "colour-dots", "badge", "stars", "second-photo", "text-on-photo", "one-line-name-and-price"],
+  "product": ["photos-beside-details", "small-photos-left", "small-photos-below", "photos-stacked", "photo-mosaic", "swipe-photos-phone", "sticky-details", "folding-details", "buy-bar-phone", "related-products", "reviews-block", "story-below", "chat-button", "marketplace-links"],
+  "story": ["photo-beside-text", "text-on-photo", "big-text-only", "three-points", "photo-collage", "steps-or-timeline", "colour-band", "none"],
+  "reviews": ["cards", "swipe-row", "one-big-quote", "stars-summary", "press-logos", "buyer-photos", "none"],
+  "questions": ["folding-list", "two-columns", "none"],
+  "chat": ["floating-button", "banner", "header-link", "footer-link", "store-map", "none"],
+  "footer": ["link-columns", "folding-on-phone", "centered", "big-shop-name", "newsletter", "payment-logos", "marketplace-links", "short"]
+}

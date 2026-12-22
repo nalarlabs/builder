@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 2,
+ "id": "jelly",
+ "name": {
+  "en": "Jelly",
+  "th": "เยลลี่",
+  "id": "Jeli"
+ },
+ "type": "beauty",
+ "mood": "playful",
+ "suits": {
+  "en": "Soap, scent and self-care gifts",
+  "th": "สบู่ น้ำหอม และของขวัญดูแลตัวเอง",
+  "id": "Sabun, wewangian, dan kado perawatan diri"
+ },
+ "style": {
+  "palette": {
+   "primary": "#0B7A6B",
+   "accent": "#FF9DBB",
+   "background": "#E6FAF3",
+   "text": "#06312C",
+   "sale": "#C2255C"
+  },
+  "heading": {
+   "font": "Mali",
+   "weight": 700,
+   "scale": 1
+  },
+  "body": {
+   "font": "Krub"
+  },
+  "corners": "round",
+  "spacing": "comfortable",
+  "photos": "1:1",
+  "titles": "center",
+  "line": "none",
+  "pattern": "none",
+  "edge": "scallop"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "stacked",
+  "hero": "words",
+  "collection-list": "circles",
+  "product-grid": "lead",
+  "card": "boxed",
+  "featured-product": "band",
+  "image-with-text": "overlap",
+  "product-page": "center",
+  "footer": "columns",
+  "chat-order-banner": "floating-button",
+  "trust-strip": "icons-row",
+  "testimonials": "cards",
+  "faq": "accordion",
+  "gallery": "strip"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#E6FAF3",
+   "surface": "#F6FDFB",
+   "text": "#06312C",
+   "textMuted": "#496D68",
+   "heading": "#06312C",
+   "buttonPrimaryBg": "#0B7A6B",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#06312C",
+   "buttonSecondaryBorder": "#06312C",
+   "border": "#C2DAD3",
+   "inputBorder": "#70928B",
+   "link": "#0B7A6B",
+   "badgeBg": "#C2255C",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C2255C"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#D4F0E8",
+   "surface": "#F2FBF8",
+   "text": "#06312C",
+   "textMuted": "#446A64",
+   "heading": "#06312C",
+   "buttonPrimaryBg": "#0B7A6B",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#06312C",
+   "buttonSecondaryBorder": "#06312C",
+   "border": "#B3D1CA",
+   "inputBorder": "#698B84",
+   "link": "#0A7163",
+   "badgeBg": "#C2255C",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C2255C"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#0B7A6B",
+   "surface": "#0A6E60",
+   "text": "#FFFFFF",
+   "textMuted": "#EEF6F5",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#0B7A6B",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#328F83",
+   "inputBorder": "#A6CFC9",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#0B7A6B",
+   "saleText": "#FBEBF1"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#06332D",
+   "surface": "#17413C",
+   "text": "#E6FAF3",
+   "textMuted": "#91AEA8",
+   "heading": "#E6FAF3",
+   "buttonPrimaryBg": "#FF9DBB",
+   "buttonPrimaryText": "#06332D",
+   "buttonSecondaryText": "#E6FAF3",
+   "buttonSecondaryBorder": "#E6FAF3",
+   "border": "#2A534D",
+   "inputBorder": "#769790",
+   "link": "#FF9DBB",
+   "badgeBg": "#C2255C",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E98DAD"
+  }
+ ]
+}

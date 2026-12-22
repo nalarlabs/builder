@@ -6,6 +6,9 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 // The editor shows store pages in an iframe. That copy reads saved state but never writes it,
 // so it can't overwrite an edit made in the editor at the same moment.
 const inEditorFrame = typeof window !== 'undefined' && window.self !== window.top
+/** The test bench (#/lab) never reads or writes the saved store. */
+const inLab = typeof window !== 'undefined' && window.location.hash.startsWith('#/lab')
+const noStorage = { getItem: () => null, setItem: () => {}, removeItem: () => {} }
 const readOnlyStorage = { getItem: (k: string) => localStorage.getItem(k), setItem: () => {}, removeItem: () => {} }
 import { produce } from 'immer'
 import type {
@@ -44,6 +47,8 @@ export interface AppState {
   toasts: Toast[]
 
   setUiLocale: (l: Locale) => void
+  /** After a country change: English stays English, a local language becomes that country's language. */
+  matchUiLocale: (c: Country) => void
   setCountry: (c: Country) => void
   startStore: (input: GenerateInput) => void
   updateDraft: (recipe: (d: StoreDoc) => void, opts?: { undoable?: boolean }) => void
@@ -57,6 +62,9 @@ export interface AppState {
   restoreAndPublish: (index: number) => void
   /** V1: phone Publish sheet "Back to last version" = restoreAndPublish(1). */
   backToLastVersion: () => void
+  /** The seller's own page photos. Stores keep only the key ('own:…'), so old versions do not copy the picture. */
+  photos: Record<string, string>
+  addPhoto: (dataUrl: string) => string
   setProductHidden: (id: string, hidden: boolean) => void
   setChatHandle: (h: string) => void
   upsertProduct: (p: Product) => void
@@ -76,7 +84,7 @@ export interface AppState {
 
 const MAX_UNDO = 100
 
-function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
+function initial(country: Country = 'TH', uiLocale: Locale = 'en') {
   const language: Locale = country === 'TH' ? 'th' : 'id'
   const { doc, products } = generateStore({
     storeName: country === 'TH' ? 'ร้านของฉัน' : 'Toko Saya', // V1: neutral name until onboarding; never another shop's name
@@ -96,6 +104,7 @@ function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
     changesSincePublish: 0,
     versions: [] as AppState['versions'],
     products,
+    photos: {} as Record<string, string>,
     orderingMode: 'chat' as OrderingMode,
     orderingModeByHand: false,
     payments: { qr: false, card: false, va: false, transfer: false, cod: false } as PaymentSettings,
@@ -112,12 +121,19 @@ function initial(country: Country = 'TH', uiLocale: Locale = 'th') {
 
 let toastId = 0
 
+/** Put another document in place of this one. Keys it does not have must go too, or the old look stays. */
+export function replaceDoc(d: StoreDoc, next: StoreDoc) {
+  for (const k of Object.keys(d)) delete (d as any)[k]
+  Object.assign(d, structuredClone(next))
+}
+
 export const useApp = create<AppState>()(
   persist(
     (set, get) => ({
       ...initial(),
 
       setUiLocale: (uiLocale) => set({ uiLocale }),
+      matchUiLocale: (c) => { if (get().uiLocale !== 'en') set({ uiLocale: c === 'TH' ? 'th' : 'id' }) },
       setCountry: (country) => set({ ...initial(country, get().uiLocale) }),
 
       startStore: (input) => {
@@ -171,17 +187,23 @@ export const useApp = create<AppState>()(
       restoreAndPublish: (index) => {
         const v = get().versions[index]
         if (!v) return
-        get().updateDraft((d) => { Object.assign(d, structuredClone(v.doc)) })
+        get().updateDraft((d) => replaceDoc(d, v.doc))
         get().publish({ summary: 'restore', name: v.name })
       },
 
       backToLastVersion: () => get().restoreAndPublish(1),
 
+      addPhoto: (dataUrl) => {
+        const id = Date.now().toString(36) + Object.keys(get().photos).length
+        set((s) => ({ photos: { ...s.photos, [id]: dataUrl } }))
+        return 'own:' + id
+      },
+
       setProductHidden: (id, hidden) => set((s) => ({ products: s.products.map((p) => (p.id === id ? { ...p, hidden } : p)) })),
 
       restoreVersion: (index) => {
         const v = get().versions[index]
-        if (v) get().updateDraft((d) => { Object.assign(d, structuredClone(v.doc)) })
+        if (v) get().updateDraft((d) => replaceDoc(d, v.doc))
       },
 
       setChatHandle: (chatHandle) => set({ chatHandle }),
@@ -238,7 +260,9 @@ export const useApp = create<AppState>()(
     }),
     {
       name: 'proseller-prototype-v1.1', // V1 data model: new key so old saved state is not reused
-      ...(inEditorFrame ? { storage: createJSONStorage(() => readOnlyStorage) } : {}),
+      version: 1, // 1: screens open in English; browsers that saved the old Thai default switch once
+      migrate: (saved: any, from) => (from < 1 && saved ? { ...saved, uiLocale: 'en' } : saved),
+      ...(inLab ? { storage: createJSONStorage(() => noStorage) } : inEditorFrame ? { storage: createJSONStorage(() => readOnlyStorage) } : {}),
       partialize: (s) => {
         const { toasts, past, future, selection, ...rest } = s
         return rest as any

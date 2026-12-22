@@ -11,3 +11,6 @@ playwright-report/
 test-results/
 .claude/settings.local.json
 .playwright-mcp/
+
+# Study screenshots of other shops: for learning only, never committed
+reference/layout-study/shots/

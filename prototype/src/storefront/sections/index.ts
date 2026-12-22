@@ -1,5 +1,8 @@
 // Registers every section renderer. Each file calls registerSection(type, Component).
 import './sections.css'
+import './hero.css'
+import './layouts.css'
+import './decor.css'
 import './announcement-bar'
 import './header'
 import './hero'

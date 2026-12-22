@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 2,
+ "id": "bake-list",
+ "name": {
+  "en": "Bake List",
+  "th": "เมนูขนมอบ",
+  "id": "Daftar Kue"
+ },
+ "type": "food",
+ "mood": "calm",
+ "suits": {
+  "en": "Pre-order cakes and a short menu",
+  "th": "ขนมพรีออเดอร์ เมนูไม่เยอะ",
+  "id": "Kue pre-order dengan menu singkat"
+ },
+ "style": {
+  "palette": {
+   "primary": "#2C4A7C",
+   "accent": "#F0BE5A",
+   "background": "#F1F5FA",
+   "text": "#17233A",
+   "sale": "#A9331D"
+  },
+  "heading": {
+   "font": "Maitree",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "Maitree"
+  },
+  "corners": "soft",
+  "spacing": "comfortable",
+  "photos": "1:1",
+  "titles": "center",
+  "line": "thin",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "logo-center",
+  "hero": "frame",
+  "collection-list": "tiles",
+  "product-grid": "list",
+  "card": "plain",
+  "featured-product": "stacked",
+  "image-with-text": "letter",
+  "product-page": "side",
+  "footer": "centered",
+  "chat-order-banner": "card",
+  "trust-strip": "icons-row",
+  "testimonials": "quote-single",
+  "faq": "accordion",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#F1F5FA",
+   "surface": "#FAFCFD",
+   "text": "#17233A",
+   "textMuted": "#586274",
+   "heading": "#17233A",
+   "buttonPrimaryBg": "#2C4A7C",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#17233A",
+   "buttonSecondaryBorder": "#17233A",
+   "border": "#CED3DB",
+   "inputBorder": "#848C9A",
+   "link": "#2C4A7C",
+   "badgeBg": "#A9331D",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A9331D"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E1E7F0",
+   "surface": "#F6F8FB",
+   "text": "#17233A",
+   "textMuted": "#545E71",
+   "heading": "#17233A",
+   "buttonPrimaryBg": "#2C4A7C",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#17233A",
+   "buttonSecondaryBorder": "#17233A",
+   "border": "#C1C8D3",
+   "inputBorder": "#768090",
+   "link": "#2C4A7C",
+   "badgeBg": "#A9331D",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A9331D"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#2C4A7C",
+   "surface": "#284370",
+   "text": "#FFFFFF",
+   "textMuted": "#AFBACD",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#2C4A7C",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#4E6791",
+   "inputBorder": "#96A5BE",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#2C4A7C",
+   "saleText": "#EFAFA3"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#0F1929",
+   "surface": "#202938",
+   "text": "#F1F5FA",
+   "textMuted": "#9BA1AB",
+   "heading": "#F1F5FA",
+   "buttonPrimaryBg": "#F0BE5A",
+   "buttonPrimaryText": "#0F1929",
+   "buttonSecondaryText": "#F1F5FA",
+   "buttonSecondaryBorder": "#F1F5FA",
+   "border": "#333C4A",
+   "inputBorder": "#808792",
+   "link": "#F0BE5A",
+   "badgeBg": "#A9331D",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E26B54"
+  }
+ ]
+}

@@ -9,11 +9,12 @@ import editor from './editor'
 import storefront from './storefront'
 import onboarding from './onboarding'
 import dashboard from './dashboard'
+import gallery from './gallery'
 
 export type Dict = Record<Locale, Record<string, string>>
 
 const ALL: Dict = { en: {}, th: {}, id: {} }
-for (const d of [core, editor, storefront, onboarding, dashboard] as Dict[]) {
+for (const d of [core, editor, storefront, onboarding, dashboard, gallery] as Dict[]) {
   for (const l of ['en', 'th', 'id'] as Locale[]) Object.assign(ALL[l], d[l])
 }
 

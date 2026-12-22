@@ -1,16 +1,16 @@
 // #/editor — laptop shell (top bar, left panel, canvas, inspector) and the phone editor.
 import { useEffect, useState } from 'react'
-import { ChevronDown, FileText, Eye, Layers, Palette, Undo2, Redo2, ArrowLeft, X } from 'lucide-react'
+import { ChevronDown, FileText, Eye, Layers, Palette, Undo2, ArrowLeft, X } from 'lucide-react'
 import { useApp } from '../state/store'
 import { useRoute, navigate } from '../lib/router'
 import { useT } from '../i18n'
-import { Canvas, PriceNote, TryBanner } from './Canvas'
+import { Canvas, PriceNote } from './Canvas'
 import { Inspector, PhotoPicker } from './Inspector'
 import { LeftPanel, OutlineTab, PagesTab, StyleTab } from './LeftPanel'
 import { AddSectionMenu } from './AddSection'
 import { HistoryDrawer, PublishDialog, RestoreDialog } from './Publish'
 import { MoreMenu, Notices, SaveState, Tips, TopBar } from './Chrome'
-import { THEMES } from '../themes'
+import { Gallery } from '../gallery/Gallery'
 import { useUi } from './ui'
 import { useChangeCount, useDirty, useWinWidth } from './lib'
 import { commitEdit, moveSection, useTemplate } from './actions'
@@ -27,7 +27,7 @@ export function Editor() {
 
   // PHN-05: the editor always opens on the canvas, no sheet open, scrolled to the top.
   useEffect(() => {
-    useUi.getState().set({ sheet: 'closed', sheetPanel: undefined, page: 'home', editing: undefined, hover: undefined, priceNote: undefined, tryThemeId: undefined, restoreIdx: undefined, historyOpen: false })
+    useUi.getState().set({ sheet: 'closed', sheetPanel: undefined, page: 'home', editing: undefined, hover: undefined, priceNote: undefined, gallery: false, restoreIdx: undefined, historyOpen: false })
     // desktop width: open on the desktop device and the default tab (phone state must not carry over)
     if (window.innerWidth >= 768) {
       if (useApp.getState().device !== 'desktop') useApp.getState().setDevice('desktop')
@@ -42,13 +42,14 @@ export function Editor() {
     document.body.toggleAttribute('data-ed-overlay', overlayOpen)
     return () => document.body.removeAttribute('data-ed-overlay')
   }, [overlayOpen])
-  // URL switches: ?tab=style, ?publish=1
+  // URL switches: ?tab=style, ?publish=1, ?gallery=1
   useEffect(() => {
     if (route.query.get('tab') === 'style') ui.set({ leftTab: 'style' })
     if (route.query.get('publish') === '1') ui.set({ publishOpen: true })
+    if (route.query.get('gallery') === '1') ui.set({ gallery: true })
   }, [route.path, route.query.toString()]) // eslint-disable-line
   useEffect(() => { if (phone) s.setDevice('phone') }, [phone]) // eslint-disable-line
-  useEffect(() => () => { useUi.getState().set({ hover: undefined, editing: undefined, tryThemeId: undefined, publishOpen: false }); commitEdit() }, [])
+  useEffect(() => () => { useUi.getState().set({ hover: undefined, editing: undefined, gallery: false, publishOpen: false }); commitEdit() }, [])
 
   // keyboard: undo/redo, escape, alt+arrows
   useEffect(() => {
@@ -71,7 +72,20 @@ export function Editor() {
     return () => window.removeEventListener('keydown', k)
   }, [readOnly])
 
-  const overlays = <><AddSectionMenu /><PublishDialog /><HistoryDrawer /><RestoreDialog /><PhotoPicker /></>
+  const closeGallery = () => {
+    useUi.getState().set({ gallery: false })
+    // so that a reload does not open it again
+    if (route.query.get('gallery') === '1') history.replaceState(null, '', '#/editor')
+  }
+  const applyTemplate = (id: string, keep: boolean) => {
+    commitEdit()
+    useApp.getState().select({})
+    useUi.getState().set({ page: 'home', editing: undefined, hover: undefined, priceNote: undefined, sheetPanel: undefined, sheet: 'closed' })
+    closeGallery()
+    useTemplate(id, keep)
+  }
+  const overlays = <><AddSectionMenu /><PublishDialog /><HistoryDrawer /><RestoreDialog /><PhotoPicker />
+    {ui.gallery && !readOnly && <Gallery current={s.draft.themeId} onClose={closeGallery} onUse={applyTemplate} />}</>
 
   if (phone) return <PhoneEditor readOnly={readOnly} overlays={overlays} />
 
@@ -100,47 +114,25 @@ function PhoneEditor({ readOnly, overlays }: { readOnly: boolean; overlays: JSX.
   const dirty = useDirty()
   const n = useChangeCount()
   const sel = s.selection
-  const trying = !!ui.tryThemeId
   const onStorePage = ui.page !== 'home'
   const hasSel = !!sel.sectionId || onStorePage || !!ui.priceNote
   // A sheet never opens bigger than peek by itself; the owner drags it up or taps the grip.
-  const sheetMode: 'peek' | 'half' | 'full' | 'closed' = trying || ui.editing ? 'closed' : ui.sheetPanel ? 'full' : hasSel && ui.sheet !== 'closed' ? ui.sheet : 'closed'
+  const sheetMode: 'peek' | 'half' | 'full' | 'closed' = ui.editing ? 'closed' : ui.sheetPanel ? 'full' : hasSel && ui.sheet !== 'closed' ? ui.sheet : 'closed'
   const snap = (m: 'peek' | 'half' | 'full') => ui.set({ sheet: m })
   const publishDisabled = readOnly || (!!s.live && !dirty)
   const sheetPx = sheetMode === 'closed' ? 0 : Math.round(window.innerHeight * SHEET_H[sheetMode])
-  const cover = (trying ? 64 : 56) + sheetPx + (ui.editing ? 56 : 0)
+  const cover = 56 + sheetPx + (ui.editing ? 56 : 0)
   const [tip, setTip] = useState(() => !localStorage.getItem('proseller-phone-tip'))
-  const nextTheme = () => {
-    const ids = THEMES.map((x) => x.id).filter((id) => id !== s.draft.themeId)
-    const i = ids.indexOf(ui.tryThemeId!)
-    ui.set({ tryThemeId: ids[(i + 1) % ids.length] })
-  }
-
   const closeSheet = () => {
     if (ui.sheetPanel) return ui.set({ sheetPanel: undefined, sheet: 'closed' })
     ui.set({ sheet: 'closed', priceNote: undefined })
-  }
-  if (trying) {
-    return (
-      <div className="ed ed-phone ed-trying ui" lang={s.uiLocale}>
-        <TryBanner phone />
-        <Canvas phone readOnly={readOnly} bottomPad={0} />
-        <nav className="trybar" aria-label={t('editor.try.bar')}>
-          <button className="btn btn-secondary" onClick={() => ui.set({ tryThemeId: undefined })}>{t('editor.try.stop')}</button>
-          <button className="btn btn-secondary" onClick={nextTheme}>{t('editor.try.next')}</button>
-          <button className="btn btn-primary" onClick={() => useTemplate(ui.tryThemeId!, ui.tryKeep)}>{t('editor.tpl.use')}</button>
-        </nav>
-      </div>
-    )
   }
   return (
     <div className="ed ed-phone ui" lang={s.uiLocale}>
       <header className="tb tb-phone">
         <button className="btn btn-text btn-icon big" aria-label={t('core.back')} onClick={() => navigate('/dashboard')}><ArrowLeft size={20} /></button>
         <button className="tb-name ellipsis btn btn-text" aria-label={t('editor.page')} onClick={() => ui.set({ sheetPanel: 'pages', sheet: 'full' })}><span>{t('editor.page.' + ui.page)}</span><ChevronDown size={14} /></button>
-        <span className="spacer" />
         <button className="btn btn-text btn-icon big" aria-label={t('core.undo')} disabled={!s.past.length || readOnly} onClick={s.undo}><Undo2 size={18} /></button>
-        <button className="btn btn-text btn-icon big" aria-label={t('core.redo')} disabled={!s.future.length || readOnly} onClick={s.redo}><Redo2 size={18} /></button>
         <MoreMenu phone />
         <button className="btn btn-primary big" disabled={publishDisabled} onClick={() => ui.set({ publishOpen: true })}>{n > 0 ? t('editor.publishN', { n }) : t('core.publish')}</button>
       </header>

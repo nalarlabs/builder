@@ -1,0 +1,146 @@
+[
+ {
+  "slug": "hnst",
+  "name": "HNST Studio",
+  "url": "https://www.letsbehonest.eu/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "becane-paris",
+  "name": "Becane Paris",
+  "url": "https://www.becaneparis.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "verona-collection",
+  "name": "Verona Collection",
+  "url": "https://www.verona-collection.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "aevi-wellness",
+  "name": "Aevi Wellness",
+  "url": "https://liveaevi.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "redbrick-coffee",
+  "name": "Redbrick Coffee",
+  "url": "https://redbrick.coffee/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "graf-lantz",
+  "name": "Graf Lantz",
+  "url": "https://graflantz.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "keychron",
+  "name": "Keychron",
+  "url": "https://www.keychron.com/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "tidy-street-store",
+  "name": "Tidy Street Store",
+  "url": "https://tidystreetstore.com/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "nomen-nescio",
+  "name": "Nomen Nescio",
+  "url": "https://nomennescio.fi/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "makr",
+  "name": "MAKR",
+  "url": "https://makr.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "abaya-buth",
+  "name": "Abaya Buth",
+  "url": "https://abayabuth.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "afterglo",
+  "name": "Afterglo",
+  "url": "https://www.myafterglo.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "recess",
+  "name": "Recess",
+  "url": "https://takearecess.com/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "aather",
+  "name": "AATHER",
+  "url": "https://aather.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "anbernic",
+  "name": "Anbernic",
+  "url": "https://anbernic.com/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "merci",
+  "name": "Merci",
+  "url": "https://merci-merci.com/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "keychron-th",
+  "name": "Keychron Thailand",
+  "url": "https://www.keychron.co.th/",
+  "country": "TH",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "pressplay",
+  "name": "Press Play",
+  "url": "https://pressplayid.com/",
+  "country": "ID",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "qualy",
+  "name": "Qualy Thailand",
+  "url": "https://qualydesign.com/thailand/",
+  "country": "TH",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "goods-dept",
+  "name": "THE GOODS DEPT",
+  "url": "https://thegoodsdept.com/",
+  "country": "ID",
+  "type": "general",
+  "find": true
+ }
+]

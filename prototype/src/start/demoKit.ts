@@ -54,11 +54,11 @@ export function setSampleChat(on: boolean) {
   st.setChatHandle(on ? SAMPLE_CHAT[st.country] : '')
 }
 
-/** Reset everything, pick the country and language, turn on the demo kit (not published), clear the cart. */
+/** Reset everything, pick the country (screens stay in English unless a local language was chosen), turn on the demo kit (not published), clear the cart. */
 export function startInterview(country: Country) {
   const st = useApp.getState()
   st.setCountry(country) // resets the whole store for that country
-  useApp.getState().setUiLocale(country === 'TH' ? 'th' : 'id')
+  useApp.getState().matchUiLocale(country)
   useCart.getState().clear()
   const d = useD.getState()
   d.resetDash()

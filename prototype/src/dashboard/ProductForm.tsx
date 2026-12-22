@@ -23,7 +23,7 @@ function combos(opts: Opt[]): string[][] {
 }
 
 /** Shrink a picked image to about 1000px JPEG so localStorage stays small. */
-export function downscale(file: File, max = 1000): Promise<string> {
+export function downscale(file: File, max = 1000, type = 'image/jpeg'): Promise<string> {
   return new Promise((resolve, reject) => {
     const url = URL.createObjectURL(file)
     const img = new Image()
@@ -34,7 +34,7 @@ export function downscale(file: File, max = 1000): Promise<string> {
       c.height = Math.max(1, Math.round(img.height * k))
       c.getContext('2d')!.drawImage(img, 0, 0, c.width, c.height)
       URL.revokeObjectURL(url)
-      resolve(c.toDataURL('image/jpeg', 0.8))
+      resolve(c.toDataURL(type, 0.8))
     }
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('image')) }
     img.src = url

@@ -11,6 +11,7 @@
 import type { ComponentType } from 'react'
 import type { Section, SectionType } from '../types'
 import { SectionShell } from './SectionShell'
+import { withLayout } from './layouts'
 
 export type SectionComponent = ComponentType<{ section: Section }>
 
@@ -30,5 +31,5 @@ function Placeholder({ section }: { section: Section }) {
 
 export function SectionView({ section }: { section: Section }) {
   const C = registry[section.type] ?? Placeholder
-  return <C section={section} />
+  return <C section={withLayout(section)} />
 }

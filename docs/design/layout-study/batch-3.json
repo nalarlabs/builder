@@ -1,0 +1,154 @@
+[
+ {
+  "slug": "everlane",
+  "name": "Everlane",
+  "url": "https://everlane.com/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "sneak-in-peace",
+  "name": "Sneak in Peace",
+  "url": "https://www.sneakinpeace.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "sufyaa",
+  "name": "Sufyaa",
+  "url": "https://sufyaa.com.sg/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "face-formula",
+  "name": "Face Formula",
+  "url": "https://faceformula.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "supermush",
+  "name": "SuperMush",
+  "url": "https://supermush.com/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "in-common-with",
+  "name": "In Common With",
+  "url": "https://www.incommonwith.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "vanmoof",
+  "name": "VanMoof",
+  "url": "https://www.vanmoof.com/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "mohawk-general-store",
+  "name": "Mohawk General Store",
+  "url": "https://www.mohawkgeneralstore.com/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "acne-studios",
+  "name": "Acne Studios",
+  "url": "https://acnestudios.com/",
+  "type": "fashion",
+  "find": true
+ },
+ {
+  "slug": "flowers-for-society",
+  "name": "Flowers For Society",
+  "url": "https://flowersforsociety.com/",
+  "type": "streetwear",
+  "find": true
+ },
+ {
+  "slug": "kabayare",
+  "name": "Kabayare",
+  "url": "https://www.kabayarefashion.com/",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "ds-and-durga",
+  "name": "D.S. & DURGA",
+  "url": "https://www.dsanddurga.com/",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "behave",
+  "name": "BEHAVE Candy",
+  "url": "https://www.eatbehave.com/",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "stykka",
+  "name": "Stykka",
+  "url": "https://stykka.com/",
+  "type": "home",
+  "find": true
+ },
+ {
+  "slug": "bang-olufsen",
+  "name": "Bang & Olufsen",
+  "url": "https://bang-olufsen.com/",
+  "type": "gadgets",
+  "find": true
+ },
+ {
+  "slug": "labour-and-wait",
+  "name": "Labour and Wait",
+  "url": "https://labourandwait.co.uk/",
+  "type": "general",
+  "find": true
+ },
+ {
+  "slug": "plantnery",
+  "name": "Plantnery",
+  "url": "https://plantnery.com/",
+  "country": "TH",
+  "type": "beauty",
+  "find": true
+ },
+ {
+  "slug": "kami-idea",
+  "name": "Kami Idea",
+  "url": "https://kamiidea.com/",
+  "country": "ID",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "akha-ama",
+  "name": "Akha Ama Coffee",
+  "url": "https://www.akhaamacoffee.com/",
+  "country": "TH",
+  "type": "food",
+  "find": true
+ },
+ {
+  "slug": "ria-miranda",
+  "name": "RiaMiranda",
+  "url": "https://riamiranda.com/",
+  "country": "ID",
+  "type": "modest",
+  "find": true
+ },
+ {
+  "slug": "kanvela",
+  "name": "Kanvela Chocolate",
+  "url": "https://www.kanvelachocolate.com/",
+  "country": "TH",
+  "type": "food",
+  "find": true
+ }
+]

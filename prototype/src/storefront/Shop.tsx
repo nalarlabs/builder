@@ -8,16 +8,20 @@ import { StoreContext, useStore, type StoreCtx, type StoreLink } from './context
 import { StoreHome } from './StoreHome'
 import { StoreRoot } from './StoreRoot'
 import { useCart } from './cart'
-import { schemeVars } from '../themes'
 import { PhoneFrame, ShopPage, BackLink, shopGo, shopPath, useShopDoc, isPreview } from './shopBase'
-import { BuyBox, ChatOnlyLine, Icon, Img, ProductCard, ProductImg, useChat, useVisibleProducts } from './sections/common'
+import { ProductCard } from './sections/card'
+import { productLayout } from './layouts'
+import { schemeVars, themeById } from '../themes'
+import { BuyBox, ChatOnlyLine, Icon, Img, Price, ProductImg, useChat, useVisibleProducts } from './sections/common'
 import { buildLines } from './orderLines'
 import type { Product } from '../types'
 import { chatAsksDetails, placeChatOrder, usePendingChat } from './chatOrder'
 import { ChatWho } from './ChatWho'
 import { variantPrice } from '../lib/payments'
 import { usePayMethods } from './payMethods'
-import { Reviews, TrustBadges } from './PageBits'
+import { demoProducts } from '../data/demo'
+import type { Category } from '../data/sample'
+import { TrustBadges } from './PageBits'
 import { pageSettings } from '../lib/pages'
 import { Checkout } from './Checkout'
 import { ReturnLine, BackToDashboard } from './shopInfo'
@@ -81,7 +85,7 @@ export function Shop() {
 
   // floating chat button (food theme): drawn fixed by the shop, not by the section
   const floating = doc.sections.some((s) => s.type === 'chat-order-banner' && s.variant === 'floating-button' && !s.hidden)
-  const fab = floating && chat.ok ? <button className="sf-fab-fixed" style={{ background: schemeVars(doc, 'scheme-1')['--s-btn-border'], color: '#fff' }} aria-label={chat.label} onClick={() => go({ to: 'chat' })}><Icon name="chat" size={26} /></button> : null
+  const fab = floating && chat.ok ? <button className="sf-fab-fixed" style={{ background: schemeVars(doc, 'scheme-1')['--s-btn-border'], color: schemeVars(doc, 'scheme-1')['--s-on-brand'] }} aria-label={chat.label} onClick={() => go({ to: 'chat' })}><Icon name="chat" size={26} /></button> : null
 
   let page
   switch (parts[1]) {
@@ -139,31 +143,45 @@ function Gallery({ product, ratio }: { product: Product; ratio: string }) {
   )
 }
 
-function ProductPage({ id }: { id: string }) {
+/** All photos at once: side by side on a laptop, a row you swipe on a phone. */
+function PhotoWall({ product, ratio }: { product: Product; ratio: string }) {
+  const n = Math.max(1, product.photos?.length ?? 0)
+  return <div className="sf-pp-wall">{Array.from({ length: n }).map((_, i) => <ProductImg key={i} product={product} photo={i} ratio={ratio} />)}</div>
+}
+
+export const EXAMPLE = 'example'
+
+export function ProductPage({ id }: { id: string }) {
   const { doc, published } = useShopDoc()
   const t = useStoreT()
-  const products = useVisibleProducts()
+  const own = useVisibleProducts()
   const mode = useApp((s) => s.orderingMode)
   const country = useApp((s) => s.country)
   const chat = useChat()
-  const p = products.find((x) => x.id === id)
+  const keys = usePayMethods()
+  const delivery = useApp((s) => s.delivery)
+  // the editor shows this page with example products while the seller has none
+  const products = id === EXAMPLE && !published ? demoProducts((doc.category ?? 'other') as Category, doc.language, country, 5) : own
+  const p = id === EXAMPLE && !published ? products[0] : products.find((x) => x.id === id)
   const cfg = pageSettings(doc).product
   const doShare = (app: string) => useApp.getState().toast(t('sf.shared', { app }))
   if (!p) return <ShopPage doc={doc}><h1 className="sf-h sf-h3">{t('sf.unavailable')}</h1><BackLink to="/shop" label={t('sf.backToStore')} /></ShopPage>
   const chatOnly = mode === 'chat'
-  const ratio = doc.themeId === 'modest-elegant' ? '3:4' : doc.themeId === 'clean-minimal-fashion' || doc.themeId === 'calm-home-living' ? '4:5' : '1:1'
-  const keys = usePayMethods()
-  const delivery = useApp((s) => s.delivery)
+  const theme = themeById(doc.themeId)
+  const ratio = theme.images.ratios.product
+  const v = productLayout(doc, theme)
   const hasDelivery = delivery.set || delivery.pickup
+  const title = <h1 className={`sf-h ${p.name.length > 48 ? 'sf-h2' : 'sf-h1'}`}>{p.name}</h1>
+  const desc = p.description ? <p className="sf-muted sf-pp-desc">{p.description}</p> : null
   return (
     <ShopPage doc={doc}>
       <BackLink to="/shop" label={t('sf.backToStore')} />
-      <div className="sf-pp">
-        <Gallery product={p} ratio={ratio} />
+      <div className={`sf-pp p-${v}`}>
+        {v === 'center' && <div className="sf-pp-head">{title}<Price product={p} />{desc}</div>}
+        {v === 'wall' ? <PhotoWall product={p} ratio={ratio} /> : <Gallery product={p} ratio={ratio} />}
         <div className="sf-pp-info">
-          <h1 className="sf-h sf-h1">{p.name}</h1>
-          <p className="sf-muted sf-pp-desc">{p.description || t('sf.noDesc')}</p>
-          <BuyBox product={p} qtyPicker buyNow={cfg.buyNow && !chatOnly} showPrice />
+          {v !== 'center' && <>{title}{desc}</>}
+          <BuyBox product={p} qtyPicker buyNow={cfg.buyNow && !chatOnly} showPrice={v !== 'center' || !!p.variantPrices} />
           <ReturnLine />
           {cfg.badges && <TrustBadges noShip={cfg.delivery} />}
           {cfg.delivery && (hasDelivery || keys.includes('cod') || keys.includes('qr')) && <ul className="sf-facts">
@@ -178,7 +196,6 @@ function ProductPage({ id }: { id: string }) {
           </div>
         </div>
       </div>
-      {cfg.reviews && !published && <Reviews />}
       {cfg.related && products.filter((x) => x.id !== p.id).length > 0 && (
         <section className="sf-related" aria-label={t('sf.related')}>
           <h2 className="sf-h sf-h3">{t('sf.related')}</h2>

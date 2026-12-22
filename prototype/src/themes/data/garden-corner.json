@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "garden-corner",
+ "name": {
+  "en": "Garden Corner",
+  "th": "มุมสวน",
+  "id": "Pojok Taman"
+ },
+ "type": "home",
+ "mood": "warm",
+ "suits": {
+  "en": "Plants, pots and candles",
+  "th": "ต้นไม้ กระถาง และเทียน",
+  "id": "Tanaman, pot, dan lilin"
+ },
+ "style": {
+  "palette": {
+   "primary": "#56611F",
+   "accent": "#E08A4F",
+   "background": "#EEF1E1",
+   "text": "#22260F",
+   "sale": "#A8391B"
+  },
+  "heading": {
+   "font": "Niramit",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "Niramit"
+  },
+  "corners": "round",
+  "spacing": "airy",
+  "photos": "4:5",
+  "titles": "center",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "logo-center",
+  "hero": "cover",
+  "collection-list": "circles",
+  "product-grid": "carousel",
+  "card": "plain",
+  "featured-product": "side-by-side",
+  "image-with-text": "overlap",
+  "product-page": "side",
+  "footer": "centered",
+  "chat-order-banner": "floating-button",
+  "trust-strip": "icons-row",
+  "testimonials": "cards",
+  "faq": "accordion",
+  "gallery": "strip"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#EEF1E1",
+   "surface": "#F9FAF5",
+   "text": "#22260F",
+   "textMuted": "#5F634E",
+   "heading": "#22260F",
+   "buttonPrimaryBg": "#56611F",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#22260F",
+   "buttonSecondaryBorder": "#22260F",
+   "border": "#CDD1BF",
+   "inputBorder": "#888C78",
+   "link": "#56611F",
+   "badgeBg": "#A8391B",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A8391B"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E2E5D1",
+   "surface": "#F6F7F1",
+   "text": "#22260F",
+   "textMuted": "#5C5F49",
+   "heading": "#22260F",
+   "buttonPrimaryBg": "#56611F",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#22260F",
+   "buttonSecondaryBorder": "#22260F",
+   "border": "#C3C6B2",
+   "inputBorder": "#7D806B",
+   "link": "#56611F",
+   "badgeBg": "#A8391B",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A8391B"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#56611F",
+   "surface": "#4D571C",
+   "text": "#FFFFFF",
+   "textMuted": "#DADCCE",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#56611F",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#717A43",
+   "inputBorder": "#AFB495",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#56611F",
+   "saleText": "#F5CDC3"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#24290F",
+   "surface": "#333820",
+   "text": "#EEF1E1",
+   "textMuted": "#A1A591",
+   "heading": "#EEF1E1",
+   "buttonPrimaryBg": "#E08A4F",
+   "buttonPrimaryText": "#24290F",
+   "buttonSecondaryText": "#EEF1E1",
+   "buttonSecondaryBorder": "#EEF1E1",
+   "border": "#444931",
+   "inputBorder": "#898D78",
+   "link": "#E08A4F",
+   "badgeBg": "#A8391B",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E7856B"
+  }
+ ]
+}

@@ -33,6 +33,8 @@ export interface Section {
   scheme: string // 'scheme-1'..'scheme-4'
   hiddenOn?: { phone?: boolean; desktop?: boolean }
   hidden?: boolean
+  auto?: string // set when a template (not the seller) switched this section on: its content at that moment
+  off?: boolean // the seller hid this section: a new template must not switch it on again
   optional?: boolean // V1: ships hidden with the template; the phone editor can switch it on (founder decision 6)
   props: Record<string, any> // simple text fields: heading, text, buttonLabel, image (ArtKey)...
   items?: Item[]
@@ -48,7 +50,9 @@ export interface StoreDoc {
   corners?: CornerPreset // undefined = theme default
   spacing?: SpacingPreset
   buttons?: ButtonStyle
-  paletteId?: string // undefined = theme palette
+  card?: string // product card layout for the whole store; undefined = the template's (storefront/layouts.ts)
+  paletteId?: string // template whose colours are kept ("Keep my colours"); undefined = the template's own
+  category?: string // what the seller sells, for fitting pictures and templates
   language: Locale // main store language
   extraLanguage?: Locale
   sections: Section[] // home page
@@ -57,7 +61,7 @@ export interface StoreDoc {
 
 /** Simple per-page settings for the store pages. Missing values use the defaults in lib/pages.ts. */
 export interface PageSettings {
-  product?: { reviews?: boolean; delivery?: boolean; badges?: boolean; buyNow?: boolean; related?: boolean }
+  product?: { layout?: string; reviews?: boolean; delivery?: boolean; badges?: boolean; buyNow?: boolean; related?: boolean }
   cart?: { note?: string; freeBar?: boolean }
   checkout?: { badges?: boolean; thanks?: string }
 }

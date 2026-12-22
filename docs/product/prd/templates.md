@@ -5,6 +5,19 @@
 
 Refines [prd.md](../prd.md) section 5.1 (row "Templates": 5 starter themes) and the "template switch" part of section 6.3. Behaviour details stay in [`editor-spec.md`](../../design/editor-spec.md) 10.9 and [`store-themes.md`](../../design/store-themes.md) sections 6 and 8; this file changes only what the findings support.
 
+## Founder decisions (2026-12-22): template framework and gallery
+
+These replace anything below that conflicts.
+
+- **Template = style (colours, fonts, shapes) + a layout for each section.** A seller can change one section's layout and keep everything else.
+- **Gallery works like a theme store.** Our own original designs, all free.
+- **24 templates at launch:** 8 seller types x 3. Replaces "5 starter themes" and closes open question 2.
+- **Where it opens:** "Change template" in the editor, and "See all" after onboarding's 3 suggestions. Replaces "gallery only under Change template".
+- **"Use this template" saves a draft.** The live store changes only on Publish.
+- **Products, text and photos are kept** when switching. Layouts, colours, fonts and shapes come from the new template ("Keep my colours" keeps the colours).
+- **Later:** paid templates, outside designers.
+- Study and rules: [`layout-study/`](../../design/layout-study/).
+
 ## V1 scope (founder decisions, 2026-12-21)
 
 Decided: decisions 2 and 8. Open question 1 is closed (template colours by default).
@@ -14,13 +27,13 @@ Decided: decisions 2 and 8. Open question 1 is closed (template colours by defau
 - Try shows the template's **real colours**, with a **"Keep my colours"** switch. (2)
 - A try changes nothing (no draft, no Publish count). (6)
 - Sample text makes **no promises** (no "same day", "handmade", reply times). (7)
-- Template gallery only under "Change template" (onboarding is chat-style).
+- Template gallery opens from "Change template" and from "See all" after onboarding (updated 2026-12-22).
 - Cards show the seller's name and products. (4)
 - Phone try is full screen with Stop / Next / Use. (5)
 - Summary names sections that changed. (3)
 
 **Later**
-- Electronics template; pre-order copy variant. (8)
+- Paid templates; outside designers. (Electronics and pre-order templates moved into the 24, 2026-12-22.)
 
 ## Problem
 
@@ -72,14 +85,14 @@ Test with real sellers: at least 6 of 8 per country pick a template on purpose (
 
 - No custom colour entry beyond what is already planned (palettes first, custom second stays as decided).
 - No per-template AI-written copy for each seller; fixed sample copy plus settings fields only.
-- No template marketplace or more than one new starter template now.
+- No paid templates and no outside designers now (updated 2026-12-22; the gallery itself is in scope).
 - Not changing what a template switch keeps or resets (`store-themes.md` 8), except making the palette choice visible.
 - Not fixing onboarding sample products and reviews here; that belongs to the onboarding PRD (ONB-1).
 
 ## Open questions
 
 1. **Default for colours in a try:** template colours (proposed: makes the try mean something for 7 of 12) or the seller's colours (Dewi's preference, and today's spec)? Founder decision.
-2. **Starter set:** add "Electronics and accessories" as a 6th starter theme, or replace one? `store-themes.md` section 10 already asks whether `modest-elegant` stays or becomes mom and baby. Founder decision; MVP scope says 5.
+2. **Closed 2026-12-22: 24 templates, 3 per seller type.** Was: **Starter set:** add "Electronics and accessories" as a 6th starter theme, or replace one? `store-themes.md` section 10 already asks whether `modest-elegant` stays or becomes mom and baby. Founder decision; MVP scope says 5.
 3. Do sellers judge templates by product pages, not only Home? Hendra asked how bulky items show. Check in real interviews.
 4. Is a pre-order copy variant enough, or do pre-order sellers need a "PO closes [day]" field that also drives checkout and delivery? Depends on the checkout and delivery PRDs.
 

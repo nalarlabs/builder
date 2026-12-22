@@ -1,0 +1,8 @@
+/* Layout pictures: 3 across in the right panel, one swipeable row in the phone sheet. */
+.lay-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lay-row .tile { min-width: 0; min-height: 44px; overflow-wrap: anywhere; justify-content: flex-start; padding: 4px 4px 6px; border-width: 2px; }
+.lay-row .tile svg { flex: none; }
+.lay-row:lang(th) .tile { line-height: 1.5; font-size: 12px; }
+.lay-note { margin: 0; }
+.sheet-body .lay-row { display: flex; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: none; margin: 0 -16px; padding: 2px 16px; scroll-padding: 0 16px; }
+.sheet-body .lay-row .tile { flex: 0 0 104px; scroll-snap-align: start; font-size: 12px; }

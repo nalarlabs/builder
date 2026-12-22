@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "loud-tee",
+ "name": {
+  "en": "Loud Tee",
+  "th": "เสื้อเสียงดัง",
+  "id": "Kaos Lantang"
+ },
+ "type": "streetwear",
+ "mood": "bold",
+ "suits": {
+  "en": "Printed tees, caps and drops",
+  "th": "เสื้อยืดสกรีน หมวก และของออกใหม่",
+  "id": "Kaos sablon, topi, dan rilisan baru"
+ },
+ "style": {
+  "palette": {
+   "primary": "#17130A",
+   "accent": "#FF6B3D",
+   "background": "#FFD63A",
+   "text": "#17130A",
+   "sale": "#B3200E"
+  },
+  "heading": {
+   "font": "Kanit",
+   "weight": 700,
+   "scale": 1.35
+  },
+  "body": {
+   "font": "Kanit"
+  },
+  "corners": "sharp",
+  "spacing": "compact",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "thick",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "stacked",
+  "hero": "cover",
+  "collection-list": "panels",
+  "product-grid": "carousel",
+  "card": "strip",
+  "featured-product": "poster",
+  "image-with-text": "letter",
+  "product-page": "sheet",
+  "footer": "simple",
+  "chat-order-banner": "bar",
+  "trust-strip": "compact-bar",
+  "testimonials": "carousel",
+  "faq": "two-column",
+  "gallery": "mosaic"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-4"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-4"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FFD63A",
+   "surface": "#FFF1BA",
+   "text": "#17130A",
+   "textMuted": "#6F5D1C",
+   "heading": "#17130A",
+   "buttonPrimaryBg": "#17130A",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#17130A",
+   "buttonSecondaryBorder": "#17130A",
+   "border": "#DAB732",
+   "inputBorder": "#8B7522",
+   "link": "#17130A",
+   "badgeBg": "#B3200E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3200E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#ECC636",
+   "surface": "#F9EEC3",
+   "text": "#17130A",
+   "textMuted": "#574917",
+   "heading": "#17130A",
+   "buttonPrimaryBg": "#17130A",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#17130A",
+   "buttonSecondaryBorder": "#17130A",
+   "border": "#CAA92F",
+   "inputBorder": "#826D20",
+   "link": "#17130A",
+   "badgeBg": "#B3200E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#A01D0D"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#17130A",
+   "surface": "#151109",
+   "text": "#FFFFFF",
+   "textMuted": "#A7A5A2",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#17130A",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#3C3931",
+   "inputBorder": "#8B8985",
+   "link": "#FFFFFF",
+   "badgeBg": "#B3200E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#EE3B25"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#272011",
+   "surface": "#363022",
+   "text": "#FFD63A",
+   "textMuted": "#BE9F2E",
+   "heading": "#FFD63A",
+   "buttonPrimaryBg": "#FF6B3D",
+   "buttonPrimaryText": "#272011",
+   "buttonSecondaryText": "#FFD63A",
+   "buttonSecondaryBorder": "#FFD63A",
+   "border": "#4A3D18",
+   "inputBorder": "#937B26",
+   "link": "#FF6B3D",
+   "badgeBg": "#B3200E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#F37667"
+  }
+ ]
+}

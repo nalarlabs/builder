@@ -71,25 +71,42 @@ export function Icon({ name, size = 20 }: { name: string; size?: number }) {
   )
 }
 
-export function Img({ k, ratio, className = '', rounded = true }: { k: string; ratio?: string; className?: string; rounded?: boolean }) {
+/** Address of a real photo: the owner's own (data URL) or one of our stand-in phone photos ("photo:food"). */
+export const photoSrc = (k?: string) => (k?.startsWith('data:') ? k : k?.startsWith('own:') ? useApp.getState().photos[k.slice(4)] : k?.startsWith('photo:') ? `${import.meta.env.BASE_URL}demo-photos/${k.slice(6)}.jpg` : undefined)
+
+/** Any picture key: a photo when there is one, else our drawn art. */
+export const Pic = ({ k }: { k: string }) => (photoSrc(k) ? <img className="sf-photo" src={photoSrc(k)} alt="" /> : <Art k={k} />)
+
+/** A picture key that only marks "nothing here yet". */
+export const isPh = (k?: string) => !k || /^ph-|-ph$/.test(k)
+
+export function Img({ k, ratio, className = '', rounded = true, name }: { k: string; ratio?: string; className?: string; rounded?: boolean; name?: string }) {
+  const ctx = useStore()
+  const t = useStoreT()
+  if (isPh(k)) return <ProductPlaceholder ratio={ratio} className={className} rounded={rounded} name={name} note={ctx.mode === 'edit' ? t('sf.addPhoto') : undefined} />
   return (
     <div className={`sf-img ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined}>
-      <Art k={k} />
+      <Pic k={k} />
     </div>
   )
 }
 
 /** Products a buyer may see: no hidden, no sold-out-and-hidden, never the demo samples. */
 export function useVisibleProducts(): Product[] {
-  const products = useApp((s) => s.products)
+  const own = useApp((s) => s.products)
+  const products = useStore().products ?? own
   return useMemo(() => products.filter(isVisibleProduct), [products])
 }
 
 /** Neutral picture for a product with no photo yet: never another product's art. */
-export function ProductPlaceholder({ ratio, className = '', rounded = true }: { ratio?: string; className?: string; rounded?: boolean }) {
+/** First letter of a name for tiles without a photo. Thai words can start with a vowel sign; the consonant after it reads better. */
+export const firstLetter = (s?: string) => [...(s ?? '').trim().replace(/^[เแโใไ]/, '')][0]?.toUpperCase() ?? ''
+
+/** No photo yet: a plain tile in the shop's colour, with the first letter of the name when there is one. */
+export function ProductPlaceholder({ ratio, className = '', rounded = true, name, note }: { ratio?: string; className?: string; rounded?: boolean; name?: string; note?: string }) {
   return (
     <div className={`sf-img sf-ph ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined} aria-hidden="true">
-      <Icon name="image" size={32} />
+      {firstLetter(name) ? <span className="sf-ph-l">{firstLetter(name)}</span> : <><Icon name="image" size={32} />{note && <span className="sf-ph-note">{note}</span>}</>}
     </div>
   )
 }
@@ -97,11 +114,11 @@ export function ProductPlaceholder({ ratio, className = '', rounded = true }: { 
 /** Owner photo (first = cover) when there is one, else the placeholder art. */
 export function ProductImg({ product, ratio, className = '', rounded = true, photo = 0 }: { product: Product; ratio?: string; className?: string; rounded?: boolean; photo?: number }) {
   const src = product.photos?.[photo] ?? product.photos?.[0]
-  if (!src && !product.art) return <ProductPlaceholder ratio={ratio} className={className} rounded={rounded} />
+  if (!src && (!product.art || isPh(product.art))) return <ProductPlaceholder name={product.name} ratio={ratio} className={className} rounded={rounded} />
   if (!src) return <Img k={product.art} ratio={ratio} className={className} rounded={rounded} />
   return (
     <div className={`sf-img ${rounded ? '' : 'sq'} ${className}`} style={ratio ? { aspectRatio: ratio.replace(':', '/') } : undefined}>
-      <img className="sf-photo" src={src} alt={product.name} loading="lazy" />
+      <img className="sf-photo" src={photoSrc(src) ?? src} alt={product.name} loading="lazy" />
     </div>
   )
 }
@@ -213,28 +230,6 @@ export function BuyBox({ product, qtyPicker, buyNow, showPrice }: { product: Pro
       <BuyButtons product={product} variant={variant} qty={qty} buyNow={buyNow} />
       {mode === 'chat' && <ChatOnlyLine />}
     </div>
-  )
-}
-
-export function ProductCard({ product }: { product: Product }) {
-  const theme = useTheme()
-  const ctx = useStore()
-  const t = useStoreT()
-  const c = theme.cards
-  const pct = product.compareAt ? Math.round((1 - product.price / product.compareAt) * 100) : 0
-  return (
-    <article className={`sf-card ${c.border ? 'bordered' : ''} ta-${c.textAlign}`}>
-      <button className="sf-card-media" onClick={() => ctx.go({ to: 'product', productId: product.id })} aria-label={product.name}>
-        <ProductImg product={product} ratio={c.imageRatio} />
-        {pct > 0 && <span className={`sf-badge ${c.badgePosition}`}>-{pct}%</span>}
-        {product.stock === 0 && <span className="sf-badge top-left">{t('sf.soldOut')}</span>}
-      </button>
-      <div className="sf-card-body">
-        <button className="sf-card-name" onClick={() => ctx.go({ to: 'product', productId: product.id })}>{product.name}</button>
-        <Price product={product} />
-        <BuyButtons product={product} compact />
-      </div>
-    </article>
   )
 }
 
