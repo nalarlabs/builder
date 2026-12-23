@@ -311,5 +311,6 @@
   "gal_type_modest": "Modest wear",
   "gal_type_streetwear": "Streetwear and accessories",
   "gal_types": "What you sell",
-  "gal_use": "Use this template"
+  "gal_use": "Use this template",
+  "editor_colNote": "Buyers see only the tiles with your own photo. Every tile opens all products."
 }

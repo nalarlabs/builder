@@ -49,7 +49,7 @@ function Tile({ p, i, x, roleDescription }: { p: Photo; i: number; x: ReturnType
   const to = (at: number) => x.reorder(move(x.photos, i, at))
   return (
     <div ref={s.setNodeRef} className={`d-ph ${s.isDragging ? 'dragging' : ''}`} style={{ transform: CSS.Translate.toString(s.transform), transition: s.transition }}>
-      <img src={x.src(p)} alt={t('dash.prod.photoN', { n })} draggable={false} loading="lazy" />
+      {!p.error && <img src={x.src(p)} alt={t('dash.prod.photoN', { n })} draggable={false} loading="lazy" />}
       {!p.key && (
         <div className="d-ph-state" role={p.error ? 'alert' : 'status'}>
           {p.error ? <><span>{t(p.error)}</span><button type="button" className="btn btn-secondary btn-sm" onClick={() => x.retry(p)}>{t('core.retry')}</button></>
@@ -58,11 +58,11 @@ function Tile({ p, i, x, roleDescription }: { p: Photo; i: number; x: ReturnType
       )}
       <button type="button" ref={s.setActivatorNodeRef} className="d-ph-btn d-ph-grip" {...s.attributes} {...s.listeners} aria-label={t('dash.sort.handle', { name: t('dash.prod.photoN', { n }) })}><GripVertical size={16} aria-hidden /></button>
       <button type="button" className="d-ph-btn d-ph-x" aria-label={t('dash.prod.removePhoto', { n })} onClick={() => x.remove(p.id)}><X size={16} aria-hidden /></button>
-      <div className="d-ph-foot">
+      {!p.error && <div className="d-ph-foot">
         <button type="button" className="d-ph-btn" aria-label={t('dash.prod.moveEarlier', { n })} disabled={i === 0} onClick={() => to(i - 1)}><ArrowLeft size={14} aria-hidden /></button>
         {i === 0 && <span className="d-cover">{t('dash.prod.cover')}</span>}
         <button type="button" className="d-ph-btn" aria-label={t('dash.prod.moveLater', { n })} disabled={i === last} onClick={() => to(i + 1)}><ArrowRight size={14} aria-hidden /></button>
-      </div>
+      </div>}
     </div>
   )
 }

@@ -36,4 +36,5 @@ The Astro adapter reads `cloudflare.config.ts`, not `wrangler.jsonc`, and writes
 ## Still to do
 
 - No CDN cache yet. Every page is revalidated (`ETag`, 304). Purging one store's cache on publish needs a real Cloudflare zone to build and test.
-- A 304 still reads the database. Test connection limits or add Hyperdrive (a `HYPERDRIVE` binding is picked up if present).
+- A 304 still reads the database.
+- **Hyperdrive is needed on Cloudflare.** Cloudflare's runtime refuses Supabase's own certificate (seen locally on 2026-12-23). Make a Hyperdrive link to the database and bind it as `HYPERDRIVE`; the code picks it up. On a laptop `npm run dev` uses `scripts/db-relay.mjs` instead.

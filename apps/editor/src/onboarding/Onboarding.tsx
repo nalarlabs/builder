@@ -3,14 +3,14 @@
 // so a reload or a lost connection never asks them again.
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, Check, Plus, Shirt, Smartphone, Sparkles, Watch, X } from 'lucide-react'
-import { COUNTRY, type Country, type Locale } from '@store/schema'
+import { COUNTRY, currencyOf, parsePrice, type Country, type Locale } from '@store/schema'
 import { CATEGORY_TYPE, assetPath, templatePicture, type Category } from '@store/templates'
 import { Gallery } from '@/gallery/Gallery'
 import { ApiError, call, errorKey } from '@/lib/api'
 import { useT } from '@/lib/words'
 import { Field, Segmented } from '@/ui/kit'
 import { Card, Shell } from './Shell'
-import { EMPTY, chatHandle, chatOk, firstDoc, guessCountry, lookChoices, mainLanguage, productsOk, typedProducts, type Answers } from './plan'
+import { EMPTY, chatHandle, chatOk, firstDoc, guessCountry, lookChoices, mainLanguage, productsOk, rowOk, typedProducts, type Answers } from './plan'
 
 const STEPS = ['name', 'cat', 'where', 'chat', 'lang', 'products'] as const
 type Step = (typeof STEPS)[number] | 'look' | 'building'
@@ -18,6 +18,9 @@ const CATS: Category[] = ['beauty', 'fashion', 'streetwear', 'home', 'food', 'mo
 const CAT_ART: Partial<Record<Category, string>> = { beauty: 'beauty-1', fashion: 'fashion-3', home: 'home-1', food: 'food-1', modest: 'modest-1' }
 const CAT_ICON: Partial<Record<Category, typeof Shirt>> = { streetwear: Watch, gadgets: Smartphone, homewear: Shirt, other: Sparkles }
 const KEEP = 'onboarding'
+/** The question this place in the browser's history belongs to, and how many came before it. */
+const here = () => window.history.state?.onb as Step | undefined
+const deep = () => (window.history.state?.n as number | undefined) ?? 0
 
 export function Onboarding() {
   const t = useT(), root = useRef<HTMLDivElement>(null)
@@ -27,17 +30,29 @@ export function Onboarding() {
   useEffect(() => {
     try {
       const kept = JSON.parse(sessionStorage.getItem(KEEP) ?? 'null') as { a: Answers; step: Step } | null
-      if (kept?.a) { setA({ ...EMPTY, ...kept.a }); setStep(kept.step === 'building' ? 'look' : kept.step); return }
+      if (kept?.a) { const at = kept.step === 'building' ? 'look' : kept.step
+        setA({ ...EMPTY, ...kept.a }); setStep(at); if (here() !== at) window.history.replaceState({ onb: at, n: 0 }, ''); return
+      }
     } catch { /* start fresh */ }
     setA((o) => ({ ...o, country: guessCountry(Intl.DateTimeFormat().resolvedOptions().timeZone) }))
   }, [])
   useEffect(() => { if (a !== EMPTY) try { sessionStorage.setItem(KEEP, JSON.stringify({ a, step })) } catch { /* private window */ } }, [a, step])
   useEffect(() => { window.scrollTo(0, 0) }, [step])
+  // Back in the browser goes to the question before, not out of the app
+  useEffect(() => {
+    const pop = () => { setTried(false); setStep((s) => (s === 'building' ? s : here() ?? 'name')) }
+    window.addEventListener('popstate', pop)
+    return () => window.removeEventListener('popstate', pop)
+  }, [])
   useKeepInView(root, step)
 
   const at = STEPS.indexOf(step as never)
-  const next = () => { setTried(false); setStep(at === STEPS.length - 1 ? 'look' : STEPS[at + 1]) }
-  const back = () => { setTried(false); setStep(step === 'look' ? 'products' : STEPS[at - 1]) }
+  const next = () => { const to = at === STEPS.length - 1 ? 'look' : STEPS[at + 1]; setTried(false); window.history.pushState({ onb: to, n: deep() + 1 }, ''); setStep(to) }
+  const back = () => {
+    if (deep()) return window.history.back()
+    const to = step === 'look' ? 'products' : STEPS[at - 1]
+    setTried(false); window.history.replaceState({ onb: to, n: 0 }, ''); setStep(to)
+  }
   const country = a.country ?? 'TH', TH = country === 'TH', app = COUNTRY[country].chatApp
 
   const build = async (themeId: string, keepColours = false) => {
@@ -78,7 +93,7 @@ export function Onboarding() {
     <div className="field">
       <span className="t-label">{t('onb.country.h')}</span>
       <Segmented<Country | ''> label={t('onb.country.h')} value={a.country ?? ''} onChange={(c) => c && set({ country: c, handle: '', lang: null, prods: EMPTY.prods })} options={[{ value: 'TH', label: t('onb.thailand') }, { value: 'ID', label: t('onb.indonesia') }]} />
-      <span className={tried && !a.country ? 'err' : 't-helper'}>{t('onb.country.help')}</span>
+      <span className={tried && !a.country ? 'err' : 't-helper'} role={tried && !a.country ? 'alert' : undefined}>{t(tried && !a.country ? 'onb.country.err' : 'onb.country.help')}</span>
     </div>
     {foot(!!a.name.trim() && !!a.country, false)}
   </>
@@ -144,8 +159,8 @@ export function Onboarding() {
       <div className="onb-stack">
         {a.prods.map((p, i) => (
           <div className="onb-prod" key={i}>
-            <input className="input" aria-label={t('onb.prod.name')} placeholder={t('onb.prod.name')} value={p.name} maxLength={120} onChange={(e) => row(i, { name: e.target.value })} />
-            <input className="input" inputMode="decimal" aria-label={t('onb.prod.price')} placeholder={TH ? '฿' : 'Rp'} value={p.price} maxLength={16} onChange={(e) => row(i, { price: e.target.value })} />
+            <input className={`input ${tried && !rowOk(a, i) && !p.name.trim() ? 'error' : ''}`} aria-label={t('onb.prod.name')} placeholder={t('onb.prod.name')} value={p.name} maxLength={120} onChange={(e) => row(i, { name: e.target.value })} />
+            <input className={`input ${tried && !rowOk(a, i) && !parsePrice(p.price, currencyOf(country)) ? 'error' : ''}`} inputMode="text" aria-label={t('onb.prod.price')} placeholder={TH ? '฿' : 'Rp'} value={p.price} maxLength={16} onChange={(e) => row(i, { price: e.target.value })} />
             {a.prods.length > 1 ? <button type="button" className="btn btn-text btn-icon" aria-label={t('core.delete')} onClick={() => set({ prods: a.prods.filter((_, j) => j !== i) })}><X size={16} /></button> : <span />}
           </div>
         ))}
@@ -196,7 +211,7 @@ function Look({ a, country, onBack, onUse }: { a: Answers; country: Country; onB
         <button className="btn btn-secondary" onClick={() => setAll(true)}>{t('onb.look.all')}</button>
         <button className="btn btn-primary btn-lg" onClick={() => onUse(pick)}>{t('onb.look.use')}</button>
       </div>
-      {all && <Gallery doc={firstDoc(a)} products={[]} country={country} current={looks[0].id} type={CATEGORY_TYPE[category]} onClose={() => setAll(false)} onUse={onUse} />}
+      {all && <Gallery doc={firstDoc(a)} products={[]} country={country} chatHandle={chatHandle(a) ?? undefined} current={looks[0].id} type={CATEGORY_TYPE[category]} onClose={() => setAll(false)} onUse={onUse} />}
     </Card>
   )
 }

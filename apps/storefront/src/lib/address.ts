@@ -13,8 +13,8 @@ export function parseAddress(host: string, pathname: string, rootDomain?: string
     const slug = h.endsWith('.' + root) ? h.slice(0, -root.length - 1) : ''
     return isSlug(slug) ? { slug, rest: pathname || '/', base: '' } : null
   }
-  const m = /^\/s\/([^/]+)(\/.*)?$/.exec(pathname)
-  return m && isSlug(m[1]) ? { slug: m[1], rest: m[2] || '/', base: `/s/${m[1]}` } : null
+  const m = /^\/s\/([^/]+)(\/.*)?$/i.exec(pathname), slug = m?.[1].toLowerCase()
+  return m && slug && isSlug(slug) ? { slug, rest: m[2] || '/', base: `/s/${slug}` } : null
 }
 
 export type Page =
@@ -57,6 +57,7 @@ export function parseRoute(rest: string, search: string, main: Locale, extra?: L
     const n = /^[1-9]\d{0,4}$/.test(raw) ? Number(raw) : 1
     return n > 1 ? { locale, page: { kind: 'products', page: n } } : { redirect: pagePath({ kind: 'products' }, prefixFor(locale, main)) }
   }
+  if (path !== path.toLowerCase()) return { redirect: rest.toLowerCase() + search } // typed with capitals
   const m = /^\/p\/([^/]+)$/.exec(path)
   const code = m && codeFromPath(m[1])
   return { locale, page: m && code ? { kind: 'product', code, part: m[1] } : { kind: 'notFound' } }

@@ -15,6 +15,7 @@ import { Toggle } from '@/ui/kit'
 import { atLimit, matches, move } from './logic'
 import { PageHead, Shell } from './Shell'
 import { useSorting } from './sort'
+import { Waiting } from './Waiting'
 
 const SEARCH_FROM = 8
 
@@ -34,6 +35,7 @@ export function ProductsScreen() {
   return (
     <Shell at="products">
       <PageHead title={t('dash.nav.products')} actions={products.length > 0 && add} />
+      <Waiting />
       {full && <div className="d-banner" role="status"><span className="body">{t('dash.prod.full', { n: MAX_PRODUCTS })}</span></div>}
       {products.length === 0 ? (
         <div className="d-card d-empty">

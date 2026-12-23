@@ -5,6 +5,8 @@ import { isPlaceholder, parseOwnKey } from './images'
 
 export interface EmptyField { sectionId: string; itemId?: string; field: string }
 export const isBlank = (v: unknown) => typeof v !== 'string' || v.trim() === ''
+/** Pasted text can hold tabs and Windows line ends. They become spaces and plain new lines. */
+export const cleanText = (s: string) => s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
 export const str = (v: unknown) => (typeof v === 'string' ? v : '')
 
 /** Fields that carry a `<field>Hint` and are still empty. Buyers never see them. */
@@ -19,10 +21,14 @@ export function emptyFields(doc: StoreDoc): EmptyField[] {
 }
 export const completeFaqItems = (s: Section) => (s.items ?? []).filter((it) => !isBlank(it.props.q) && !isBlank(it.props.a))
 
+/** Tiles with the seller's own photo. The sample ones name goods the shop may not sell, so buyers never get them. */
+export const ownTiles = (s: Section) => (s.items ?? []).filter((it) => !!parseOwnKey(it.props.image))
+
 /** Would a buyer see anything in this section? The editor always draws it. */
 export function hasContent(s: Section): boolean {
   if (s.type === 'faq') return completeFaqItems(s).length > 0
   if (s.type === 'image-with-text') return !isBlank(s.props.text) || (!!parseOwnKey(s.props.image) && !isBlank(s.props.heading)) // a drawn sample picture is not their story
+  if (s.type === 'collection-list') return ownTiles(s).length > 0
   if (s.type === 'testimonials') return (s.items ?? []).some((i) => !isBlank(i.props.quote))
   if (s.type === 'gallery') return (s.items ?? []).some((i) => !isPlaceholder(i.props.image))
   return true

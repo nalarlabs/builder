@@ -3,11 +3,11 @@
 // so "nothing to publish" is only said when buyers would really see no difference.
 import { useMemo } from 'react'
 import type { SummaryLine } from '@store/db'
-import { buildPublicStore, type PublicStore, type Section } from '@store/schema'
+import { buildPublicStore, type PublicStore, type Section, type StoreDoc } from '@store/schema'
 import { useApp } from './app'
 import { same } from './save'
 
-export function listChanges(now: PublicStore, live: PublicStore): SummaryLine[] {
+export function listChanges(now: PublicStore, live: PublicStore, draft?: StoreDoc): SummaryLine[] {
   const out: SummaryLine[] = []
   const add = (key: string, values?: SummaryLine['values']) => out.push(values ? { key, values } : { key })
   if (now.name !== live.name) add('name')
@@ -19,7 +19,7 @@ export function listChanges(now: PublicStore, live: PublicStore): SummaryLine[] 
   if (now.extraLanguage !== live.extraLanguage || now.language !== live.language) add('language')
   const was = new Map(live.doc.sections.map((s) => [s.id, s])), is = new Map(now.doc.sections.map((s) => [s.id, s]))
   for (const s of now.doc.sections) { const o = was.get(s.id); if (!o) add('section_added', { type: s.type }); else if (!sameSection(s, o, now.doc.themeId !== live.doc.themeId)) add('section_changed', { type: s.type }) }
-  for (const s of live.doc.sections) if (!is.has(s.id)) add('section_removed', { type: s.type })
+  for (const s of live.doc.sections) if (!is.has(s.id)) add(draft?.sections.some((x) => x.id === s.id) ? 'section_hidden' : 'section_removed', { type: s.type })
   const order = (a: Section[], b: Map<string, Section>) => a.filter((s) => b.has(s.id)).map((s) => s.id).join()
   if (order(now.doc.sections, was) !== order(live.doc.sections, is)) add('order')
   const p0 = new Map(live.products.map((p) => [p.id, p])), p1 = new Map(now.products.map((p) => [p.id, p]))
@@ -37,6 +37,6 @@ const sameSection = (a: Section, b: Section, template: boolean) => same(template
 export function useChanges(): { never: boolean; lines: SummaryLine[]; now: PublicStore } {
   const { draft: doc, products, store, live } = useApp()
   const now = useMemo(() => buildPublicStore({ country: store.country, chatHandle: store.chatHandle, doc, products }), [doc, products, store.country, store.chatHandle])
-  const lines = useMemo(() => (live ? listChanges(now, live.snapshot) : [{ key: 'first' }]), [now, live])
+  const lines = useMemo(() => (live ? listChanges(now, live.snapshot, doc) : [{ key: 'first' }]), [now, live, doc])
   return { never: !live, lines, now }
 }

@@ -33,7 +33,7 @@
  "dash_check_products": "Add {total} products ({n} of {total})",
  "dash_check_chat": "Add your {app} contact",
  "dash_check_publish": "Publish your store",
- "dash_home_waiting": "{n, plural, one {# change is waiting. Press Publish in the editor.} other {# changes are waiting. Press Publish in the editor.}}",
+ "dash_home_waiting": "{n, plural, one {# change is waiting. Buyers see it after you publish.} other {# changes are waiting. Buyers see them after you publish.}}",
  "dash_link_title": "Your store address",
  "dash_link_notYet": "Your store is not published yet. Publish it to share the link.",
  "dash_link_copy": "Copy",
@@ -54,7 +54,7 @@
  "dash_prod_nowShown": "Product shown",
  "dash_prod_nowHidden": "Product hidden",
  "dash_prod_shown": "Show in store",
- "dash_prod_shownLine": "Buyers can see this product.",
+ "dash_prod_shownLine": "Buyers see it after you publish.",
  "dash_prod_hiddenState": "Hidden from store",
  "dash_prod_hiddenLine": "Buyers can't see it. You keep everything.",
  "dash_prod_notFound": "We could not find this product.",
@@ -64,7 +64,7 @@
  "dash_prod_wasHelp": "Shown crossed out next to the price.",
  "dash_prod_desc": "Description",
  "dash_prod_errName": "Add a name so buyers know what this is.",
- "dash_prod_errPrice": "Add a price, using numbers only.",
+ "dash_prod_errPrice": "Type a price above 0, for example 1290.",
  "dash_prod_errWas": "The old price must be higher than the price.",
  "dash_prod_errStock": "Type how many you have. Use 0 if none.",
  "dash_prod_errOptName": "Give this option a name.",
@@ -94,7 +94,7 @@
  "dash_prod_optName": "Option name",
  "dash_prod_optNamePh": "For example: Size",
  "dash_prod_optValue": "Add a choice",
- "dash_prod_optValuePh": "For example: S",
+ "dash_prod_optValuePh": "For example: Red or M",
  "dash_prod_addValue": "Add",
  "dash_prod_removeOption": "Delete option {name}",
  "dash_prod_removeValue": "Delete {name}",
@@ -146,5 +146,6 @@
  "dash_account_screenHelp": "The language of these menus. Your store text stays as it is.",
  "dash_account_email": "You sign in with",
  "dash_account_signOut": "Sign out",
- "dash_account_unsaved": "Your last changes are not saved yet. Check your connection and try again."
+ "dash_account_unsaved": "Your last changes are not saved yet. Check your connection and try again.",
+ "dash_prod_errValTwice": "One option has the same value twice."
 }

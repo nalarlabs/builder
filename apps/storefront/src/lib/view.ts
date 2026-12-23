@@ -34,6 +34,8 @@ export async function viewFor({ url, rootDomain, mediaBase, read, build }: Input
   const { slug, rest, base } = address
   // '/s/shop/' is '/s/shop'
   if (base && url.pathname === base + '/') return { type: 'redirect', location: base + url.search }
+  // '/s/Shop' typed with a capital is still the shop
+  if (base && !url.pathname.startsWith(base)) return { type: 'redirect', location: base + (rest === '/' ? '' : rest) + url.search }
   const live = await read(slug)
   if (live === null) return { type: 'plain', status: 404, kind: 'noStore' }
   if (live === 'unpublished') {

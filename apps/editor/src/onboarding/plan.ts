@@ -1,6 +1,6 @@
 // The answers, and what they turn into. Kept apart from the screens so it can be tested.
 import { COUNTRY, currencyOf, normalizeHandle, parsePrice, type Country, type Locale, type StoreDoc } from '@store/schema'
-import { CATEGORY_THEME, CATEGORY_TYPE, generateStore, planTemplate, suggestedThemes, themeById, type Category, type Theme } from '@store/templates'
+import { CATEGORY_THEME, CATEGORY_TYPE, fillExtra, generateStore, planTemplate, suggestedThemes, themeById, type Category, type Theme } from '@store/templates'
 
 export interface Answers {
   country: Country | null
@@ -23,6 +23,7 @@ export const chatOk = (a: Answers) => a.noChat || !a.handle.trim() || !!chatHand
 
 /** Rows with something typed. price null = not a price. */
 export const typedProducts = (a: Answers) => a.prods.map((p) => ({ name: p.name.trim(), price: parsePrice(p.price, currencyOf(a.country ?? 'TH')), empty: !p.name.trim() && !p.price.trim() })).filter((p) => !p.empty)
+export const rowOk = (a: Answers, i: number) => typedProducts({ ...a, prods: [a.prods[i]] }).every((p) => p.name && p.price)
 export const productsOk = (a: Answers) => typedProducts(a).every((p) => p.name && p.price !== null && p.price > 0)
 
 /** The 3 looks to offer: our suggestion first; with a second kind of product the last one comes from that kind. */
@@ -35,6 +36,6 @@ export function lookChoices(category: Category, category2?: Category): Theme[] {
 export function firstDoc(a: Answers, themeId?: string, keepColours = false): StoreDoc {
   const category = a.cats[0] ?? 'other', language = mainLanguage(a)
   const doc = generateStore({ storeName: a.name.trim(), category, category2: a.cats[1], country: a.country ?? 'TH', language, hasChat: !!chatHandle(a), themeId: CATEGORY_THEME[category] })
-  if (a.alsoEn && language !== 'en') doc.extraLanguage = 'en'
+  if (a.alsoEn && language !== 'en') { doc.extraLanguage = 'en'; fillExtra(doc) }
   return themeId && themeId !== doc.themeId ? planTemplate(doc, themeId, keepColours) : doc
 }

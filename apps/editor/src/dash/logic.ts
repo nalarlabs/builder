@@ -1,8 +1,9 @@
 // The rules behind Home, Products and Settings. No DOM here, so they can be unit tested.
 import {
-  MAX_PRODUCTS, MAX_VARIANTS, money, parseOwnKey, parsePrice, productSchema, variantKeys,
+  MAX_PRODUCTS, MAX_VARIANTS, cleanText, money, parseOwnKey, parsePrice, productSchema, variantKeys,
   type Country, type Currency, type Locale, type OwnerProduct, type ProductInput, type StoreDoc,
 } from '@store/schema'
+import { fillExtra } from '@store/templates'
 
 export const WANT_PRODUCTS = 3
 
@@ -65,8 +66,7 @@ export function formOf(p: OwnerProduct | undefined, c: Currency, extra?: Locale)
 
 /** A typed value as the server takes it; " / " separates options in a combination, so it can't be inside one. */
 export const cleanValue = (s: string) => clean(s).trim().replace(/\s+\/\s+/g, '/')
-/** Pasted text can hold tabs and Windows line ends, which the server refuses. */
-const clean = (s: string) => s.replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
+const clean = cleanText
 export const digits = (s: string) => s.replace(/\D/g, '').slice(0, 7)
 
 /** The options that really make combinations. */
@@ -86,10 +86,13 @@ export function toInput(f: Form, x: { photos: string[]; currency: Currency; extr
   if (compareAt === null) errors.compareAt = 'dash.prod.errPrice'
   else if (compareAt !== undefined && price !== null && compareAt <= price) errors.compareAt = 'dash.prod.errWas'
 
+  // '30ml' and '30ML' are one value, 'Size' and 'size' one option
+  const low = (s: string) => s.trim().toLocaleLowerCase()
   const options = usedOptions(f.options).map((o) => ({ name: clean(o.name).trim(), values: o.values }))
   const keys = variantKeys(options)
   if (options.some((o) => !o.name)) errors.options = 'dash.prod.errOptName'
-  else if (new Set(options.map((o) => o.name)).size !== options.length) errors.options = 'dash.prod.errOptTwice'
+  else if (new Set(options.map((o) => low(o.name))).size !== options.length) errors.options = 'dash.prod.errOptTwice'
+  else if (options.some((o) => new Set(o.values.map(low)).size !== o.values.length)) errors.options = 'dash.prod.errValTwice'
   else if (keys.length > MAX_VARIANTS) errors.options = 'dash.prod.tooMany'
 
   const variantPrices: Record<string, number> = {}, variantStock: Record<string, number> = {}
@@ -132,6 +135,6 @@ export const storeLanguages = (country: Country): Locale[] => [country === 'TH' 
 export function setLanguages(d: StoreDoc, main: Locale, extra: Locale | undefined) {
   const next = extra === main ? (d.language !== main ? d.language : undefined) : extra
   d.language = main
-  if (next) d.extraLanguage = next
+  if (next) { d.extraLanguage = next; fillExtra(d) }
   else delete d.extraLanguage
 }

@@ -21,6 +21,7 @@ describe('money', () => {
   })
   it('reads what a seller types', () => {
     expect(['1,290', '฿1290.5', '99.999', 'abc', '0', '-5', ''].map((x) => parsePrice(x, 'THB'))).toEqual([129000, 129050, null, null, null, null, null])
+    expect(['15rb', '1,5jt', '45.000,-', '12,5 ribu'].map((x) => parsePrice(x, 'IDR'))).toEqual([15000, 1500000, 45000, 12500])
     expect(['129.000', 'Rp 129000', '1,290,000', '12.5', '0'].map((x) => parsePrice(x, 'IDR'))).toEqual([129000, 129000, 1290000, null, null])
   })
 })
@@ -90,6 +91,9 @@ describe('documents', () => {
       (d) => { d.sections[1].props.image = 'https://evil.example/x.png' }, (d) => { d.sections[1].props.onload = 'x' }, (d) => { d.sections.pop() },
       (d) => { d.sections[1].id = 'h' }, (d) => { d.sections[1].variant = 'nope' }, (d) => { d.secret = 1 }, (d) => { d.extraLanguage = 'th' }, (d) => { d.sections[1].props.heading = 'x'.repeat(500) }, (d) => { d.name = '' },
     ]
+    const tabbed = doc(); tabbed.sections[1].props.heading = '•\tGlow\r\nmore'
+    const ok = parseDoc(tabbed)
+    expect(ok.success && ok.data.sections[1].props.heading).toBe('• Glow\nmore') // pasted from Word
     for (const b of bad) { const d = doc(); b(d); expect(parseDoc(d).success, b.toString()).toBe(false) }
   })
 })

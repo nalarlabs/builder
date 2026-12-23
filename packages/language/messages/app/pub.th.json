@@ -69,5 +69,9 @@
   "pub_line_products_changed": "แก้สินค้า {n} รายการ",
   "pub_line_products_removed": "เอาสินค้าออก {n} รายการ",
   "pub_line_products_order": "เปลี่ยนลำดับสินค้า",
-  "pub_line_restored": "กู้คืนเวอร์ชันเก่า"
+  "pub_line_restored": "กู้คืนเวอร์ชันเก่า",
+  "pub_line_section_hidden": "ซ่อน \"{name}\"",
+  "pub_chk_bare": "หน้าแรกแทบว่างเปล่า ทุกส่วนถูกซ่อนอยู่",
+  "pub_chk_unseen": "ลูกค้าจะยังไม่เห็น \"{name}\" จนกว่าคุณจะใส่รูปของคุณเอง",
+  "pub_chk_addPhoto": "เพิ่มรูป"
 }

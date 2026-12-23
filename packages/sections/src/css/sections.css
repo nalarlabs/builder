@@ -53,7 +53,7 @@
 .sf-ann-in[data-rot] .sf-ann-msg { display: none; }
 .sf-ann-in[data-rot] .sf-ann-msg.sf-on { display: block; }
 @media (prefers-reduced-motion: reduce) { .sf-ann-in[data-rotate] { flex-direction: column; gap: 4px; } .sf-ann-in[data-rotate] .sf-ann-msg + .sf-ann-msg { display: block; } }
-@container store (max-width: 767px) { .sf-root:not([data-mode='edit']) .sf-ann-in:not([data-rotate]) .sf-ann-msg:nth-child(n+2) { display: none; } .sf-root[data-mode='edit'] .sf-ann-in { flex-direction: column; gap: 4px; } }
+@container store (max-width: 767px) { .sf-ann-in:not([data-rotate]) .sf-ann-msg:nth-child(n+2) { display: none; } }
 
 /* header */
 .sf-hdr { border-bottom: 1px solid var(--s-border); z-index: 20; }

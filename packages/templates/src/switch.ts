@@ -36,7 +36,7 @@ export function planTemplate(doc: StoreDoc, themeId: string, keepColours: boolea
     seen.add(s.type)
     if (!first) continue
     if (home.includes(s.type)) {
-      if (s.hidden && !s.off && s.optional && SELF_FILLING.includes(s.type) && hasContent(s)) { s.hidden = false; s.auto = contentOf(s) }
+      if (s.hidden && !s.off && s.optional && SELF_FILLING.includes(s.type) && (s.type === 'collection-list' || hasContent(s))) { s.hidden = false; s.auto = contentOf(s) }
     } else if (!s.hidden && s.auto !== undefined && s.auto === contentOf(s)) { s.hidden = true; s.optional = true; delete s.auto } // switched on by a template, never touched
   }
   // Order: promo bar on top and footer last, always; between them the template's order; sections it does not use come after, before the footer, in their old order.

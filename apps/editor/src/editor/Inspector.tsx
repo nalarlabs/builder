@@ -2,7 +2,7 @@
 // Right panel (a bottom sheet on phones): simple settings first, the rest behind "More options".
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, Image as ImageIcon, LayoutTemplate, Pencil, Plus, ShoppingBag, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
-import { CARD_LAYOUTS, LAYOUTS, MAX_MENU, PRODUCT_LAYOUTS, SECTION_SPEC, SETTING_VALUES, cardLayout, isPlaceholder, isTextKind, layoutId, money, currencyOf, productLayout, str, type FieldSpec, type Item, type Locale, type Section, type StoreDoc } from '@store/schema'
+import { CARD_LAYOUTS, LAYOUTS, MAX_MENU, PRODUCT_LAYOUTS, SECTION_SPEC, SETTING_VALUES, cardLayout, hasContent, isPlaceholder, isTextKind, layoutId, money, currencyOf, productLayout, str, type FieldSpec, type Item, type Locale, type Section, type StoreDoc } from '@store/schema'
 import { ART_KEYS, paletteTheme, themeById } from '@store/templates'
 import { errorKey } from '@/lib/api'
 import { go } from '@/lib/nav'
@@ -75,6 +75,7 @@ export function Inspector({ phone, peek }: { phone?: boolean; peek?: boolean }) 
       ) : <>
         <div className="insp-body">
           {words !== draft.language && <p className="words-note">{t('editor.words.note', { extra: LANGUAGE[words], main: LANGUAGE[draft.language] })}</p>}
+          {s.type === 'collection-list' && !hasContent(s) && <p className="words-note">{t('editor.colNote')}</p>}
           {item ? spec!.fields.map((f) => <Field key={f.key} f={f} s={s} item={item} />) : <SectionFields s={s} phone={phone} />}
         </div>
         <div className="insp-foot">

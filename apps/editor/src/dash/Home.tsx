@@ -5,7 +5,7 @@ import { copyText } from '@/lib/format'
 import { pathTo } from '@/lib/nav'
 import { useT } from '@/lib/words'
 import { useApp } from '@/state/app'
-import { useChanges } from '@/state/changes'
+import { Waiting } from './Waiting'
 import { useStoreAddress } from '@/state/StoreApp'
 import { checklist, WANT_PRODUCTS } from './logic'
 import { LiveBadge, PageHead, Shell } from './Shell'
@@ -13,7 +13,6 @@ import { LiveBadge, PageHead, Shell } from './Shell'
 export function HomeScreen() {
   const t = useT()
   const { draft, products, store, live, toast } = useApp()
-  const { never, lines } = useChanges()
   const { url } = useStoreAddress()
   const steps = checklist({ doc: draft, products: products.length, chatHandle: store.chatHandle, live: !!live })
   const done = steps.filter((s) => s.done).length
@@ -23,12 +22,7 @@ export function HomeScreen() {
   return (
     <Shell at="home">
       <PageHead title={t('core.home')} />
-      {!never && lines.length > 0 && (
-        <div className="d-banner info" role="status">
-          <span className="body">{t('dash.home.waiting', { n: lines.length })}</span>
-          <Link className="btn btn-secondary btn-sm" href={pathTo('editor')}>{t('core.editor')}</Link>
-        </div>
-      )}
+      <Waiting />
       {done < steps.length && (
         <section className="d-card pad" aria-labelledby="chk-h">
           <div className="d-between"><h2 id="chk-h" className="t-title">{t('dash.check.title')}</h2><span className="d-sub">{done}/{steps.length}</span></div>

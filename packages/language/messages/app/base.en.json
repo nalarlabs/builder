@@ -29,7 +29,7 @@
   "err_newer_draft": "Your store was changed in another tab or phone.",
   "err_newer_product": "This product was changed in another tab or phone.",
   "err_no_sender": "We can't send codes right now. Try again later.",
-  "err_not_a_photo": "This file can't be used. Choose a JPG, PNG or WebP photo.",
+  "err_not_a_photo": "This file can't be used. Choose a JPG, PNG or WebP photo. For an iPhone photo (HEIC), add it from the iPhone.",
   "err_not_found": "We could not find this. It may have been deleted.",
   "err_offline": "No connection. Check your internet and try again.",
   "err_otp_expired": "That code has expired. Send a new one.",
@@ -119,7 +119,7 @@
   "onb_name_lead": "This shows at the top of your store. You can change it later.",
   "onb_name_ph": "For example: the name buyers know you by",
   "onb_prod_add": "Add another",
-  "onb_prod_bad": "Type a name and a price, or clear this row.",
+  "onb_prod_bad": "Each product needs a name and a price above 0, for example 1290. Or clear the row.",
   "onb_prod_h": "Add up to 3 products now",
   "onb_prod_lead": "Only a name and a price. Skip it and your store shows empty \"Add your product\" cards until you add one.",
   "onb_prod_name": "Product name",
@@ -140,5 +140,6 @@
   "onb_where_shopee": "Shopee",
   "onb_where_social": "Instagram / Facebook",
   "onb_where_tiktok": "TikTok Shop",
-  "onb_where_tokopedia": "Tokopedia"
+  "onb_where_tokopedia": "Tokopedia",
+  "onb_country_err": "Choose your country."
 }

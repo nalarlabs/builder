@@ -69,5 +69,9 @@
   "pub_line_products_changed": "{n, plural, one {1 product changed} other {# products changed}}",
   "pub_line_products_removed": "{n, plural, one {1 product taken off} other {# products taken off}}",
   "pub_line_products_order": "New product order",
-  "pub_line_restored": "Restored an older version"
+  "pub_line_restored": "Restored an older version",
+  "pub_line_section_hidden": "Hid \"{name}\"",
+  "pub_chk_bare": "Your home page is almost empty: every section is hidden.",
+  "pub_chk_unseen": "Buyers don't see \"{name}\" until you add your own photo there.",
+  "pub_chk_addPhoto": "Add photo"
 }

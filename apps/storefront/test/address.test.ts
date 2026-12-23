@@ -6,8 +6,13 @@ describe('store on a path', () => {
     expect(parseAddress('localhost:4321', '/s/my-shop')).toEqual({ slug: 'my-shop', rest: '/', base: '/s/my-shop' })
     expect(parseAddress('localhost:4321', '/s/my-shop/en/p/x-abcd1234')).toEqual({ slug: 'my-shop', rest: '/en/p/x-abcd1234', base: '/s/my-shop' })
   })
+  it('knows a shop typed with capitals', () => {
+    expect(parseAddress('localhost', '/S/My-Shop')).toEqual({ slug: 'my-shop', rest: '/', base: '/s/my-shop' })
+    expect(parseRoute('/Products', '', 'th')).toEqual({ redirect: '/products' })
+    expect(parseRoute('/en/P/Soap-abcd1234', '', 'th', 'en')).toEqual({ redirect: '/en/p/soap-abcd1234' })
+  })
   it('refuses everything else', () => {
-    for (const p of ['/', '/s', '/s/', '/s//x', '/S/my-shop', '/s/My-Shop', '/s/../etc', '/s/%2e%2e', '/s/a', '/s/a--b', '/s/admin', '/shop/my-shop'])
+    for (const p of ['/', '/s', '/s/', '/s//x', '/s/../etc', '/s/%2e%2e', '/s/a', '/s/a--b', '/s/admin', '/shop/my-shop'])
       expect(parseAddress('localhost', p), p).toBeNull()
   })
 })

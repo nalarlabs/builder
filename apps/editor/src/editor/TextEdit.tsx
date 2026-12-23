@@ -9,7 +9,7 @@ import Link from '@tiptap/extension-link'
 import Paragraph from '@tiptap/extension-paragraph'
 import Text from '@tiptap/extension-text'
 import { Placeholder, UndoRedo } from '@tiptap/extensions'
-import { formatRich, parseRich, safeHref, type Line, type Run } from '@store/schema'
+import { cleanText, formatRich, parseRich, safeHref, type Line, type Run } from '@store/schema'
 import type { TextEditorProps } from '@store/sections'
 import { tt } from '@/lib/words'
 import { commitEdit, liveWords } from './actions'
@@ -54,7 +54,7 @@ export function TextEdit({ sectionId, itemId, field, value, rich, max }: TextEdi
         // Pasted text comes in plain, cut at the length that still looks good.
         handlePaste: (view, e) => {
           const { from, to } = view.state.selection, room = max - size(view.state.doc.toJSON()) + view.state.doc.textBetween(from, to, '\n').length
-          const text = (e.clipboardData?.getData('text/plain') ?? '').replace(/\r\n?/g, '\n').slice(0, Math.max(0, room))
+          const text = cleanText(e.clipboardData?.getData('text/plain') ?? '').slice(0, Math.max(0, room))
           if (text && rich) editor.commands.insertContent(toContent(formatRich(text.split('\n').map((t) => [{ text: t }])), true).content!)
           else if (text) view.dispatch(view.state.tr.insertText(text.replace(/\n+/g, ' ')))
           return true

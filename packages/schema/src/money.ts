@@ -16,8 +16,11 @@ export const MAX_PRICE: Record<Currency, number> = { THB: 100_000_000_00, IDR: 1
 
 /** What a seller typed, as minor units. null = not a price. "1,290" and "1.290" both read as 1290 where that is the custom. */
 export function parsePrice(text: string, currency: Currency): number | null {
-  let s = text.replace(/[฿\s\u00a0]|Rp\.?|THB|IDR/gi, '')
+  let s = text.replace(/[฿\s\u00a0]|Rp\.?|THB|IDR|,-$/gi, '')
   if (!s) return null
+  // '15rb' and '1,5jt' are how prices are written in Indonesian chats
+  const short = currency === 'IDR' && /^(\d{1,4})(?:[.,](\d{1,2}))?(rb|ribu|k|jt|juta)$/i.exec(s)
+  if (short) s = String(Math.round(Number(`${short[1]}.${short[2] ?? 0}`) * (/^j/i.test(short[3]) ? 1_000_000 : 1000)))
   if (currency === 'IDR') s = s.replace(/[.,](?=\d{3}(?:\D|$))/g, '')
   else s = s.replace(/,(?=\d{3}(?:\D|$))/g, '')
   if (currency === 'IDR' ? !/^\d+$/.test(s) : !/^\d+(?:\.\d{1,2})?$/.test(s)) return null

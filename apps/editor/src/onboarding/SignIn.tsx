@@ -11,14 +11,19 @@ const AGAIN = 45
 export function SignIn() {
   const t = useT()
   const [email, setEmail] = useState(''), [sentTo, setSentTo] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false)
+  useEffect(() => {
+    const pop = () => { if (!window.history.state?.code) setSentTo('') }
+    window.addEventListener('popstate', pop)
+    return () => window.removeEventListener('popstate', pop)
+  }, [])
   const send = async () => {
     if (busy) return
     const to = email.trim().toLowerCase()
     if (!/^[^\s@]+@[^\s@]+\.[a-z0-9-]{2,}$/.test(to)) return setErr(t('err.bad_email'))
     setBusy(true); setErr('')
-    try { await sendCode(to); setSentTo(to) } catch (e) { setErr(t(errorKey(e))) } finally { setBusy(false) }
+    try { await sendCode(to); window.history.pushState({ code: 1 }, ''); setSentTo(to) } catch (e) { setErr(t(errorKey(e))) } finally { setBusy(false) }
   }
-  if (sentTo) return <Shell><CodeStep email={sentTo} onBack={() => setSentTo('')} /></Shell>
+  if (sentTo) return <Shell><CodeStep email={sentTo} onBack={() => window.history.back()} /></Shell>
   return (
     <Shell>
       <Card>

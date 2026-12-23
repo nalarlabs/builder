@@ -132,11 +132,15 @@ export function PublishDialog({ onClose, onEdit }: { onClose: () => void; onEdit
                       </ul>
                     </li>
                   )}
+                  {checks.bare && <li className="warn">{t('pub.chk.bare')}</li>}
+                  {checks.unseen.map((s) => (
+                    <li key={s.id} className="warn">{t('pub.chk.unseen', { name: t(`editor.sec.${s.type}`) })}<button type="button" className="btn btn-text btn-sm" onClick={() => { onClose(); onEdit({ sectionId: s.id, itemId: s.items?.[0]?.id, field: 'image' }) }}>{t('pub.chk.addPhoto')}</button></li>
+                  ))}
                   {checks.noProducts && (
                     <li className="warn">{t('pub.chk.products')}<button type="button" className="btn btn-secondary btn-sm" onClick={() => { onClose(); go('products') }}>{t('pub.chk.addProducts')}</button></li>
                   )}
                   {checks.noChat && <AddChat app={chat} />}
-                  {!checks.empty.length && !checks.noProducts && !checks.noChat && <li className="ok">{t('pub.chk.ok')}</li>}
+                  {!checks.empty.length && !checks.bare && !checks.unseen.length && !checks.noProducts && !checks.noChat && <li className="ok">{t('pub.chk.ok')}</li>}
                 </ul>
 
                 <h3 className="t-title">{t('pub.address')}</h3>

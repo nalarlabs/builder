@@ -29,7 +29,7 @@
   "err_newer_draft": "Tokomu diubah di tab atau HP lain.",
   "err_newer_product": "Produk ini diubah di tab atau HP lain.",
   "err_no_sender": "Kami belum bisa mengirim kode sekarang. Coba lagi nanti.",
-  "err_not_a_photo": "File ini tidak bisa dipakai. Pilih foto JPG, PNG, atau WebP.",
+  "err_not_a_photo": "File ini tidak bisa dipakai. Pilih foto JPG, PNG, atau WebP. Untuk foto iPhone (HEIC), tambahkan langsung dari iPhone.",
   "err_not_found": "Tidak ditemukan. Mungkin sudah dihapus.",
   "err_offline": "Tidak ada koneksi. Periksa internetmu lalu coba lagi.",
   "err_otp_expired": "Kode sudah kedaluwarsa. Kirim kode baru.",
@@ -119,7 +119,7 @@
   "onb_name_lead": "Nama ini tampil di bagian atas tokomu. Bisa diubah nanti.",
   "onb_name_ph": "Contoh: nama yang dikenal pembelimu",
   "onb_prod_add": "Tambah lagi",
-  "onb_prod_bad": "Isi nama dan harga, atau kosongkan baris ini.",
+  "onb_prod_bad": "Tiap produk perlu nama dan harga di atas 0, misalnya 45.000. Atau kosongkan barisnya.",
   "onb_prod_h": "Tambah hingga 3 produk sekarang",
   "onb_prod_lead": "Cukup nama dan harga. Kalau dilewati, tokomu menampilkan kartu \"Tambahkan produkmu\" yang masih kosong sampai kamu menambah produk.",
   "onb_prod_name": "Nama produk",
@@ -140,5 +140,6 @@
   "onb_where_shopee": "Shopee",
   "onb_where_social": "Instagram / Facebook",
   "onb_where_tiktok": "TikTok Shop",
-  "onb_where_tokopedia": "Tokopedia"
+  "onb_where_tokopedia": "Tokopedia",
+  "onb_country_err": "Pilih negaramu."
 }

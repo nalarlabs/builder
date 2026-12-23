@@ -1,6 +1,6 @@
 'use client'
 // Every change the editor makes to the design goes through here, so each one is one undo step.
-import { MAX_SECTIONS, SECTION_SPEC, uid, type I18n, type Item, type PropValue, type Props, type Section, type SectionType, type StoreDoc } from '@store/schema'
+import { MAX_SECTIONS, SECTION_SPEC, cleanText, uid, type I18n, type Item, type PropValue, type Props, type Section, type SectionType, type StoreDoc } from '@store/schema'
 import { newItem, planTemplate, starterSection } from '@store/templates'
 import { tt } from '@/lib/words'
 import { replaceDoc, useApp } from '@/state/app'
@@ -142,7 +142,8 @@ export function commitEdit() {
   before = null
   if (b && app().draft !== b) useApp.setState((s) => ({ past: [...s.past, b].slice(-100), future: [] }))
 }
-export function liveWords(t: Target & { field: string }, value: string | string[]) {
+export function liveWords(t: Target & { field: string }, typed: string | string[]) {
+  const value = Array.isArray(typed) ? typed.map(cleanText) : cleanText(typed)
   const { words } = app()
   liveEdit((d) => {
     const h = holder(d, t)

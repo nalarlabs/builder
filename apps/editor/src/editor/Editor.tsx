@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { ArrowLeft, ChevronDown, Eye, FileText, Layers, Palette, Undo2, X } from 'lucide-react'
 import { publicProducts } from '@store/schema'
+import { useBackCloses } from '@/lib/back'
 import { Gallery } from '@/gallery/Gallery'
 import { go } from '@/lib/nav'
 import { useT, useUiLocale } from '@/lib/words'
@@ -85,6 +86,8 @@ function PhoneEditor({ overlays }: { overlays: ReactNode }) {
   const t = useT(), locale = useUiLocale(), { selection: sel, past } = useApp(), ui = useUi()
   const [tip, setTip] = useState(() => !localStorage.getItem('editor-phone-tip'))
   const mode = ui.editing ? 'closed' : ui.sheetPanel ? 'full' : sel.sectionId || ui.page !== 'home' || ui.product !== undefined ? ui.sheet : 'closed'
+  const closeSheet = () => ui.set({ sheetPanel: undefined, sheet: 'closed', product: undefined })
+  useBackCloses(mode !== 'closed' && !ui.gallery, closeSheet)
   const cover = 56 + (mode === 'closed' ? 0 : Math.round(window.innerHeight * SHARE[mode])) + (ui.editing ? 56 : 0)
   return (
     <div className="ed ed-phone ui" lang={locale}>
@@ -102,7 +105,7 @@ function PhoneEditor({ overlays }: { overlays: ReactNode }) {
         <div className={'sheet sheet-' + mode} style={{ height: SHARE[mode] * 100 + 'dvh' }} role="region" aria-label={t('editor.inspector')}>
           <div className="sheet-grip">
             {!ui.sheetPanel && <button className="grab" aria-label={t('editor.sheet.resize')} onClick={() => ui.set({ sheet: mode === 'peek' ? 'half' : mode === 'half' ? 'full' : 'peek' })} />}
-            <button className="btn btn-text btn-icon big" aria-label={t('core.close')} onClick={() => ui.set({ sheetPanel: undefined, sheet: 'closed', product: undefined })}><X size={18} /></button>
+            <button className="btn btn-text btn-icon big" aria-label={t('core.close')} onClick={closeSheet}><X size={18} /></button>
           </div>
           <div className="sheet-body">{ui.sheetPanel ? <PanelTab tab={ui.sheetPanel} phone /> : ui.product !== undefined ? <ProductNote /> : <Inspector phone peek={mode === 'peek' && ui.page === 'home'} />}</div>
         </div>

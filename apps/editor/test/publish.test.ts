@@ -1,8 +1,9 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { THEMES, themeStrings } from '@store/templates'
-import { SECTION_TYPES, type OwnerProduct, type StoreDoc } from '@store/schema'
+import { SECTION_TYPES, buildPublicStore, type OwnerProduct, type StoreDoc } from '@store/schema'
 import { LINE_KEYS, lineWords, previousVersion, quickChecks, summaryText } from '@/publish/summary'
+import { listChanges } from '@/state/changes'
 import type { T } from '@/lib/words'
 import type { VersionInfo } from '@/server/stores'
 
@@ -46,10 +47,19 @@ const product = (hidden: boolean) => ({ id: 'p', code: 'c', name: 'Tee', descrip
 describe('quick checks', () => {
   it('lists each section with empty text once, and not hidden sections', () => {
     const draft = doc([section('a', { headingHint: 'x', textHint: 'y' }), section('b', { headingHint: 'x' }, true), section('c', { headingHint: 'x', heading: 'Hi' })])
-    expect(quickChecks({ draft, products: [product(false)], chatHandle: '@shop' })).toEqual({ empty: [{ sectionId: 'a', field: 'heading' }], noProducts: false, noChat: false })
+    expect(quickChecks({ draft, products: [product(false)], chatHandle: '@shop' })).toEqual({ empty: [{ sectionId: 'a', field: 'heading' }], noProducts: false, noChat: false, bare: false, unseen: [] })
   })
   it('says when buyers would see no products and cannot chat', () => {
-    expect(quickChecks({ draft: doc([]), products: [product(true)], chatHandle: '' })).toEqual({ empty: [], noProducts: true, noChat: true })
+    expect(quickChecks({ draft: doc([]), products: [product(true)], chatHandle: '' })).toEqual({ empty: [], noProducts: true, noChat: true, bare: true, unseen: [] })
+  })
+})
+
+describe('what changed', () => {
+  const live = (sections: StoreDoc['sections']) => buildPublicStore({ country: 'TH', doc: doc(sections), products: [] })
+  it('says hidden for a hidden section and removed for a deleted one', () => {
+    const was = live([section('a', { heading: 'A' }), section('b', { heading: 'B' })])
+    const draft = doc([section('a', { heading: 'A' }, true)])
+    expect(listChanges(buildPublicStore({ country: 'TH', doc: draft, products: [] }), was, draft).map((l) => l.key)).toEqual(['section_hidden', 'section_removed'])
   })
 })
 

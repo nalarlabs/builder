@@ -33,7 +33,7 @@
  "dash_check_products": "Tambahkan {total} produk ({n} dari {total})",
  "dash_check_chat": "Tambahkan kontak {app}",
  "dash_check_publish": "Terbitkan tokomu",
- "dash_home_waiting": "{n} perubahan menunggu. Tekan Terbitkan di editor.",
+ "dash_home_waiting": "{n} perubahan menunggu. Pembeli melihatnya setelah kamu terbitkan.",
  "dash_link_title": "Alamat tokomu",
  "dash_link_notYet": "Tokomu belum diterbitkan. Terbitkan dulu untuk membagikan tautannya.",
  "dash_link_copy": "Salin",
@@ -54,7 +54,7 @@
  "dash_prod_nowShown": "Produk ditampilkan",
  "dash_prod_nowHidden": "Produk disembunyikan",
  "dash_prod_shown": "Tampilkan di toko",
- "dash_prod_shownLine": "Pembeli bisa melihat produk ini.",
+ "dash_prod_shownLine": "Pembeli melihatnya setelah kamu terbitkan.",
  "dash_prod_hiddenState": "Disembunyikan dari toko",
  "dash_prod_hiddenLine": "Pembeli tidak bisa melihatnya. Datanya tetap ada.",
  "dash_prod_notFound": "Produk ini tidak ditemukan.",
@@ -64,7 +64,7 @@
  "dash_prod_wasHelp": "Ditampilkan dicoret di samping harga.",
  "dash_prod_desc": "Deskripsi",
  "dash_prod_errName": "Isi nama agar pembeli tahu ini produk apa.",
- "dash_prod_errPrice": "Isi harga, hanya angka.",
+ "dash_prod_errPrice": "Isi harga di atas 0, misalnya 45.000.",
  "dash_prod_errWas": "Harga lama harus lebih tinggi dari harga jual.",
  "dash_prod_errStock": "Isi jumlah yang ada. Tulis 0 kalau habis.",
  "dash_prod_errOptName": "Beri nama pilihan ini.",
@@ -94,7 +94,7 @@
  "dash_prod_optName": "Nama pilihan",
  "dash_prod_optNamePh": "Contoh: Ukuran",
  "dash_prod_optValue": "Tambah nilai",
- "dash_prod_optValuePh": "Contoh: S",
+ "dash_prod_optValuePh": "Contoh: Merah atau M",
  "dash_prod_addValue": "Tambah",
  "dash_prod_removeOption": "Hapus pilihan {name}",
  "dash_prod_removeValue": "Hapus {name}",
@@ -146,5 +146,6 @@
  "dash_account_screenHelp": "Bahasa menu ini. Teks tokomu tidak berubah.",
  "dash_account_email": "Kamu masuk dengan",
  "dash_account_signOut": "Keluar",
- "dash_account_unsaved": "Perubahan terakhir belum tersimpan. Cek koneksimu lalu coba lagi."
+ "dash_account_unsaved": "Perubahan terakhir belum tersimpan. Cek koneksimu lalu coba lagi.",
+ "dash_prod_errValTwice": "Ada pilihan yang sama ditulis dua kali."
 }

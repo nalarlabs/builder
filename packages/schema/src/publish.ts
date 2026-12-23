@@ -2,7 +2,7 @@
 import type { Country, I18n, Item, Locale, OwnerProduct, Props, PublicStore, Section, StoreDoc } from './types'
 import { SECTION_SPEC, isTextKind, type FieldSpec } from './spec'
 import { chatFor } from './chat'
-import { completeFaqItems } from './doc'
+import { completeFaqItems, ownTiles } from './doc'
 import { currencyOf } from './money'
 import { publicProducts } from './product'
 
@@ -48,6 +48,8 @@ export function buildPublicStore(x: { country: Country; chatHandle?: string | nu
     const { i18n: _drop, ...rest } = p
     return t && (t.name || t.description) ? { ...rest, i18n: { [doc.extraLanguage!]: { ...(t.name ? { name: t.name } : {}), ...(t.description ? { description: t.description } : {}) } } } : rest
   })
+  for (const s of doc.sections) if (s.type === 'collection-list') s.items = ownTiles(s)
+  doc.sections = doc.sections.filter((s) => s.type !== 'collection-list' || s.items!.length)
   // a section may point at a product that is hidden: buyers get no trace of it
   const ids = new Set(products.map((p) => p.id))
   for (const s of doc.sections) if (typeof s.props.productId === 'string' && !ids.has(s.props.productId)) delete s.props.productId

@@ -33,7 +33,7 @@
  "dash_check_products": "เพิ่มสินค้า {total} รายการ ({n}/{total})",
  "dash_check_chat": "เพิ่มช่องทาง {app}",
  "dash_check_publish": "เผยแพร่ร้าน",
- "dash_home_waiting": "มี {n} รายการรอเผยแพร่ กดเผยแพร่ในหน้าแก้ไขร้าน",
+ "dash_home_waiting": "มี {n} รายการรอเผยแพร่ ลูกค้าจะเห็นหลังจากคุณเผยแพร่",
  "dash_link_title": "ลิงก์ร้านของคุณ",
  "dash_link_notYet": "ร้านยังไม่ได้เผยแพร่ เผยแพร่ก่อนจึงจะแชร์ลิงก์ได้",
  "dash_link_copy": "คัดลอก",
@@ -54,7 +54,7 @@
  "dash_prod_nowShown": "แสดงสินค้าแล้ว",
  "dash_prod_nowHidden": "ซ่อนสินค้าแล้ว",
  "dash_prod_shown": "แสดงในร้าน",
- "dash_prod_shownLine": "ลูกค้าเห็นสินค้านี้",
+ "dash_prod_shownLine": "ลูกค้าจะเห็นหลังจากคุณเผยแพร่",
  "dash_prod_hiddenState": "ซ่อนจากร้าน",
  "dash_prod_hiddenLine": "ลูกค้าจะไม่เห็น ข้อมูลยังอยู่ครบ",
  "dash_prod_notFound": "ไม่พบสินค้านี้",
@@ -64,7 +64,7 @@
  "dash_prod_wasHelp": "แสดงแบบขีดฆ่าข้างราคา",
  "dash_prod_desc": "รายละเอียด",
  "dash_prod_errName": "ใส่ชื่อสินค้าเพื่อให้ลูกค้ารู้ว่าคืออะไร",
- "dash_prod_errPrice": "ใส่ราคา เป็นตัวเลขเท่านั้น",
+ "dash_prod_errPrice": "ใส่ราคามากกว่า 0 เช่น 1,290",
  "dash_prod_errWas": "ราคาเดิมต้องสูงกว่าราคาขาย",
  "dash_prod_errStock": "ใส่จำนวนที่มี ถ้าไม่มีให้ใส่ 0",
  "dash_prod_errOptName": "ตั้งชื่อตัวเลือกนี้",
@@ -94,7 +94,7 @@
  "dash_prod_optName": "ชื่อตัวเลือก",
  "dash_prod_optNamePh": "เช่น ไซซ์",
  "dash_prod_optValue": "เพิ่มค่า",
- "dash_prod_optValuePh": "เช่น S",
+ "dash_prod_optValuePh": "เช่น แดง หรือ M",
  "dash_prod_addValue": "เพิ่ม",
  "dash_prod_removeOption": "ลบตัวเลือก {name}",
  "dash_prod_removeValue": "ลบ {name}",
@@ -146,5 +146,6 @@
  "dash_account_screenHelp": "ภาษาของเมนูเหล่านี้ ข้อความในร้านของคุณไม่เปลี่ยน",
  "dash_account_email": "อีเมลที่ใช้เข้าสู่ระบบ",
  "dash_account_signOut": "ออกจากระบบ",
- "dash_account_unsaved": "การแก้ไขล่าสุดยังไม่ได้บันทึก ตรวจอินเทอร์เน็ตแล้วลองใหม่"
+ "dash_account_unsaved": "การแก้ไขล่าสุดยังไม่ได้บันทึก ตรวจอินเทอร์เน็ตแล้วลองใหม่",
+ "dash_prod_errValTwice": "มีตัวเลือกที่ใส่ค่าเดียวกันซ้ำ"
 }

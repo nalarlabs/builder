@@ -5,7 +5,7 @@
 //  - Part 1 stores have a chat button only: no words about paying, carts or checkout.
 //  - Anything the seller must fill in is EMPTY text ('') plus a hint in the sibling prop `<field>Hint`
 //    (props.text = '', props.textHint = 'Write a few lines...'). The editor shows the hint; preview and live show nothing.
-import type { Country, Locale, Props, Section, SectionType, StoreDoc } from '@store/schema'
+import type { Country, I18n, Locale, Props, Section, SectionType, StoreDoc } from '@store/schema'
 import { themeById, type SellerType } from './themes'
 
 export type Category = 'beauty' | 'fashion' | 'home' | 'food' | 'modest' | 'gadgets' | 'homewear' | 'streetwear' | 'other'
@@ -46,7 +46,7 @@ interface CategoryContent {
 }
 
 // Shared neutral copy. Nothing here says how the goods are made, who made them, how fast they ship or how fast we reply.
-const HERO_TEXT = l3('Browse the products and ask us in chat.', 'เลือกดูสินค้าและทักแชทถามได้เลย', 'Lihat produk dan tanya kami lewat chat.')
+const HERO_TEXT = l3('Have a look at our products.', 'เลือกดูสินค้าของเราได้เลย', 'Yuk, lihat produk kami.')
 const STORY_HEADING = l3('About our shop', 'เกี่ยวกับร้านของเรา', 'Tentang toko kami')
 /** Instruction, not content: ships as a hint, never as the text itself. */
 const STORY_HINT = l3('Write a few lines about your shop: what you sell and who it is for.', 'เขียนสั้น ๆ เกี่ยวกับร้านของคุณ: ขายอะไร และเหมาะกับใคร', 'Tulis beberapa kalimat tentang tokomu: apa yang kamu jual dan untuk siapa.')
@@ -148,7 +148,7 @@ export function generateStore(input: GenerateInput): StoreDoc {
     'collection-list': () => ({ props: { heading: COMMON.shopBy[L] }, items: collections.map((c, i) => ({ id: id('it'), type: 'collection', props: { name: c[L], image: art('', i + 1) } })) }),
     'image-with-text': () => ({ props: { heading: C.storyHeading[L], text: '', textHint: C.storyText[L], buttonLabel: COMMON.readStory[L], image: hasArt ? `story-${input.category}` : 'story-ph' } }),
     testimonials: () => ({ props: { heading: COMMON.reviews[L] }, items: [] }), // no invented reviews
-    faq: () => ({ props: { heading: COMMON.faq[L] }, items: C.faq.map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) })) }),
+    faq: () => ({ props: { heading: COMMON.faq[L] }, items: C.faq.filter((f) => input.hasChat || f !== FAQ_ORDER).map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) })) }),
     'chat-order-banner': () => ({ props: { heading: COMMON.chatHeading[L], text: (chat ? COMMON.chatTextTH : COMMON.chatTextID)[L], buttonLabel: (chat ? COMMON.chatBtnTH : COMMON.chatBtnID)[L] } }),
     footer: () => ({ props: { about: COMMON.footerAbout[L] } }),
   }
@@ -171,3 +171,25 @@ export function generateStore(input: GenerateInput): StoreDoc {
   return { name: input.storeName, themeId, category: input.category, language: L, sections }
 }
 
+
+const STARTERS: L3[] = []
+const collect = (x: unknown): void => {
+  if (!x || typeof x !== 'object') return
+  if ('en' in x && 'th' in x && 'id' in x) STARTERS.push(x as L3); else Object.values(x).forEach(collect)
+}
+collect(CONTENT); collect(COMMON)
+
+/** Our own starter words are known in every language: the extra one gets them. What the seller wrote is left alone. */
+export function fillExtra(doc: StoreDoc): void {
+  const from = doc.language, to = doc.extraLanguage
+  if (!to || to === from) return
+  const known = new Map(STARTERS.map((x) => [x[from], x[to]]))
+  const fill = (h: { props: Props; i18n?: I18n }) => {
+    for (const [k, v] of Object.entries(h.props)) {
+      if (k.endsWith('Hint') || h.i18n?.[to]?.[k]?.length) continue
+      const out = typeof v === 'string' ? known.get(v) : Array.isArray(v) && v.length && v.every((x) => known.has(x)) ? v.map((x) => known.get(x)!) : undefined
+      if (out) ((h.i18n ??= {})[to] ??= {})[k] = out
+    }
+  }
+  for (const s of doc.sections) { fill(s); s.items?.forEach(fill) }
+}

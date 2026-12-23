@@ -4,14 +4,15 @@ import { SECTION_TYPES, type Section, type StoreDoc } from './types'
 import { SECTION_SPEC, SETTING_VALUES, MAX_MENU, MAX_SECTIONS, isTextKind, type FieldSpec } from './spec'
 import { CARD_LAYOUTS, LAYOUTS, PRODUCT_LAYOUTS } from './layouts'
 import { MAX_PHOTOS, OWN_KEY, isStoredImageKey } from './images'
+import { cleanText } from './doc'
 import { MAX_OPTIONS, MAX_VARIANTS, variantKeys } from './product'
 
 export const localeSchema = z.enum(['en', 'th', 'id'])
 export const countrySchema = z.enum(['TH', 'ID'])
 const id = z.string().regex(/^[A-Za-z0-9_-]{1,40}$/)
 const themeId = z.string().regex(/^[a-z0-9-]{2,40}$/)
-// letters from any language; no control characters except new lines
-const words = (max: number) => z.string().max(max).refine((s) => !/[\u0000-\u0009\u000b-\u001f\u007f]/.test(s), 'control character')
+// letters from any language; tabs and other control characters become spaces
+const words = (max: number) => z.string().max(max * 2 + 200).transform(cleanText).pipe(z.string().max(max))
 
 function fieldSchema(f: FieldSpec): z.ZodType {
   if (f.kind === 'image') return z.string().max(120).refine(isStoredImageKey, 'not a picture key')

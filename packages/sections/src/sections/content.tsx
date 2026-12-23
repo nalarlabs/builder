@@ -7,9 +7,9 @@ import { Txt } from '../Txt'
 import { ChatHint, ChatLink, Icon, Img, Stars, useChat, useHasPic, useImgMark, useShows } from '../parts'
 
 export function TrustStrip({ section }: SectionProps) {
-  const edit = useStore().mode === 'edit'
+  const { mode, chat } = useStore(), edit = mode === 'edit'
   const compact = withLayout(section).variant === 'compact-bar'
-  const items = (section.items ?? []).filter((it) => edit || str(it.props.title).trim())
+  const items = (section.items ?? []).filter((it) => edit || (str(it.props.title).trim() && (chat || it.props.icon !== 'chat'))) // no chat contact, no promise to chat
   if (!edit && !items.length) return null
   return (
     <SectionShell section={section} className={compact ? 'sf-trust bar' : 'sf-trust'}>
@@ -32,6 +32,7 @@ export function CollectionList({ section }: SectionProps) {
   const v = withLayout(section).variant
   const items = section.items ?? []
   const href = ctx.href({ to: 'products' })
+  if (ctx.mode !== 'edit' && !items.length) return null
   return (
     <SectionShell section={section} className="sf-col">
       <div className="sf-container sf-pad">

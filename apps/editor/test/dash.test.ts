@@ -63,7 +63,7 @@ describe('home, list and settings', () => {
     expect(move([1, 2], 0, 5)).toEqual([1, 2])
   })
   it('swaps the two languages when the second becomes the main one', () => {
-    const d = { language: 'th', extraLanguage: 'en' } as StoreDoc
+    const d = { language: 'th', extraLanguage: 'en', sections: [] } as unknown as StoreDoc
     setLanguages(d, 'en', 'en')
     expect([d.language, d.extraLanguage]).toEqual(['en', 'th'])
     setLanguages(d, 'en', undefined)

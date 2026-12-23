@@ -1,7 +1,7 @@
 'use client'
 // Store name, chat contact, address, languages, search text, and the seller's own account.
 import { useEffect, useState, type FormEvent } from 'react'
-import { isSlug, normalizeHandle, type Locale } from '@store/schema'
+import { cleanText, isSlug, normalizeHandle, type Locale } from '@store/schema'
 import { call, errorKey } from '@/lib/api'
 import { useT } from '@/lib/words'
 import { useApp } from '@/state/app'
@@ -46,7 +46,7 @@ function StoreName() {
     <section className="d-card pad d-stack">
       <Field label={t('dash.store.name')} error={empty ? t('dash.store.errName') : undefined}>
         <input className={`input ${empty ? 'error' : ''}`} value={typed} maxLength={60} aria-invalid={empty || undefined}
-          onChange={(e) => { const v = e.target.value; setTyped(v); if (v.trim()) update((d) => { d.name = v }, keep) }} />
+          onChange={(e) => { const v = cleanText(e.target.value); setTyped(v); if (v.trim()) update((d) => { d.name = v }, keep) }} />
       </Field>
       <AutoSaved />
     </section>
