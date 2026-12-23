@@ -1,0 +1,105 @@
+---
+import { CATEGORIES, MARKETPLACES, type Country } from '../data/fees'
+import { fill } from '../i18n'
+import type { Copy } from '../i18n/types'
+import { estimate } from '../lib/calc'
+import { count, type Lang } from '../lib/numbers'
+import { EXAMPLE_ORDERS, EXAMPLE_PRICE, checkedDate, marketplaceName, sourceLinks, view } from '../lib/view'
+
+type Props = { lang: Lang; t: Copy['calc']; cta: string }
+const { lang, t, cta } = Astro.props
+const country: Country = lang === 'id' ? 'ID' : 'TH'
+const example = { country, marketplace: 'shopee', category: 'clothes', price: EXAMPLE_PRICE[country], orders: EXAMPLE_ORDERS } as const
+const v = view(estimate(example), example, lang, t.ui)
+---
+<section class="calc" id="fees" aria-labelledby="fees-h">
+  <div class="wrap">
+    <h2 id="fees-h">{t.heading}</h2>
+    <p class="lead">{t.intro}</p>
+    <noscript><p class="note">{t.noscript}</p></noscript>
+
+    <div class="calc-grid" data-calc data-lang={lang}>
+      <form class="calc-form" novalidate autocomplete="off">
+        <fieldset>
+          <legend>{t.country}</legend>
+          <div class="choices">
+            {(['TH', 'ID'] as const).map((c) => <label><input type="radio" name="country" value={c} checked={c === country} /><span>{t.countries[c]}</span></label>)}
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>{t.marketplace}</legend>
+          <div class="choices">
+            {MARKETPLACES.map((m) => <label><input type="radio" name="marketplace" value={m} checked={m === 'shopee'} /><span data-market={m}>{marketplaceName(m, country, t.ui)}</span></label>)}
+          </div>
+        </fieldset>
+        <p class="note" data-unconfirmed hidden>{t.ui.unconfirmed}</p>
+        <div class="field" data-category>
+          <label for="c-category">{t.category}</label>
+          <select id="c-category" name="category">
+            {CATEGORIES.map((c) => <option value={c}>{t.categories[c]}</option>)}
+            <option value="own">{t.ownCategory}</option>
+          </select>
+        </div>
+        <div class="field" data-own hidden>
+          <label for="c-own">{t.ownRate}</label>
+          <div class="box"><input id="c-own" name="ownRate" inputmode="decimal" aria-describedby="c-own-hint c-own-err" /><span aria-hidden="true">%</span></div>
+          <p class="hint" id="c-own-hint">{t.ownRateHint}</p>
+          <p class="error" id="c-own-err" hidden>{t.ui.errorRate}</p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="c-price">{t.price}</label>
+            <div class="box"><span data-currency aria-hidden="true">{country === 'TH' ? '฿' : 'Rp'}</span><input id="c-price" name="price" inputmode="decimal" value={count(example.price, lang)} aria-describedby="c-price-hint c-price-err" /></div>
+            <p class="hint" id="c-price-hint">{t.priceHint}</p>
+            <p class="error" id="c-price-err" hidden>{t.ui.errorPrice}</p>
+          </div>
+          <div class="field">
+            <label for="c-orders">{t.orders}</label>
+            <div class="box"><input id="c-orders" name="orders" inputmode="numeric" value={count(example.orders, lang)} aria-describedby="c-orders-err" /></div>
+            <p class="error" id="c-orders-err" hidden>{t.ui.errorOrders}</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="c-extra">{t.extra}</label>
+          <div class="box"><input id="c-extra" name="extraRate" inputmode="decimal" value="0" aria-describedby="c-extra-hint c-extra-err" /><span aria-hidden="true">%</span></div>
+          <p class="hint" id="c-extra-hint">{t.extraHint}</p>
+          <p class="error" id="c-extra-err" hidden>{t.ui.errorRate}</p>
+        </div>
+        <a class="running" href="#result"><span>{t.result}</span> <strong data-running>{v.total}</strong></a>
+      </form>
+
+      <div class="slip" id="result">
+        <h3>{t.result}</h3>
+        <p class="total" data-total>{v.total}</p>
+        <p class="share" data-share>{v.share}</p>
+        <div data-workings>
+          <table>
+            <caption>{t.workings}</caption>
+            <thead class="sr-only"><tr><th scope="col">{t.workings}</th><th scope="col">{t.amount}</th></tr></thead>
+            <tbody><tr><th scope="row">{t.sales}</th><td data-sales>{v.sales}</td></tr></tbody>
+            <tbody class="lines" data-rows>
+              {v.rows.map((r) => <tr><th scope="row">{r.label}<small>{r.how}</small></th><td>{r.amount}</td></tr>)}
+            </tbody>
+            <tfoot><tr><th scope="row">{t.ui.total}</th><td data-sum>{v.total}</td></tr></tfoot>
+          </table>
+          <ul class="notes" data-notes>{v.notes.map((n) => <li>{n}</li>)}</ul>
+        </div>
+        <p class="small">{t.notIncluded}</p>
+        <div class="small" data-sources-box>
+          <p>{fill(t.checked, { date: checkedDate(lang) })} {t.sources}:</p>
+          <ul data-sources>{sourceLinks('shopee', country, t.ui).map((s) => <li><a href={s.url} rel="noreferrer">{s.label}</a></li>)}</ul>
+        </div>
+        <p class="sr-only" role="status" data-spoken></p>
+      </div>
+
+      <div class="honest">
+        <h3>{t.honestHeading}</h3>
+        <ul>{t.honest.map((h) => <li>{h}</li>)}</ul>
+        <a class="button primary" href="#join" data-want="wait">{cta}</a>
+      </div>
+    </div>
+
+  </div>
+  <script type="application/json" id="calc-copy" set:html={JSON.stringify(t.ui)} />
+</section>
+<script>import '../scripts/calculator'</script>

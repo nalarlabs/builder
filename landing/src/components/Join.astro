@@ -1,0 +1,36 @@
+---
+import type { Copy } from '../i18n/types'
+type Props = { t: Copy['join'] }
+const { t } = Astro.props
+---
+<section class="join wrap" id="join" aria-labelledby="join-h">
+  <div>
+    <h2 id="join-h">{t.heading}</h2>
+    <p class="lead">{t.intro}</p>
+  </div>
+  <!-- Preview only. The name and contact fields have no names, there is no address to send to, and the page policy blocks form posts. -->
+  <form data-join novalidate autocomplete="off">
+    <p class="note" id="join-note">{t.preview}</p>
+    <fieldset>
+      <legend>{t.want}</legend>
+      <div class="options">
+        <label><input type="radio" name="want" value="wait" checked /><span><strong>{t.wait}</strong>{t.waitNote}</span></label>
+        <label><input type="radio" name="want" value="talk" /><span><strong>{t.talk}</strong>{t.talkNote}</span></label>
+      </div>
+    </fieldset>
+    <div class="field">
+      <label for="j-name">{t.name}</label>
+      <div class="box"><input id="j-name" type="text" aria-describedby="j-name-err" /></div>
+      <p class="error" id="j-name-err" hidden>{t.missing}</p>
+    </div>
+    <div class="field">
+      <label for="j-contact">{t.contact}</label>
+      <div class="box"><input id="j-contact" type="text" aria-describedby="j-contact-hint j-contact-err" /></div>
+      <p class="hint" id="j-contact-hint">{t.contactHint}</p>
+      <p class="error" id="j-contact-err" hidden>{t.missing}</p>
+    </div>
+    <button class="button primary" type="submit" aria-describedby="join-note">{t.send}</button>
+    <p class="done" role="status" data-done data-text={t.done}></p>
+  </form>
+</section>
+<script>import '../scripts/join'</script>

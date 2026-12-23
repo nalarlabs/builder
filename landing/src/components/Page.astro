@@ -1,0 +1,30 @@
+---
+import interUrl from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url'
+import thaiUrl from '@fontsource-variable/noto-sans-thai/files/noto-sans-thai-thai-wght-normal.woff2?url'
+import '../styles/global.css'
+import { LANGS } from '../i18n'
+import type { Lang } from '../lib/numbers'
+import { BRAND, DRAFT, SITE_URL } from '../site.config'
+
+type Props = { lang: Lang; title: string; description: string; perLanguage?: boolean }
+const { lang, title, description, perLanguage = true } = Astro.props
+// Nothing on this page may send data anywhere: no connections, no form posts, only our own files.
+const policy = "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="Content-Security-Policy" content={policy} />}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{`${title} | ${BRAND}`}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#f6f5f4" />
+    {DRAFT && <meta name="robots" content="noindex" />}
+    {perLanguage && SITE_URL && LANGS.map((l) => <link rel="alternate" hreflang={l} href={`${SITE_URL}/${l}/`} />)}
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preload" href={interUrl} as="font" type="font/woff2" crossorigin />
+    {lang === 'th' && <link rel="preload" href={thaiUrl} as="font" type="font/woff2" crossorigin />}
+  </head>
+  <body><slot /></body>
+</html>

@@ -1,0 +1,16 @@
+---
+import Page from '../components/Page.astro'
+import { LANGS, LANG_NAMES } from '../i18n'
+import { BRAND } from '../site.config'
+---
+<Page lang="en" title="ไทย, Indonesia, English" description="Choose a language: ไทย, Indonesia, English" perLanguage={false}>
+  <main class="choose">
+    <h1>{BRAND}</h1>
+    <ul>{LANGS.map((l) => <li><a class="button ghost" href={`/${l}/`} lang={l}>{LANG_NAMES[l]}</a></li>)}</ul>
+  </main>
+  <script>
+    // Opens the browser's own language. Nothing is remembered.
+    const wanted = navigator.languages.map((l) => l.slice(0, 2).toLowerCase().replace('in', 'id')).find((l) => ['th', 'id', 'en'].includes(l))
+    if (wanted) location.replace(`/${wanted}/`)
+  </script>
+</Page>
