@@ -1,0 +1,6 @@
+.astro/
+.wrangler/
+.cloudflare/
+dist/
+.dev.vars*
+public/_s/

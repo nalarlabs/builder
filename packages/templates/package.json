@@ -1,0 +1,53 @@
+{
+  "name": "@store/templates",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./data/*": "./src/data/*"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@store/schema": "*"
+  },
+  "devDependencies": {
+    "@fontsource/anuphan": "^5.1.0",
+    "@fontsource/bai-jamjuree": "^5.3.1",
+    "@fontsource/baloo-2": "^5.1.0",
+    "@fontsource/chakra-petch": "^5.3.1",
+    "@fontsource/chonburi": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.1.0",
+    "@fontsource/dm-sans": "^5.1.0",
+    "@fontsource/fahkwang": "^5.3.1",
+    "@fontsource/ibm-plex-sans-thai": "^5.1.0",
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/itim": "^5.3.1",
+    "@fontsource/jost": "^5.1.0",
+    "@fontsource/k2d": "^5.3.1",
+    "@fontsource/kanit": "^5.3.1",
+    "@fontsource/kodchasan": "^5.3.1",
+    "@fontsource/krub": "^5.3.1",
+    "@fontsource/maitree": "^5.3.1",
+    "@fontsource/mali": "^5.3.1",
+    "@fontsource/mitr": "^5.1.0",
+    "@fontsource/mulish": "^5.1.0",
+    "@fontsource/niramit": "^5.3.1",
+    "@fontsource/noto-sans-thai": "^5.1.0",
+    "@fontsource/noto-serif-thai": "^5.1.0",
+    "@fontsource/nunito": "^5.1.0",
+    "@fontsource/playfair-display": "^5.1.0",
+    "@fontsource/plus-jakarta-sans": "^5.1.0",
+    "@fontsource/pridi": "^5.3.1",
+    "@fontsource/prompt": "^5.3.1",
+    "@fontsource/sarabun": "^5.1.0",
+    "@fontsource/sriracha": "^5.3.1",
+    "@fontsource/taviraj": "^5.3.1",
+    "@fontsource/trirong": "^5.3.1"
+  }
+}

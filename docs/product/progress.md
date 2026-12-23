@@ -68,3 +68,47 @@ Preview (this branch): https://template-gallery-builder-prototype.dika-460.worke
 - 2026-12-22: Final check: 144 pictures of the 24 templates without layout problems, 1,533 texts readable, 136 tests pass. Not tested: real phones, Safari.
 - 2026-12-22: Founder said ok to merge and deploy. Screens now open in English (they opened in Thai); the store itself still follows the country. Browsers that saved the old Thai default switch to English once.
 - Known limits: demo photos are computer-made; one product card and one product page layout apply to the whole shop; Footer "Simple" hides the shop description; "Side by side" promo shows only the first message on phones; shelf and one-product heroes hide the banner photo (kept, not deleted).
+
+---
+
+# Phase 3, Part 1: the real app
+
+Branch `phase3-part1` (from `main`). Resume from here after a usage limit. How it is built: [architecture.md](../engineering/architecture.md).
+
+| Stage | What | Status |
+|---|---|---|
+| 1 | Foundation: project, tables, access rules, sections and templates as shared packages, CI | Done |
+| 2 | Thin path: email code → onboarding → look → heading → product with photo → publish → live store | Done, proven by `tests/e2e/path.spec.ts` |
+| 3 | Full editor | Built; testing |
+| 4 | Products and photos | Built; testing |
+| 5 | Publish and the live store | Built; testing |
+| 6 | Language and quality | Started |
+
+## Choices made without asking (please check)
+- Product and setting changes go live only on Publish, like the design.
+- Restore brings back the old design with today's products, so prices never go back by accident.
+- The store address can't change after the first publish.
+- The 10 version pictures are drawn from the saved versions, not stored as image files.
+- Until there is a domain, a store opens at `/s/<address>`.
+- One store per seller, at most 500 products.
+- The country is asked on the first onboarding question and can't change later, because prices depend on it.
+- The store is created when the look is picked, so nothing half-made is saved.
+- Photos are public to anyone who has their unguessable address, also before publishing.
+- Starter texts talk about chat only. No cart, payment or delivery words.
+- The footer says "Made with ProSeller". The name is still the working name from the prototype.
+- In long texts, bold and links are possible. No other styling.
+
+## Needs the founder
+1. Email provider: `RESEND_API_KEY` and `EMAIL_FROM`, with a sender domain. Until then nobody can sign in outside a developer's laptop.
+2. Vercel project for `apps/editor`.
+3. Cloudflare Worker project for `apps/storefront`, named `builder-storefront`.
+4. A domain for stores (`STORE_ROOT_DOMAIN`) and the store app's address (`STOREFRONT_URL`).
+5. A public address for the photo bucket (`R2_PUBLIC_URL`).
+6. At deploy: a separate database login for the live store that may only use the role `store_reader`.
+7. Later: SMS and WhatsApp code provider, a Cloudflare token to clear one store's cache.
+8. A test on real phones, and one native read of the Thai and Indonesian words.
+9. Add these names to `.env.example` (the assistant is not allowed to open files that start with `.env`): `RESEND_API_KEY`, `EMAIL_FROM`, `STOREFRONT_URL`, `MEDIA_BASE_URL`, `STORE_ROOT_DOMAIN`, `R2_PUBLIC_URL`.
+
+## Log
+- 2026-12-23: Tables created in the shared dev database after checking it was empty of ours. Tests use a separate Postgres in Docker.
+- 2026-12-23: Thin path passes for one Thai and one Indonesian seller in Chrome.

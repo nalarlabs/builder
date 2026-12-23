@@ -1,0 +1,43 @@
+/* Store base. Use @container store, never @media: the editor's canvas can be any width. */
+.sf-root {
+  container-type: inline-size;
+  container-name: store;
+  font-family: var(--t-font-body);
+  line-height: var(--t-lh-body);
+  font-size: var(--t-fs-body-d);
+  color: #222;
+  background: var(--t-page, #fff);
+  overflow-wrap: anywhere;
+  -webkit-font-smoothing: antialiased;
+}
+.sf-root:lang(th) { line-height: var(--t-lh-body-th); }
+.sf-root *, .sf-root *::before, .sf-root *::after { box-sizing: border-box; }
+.sf-section { background: var(--s-bg); color: var(--s-text); position: relative; }
+.sf-container { max-width: var(--t-container); margin: 0 auto; padding: 0 var(--t-gutter-d); }
+.sf-pad { padding-top: var(--t-section-y-d); padding-bottom: var(--t-section-y-d); }
+.sf-h { font-family: var(--t-font-heading); font-weight: var(--t-heading-weight); color: var(--s-heading); line-height: var(--t-lh-heading); margin: 0; overflow-wrap: anywhere; }
+.sf-root:lang(th) .sf-h { line-height: var(--t-lh-heading-th); }
+.sf-display { font-size: var(--t-fs-display-d); }
+.sf-h1 { font-size: var(--t-fs-h1-d); }
+.sf-h2 { font-size: var(--t-fs-h2-d); }
+.sf-h3 { font-size: var(--t-fs-h3-d); }
+.sf-muted { color: var(--s-muted); }
+.sf-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border-radius: var(--t-r-button); background: var(--s-btn-bg); color: var(--s-btn-text); border: 1.5px solid var(--s-btn-border); font: 600 15px/1.2 var(--t-font-body); cursor: pointer; text-decoration: none; text-align: center; }
+.sf-btn2 { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 24px; border-radius: var(--t-r-button); background: transparent; color: var(--s-btn2-text); border: 1.5px solid var(--s-btn2-border); font: 600 15px/1.2 var(--t-font-body); cursor: pointer; text-decoration: none; text-align: center; }
+@container store (max-width: 767px) {
+  .sf-root { font-size: var(--t-fs-body-m); }
+  .sf-container { padding: 0 var(--t-gutter-m); }
+  .sf-pad { padding-top: var(--t-section-y-m); padding-bottom: var(--t-section-y-m); }
+  .sf-display { font-size: var(--t-fs-display-m); }
+  .sf-h1 { font-size: var(--t-fs-h1-m); }
+  .sf-h2 { font-size: var(--t-fs-h2-m); }
+  .sf-h3 { font-size: var(--t-fs-h3-m); }
+}
+
+/* Thai has no spaces between words: balance headings so they don't end on a one-word line. */
+.sf-root h1, .sf-root h2, .sf-root h3 { text-wrap: balance; line-break: strict; }
+
+/* Unwritten text field (edit mode only): the hint is drawn by CSS, so it can never become real text. */
+.sf-unwritten::before { content: attr(data-hint); color: #7a7a7a; font-style: italic; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.sf-unwritten { cursor: text; }
+.sf-unwritten:not(:empty)::before { display: none; }

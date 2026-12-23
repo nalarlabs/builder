@@ -1,0 +1,10 @@
+{
+  "name": "@store/db",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "sideEffects": ["**/*.css"],
+  "exports": { ".": "./src/index.ts", "./schema": "./src/schema.ts", "./reader": "./src/reader.ts" },
+  "scripts": { "typecheck": "tsc --noEmit" },
+  "dependencies": { "@store/schema": "*", "drizzle-orm": "^0.45.4", "postgres": "^3.4.7" }
+}

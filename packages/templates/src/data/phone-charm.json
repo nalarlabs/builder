@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "phone-charm",
+ "name": {
+  "en": "Phone Charm",
+  "th": "พวงกุญแจมือถือ",
+  "id": "Gantungan HP"
+ },
+ "type": "gadgets",
+ "mood": "playful",
+ "suits": {
+  "en": "Phone cases and cute add-ons",
+  "th": "เคสมือถือและของน่ารัก",
+  "id": "Casing HP dan aksesori lucu"
+ },
+ "style": {
+  "palette": {
+   "primary": "#CF2F55",
+   "accent": "#FFD45C",
+   "background": "#E6F1FF",
+   "text": "#1B2550",
+   "sale": "#B01E3C"
+  },
+  "heading": {
+   "font": "Itim",
+   "weight": 400,
+   "scale": 1
+  },
+  "body": {
+   "font": "Krub"
+  },
+  "corners": "round",
+  "spacing": "compact",
+  "photos": "1:1",
+  "titles": "center",
+  "line": "none",
+  "pattern": "check",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "logo-center",
+  "hero": "shelf",
+  "collection-list": "circles",
+  "product-grid": "carousel",
+  "card": "strip",
+  "featured-product": "stacked",
+  "image-with-text": "window",
+  "product-page": "sheet",
+  "footer": "centered",
+  "chat-order-banner": "floating-button",
+  "trust-strip": "compact-bar",
+  "testimonials": "cards",
+  "faq": "accordion",
+  "gallery": "strip"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#E6F1FF",
+   "surface": "#F6FAFF",
+   "text": "#1B2550",
+   "textMuted": "#586285",
+   "heading": "#1B2550",
+   "buttonPrimaryBg": "#CF2F55",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1B2550",
+   "buttonSecondaryBorder": "#1B2550",
+   "border": "#C6D0E3",
+   "inputBorder": "#7B85A4",
+   "link": "#C72D52",
+   "badgeBg": "#B01E3C",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B01E3C"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E4E1F1",
+   "surface": "#F7F6FB",
+   "text": "#1B2550",
+   "textMuted": "#575D80",
+   "heading": "#1B2550",
+   "buttonPrimaryBg": "#CF2F55",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1B2550",
+   "buttonSecondaryBorder": "#1B2550",
+   "border": "#C4C3D7",
+   "inputBorder": "#7A7D9D",
+   "link": "#B6294B",
+   "badgeBg": "#B01E3C",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B01E3C"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#CF2F55",
+   "surface": "#BA2A4D",
+   "text": "#FFFFFF",
+   "textMuted": "#FCF0F3",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#CF2F55",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#D75070",
+   "inputBorder": "#F1C0CC",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#CF2F55",
+   "saleText": "#FFFFFF"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#1D1226",
+   "surface": "#2D2335",
+   "text": "#E6F1FF",
+   "textMuted": "#9A9CAD",
+   "heading": "#E6F1FF",
+   "buttonPrimaryBg": "#FFD45C",
+   "buttonPrimaryText": "#1D1226",
+   "buttonSecondaryText": "#E6F1FF",
+   "buttonSecondaryBorder": "#E6F1FF",
+   "border": "#3D3649",
+   "inputBorder": "#828293",
+   "link": "#FFD45C",
+   "badgeBg": "#B01E3C",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E5647E"
+  }
+ ]
+}

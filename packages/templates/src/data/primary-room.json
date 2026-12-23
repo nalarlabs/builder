@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "primary-room",
+ "name": {
+  "en": "Primary Room",
+  "th": "ห้องสีสด",
+  "id": "Ruang Warna"
+ },
+ "type": "home",
+ "mood": "bold",
+ "suits": {
+  "en": "Colourful pieces and posters",
+  "th": "ของแต่งบ้านสีสดและโปสเตอร์",
+  "id": "Dekorasi warna-warni dan poster"
+ },
+ "style": {
+  "palette": {
+   "primary": "#1746D1",
+   "accent": "#FFD02E",
+   "background": "#FFFFFF",
+   "text": "#101828",
+   "sale": "#C81E3A"
+  },
+  "heading": {
+   "font": "K2D",
+   "weight": 700,
+   "scale": 1.2
+  },
+  "body": {
+   "font": "K2D"
+  },
+  "corners": "sharp",
+  "spacing": "comfortable",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "stacked",
+  "hero": "frame",
+  "collection-list": "panels",
+  "product-grid": "grid",
+  "card": "strip",
+  "featured-product": "band",
+  "image-with-text": "window",
+  "product-page": "center",
+  "footer": "simple",
+  "chat-order-banner": "bar",
+  "trust-strip": "icons-row",
+  "testimonials": "carousel",
+  "faq": "two-column",
+  "gallery": "mosaic"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-4"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FFFFFF",
+   "surface": "#FFFFFF",
+   "text": "#101828",
+   "textMuted": "#6B707A",
+   "heading": "#101828",
+   "buttonPrimaryBg": "#1746D1",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#101828",
+   "buttonSecondaryBorder": "#101828",
+   "border": "#D9DADD",
+   "inputBorder": "#888C94",
+   "link": "#1746D1",
+   "badgeBg": "#C81E3A",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C81E3A"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E8EDFA",
+   "surface": "#F8FAFE",
+   "text": "#101828",
+   "textMuted": "#626978",
+   "heading": "#101828",
+   "buttonPrimaryBg": "#1746D1",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#101828",
+   "buttonSecondaryBorder": "#101828",
+   "border": "#C5CBD8",
+   "inputBorder": "#7C8391",
+   "link": "#1746D1",
+   "badgeBg": "#C81E3A",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C81E3A"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#1746D1",
+   "surface": "#153FBC",
+   "text": "#FFFFFF",
+   "textMuted": "#CCD6F5",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#1746D1",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#3C64D8",
+   "inputBorder": "#8BA3E8",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#1746D1",
+   "saleText": "#F5BDC6"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#0A142E",
+   "surface": "#1B243D",
+   "text": "#FFFFFF",
+   "textMuted": "#A2A6B0",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFD02E",
+   "buttonPrimaryText": "#0A142E",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#313A4F",
+   "inputBorder": "#858A97",
+   "link": "#FFD02E",
+   "badgeBg": "#C81E3A",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E8647A"
+  }
+ ]
+}

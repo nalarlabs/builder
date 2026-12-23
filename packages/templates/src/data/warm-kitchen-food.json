@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 2,
+ "id": "warm-kitchen-food",
+ "name": {
+  "en": "Warm Kitchen",
+  "th": "ครัวอบอุ่น",
+  "id": "Dapur Hangat"
+ },
+ "type": "food",
+ "mood": "warm",
+ "suits": {
+  "en": "Ready meals and everyday snacks",
+  "th": "อาหารพร้อมทานและขนมทั่วไป",
+  "id": "Makanan siap saji dan camilan harian"
+ },
+ "style": {
+  "palette": {
+   "primary": "#D9480F",
+   "accent": "#2F7D4F",
+   "background": "#FFF8EC",
+   "text": "#2B1D14",
+   "sale": "#C62828"
+  },
+  "heading": {
+   "font": "Baloo 2",
+   "weight": 700,
+   "scale": 1
+  },
+  "body": {
+   "font": "Nunito"
+  },
+  "corners": "round",
+  "spacing": "comfortable",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "stacked",
+  "hero": "shelf",
+  "collection-list": "circles",
+  "product-grid": "grid-large",
+  "card": "boxed",
+  "featured-product": "side-by-side",
+  "image-with-text": "image-right",
+  "product-page": "side",
+  "footer": "columns",
+  "chat-order-banner": "floating-button",
+  "trust-strip": "icons-row",
+  "testimonials": "cards",
+  "faq": "two-column",
+  "gallery": "strip"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FFF8EC",
+   "surface": "#FFFDF8",
+   "text": "#2B1D14",
+   "textMuted": "#7C7066",
+   "heading": "#2B1D14",
+   "buttonPrimaryBg": "#CF450E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2B1D14",
+   "buttonSecondaryBorder": "#2B1D14",
+   "border": "#DDD5C9",
+   "inputBorder": "#958B80",
+   "link": "#C6420E",
+   "badgeBg": "#C62828",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C62828"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#FCEADA",
+   "surface": "#FEF9F4",
+   "text": "#2B1D14",
+   "textMuted": "#6A5B4F",
+   "heading": "#2B1D14",
+   "buttonPrimaryBg": "#CF450E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2B1D14",
+   "buttonSecondaryBorder": "#2B1D14",
+   "border": "#DBC9BA",
+   "inputBorder": "#948477",
+   "link": "#BC3F0D",
+   "badgeBg": "#C62828",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C62828"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#CF450E",
+   "surface": "#BA3E0D",
+   "text": "#FFFFFF",
+   "textMuted": "#FFFFFF",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#CF450E",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#D76335",
+   "inputBorder": "#F1CABA",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#CF450E",
+   "saleText": "#FFFFFF"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#2D160B",
+   "surface": "#3C261C",
+   "text": "#FFF8EC",
+   "textMuted": "#AFA297",
+   "heading": "#FFF8EC",
+   "buttonPrimaryBg": "#3A9B62",
+   "buttonPrimaryText": "#2D160B",
+   "buttonSecondaryText": "#FFF8EC",
+   "buttonSecondaryBorder": "#FFF8EC",
+   "border": "#4F3A2F",
+   "inputBorder": "#96877C",
+   "link": "#40A96B",
+   "badgeBg": "#C62828",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E27272"
+  }
+ ]
+}

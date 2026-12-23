@@ -1,0 +1,18 @@
+// The Worker's settings (the Astro adapter reads this file, not wrangler.jsonc). No secrets, account or routes here.
+
+/** A plain setting, written into the Worker only when it is set in the environment of the start or build. */
+const text = (name: string) => (process.env[name] ? { [name]: { type: 'text' as const, value: process.env[name]! } } : {})
+
+export default {
+  worker: {
+    name: 'builder-storefront',
+    compatibilityDate: '2026-12-01',
+    compatibilityFlags: ['nodejs_compat'],
+    env: {
+      // on your machine this comes from the environment; on Cloudflare it is stored as a secret
+      DATABASE_URL: { type: 'secret' as const },
+      ...text('MEDIA_BASE_URL'),
+      ...text('STORE_ROOT_DOMAIN'),
+    },
+  },
+}

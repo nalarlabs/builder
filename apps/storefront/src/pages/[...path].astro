@@ -1,0 +1,48 @@
+---
+import { env } from 'cloudflare:workers'
+import { DATABASE_URL, MEDIA_BASE_URL, STORE_ROOT_DOMAIN } from 'astro:env/server'
+import { readLiveStore } from '@store/db/reader'
+import StorePage from '../components/StorePage'
+import Page from '../components/Page.astro'
+import { DEFAULT_MEDIA } from '../lib/images'
+import { plainPage } from '../lib/plain'
+import { viewFor, type View } from '../lib/view'
+
+const method = Astro.request.method
+if (method !== 'GET' && method !== 'HEAD') return new Response('Method not allowed', { status: 405, headers: { allow: 'GET, HEAD' } })
+
+const html = (body: string, status: number, headers: Record<string, string> = {}) => new Response(body, { status, headers: { 'content-type': 'text/html; charset=utf-8', ...headers } })
+let view: View
+try {
+  view = await viewFor({
+    url: Astro.url, rootDomain: STORE_ROOT_DOMAIN, mediaBase: MEDIA_BASE_URL || DEFAULT_MEDIA, build: __BUILD__,
+    read: (slug) => {
+      // a Hyperdrive binding can replace the plain address later without code changes
+      const url = (env as { HYPERDRIVE?: { connectionString: string } }).HYPERDRIVE?.connectionString ?? DATABASE_URL
+      if (!url) throw Object.assign(new Error('not set'), { code: 'NO_DATABASE_URL' })
+      return readLiveStore(url, slug)
+    },
+  })
+} catch (e) {
+  // never the message: it can hold the database address or the query
+  const err = e as { code?: string; name?: string }
+  console.error('store read failed', err?.code ?? err?.name ?? 'unknown')
+  return html(plainPage('down'), 503, { 'retry-after': '30', 'cache-control': 'no-store' })
+}
+
+const fresh = 'public, max-age=0, must-revalidate'
+if (view.type === 'redirect') return new Response(null, { status: 301, headers: { location: view.location, 'cache-control': fresh } })
+if (view.type === 'text') return new Response(view.body, { status: view.status, headers: { 'content-type': view.contentType, 'cache-control': fresh } })
+if (view.type === 'plain') return html(plainPage(view.kind), view.status, { 'cache-control': fresh, 'x-robots-tag': 'noindex' })
+
+if (view.etag) {
+  const seen = Astro.request.headers.get('if-none-match')?.split(',').map((s) => s.trim().replace(/^W\//, ''))
+  if (seen?.includes(view.etag.replace(/^W\//, ''))) return new Response(null, { status: 304, headers: { etag: view.etag, 'cache-control': fresh } })
+  Astro.response.headers.set('etag', view.etag)
+}
+Astro.response.status = view.status
+Astro.response.headers.set('cache-control', fresh)
+---
+<Page head={view.head}>
+  <StorePage ctx={view.ctx} page={view.page} />
+</Page>

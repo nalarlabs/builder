@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "clean-minimal-fashion",
+ "name": {
+  "en": "Clean Minimal",
+  "th": "เรียบมินิมอล",
+  "id": "Minimal Bersih"
+ },
+ "type": "fashion",
+ "mood": "calm",
+ "suits": {
+  "en": "Basics and everyday clothes",
+  "th": "เสื้อผ้าเรียบ ๆ ใส่ได้ทุกวัน",
+  "id": "Baju basic untuk sehari-hari"
+ },
+ "style": {
+  "palette": {
+   "primary": "#2B3A55",
+   "accent": "#C9553D",
+   "background": "#F7F5F2",
+   "text": "#1A1A1A",
+   "sale": "#B3261E"
+  },
+  "heading": {
+   "font": "Jost",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "Inter"
+  },
+  "corners": "soft",
+  "spacing": "comfortable",
+  "photos": "4:5",
+  "titles": "left",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "logo-center",
+  "hero": "half",
+  "collection-list": "tiles",
+  "product-grid": "grid",
+  "card": "plain",
+  "featured-product": "side-by-side",
+  "image-with-text": "image-left",
+  "product-page": "wall",
+  "footer": "columns",
+  "chat-order-banner": "bar",
+  "trust-strip": "icons-row",
+  "testimonials": "quote-single",
+  "faq": "two-column",
+  "gallery": "grid"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-4"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "trust-strip",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#F7F5F2",
+   "surface": "#FCFCFA",
+   "text": "#1A1A1A",
+   "textMuted": "#6E6D6C",
+   "heading": "#1A1A1A",
+   "buttonPrimaryBg": "#2B3A55",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1A1A1A",
+   "buttonSecondaryBorder": "#1A1A1A",
+   "border": "#D4D2CF",
+   "inputBorder": "#898886",
+   "link": "#2B3A55",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#E7E6E5",
+   "surface": "#F8F8F7",
+   "text": "#1A1A1A",
+   "textMuted": "#585757",
+   "heading": "#1A1A1A",
+   "buttonPrimaryBg": "#2B3A55",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#1A1A1A",
+   "buttonSecondaryBorder": "#1A1A1A",
+   "border": "#C6C5C5",
+   "inputBorder": "#818080",
+   "link": "#2B3A55",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B3261E"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#2B3A55",
+   "surface": "#27344D",
+   "text": "#FFFFFF",
+   "textMuted": "#AEB4BE",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#2B3A55",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#4D5A70",
+   "inputBorder": "#959DAA",
+   "link": "#FFFFFF",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#EB8E89"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#181B20",
+   "surface": "#282B30",
+   "text": "#F7F5F2",
+   "textMuted": "#A2A2A2",
+   "heading": "#F7F5F2",
+   "buttonPrimaryBg": "#CD634D",
+   "buttonPrimaryText": "#181B20",
+   "buttonSecondaryText": "#F7F5F2",
+   "buttonSecondaryBorder": "#F7F5F2",
+   "border": "#3C3E42",
+   "inputBorder": "#888889",
+   "link": "#D47865",
+   "badgeBg": "#B3261E",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E56D66"
+  }
+ ]
+}
