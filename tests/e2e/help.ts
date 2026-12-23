@@ -15,6 +15,8 @@ export async function codeFor(email: string): Promise<string> {
   return code
 }
 export async function signIn(page: Page, email = newEmail()) {
+  // each test counts as its own visitor: the limit per address is real, and tested in the unit tests
+  await page.setExtraHTTPHeaders({ 'x-real-ip': `test-${randomUUID()}` })
   await page.goto('/signin')
   await page.locator('input[name=email]').fill(email)
   await page.locator('form button').click()
@@ -22,6 +24,7 @@ export async function signIn(page: Page, email = newEmail()) {
   await expect(boxes).toHaveCount(6)
   await boxes.first().fill(await codeFor(email))
   await page.waitForURL(/\/(onboarding|stores)/)
+  await page.setExtraHTTPHeaders({})
   return email
 }
 export interface Shop { country: 'TH' | 'ID'; name: string; handle: string; category?: string; also?: boolean; products?: [string, string][] }

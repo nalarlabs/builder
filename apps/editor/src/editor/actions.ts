@@ -89,11 +89,12 @@ export function deleteSection(id: string) {
   app().select({})
   app().toast(tt('editor.toast.deleted', { name: sectionName(s.type) }), undoButton())
 }
-/** "Questions", "Questions 2": a second section of a type gets its heading or a number. */
+/** "Questions", "Questions 2": a second section of a type gets a number; a ready-made extra one is known by its heading. */
 export function sectionLabel(sections: Section[], s: Section) {
-  const same = sections.filter((x) => x.type === s.type)
-  if (same.length < 2) return sectionName(s.type)
-  return s.optional && typeof s.props.heading === 'string' && s.props.heading.trim() ? s.props.heading.trim() : `${sectionName(s.type)} ${same.indexOf(s) + 1}`
+  const own = (x: Section) => (x.optional && typeof x.props.heading === 'string' ? x.props.heading.trim() : ''), all = sections.filter((x) => x.type === s.type)
+  if (all.length < 2) return sectionName(s.type)
+  const same = all.filter((x) => !own(x))
+  return own(s) || (same.length < 2 ? sectionName(s.type) : `${sectionName(s.type)} ${same.indexOf(s) + 1}`)
 }
 export const setSection = (id: string, x: Partial<Pick<Section, 'variant' | 'scheme'>>) => update((d) => { const s = find(d, id); if (s) Object.assign(s, x) })
 export const setShowOn = (id: string, device: 'phone' | 'desktop', show: boolean) => update((d) => { const s = find(d, id); if (s) s.hiddenOn = { ...s.hiddenOn, [device]: !show } })

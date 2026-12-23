@@ -82,6 +82,12 @@ export function Canvas({ phone, bottomPad = 0 }: { phone?: boolean; bottomPad?: 
   // ---------- scrolling ----------
   useEffect(() => { scrollRef.current?.scrollTo({ top: 0 }); screenRef.current?.scrollTo({ top: 0 }) }, [ui.page])
   useEffect(() => { if (ui.scrollTo) find(storeRef.current, { sectionId: ui.scrollTo.id })?.scrollIntoView({ block: phone ? 'start' : 'center', behavior: 'smooth' }) }, [ui.scrollTo, phone])
+  // laptop: another screen size keeps your place
+  useEffect(() => {
+    const id = useApp.getState().selection.sectionId
+    const at = setTimeout(() => { if (id && !phone) find(storeRef.current, { sectionId: id })?.scrollIntoView({ block: 'center' }) }, 120)
+    return () => clearTimeout(at)
+  }, [device, phone])
   // phone: what is chosen stays fully visible above the sheet
   useEffect(() => {
     if (!phone || !selection.sectionId || ui.editing) return
