@@ -50,6 +50,10 @@ Short plan. The code comments say the rest. Status: [progress.md](../product/pro
 
 A 6-digit code by email (Better Auth). A sender is one small file with `send({ to, code, locale })`; SMS and WhatsApp become new senders and a way to type a phone number. Without an email provider, codes are printed in the terminal on a developer's laptop only. That file is not in a production build (`npm run test:production` proves it).
 
+## The live store and the database
+
+Supabase signs its own certificate, and Cloudflare's runtime only accepts public ones. So on Cloudflare the store reaches the database through **Hyperdrive** (Cloudflare's database link), as the binding `HYPERDRIVE`. On a laptop `npm run dev` starts a small bridge that does the same (`scripts/db-relay.mjs`).
+
 ## Photos
 
 Shrunk in the browser → checked on the server by content, not by name → drawn again in up to 4 widths as WebP, which drops location and camera data → saved in R2 under a name nobody can guess.

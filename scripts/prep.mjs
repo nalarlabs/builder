@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { compile } from '@inlang/paraglide-js'
+import sharp from 'sharp'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const at = (...p) => path.join(root, ...p)
@@ -30,12 +31,15 @@ for (const [name, f] of Object.entries(FONTS)) {
   }
   fs.writeFileSync(path.join(out, 'fonts', fontSlug(name) + '.css'), f.files.map((x) => blocks[x]).join('\n') + '\n')
 }
+// drawn pictures get a second, smaller size, so phones don't download the laptop one
+fs.cpSync(at('packages/templates/assets/art'), path.join(out, 'art'), { recursive: true })
+await Promise.all(fs.readdirSync(path.join(out, 'art')).map((f) => sharp(path.join(out, 'art', f)).resize({ width: 640 }).webp({ quality: 72 }).toFile(path.join(out, 'art', f.replace('.webp', '-640.webp')))))
 for (const app of ['editor', 'storefront']) {
   if (!fs.existsSync(at('apps', app, 'package.json'))) continue
   const pub = at('apps', app, 'public/_s')
   fs.rmSync(pub, { recursive: true, force: true })
   fs.cpSync(path.join(out, 'fonts'), path.join(pub, 'fonts'), { recursive: true })
-  fs.cpSync(at('packages/templates/assets/art'), path.join(pub, 'art'), { recursive: true })
+  fs.cpSync(path.join(out, 'art'), path.join(pub, 'art'), { recursive: true })
   // the gallery's stand-in photos and template pictures are for sellers only; the live store never needs them
   if (app === 'editor') for (const d of ['demo', 'templates']) fs.cpSync(at('packages/templates/assets', d), path.join(pub, d), { recursive: true })
 }

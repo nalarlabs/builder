@@ -79,10 +79,10 @@ Branch `phase3-part1` (from `main`). Resume from here after a usage limit. How i
 |---|---|---|
 | 1 | Foundation: project, tables, access rules, sections and templates as shared packages, CI | Done |
 | 2 | Thin path: email code → onboarding → look → heading → product with photo → publish → live store | Done, proven by `tests/e2e/path.spec.ts` |
-| 3 | Full editor | Built; testing |
-| 4 | Products and photos | Built; testing |
-| 5 | Publish and the live store | Built; testing |
-| 6 | Language and quality | Started |
+| 3 | Full editor | Done, `tests/e2e/editor.spec.ts` |
+| 4 | Products and photos | Done, `tests/e2e/products.spec.ts` |
+| 5 | Publish and the live store | Done, `tests/e2e/publish.spec.ts` |
+| 6 | Language and quality | Edge cases done (`edge.spec.ts`); reviews and speed next |
 
 ## Choices made without asking (please check)
 - Product and setting changes go live only on Publish, like the design.
@@ -104,7 +104,7 @@ Branch `phase3-part1` (from `main`). Resume from here after a usage limit. How i
 3. Cloudflare Worker project for `apps/storefront`, named `builder-storefront`.
 4. A domain for stores (`STORE_ROOT_DOMAIN`) and the store app's address (`STOREFRONT_URL`).
 5. A public address for the photo bucket (`R2_PUBLIC_URL`).
-6. At deploy: a separate database login for the live store that may only use the role `store_reader`.
+6. At deploy: a separate database login for the live store that may only use the role `store_reader`, and a Cloudflare Hyperdrive link to the database (the store can't reach Supabase without it).
 7. Later: SMS and WhatsApp code provider, a Cloudflare token to clear one store's cache.
 8. A test on real phones, and one native read of the Thai and Indonesian words.
 9. Add these names to `.env.example` (the assistant is not allowed to open files that start with `.env`): `RESEND_API_KEY`, `EMAIL_FROM`, `STOREFRONT_URL`, `MEDIA_BASE_URL`, `STORE_ROOT_DOMAIN`, `R2_PUBLIC_URL`.
@@ -112,3 +112,5 @@ Branch `phase3-part1` (from `main`). Resume from here after a usage limit. How i
 ## Log
 - 2026-12-23: Tables created in the shared dev database after checking it was empty of ours. Tests use a separate Postgres in Docker.
 - 2026-12-23: Thin path passes for one Thai and one Indonesian seller in Chrome.
+- 2026-12-23: First run with the real start command, dev database and photo bucket. Two made-up shops (`tests/sellers.json`) were made, with photos, and published. Found and fixed: the store app couldn't reach Supabase from Cloudflare's runtime; the photo bucket sometimes refused an upload; the shop name was cut at 40 letters at sign-up.
+- 2026-12-23: From this laptop the dev database answers in about 200 ms, so saving takes 3 to 6 seconds locally. Next to the database it should be far quicker (not measured yet). Put the editor in Vercel's Singapore region.

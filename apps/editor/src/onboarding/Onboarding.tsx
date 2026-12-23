@@ -73,7 +73,7 @@ export function Onboarding() {
   if (step === 'name') body = <>
     {head(t('onb.name.h'), t('onb.name.lead'))}
     <Field label={t('onb.name.label')} error={tried && !a.name.trim() ? t('onb.name.err') : undefined}>
-      <input className="input" name="store-name" autoFocus autoComplete="organization" value={a.name} onChange={(e) => set({ name: e.target.value })} placeholder={t('onb.name.ph')} maxLength={40} />
+      <input className="input" name="store-name" autoFocus autoComplete="organization" value={a.name} onChange={(e) => set({ name: e.target.value })} placeholder={t('onb.name.ph')} maxLength={60} />
     </Field>
     <div className="field">
       <span className="t-label">{t('onb.country.h')}</span>

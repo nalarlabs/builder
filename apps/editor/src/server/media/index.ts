@@ -14,16 +14,24 @@ function r2(): MediaStore {
   const url = (key: string) => `${R2_ENDPOINT.replace(/\/$/, '')}/${R2_BUCKET}/${key}`
   return {
     async put(key, body) {
-      const r = await aws.fetch(url(key), { method: 'PUT', body: body as BodyInit, headers: { 'content-type': 'image/webp', 'cache-control': 'public, max-age=31536000, immutable' } })
-      if (!r.ok) throw new Error(`Photo storage answered ${r.status}`)
+      // signed first, then sent as plain bytes: handing over a ready-made request can lose its length, and storage then refuses it (411)
+      const headers = { 'content-type': 'image/webp', 'cache-control': 'public, max-age=31536000, immutable' }
+      for (let i = 0; ; i++) {
+        const signed = await aws.sign(url(key), { method: 'PUT', body: body as BodyInit, headers })
+        const r = await fetch(signed.url, { method: 'PUT', headers: signed.headers, body: new Uint8Array(body), cache: 'no-store' }).catch(() => null)
+        await r?.body?.cancel()
+        if (r?.ok) return
+        if (i === 2 || (r && r.status < 500 && r.status !== 429)) throw new Error(`Photo storage answered ${r?.status ?? 'nothing'}`)
+        await new Promise((ok) => setTimeout(ok, 200 * 2 ** i))
+      }
     },
     async get(key) {
-      const r = await aws.fetch(url(key))
+      const r = await aws.fetch(url(key), { cache: 'no-store' })
       if (r.status === 404) return null
       if (!r.ok) throw new Error(`Photo storage answered ${r.status}`)
       return r.body
     },
-    async remove(key) { await aws.fetch(url(key), { method: 'DELETE' }) },
+    async remove(key) { await aws.fetch(url(key), { method: 'DELETE', cache: 'no-store' }) },
   }
 }
 /** A folder on this machine: automated tests only. */

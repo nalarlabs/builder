@@ -7,7 +7,7 @@ export function imageFor(storeId: string, mediaBase: string) {
   const base = mediaBase.replace(/\/+$/, '')
   return (key: string, width: number): string | undefined => {
     const own = parseOwnKey(key)
-    if (!own) return assetPath(key)
+    if (!own) return assetPath(key, width)
     const sizes = widthsFor(own.width)
     const size = sizes.find((w) => w >= width) ?? sizes[sizes.length - 1]
     return `${base}/${mediaPath(storeId, own.id, size)}`

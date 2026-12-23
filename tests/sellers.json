@@ -1,0 +1,4 @@
+[
+  { "email": "ploy@example.com", "country": "TH", "name": "Ploy Skin", "handle": "@ployskin-example", "also": true, "heading": "ผิวดีเริ่มที่ความเรียบง่าย", "products": [["เซรั่มวิตามินซี", "390"], ["ครีมกันแดด SPF50", "290"], ["สบู่ข้าวหอม", "120"]] },
+  { "email": "sekar@example.com", "country": "ID", "name": "Sekar Hijab", "handle": "081200000000", "heading": "Nyaman dipakai setiap hari", "products": [["Pashmina Ceruti", "89000"], ["Tunik Alya", "215000"], ["Bergo Instan", "45000"]] }
+]

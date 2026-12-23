@@ -17,14 +17,28 @@ export async function shrinkPhoto(file: Blob): Promise<Blob> {
     c.width = Math.round(w * k); c.height = Math.round(h * k)
     const g = c.getContext('2d')
     if (!g) break
-    g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height) // see-through pictures get a white ground, not black
+    // a cut-out or a logo stays see-through, as long as it is small enough to send that way
+    const clear = i < 2 && file.type !== 'image/jpeg' && seeThrough(pic)
+    if (!clear) { g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height) }
     g.drawImage(pic, 0, 0, c.width, c.height)
-    const out = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/jpeg', quality))
+    const out = await new Promise<Blob | null>((ok) => c.toBlob(ok, clear ? 'image/png' : 'image/jpeg', quality))
     c.width = c.height = 0 // Safari keeps canvas memory otherwise
     if (out && out.size <= GOAL) { if ('close' in pic) pic.close(); return out }
     side = Math.round(side * 0.8); quality -= 0.08
   }
   throw new ApiError(413, 'photo_too_big')
+}
+/** Looks at a small copy: is any part of the picture see-through? */
+function seeThrough(pic: CanvasImageSource): boolean {
+  const c = document.createElement('canvas'), n = 64
+  c.width = c.height = n
+  const g = c.getContext('2d', { willReadFrequently: true })
+  if (!g) return false
+  g.drawImage(pic, 0, 0, n, n)
+  const d = g.getImageData(0, 0, n, n).data
+  let clear = 0
+  for (let i = 3; i < d.length; i += 4) if (d[i] < 200) clear++
+  return clear > n * n * 0.01
 }
 function viaImg(file: Blob): Promise<HTMLImageElement> {
   return new Promise((ok, no) => {

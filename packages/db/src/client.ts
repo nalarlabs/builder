@@ -9,7 +9,7 @@ export type Tx = Parameters<Parameters<Db['transaction']>[0]>[0]
 /** prepare: false because Supabase's pooled address hands every transaction to another connection. */
 export function connect(url: string, max = 5): { db: Db; close: () => Promise<void> } {
   const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url)
-  const client = postgres(url, { max, prepare: false, idle_timeout: 20, connect_timeout: 10, onnotice: () => {}, ssl: local ? false : 'require' })
+  const client = postgres(url, { max, prepare: false, idle_timeout: 60, connect_timeout: 10, onnotice: () => {}, ssl: local ? false : 'require' })
   return { db: drizzle(client, { schema }), close: () => client.end({ timeout: 2 }) }
 }
 

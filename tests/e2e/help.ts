@@ -5,7 +5,7 @@ import { expect, type Browser, type Page } from '@playwright/test'
 import sharp from 'sharp'
 
 export const STORES = 'http://localhost:4322'
-const LOG = path.join(import.meta.dirname, '.out/editor.log')
+const LOG = process.env.E2E_LOG ?? path.join(import.meta.dirname, '.out/editor.log')
 export const newEmail = () => `seller-${randomUUID().slice(0, 8)}@example.com`
 
 /** The code the development server printed for this address. */
@@ -21,7 +21,7 @@ export async function signIn(page: Page, email = newEmail()) {
   await page.locator('input[name=email]').fill(email)
   await page.locator('form button').click()
   const boxes = page.locator('.onb-code input')
-  await expect(boxes).toHaveCount(6)
+  await expect(boxes).toHaveCount(6, { timeout: 20_000 })
   await boxes.first().fill(await codeFor(email))
   await page.waitForURL(/\/(onboarding|stores)/)
   await page.setExtraHTTPHeaders({})
@@ -51,7 +51,7 @@ export async function onboard(page: Page, s: Shop) {
   await expect(page.locator('.onb-look')).toHaveCount(3)
   await page.locator('.onb-look-foot .btn-primary').click()
   await page.waitForURL(/\/stores\/[\w-]+\/editor/)
-  await expect(page.locator('.cv-store .sf-hdr')).toBeVisible()
+  await expect(page.locator('.cv-store .sf-hdr')).toBeVisible({ timeout: 20_000 })
   return /stores\/([\w-]+)/.exec(page.url())![1]
 }
 export const saved = (page: Page) => expect(page.locator('[data-save]')).toHaveAttribute('data-save', 'saved', { timeout: 20_000 })

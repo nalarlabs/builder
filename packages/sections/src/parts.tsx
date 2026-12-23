@@ -41,11 +41,13 @@ export function useHasPic() {
 export function Photo({ k, sizes, alt = '', eager, className = 'sf-photo' }: { k: string; sizes: string; alt?: string; eager?: boolean; className?: string }) {
   const ctx = useStore()
   const own = parseOwnKey(k)
-  const widths = own ? widthsFor(own.width) : []
+  // drawn pictures: two sizes, and the big one is as wide as it was drawn
+  const art = !own && !k.startsWith('photo:')
+  const widths = own ? widthsFor(own.width) : art ? [640, k.startsWith('hero-') ? 1440 : 960] : []
   const src = ctx.img(k, own ? widths.find((w) => w >= 640) ?? widths[widths.length - 1] : 1080)
   if (!src) return null
   return (
-    <img className={className} src={src} alt={alt} sizes={own ? sizes : undefined} srcSet={own ? widths.map((w) => `${ctx.img(k, w)} ${w}w`).join(', ') : undefined}
+    <img className={className} src={src} alt={alt} sizes={widths.length ? sizes : undefined} srcSet={widths.length ? widths.map((w) => `${ctx.img(k, w)} ${w}w`).join(', ') : undefined}
       width={own?.width} height={own?.height} decoding="async" loading={eager ? 'eager' : 'lazy'} fetchPriority={eager ? 'high' : undefined} />
   )
 }

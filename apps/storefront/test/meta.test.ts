@@ -37,7 +37,8 @@ describe('pictures', () => {
     expect(img(`own:${id}:200x200`, 1080)).toBe(`https://media.example/m/stores/store-1/${id}/320.webp`)
   })
   it('serves drawn art from the app and nothing for empty keys', () => {
-    expect(img('beauty-1', 640)).toBe('/_s/art/beauty-1.webp')
+    expect(img('beauty-1', 640)).toBe('/_s/art/beauty-1-640.webp')
+    expect(img('beauty-1', 960)).toBe('/_s/art/beauty-1.webp')
     expect(img('ph-1', 640)).toBeUndefined()
     expect(img('', 640)).toBeUndefined()
   })

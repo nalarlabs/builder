@@ -1,6 +1,7 @@
 import 'server-only'
 import { randomBytes, randomUUID } from 'node:crypto'
 import { and, asc, desc, eq, inArray, sql } from 'drizzle-orm'
+import type { AnyPgColumn } from 'drizzle-orm/pg-core'
 import { withUser, tables as T, type SummaryLine, type Tx } from '@store/db'
 import {
   MAX_PRODUCTS, buildPublicStore, currencyOf, imageKeys, isSlug, parseDoc, parseOwnKey, storeSlug, type Country, type Locale, type OwnerProduct, type ProductInput, type PublicStore, type StoreDoc,
@@ -53,10 +54,14 @@ export async function createStore(seller: string, x: { country: Country; chatHan
   throw new Problem(409, 'slug_taken')
 }
 
-async function loadProducts(tx: Tx, storeId: string): Promise<OwnerProduct[]> {
-  const rows = await tx.select().from(T.products).where(eq(T.products.storeId, storeId)).orderBy(asc(T.products.position), desc(T.products.createdAt))
-  const options = await tx.select().from(T.productOptions).where(eq(T.productOptions.storeId, storeId)).orderBy(asc(T.productOptions.position))
-  const variants = await tx.select().from(T.productVariants).where(eq(T.productVariants.storeId, storeId))
+/** All products of a store, or just one. The three parts are asked for at once. */
+async function loadProducts(tx: Tx, storeId: string, id?: string): Promise<OwnerProduct[]> {
+  const only = (store: AnyPgColumn, product: AnyPgColumn) => (id ? and(eq(store, storeId), eq(product, id)) : eq(store, storeId))
+  const [rows, options, variants] = await Promise.all([
+    tx.select().from(T.products).where(only(T.products.storeId, T.products.id)).orderBy(asc(T.products.position), desc(T.products.createdAt)),
+    tx.select().from(T.productOptions).where(only(T.productOptions.storeId, T.productOptions.productId)).orderBy(asc(T.productOptions.position)),
+    tx.select().from(T.productVariants).where(only(T.productVariants.storeId, T.productVariants.productId)),
+  ])
   return rows.map((p) => {
     const o = options.filter((x) => x.productId === p.id), v = variants.filter((x) => x.productId === p.id)
     const prices = v.filter((x) => x.price !== null), stock = v.filter((x) => x.stock !== null)
@@ -78,9 +83,12 @@ export interface EditorState {
 }
 export const loadEditor = (seller: string, storeId: string): Promise<EditorState> => as(seller, async (tx) => {
   const s = await own(tx, storeId, seller)
-  const [d] = await tx.select().from(T.drafts).where(eq(T.drafts.storeId, storeId))
-  const [v] = s.liveVersionId ? await tx.select({ number: T.publishedVersions.number, at: T.publishedVersions.publishedAt, snapshot: T.publishedVersions.snapshot }).from(T.publishedVersions).where(eq(T.publishedVersions.id, s.liveVersionId)) : []
-  return { store: info(s), draft: { doc: d.doc, revision: d.revision, updatedAt: d.updatedAt.toISOString() }, products: await loadProducts(tx, storeId), live: v ? { number: v.number, publishedAt: v.at.toISOString(), snapshot: v.snapshot } : null }
+  const [[d], [v], products] = await Promise.all([
+    tx.select().from(T.drafts).where(eq(T.drafts.storeId, storeId)),
+    s.liveVersionId ? tx.select({ number: T.publishedVersions.number, at: T.publishedVersions.publishedAt, snapshot: T.publishedVersions.snapshot }).from(T.publishedVersions).where(eq(T.publishedVersions.id, s.liveVersionId)) : [],
+    loadProducts(tx, storeId),
+  ])
+  return { store: info(s), draft: { doc: d.doc, revision: d.revision, updatedAt: d.updatedAt.toISOString() }, products, live: v ? { number: v.number, publishedAt: v.at.toISOString(), snapshot: v.snapshot } : null }
 })
 /** Small and quick: has another tab or phone saved something newer? */
 export const revisions = (seller: string, storeId: string) => as(seller, async (tx) => {
@@ -135,9 +143,8 @@ export async function changeStore(seller: string, storeId: string, x: { slug?: s
 const LETTERS = 'abcdefghjkmnpqrstuvwxyz23456789' // no 0/o, 1/l/i: people read these out loud
 const newCode = () => Array.from(randomBytes(8), (b) => LETTERS[b % LETTERS.length]).join('')
 
-async function writeParts(tx: Tx, storeId: string, productId: string, p: ProductInput) {
-  await tx.delete(T.productOptions).where(eq(T.productOptions.productId, productId))
-  await tx.delete(T.productVariants).where(eq(T.productVariants.productId, productId))
+async function writeParts(tx: Tx, storeId: string, productId: string, p: ProductInput, isNew = false) {
+  if (!isNew) await Promise.all([tx.delete(T.productOptions).where(eq(T.productOptions.productId, productId)), tx.delete(T.productVariants).where(eq(T.productVariants.productId, productId))])
   if (p.options?.length) await tx.insert(T.productOptions).values(p.options.map((o, position) => ({ productId, storeId, position, name: o.name.trim(), choices: o.values })))
   const keys = [...new Set([...Object.keys(p.variantPrices ?? {}), ...Object.keys(p.variantStock ?? {})])]
   if (keys.length) await tx.insert(T.productVariants).values(keys.map((key) => ({ productId, storeId, key, price: p.variantPrices?.[key] ?? null, stock: p.trackStock ? p.variantStock?.[key] ?? null : null })))
@@ -146,7 +153,7 @@ const columns = (p: ProductInput) => ({
   name: p.name.trim(), description: p.description.trim(), price: p.price, compareAt: p.compareAt ?? null, photos: p.photos, hidden: p.hidden, hideWhenSoldOut: p.hideWhenSoldOut,
   trackStock: p.trackStock, stock: p.trackStock && !p.options?.length ? p.stock ?? 0 : null, translations: p.i18n ?? null, updatedAt: new Date(),
 })
-const one = async (tx: Tx, storeId: string, id: string) => (await loadProducts(tx, storeId)).find((p) => p.id === id)!
+const one = async (tx: Tx, storeId: string, id: string) => (await loadProducts(tx, storeId, id))[0]
 
 export const addProduct = (seller: string, storeId: string, p: ProductInput) => as(seller, async (tx) => {
   await own(tx, storeId, seller, true)
@@ -155,7 +162,7 @@ export const addProduct = (seller: string, storeId: string, p: ProductInput) => 
   await checkPhotos(tx, storeId, p.photos)
   const id = randomUUID()
   await tx.insert(T.products).values({ id, storeId, code: newCode(), position: c.first - 1, ...columns(p) })
-  await writeParts(tx, storeId, id, p)
+  await writeParts(tx, storeId, id, p, true)
   await bump(tx, storeId)
   return one(tx, storeId, id)
 })
