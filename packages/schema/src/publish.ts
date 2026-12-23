@@ -2,6 +2,7 @@
 import type { Country, I18n, Item, Locale, OwnerProduct, Props, PublicStore, Section, StoreDoc } from './types'
 import { SECTION_SPEC, isTextKind, type FieldSpec } from './spec'
 import { chatFor } from './chat'
+import { completeFaqItems } from './doc'
 import { currencyOf } from './money'
 import { publicProducts } from './product'
 
@@ -28,7 +29,7 @@ function publicSection(s: Section, l?: Locale): Section {
     id: s.id, type: s.type, variant: s.variant, scheme: s.scheme,
     ...(s.hiddenOn?.phone || s.hiddenOn?.desktop ? { hiddenOn: { ...(s.hiddenOn.phone ? { phone: true } : {}), ...(s.hiddenOn.desktop ? { desktop: true } : {}) } } : {}),
     props: pick(s.props, spec.fields, spec.settings),
-    ...(spec.item ? { items: (s.items ?? []).map(item) } : {}),
+    ...(spec.item ? { items: (s.type === 'faq' ? completeFaqItems(s) : s.items ?? []).map(item) } : {}),
     ...(i18n ? { i18n } : {}),
   }
 }

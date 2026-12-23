@@ -114,3 +114,16 @@ Branch `phase3-part1` (from `main`). Resume from here after a usage limit. How i
 - 2026-12-23: Thin path passes for one Thai and one Indonesian seller in Chrome.
 - 2026-12-23: First run with the real start command, dev database and photo bucket. Two made-up shops (`tests/sellers.json`) were made, with photos, and published. Found and fixed: the store app couldn't reach Supabase from Cloudflare's runtime; the photo bucket sometimes refused an upload; the shop name was cut at 40 letters at sign-up.
 - 2026-12-23: From this laptop the dev database answers in about 200 ms, so saving takes 3 to 6 seconds locally. Next to the database it should be far quicker (not measured yet). Put the editor in Vercel's Singapore region.
+- 2026-12-23: Speed of store pages, production build, as a mid-range phone on slow 4G (`node tests/speed.ts <address>`), middle of three runs:
+
+| Page | All | Script | Fonts | Biggest part shows after |
+|---|---|---|---|---|
+| Thai home | 289 KB | 2.7 KB | 86 KB | 0.9 s |
+| Thai product | 264 KB | 2.7 KB | 86 KB | 1.0 s |
+| Indonesian home | 413 KB | 2.7 KB | 65 KB | 2.0 s |
+| Indonesian product | 256 KB | 2.7 KB | 65 KB | 1.0 s |
+| Indonesian all products | 197 KB | 2.7 KB | 65 KB | 1.3 s |
+
+  Limits in the docs: script 75 KB, all 1 MB, biggest part 2.5 s. All pass. Thai fonts are 6 KB over the 80 KB estimate. Measured on a laptop, so the trip to Cloudflare and the database is not in it.
+- 2026-12-23: Security review done: no blockers. Fixed: a stranger could use up someone's sign-in codes; publishing had no limit (now 60 an hour, and no new version when nothing changed); faked visitor addresses outside Vercel; unanswered questions were stored in the public copy.
+- Known, small, left for later: broken photo files don't count towards the upload limit; five wrong guesses by a stranger cancel a seller's current code (they ask for a new one); old versions are never removed.

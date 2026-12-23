@@ -47,6 +47,7 @@
   "err_too_many_codes": "Terlalu sering meminta kode. Tunggu 10 menit lalu coba lagi.",
   "err_too_many_photos": "Ruang fotomu sudah penuh.",
   "err_too_many_products": "Maksimal 500 produk. Hapus satu untuk menambah yang baru.",
+  "err_too_many_publishes": "Kamu sudah menerbitkan berkali-kali dalam satu jam ini. Perubahanmu sudah tersimpan. Tunggu sebentar, lalu terbitkan lagi.",
   "gone_h": "Halaman ini tidak ada",
   "gone_home": "Buka tokoku",
   "gone_lead": "Link-nya mungkin sudah lama, atau tokonya milik akun lain.",

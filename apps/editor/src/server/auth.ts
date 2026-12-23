@@ -8,7 +8,7 @@ import { codeSender } from './codes'
 import { takeCodeSend } from './codes/limits'
 import { db } from './db'
 import { appUrl, authSecret } from './env'
-import { clientIp } from './ip'
+import { clientIp, trustsHost } from './ip'
 
 export const cleanEmail = (v: unknown) => { const e = String(v ?? '').trim().toLowerCase(); return e.length <= 200 && /^[^\s@<>"',;:]+@[^\s@<>"',;:]+\.[a-z0-9-]{2,}$/.test(e) ? e : null }
 const localeOf = (h?: Headers | null) => { const v = /(?:^|;\s*)ui-locale=(th|id|en)/.exec(h?.get('cookie') ?? '')?.[1]; return (v ?? 'en') as 'en' | 'th' | 'id' }
@@ -28,12 +28,13 @@ const create = () => betterAuth({
     storage: 'database', window: 60, max: 100,
     customRules: { '/email-otp/send-verification-otp': { window: 60, max: 20 }, '/sign-in/email-otp': { window: 60, max: 20 } },
   },
-  advanced: { ipAddress: { ipAddressHeaders: ['x-real-ip', 'x-forwarded-for'] }, database: { generateId: () => crypto.randomUUID() } },
+  advanced: { ipAddress: { ipAddressHeaders: trustsHost() ? ['x-real-ip', 'x-forwarded-for'] : [] }, database: { generateId: () => crypto.randomUUID() } },
   hooks: {
     before: createAuthMiddleware(async (ctx) => {
       if (ctx.path !== '/email-otp/send-verification-otp') return
       const email = cleanEmail(ctx.body?.email)
-      if (!email || ctx.body?.type !== 'sign-in') throw new APIError('BAD_REQUEST', { code: 'BAD_EMAIL', message: 'bad email' })
+      // exactly the cleaned address: otherwise a stranger could spend this person's codes on requests that never send one
+      if (!email || email !== ctx.body.email || ctx.body?.type !== 'sign-in') throw new APIError('BAD_REQUEST', { code: 'BAD_EMAIL', message: 'bad email' })
       if (!(await codeSender('email'))) throw new APIError('SERVICE_UNAVAILABLE', { code: 'NO_SENDER', message: 'no email service' })
       if (!(await takeCodeSend('email', email, clientIp(ctx.headers)))) throw new APIError('TOO_MANY_REQUESTS', { code: 'TOO_MANY_CODES', message: 'too many codes' })
     }),

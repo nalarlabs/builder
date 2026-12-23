@@ -106,6 +106,16 @@ describe.skipIf(!available)('a seller\'s store', () => {
     expect(second).toMatchObject({ version: 2, store: { name: 'Changed name', chat: { handle: '@newhandle' } } })
   })
 
+  it('a second publish with nothing new makes no new version, and there is a limit per hour', async () => {
+    const seller = await newUser(db(), T), st = await S.createStore(seller, { country: 'TH', chatHandle: null, doc: doc('Many') })
+    const first = await S.publish(seller, st.id, 1, [])
+    const more = await Promise.all(Array.from({ length: 10 }, () => S.publish(seller, st.id, 1, [])))
+    expect(more.every((m) => m.live.number === first.live.number)).toBe(true)
+    let base = 1
+    const go = async () => { base = (await S.saveDraft(seller, st.id, { ...doc('Many'), name: `Shop ${base}` }, base)).revision; return S.publish(seller, st.id, base, []) }
+    for (let i = 1; i < S.MAX_PUBLISHES_HOUR; i++) await go()
+    await expect(go()).rejects.toEqual(code('too_many_publishes'))
+  })
   it('restore brings the old design back, keeps today\'s products and leaves the versions alone', async () => {
     const before = await S.loadEditor(ann, a.id)
     await S.addProduct(ann, a.id, p({ name: 'Made later' }))

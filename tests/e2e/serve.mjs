@@ -20,7 +20,7 @@ const run = (app, args, env, log) => {
 }
 const all = [
   // the sign-in codes the tests read are in editor.log
-  run('editor', ['next', 'dev', '-p', '3100'], { DATABASE_URL: DB, BETTER_AUTH_SECRET: 'browser-tests-only-not-a-real-secret-0123456789', BETTER_AUTH_URL: 'http://localhost:3100', STOREFRONT_URL: 'http://localhost:4322', MEDIA_DRIVER: 'disk', MEDIA_DIR: path.join(out, 'media'), NEXT_DIST_DIR: '.next-e2e', AUTH_RATE_LIMIT: 'off' }, 'editor.log'),
+  run('editor', ['next', 'dev', '-p', '3100'], { DATABASE_URL: DB, BETTER_AUTH_SECRET: 'browser-tests-only-not-a-real-secret-0123456789', BETTER_AUTH_URL: 'http://localhost:3100', STOREFRONT_URL: 'http://localhost:4322', MEDIA_DRIVER: 'disk', MEDIA_DIR: path.join(out, 'media'), NEXT_DIST_DIR: '.next-e2e', AUTH_RATE_LIMIT: 'off', TRUST_IP_HEADERS: 'on' }, 'editor.log'),
   run('storefront', ['astro', 'dev', '--port', '4322', '--ignore-lock'], { DATABASE_URL: DB, MEDIA_BASE_URL: 'http://localhost:3100/media' }, 'storefront.log'),
 ]
 let closing = false

@@ -213,6 +213,7 @@ export const addImage = (seller: string, storeId: string, x: { id: string; width
 })
 
 // ---------- publish ----------
+export const MAX_PUBLISHES_HOUR = 60
 export interface VersionInfo { number: number; publishedAt: string; name: string | null; summary: SummaryLine[]; restoredFrom: number | null; live: boolean }
 
 async function goLive(tx: Tx, s: StoreRow, seller: string, x: { doc: StoreDoc; revision: number; summary: SummaryLine[]; restoredFrom?: number }) {
@@ -224,11 +225,22 @@ async function goLive(tx: Tx, s: StoreRow, seller: string, x: { doc: StoreDoc; r
   await tx.update(T.stores).set({ liveVersionId: id, ...(s.firstPublishedAt ? {} : { firstPublishedAt: publishedAt }) }).where(eq(T.stores.id, s.id))
   return { number, publishedAt: publishedAt.toISOString(), snapshot }
 }
+const notTooOften = async (tx: Tx, storeId: string) => {
+  const v = T.publishedVersions, [c] = await tx.select({ n: sql<number>`count(*)::int` }).from(v).where(and(eq(v.storeId, storeId), sql`${v.publishedAt} > now() - interval '1 hour'`))
+  if (c.n >= MAX_PUBLISHES_HOUR) throw new Problem(429, 'too_many_publishes')
+}
 /** The one place where the public store changes: everything in one step, or nothing. */
 export const publish = (seller: string, storeId: string, base: number, summary: SummaryLine[]) => as(seller, async (tx) => {
   const s = await own(tx, storeId, seller, true)
   const [d] = await tx.select().from(T.drafts).where(eq(T.drafts.storeId, storeId)).for('update')
   if (d.revision !== base) throw new Problem(409, 'newer_draft', { revision: d.revision, updatedAt: d.updatedAt.toISOString() })
+  const v = T.publishedVersions
+  if (s.liveVersionId) {
+    // a second click, or nothing new: the version that is live already is the answer
+    const [now] = await tx.select({ number: v.number, at: v.publishedAt, snapshot: v.snapshot, draftRevision: v.draftRevision, contentRev: v.contentRev }).from(v).where(eq(v.id, s.liveVersionId))
+    if (now.draftRevision === d.revision && now.contentRev === s.contentRev) return { live: { number: now.number, publishedAt: now.at.toISOString(), snapshot: now.snapshot } }
+  }
+  await notTooOften(tx, storeId)
   return { live: await goLive(tx, s, seller, { doc: d.doc, revision: d.revision, summary }) }
 })
 /** "Restore and publish": the old design becomes the draft and goes live. Products and prices stay as they are now. */
@@ -236,6 +248,7 @@ export const restore = (seller: string, storeId: string, number: number, base: n
   const s = await own(tx, storeId, seller, true)
   const [v] = await tx.select({ doc: T.publishedVersions.doc }).from(T.publishedVersions).where(and(eq(T.publishedVersions.storeId, storeId), eq(T.publishedVersions.number, number)))
   if (!v) throw notFound()
+  await notTooOften(tx, storeId)
   const [d] = await tx.update(T.drafts).set({ doc: v.doc, revision: base + 1, updatedAt: new Date(), updatedBy: seller }).where(and(eq(T.drafts.storeId, storeId), eq(T.drafts.revision, base))).returning()
   if (!d) throw new Problem(409, 'newer_draft')
   const live = await goLive(tx, s, seller, { doc: v.doc, revision: d.revision, summary: [{ key: 'restored', values: { n: number } }], restoredFrom: number })

@@ -47,6 +47,7 @@
   "err_too_many_codes": "Too many codes. Wait 10 minutes and try again.",
   "err_too_many_photos": "Your photo space is full.",
   "err_too_many_products": "You can have up to 500 products. Delete one to add another.",
+  "err_too_many_publishes": "You have published many times this hour. Your work is saved. Wait a little and publish again.",
   "gone_h": "This page is not here",
   "gone_home": "Go to my store",
   "gone_lead": "The link may be old, or the store belongs to another account.",

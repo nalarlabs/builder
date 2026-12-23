@@ -1,7 +1,7 @@
 // Rules about a store document: what is still empty, what a buyer sees, and the copy in the extra language.
 import type { I18n, Locale, Product, Props, PublicStore, Section, StoreDoc } from './types'
 import { SECTION_SPEC, isTextKind } from './spec'
-import { isPlaceholder } from './images'
+import { isPlaceholder, parseOwnKey } from './images'
 
 export interface EmptyField { sectionId: string; itemId?: string; field: string }
 export const isBlank = (v: unknown) => typeof v !== 'string' || v.trim() === ''
@@ -22,7 +22,7 @@ export const completeFaqItems = (s: Section) => (s.items ?? []).filter((it) => !
 /** Would a buyer see anything in this section? The editor always draws it. */
 export function hasContent(s: Section): boolean {
   if (s.type === 'faq') return completeFaqItems(s).length > 0
-  if (s.type === 'image-with-text') return !isBlank(s.props.text) || (!isPlaceholder(s.props.image) && !isBlank(s.props.heading))
+  if (s.type === 'image-with-text') return !isBlank(s.props.text) || (!!parseOwnKey(s.props.image) && !isBlank(s.props.heading)) // a drawn sample picture is not their story
   if (s.type === 'testimonials') return (s.items ?? []).some((i) => !isBlank(i.props.quote))
   if (s.type === 'gallery') return (s.items ?? []).some((i) => !isPlaceholder(i.props.image))
   return true

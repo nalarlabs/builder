@@ -82,7 +82,7 @@ const COMMON = {
   menu: [l3('Shop', 'สินค้า', 'Belanja'), l3('About', 'เกี่ยวกับเรา', 'Tentang'), l3('FAQ', 'คำถาม', 'Tanya jawab')],
   shopNow: l3('Shop now', 'เลือกซื้อเลย', 'Belanja sekarang'),
   chatUs: l3('Chat with us', 'ทักแชท', 'Chat kami'),
-  readStory: l3('Our story', 'เรื่องของเรา', 'Cerita kami'),
+  readStory: l3('See our products', 'ดูสินค้าของเรา', 'Lihat produk kami'),
   products: l3('Our products', 'สินค้าของเรา', 'Produk kami'),
   shopBy: l3('Shop by type', 'เลือกตามหมวด', 'Belanja per kategori'),
   reviews: l3('From our buyers', 'จากผู้ซื้อของเรา', 'Dari pembeli kami'),

@@ -20,5 +20,5 @@ export const errorKey = (e: unknown) => {
   const c = e instanceof ApiError ? e.code : 'server'
   return 'err.' + (KNOWN.has(c) ? c : 'server')
 }
-const KNOWN = new Set(['offline', 'signed_out', 'not_found', 'too_big', 'invalid', 'slug_bad', 'slug_taken', 'slug_locked', 'chat_bad', 'too_many_products', 'too_many_photos', 'not_a_photo', 'photo_too_big', 'photo_too_small', 'photo_too_narrow', 'newer_draft', 'newer_product', 'has_store', 'server',
+const KNOWN = new Set(['offline', 'signed_out', 'not_found', 'too_big', 'invalid', 'slug_bad', 'slug_taken', 'slug_locked', 'chat_bad', 'too_many_products', 'too_many_photos', 'too_many_publishes', 'not_a_photo', 'photo_too_big', 'photo_too_small', 'photo_too_narrow', 'newer_draft', 'newer_product', 'has_store', 'server',
   'bad_email', 'no_sender', 'too_many_codes', 'send_failed', 'invalid_otp', 'otp_expired', 'too_many_attempts'])

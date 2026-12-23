@@ -45,8 +45,12 @@ it('email addresses', () => {
 describe.skipIf(!available)('how many codes', () => {
   it('stops after three in ten minutes, also when asked at the same moment', async () => {
     const who = `${crypto.randomUUID()}@example.com`
-    const r = await Promise.all(Array.from({ length: 8 }, () => takeCodeSend('email', who, crypto.randomUUID())))
-    expect(r.filter(Boolean)).toHaveLength(LIMITS.person.ten)
+    const stranger = crypto.randomUUID(), r = await Promise.all(Array.from({ length: 8 }, () => takeCodeSend('email', who, stranger)))
+    expect(r.filter(Boolean)).toHaveLength(LIMITS.together.ten)
+    // someone else asking for this person's codes does not lock the person out
+    expect(await takeCodeSend('email', who, crypto.randomUUID())).toBe(true)
+    const many = await Promise.all(Array.from({ length: 12 }, () => takeCodeSend('email', who, crypto.randomUUID())))
+    expect(many.filter(Boolean)).toHaveLength(LIMITS.person.ten - LIMITS.together.ten - 1)
     expect(await takeCodeSend('email', `${crypto.randomUUID()}@example.com`, crypto.randomUUID())).toBe(true)
   })
 })

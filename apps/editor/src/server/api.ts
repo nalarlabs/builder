@@ -11,7 +11,7 @@ export async function sellerFrom(headers: Headers): Promise<Seller | null> {
   return s ? { id: s.user.id, email: s.user.email, locale: (s.user as { locale?: Seller['locale'] }).locale ?? 'en' } : null
 }
 
-const uuid = z.uuid()
+const uuid = z.uuid().lowercase() // one spelling: it is also a folder name in the photo storage
 type Ctx<P> = { params: Promise<P> }
 type Call<P> = { req: NextRequest; seller: Seller; params: P; body: () => Promise<unknown> }
 
