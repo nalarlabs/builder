@@ -1,0 +1,70 @@
+// Everything that moves or is drawn from the lists: slider, shop row, news, running rows, filters, product, windows. Uses Kit (../../kit/kit.js).
+(()=>{const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)],root=document.documentElement;
+const url=i=>'item.html?id='+i.id,E=s=>Kit.esc(s),sale=i=>i.was&&i.was>i.price;
+const chips=i=>`<span class="chips"><b>${E(i.tag)}</b>${i.soldOut?'<b class="lite">Sold out</b>':i.action==='preorder'?'<b class="lite">Pre-order</b>':sale(i)?'<b class="lite">Sale</b>':''}</span>`;
+const card=i=>`<article class="card"><a href="${url(i)}"><span class="pic">${Kit.img(i.img)}${chips(i)}</span><h3>${E(i.name)}</h3><p>${sale(i)?`<s>${Kit.money(i.was)}</s> `:''}${Kit.money(i.price)}</p></a></article>`;
+const story=n=>'story.html?id='+n.id;
+const tile=(n,i)=>`<article class="story-c n${i}"><a href="${story(n)}"><span class="pic"><img src="${n.img}" alt="" loading="lazy" data-dyn></span><span class="chips"><b>${E(n.tag)}</b>${i<2?'<b class="lite">Featured</b>':''}</span><span class="txt"><h3>${E(n.title)}</h3><p>${E(n.text)}</p></span></a></article>`;
+
+/* ---- one slide after the other, without copies ---- */
+function slider(box,{auto=0}={}){const S=$$('.slide',box),n=S.length,dots=$('.dots',box);let cur=0,t,pos=S.map((_,i)=>i===n-1&&n>2?-1:i),hold=false;
+ if(dots)dots.innerHTML=S.map((_,i)=>`<button type="button" aria-label="Slide ${i+1}"></button>`).join('');
+ const draw=first=>{S.forEach((s,i)=>{let k=((i-cur)%n+n)%n;if(k===n-1&&n>2||n===2&&k===1&&dir<0)k=k===n-1?-1:k;const jump=first||Math.abs(k-pos[i])>1||Kit.still;s.style.transition=jump?'none':'';s.style.transform=`translateX(${k*100}%)`;pos[i]=k;s.inert=i!==cur;s.toggleAttribute('data-on',i===cur)});if(dots)$$('button',dots).forEach((d,i)=>d.setAttribute('aria-current',i===cur))};
+ let dir=1;const go=(d,to)=>{dir=d;if(n===2){const o=S[1-cur];o.style.transition='none';o.style.transform=`translateX(${d*100}%)`;pos[1-cur]=d;o.offsetWidth;const a=S[cur];a.style.transition=o.style.transition=Kit.still?'none':'';a.style.transform=`translateX(${-d*100}%)`;o.style.transform='none';cur=1-cur;pos[cur]=0;pos[1-cur]=-d;S.forEach((s,i)=>s.inert=i!==cur)}
+   else if(to!=null&&Math.abs(to-cur)>1&&!(to===0&&cur===n-1)&&!(cur===0&&to===n-1)){cur=to;S.forEach(s=>s.style.transition='none');pos=pos.map(()=>9);draw()}else{cur=to??(cur+d+n)%n;draw()}time()};
+ const time=()=>{clearTimeout(t);if(auto&&!Kit.still)t=setTimeout(()=>{hold||document.hidden||root.classList.contains('k-edit')||scrollY>innerHeight?time():go(1)},auto)};
+ // on the window, so the arrows also work while words are being edited
+ addEventListener('click',e=>{const b=e.target.closest?.('.arrow,.dots button');if(!b||!box.contains(b))return;e.preventDefault();e.stopPropagation();b.matches('.prev')?go(-1):b.matches('.next')?go(1):go(1,$$('.dots button',box).indexOf(b))},true);
+ let x=null;box.addEventListener('pointerdown',e=>{if(e.pointerType==='touch')x=[e.clientX,e.clientY]});box.addEventListener('touchend',e=>{if(!x)return;const p=e.changedTouches[0],d=p.clientX-x[0];if(Math.abs(d)>45&&Math.abs(d)>Math.abs(p.clientY-x[1]))go(d<0?1:-1);x=null});
+ box.addEventListener('focusin',()=>hold=true);box.addEventListener('focusout',()=>hold=false);draw(true);time()}
+
+/* ---- running rows: the first copy is real, the others are for the eye only ---- */
+function run(strip){const r=$('.run',strip),p=$('p',r);const draw=()=>{$$('p[aria-hidden]',r).forEach(e=>e.remove());const t=p.textContent.trim(),w=p.getBoundingClientRect().width||400,n=Math.min(30,Math.ceil(innerWidth/w)+1);for(let i=0;i<n;i++){const c=document.createElement('p');c.setAttribute('aria-hidden','true');c.dataset.noedit='';c.textContent=t;r.append(c)}r.style.setProperty('--w',-w+'px');r.style.setProperty('--t',w/40+'s')};
+ p.addEventListener('kit:text',draw);for(const v of['kit:layout','kit:paint'])document.addEventListener(v,draw);document.fonts?.addEventListener?.('loadingdone',draw);let W=innerWidth;addEventListener('resize',()=>{if(W!==innerWidth){W=innerWidth;draw()}});draw()}
+function reel(ul){const own=[...ul.children];const draw=()=>{$$('li[aria-hidden]',ul).forEach(e=>e.remove());const g=parseFloat(getComputedStyle(ul).columnGap)||0,w=own.reduce((a,l)=>a+l.getBoundingClientRect().width+g,0);if(ul.closest('[data-layout=grid]'))return;for(const l of own){const c=l.cloneNode(true);c.setAttribute('aria-hidden','true');c.dataset.noedit='';$$('img',c).forEach(i=>i.loading='eager');ul.append(c)}ul.style.setProperty('--w',-w+'px');ul.style.setProperty('--t',w/33+'s')};
+ document.addEventListener('kit:layout',draw);let W=innerWidth;addEventListener('resize',()=>{if(W!==innerWidth){W=innerWidth;draw()}});draw();setTimeout(draw,400)}
+
+/* ---- shop page ---- */
+function shelf(box){const q=Kit.q,all=Kit.items,f=$('[data-filters]'),B=[['0-500','Under ฿500'],['500-1000','฿500 to ฿1,000'],['1000-2000','฿1,000 to ฿2,000'],['2000-99999','Over ฿2,000']];
+ const tick=(n,v,t)=>`<label><input type="checkbox" name="${n}" value="${E(v)}"><i></i>${E(t)}</label>`;
+ $('.fil',f).innerHTML=`<details><summary>Genre</summary><div>${[...new Set(all.map(i=>i.genre))].map(g=>tick('genre',g,g)).join('')}</div></details><h3>Pre-order</h3><div>${tick('pre','1','Pre-order only')}</div><h3>Sale</h3><div>${tick('sale','1','On sale only')}</div><h3>Price</h3><div>${B.map(([v,t])=>tick('price',v,t)).join('')}</div>`;
+ const kind=q.get('kind')||'',find=(q.get('q')||'').trim(),sort=$('[data-sort]');
+ const draw=()=>{const d=new FormData(f),g=d.getAll('genre'),pr=d.getAll('price').map(x=>x.split('-').map(Number)),L=all.filter(i=>(!kind||i.kind===kind)&&(!find||[i.name,i.tag,i.by,i.kind,i.text].join(' ').toLowerCase().includes(find.toLowerCase()))&&(!g.length||g.includes(i.genre))&&(!d.has('pre')||i.action==='preorder')&&(!d.has('sale')||sale(i))&&(!pr.length||pr.some(([a,b])=>i.price>=a&&i.price<b)));
+  const by={low:(a,b)=>a.price-b.price,high:(a,b)=>b.price-a.price,name:(a,b)=>a.name.localeCompare(b.name)}[sort.value];if(by)L.sort(by);$('[data-grid]').innerHTML=L.length?L.map(card).join(''):`<p class="none">Nothing here with these filters. Try taking one off.</p>`;$('[data-count]').textContent=L.length+(L.length===1?' product':' products');$('[data-n]').textContent=[...d.keys()].length;$('[data-here]').textContent=find?`Search: ${find}`:kind||'Everything'};
+ f.addEventListener('change',draw);sort.addEventListener('change',draw);const b=$('.fil-b',f);b.addEventListener('click',()=>{const on=f.classList.toggle('open');b.setAttribute('aria-expanded',on)});draw()}
+
+/* ---- product page ---- */
+function product(box){const i=Kit.item(Kit.q.get('id'))||Kit.items[0],a=Kit.actOf(i),buy=a==='buy',pol=[['Delivery','Write how you send orders, what it costs and which places you reach.'],['Returns','Write how many days people have to send something back, and what state it should be in.'],['Refunds','Write how and when you give money back.']];document.title=i.name+' | Nalar';
+ const bold=(t,x)=>`<p><b>${t}</b><br>${E(x)}</p>`;
+ box.innerHTML=`<div class="shot">${Kit.img(i.img,i.name)}</div><div class="info"><p class="up"><a href="list.html?q=${encodeURIComponent(i.by)}">${E(i.by)}</a> <span>${E(i.genre)}</span></p><h1>${E(i.name)}</h1><p class="cost">${sale(i)?`<s>${Kit.money(i.was)}</s> `:''}${Kit.money(i.price)}</p>
+ <div class="words">${a==='preorder'?`<p><b><em>This is a pre-order. Please read the pre-order lines below before you order.</em></b></p>${bold('EXPECTED:',i.ready[0].toUpperCase()+i.ready.slice(1))}`:''}${bold('ABOUT IT:',i.text)}${(i.facts||[]).map(([t,x])=>bold(E(t).toUpperCase()+':',x)).join('')}${(i.sides||[]).map((s,k)=>`<p><b>Side ${'AB'[k]}</b></p><ol>${s.map(x=>`<li>${E(x)}</li>`).join('')}</ol>`).join('')}</div>
+ ${(i.options||[]).map((o,k)=>`<fieldset class="pick"><legend>${E(o.name)}</legend>${o.values.map((v,j)=>`<label><input type="radio" name="o${k}" value="${E(v)}" ${j===1?'checked':''}><span>${E(v)}</span></label>`).join('')}</fieldset>`).join('')}
+ <div class="get">${buy||a==='preorder'?`<div class="k-step"><button type="button" data-step="-1" aria-label="Less">−</button><input inputmode="numeric" value="1" aria-label="How many"><button type="button" data-step="1" aria-label="More">+</button></div>`:''}${buy?`<button class="add" type="button" data-add="${i.id}"><span>Add to cart</span><span>${Kit.money(i.price)}</span></button>`:`<a class="add" href="${Kit.url(a,i.id)}"><span>${E(Kit.ACTS[a].item)}</span><span>${Kit.money(i.price)}</span></a>`}</div>
+ <p class="pol"><a href="contact.html">Ask about this</a> <a href="${Kit.url('trade',i.id)}">Order for a shop</a></p>
+ <div class="acc">${[...(a==='preorder'?[['Pre-order information','A pre-order is kept for you before it is made. The shop confirms the date and the price in chat. If you need something else sooner, order it on its own.']]:[]),...pol].map(([t,x])=>`<details><summary>${t}</summary><p>${x}</p></details>`).join('')}</div></div>`;
+ const pre=a==='preorder'&&$('a.add',box);if(pre)addEventListener('click',e=>{if(pre.contains(e.target))pre.href=Kit.url(a,i.id)+'&qty='+Math.max(1,parseInt($('.k-step input',box).value)||1)},true);
+ const add=$('button.add',box);if(add)addEventListener('click',e=>{if(!add.contains(e.target))return;add.dataset.n=Math.max(1,+$('.k-step input',box).value||1);add.dataset.opt=$$('.pick :checked',box).map(x=>x.value).join(', ')},true)}
+
+window.LabelReady=Kit=>{const news=Kit.S.news;const nq=parseInt(Kit.q.get('qty')),qi=$('#k-qty');if(qi&&nq>0)qi.value=Math.min(999,nq);
+ const row=$('[data-row]');if(row){const T=Kit.S.tabs,box=$('[data-tabs]'),show=k=>{row.innerHTML=Kit.items.filter(i=>i.tabs.includes(k)).slice(0,6).map(card).join('');$$('button',box).forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k))};
+  box.dataset.noedit='';box.innerHTML=T.map(t=>`<button type="button" data-k="${t.id}">${E(t.name)}</button>`).join('')+'<a href="list.html">Shop all</a>';box.addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.k)});show('trending')}
+ for(const b of $$('[data-news]'))b.innerHTML=news.map(tile).join('');
+ const g=$('[data-grid]');if(g)shelf(g);const p=$('[data-product]');if(p)product(p);
+ const st=$('[data-story]');if(st){const n=news.find(x=>x.id===Kit.q.get('id'))||news[0];document.title=n.title+' | Nalar';st.innerHTML=`<p class="chips"><b>${E(n.tag)}</b></p><h1>${E(n.title)}</h1><img src="${n.img}" alt="" data-dyn><div>${n.body.map(x=>`<p>${E(x)}</p>`).join('')}<p><a class="black" href="news.html">All news</a></p></div>`}
+ let back;const hits=$('[data-hits]'),find=$('#find input');const look=()=>{const v=find.value.trim().toLowerCase(),L=Kit.items.filter(i=>!v||[i.name,i.tag,i.kind].join(' ').toLowerCase().includes(v)).slice(0,5);hits.innerHTML=L.length?L.map(card).join(''):'<p>Nothing found. Try one word.</p>'};find.addEventListener('input',look);find.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();$('#find').close();back?.focus?.()}});
+ // windows
+const open=(id)=>{const d=$('#'+id);if(d.open)return;back=document.activeElement;if(id==='find')look();d.showModal()};
+ document.addEventListener('click',e=>{const o=e.target.closest('[data-open]');if(o)return open(o.dataset.open);const c=e.target.closest('[data-close]');if(c||e.target.matches?.('dialog')){e.target.closest('dialog').close();back?.focus?.()}
+  if(e.target.closest('[data-follow]'))Kit.toast('Sample page: your own channels open here')});
+ $('#club form').addEventListener('submit',e=>{e.preventDefault();const ok=/^\S+@\S+\.\S+$/.test($('#club input').value);$('#club .say').textContent=ok?'You are on the list. This is a sample, so nothing was sent.':'Please check the email address.'});
+ // the original opens this window by itself: once per visit, only on the home page, never while someone is editing
+ if(Kit.page==='index'&&!Kit.q.has('original')&&parent===window&&!navigator.webdriver){let seen;try{seen=sessionStorage.empireClub}catch{}if(!seen)setTimeout(()=>{if(!$('dialog[open]')&&!root.classList.contains('k-edit')){open('club');try{sessionStorage.empireClub=1}catch{}}},12000)}
+ // menu
+ const mb=$('.menu-b'),menu=$('#menu'),m1=$('.m1',menu),m2=$('.m2',menu),sub=$('[data-sub]',menu),deep=on=>{m1.hidden=on;m2.hidden=!on;sub.setAttribute('aria-expanded',on)};sub.addEventListener('click',()=>{deep(true);$('[data-back]',m2).focus()});$('[data-back]',m2).addEventListener('click',()=>{deep(false);sub.focus()});mb.addEventListener('click',()=>{const on=menu.hidden;menu.hidden=!on;deep(false);mb.setAttribute('aria-expanded',on);mb.textContent=on?'Close':'Menu';root.classList.toggle('menu-on',on)});addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden)mb.click()});matchMedia('(min-width:810px)').addEventListener('change',e=>{if(e.matches&&!menu.hidden)mb.click()});
+ const top=()=>root.classList.toggle('scrolled',scrollY>60);addEventListener('scroll',top,{passive:true});top();
+ const h=$('.hero');if(h){slider(h,{auto:5000});const first=()=>document.body.classList.toggle('over',$('main').firstElementChild===h&&!h.hidden);document.addEventListener('kit:layout',first)}
+ const bn=$('.banner');if(bn)slider(bn);
+ // some posts change their picture on the spot
+ if(!Kit.still)setInterval(()=>{for(const l of $$('.socials li')){const p=$$('img',l);if(p.length<2)continue;const i=(+l.dataset.i||0)+1;l.dataset.i=i;p.forEach((x,k)=>x.classList.toggle('on',k===i%p.length))}},1700);for(const l of $$('.socials li')){const p=$$('img',l);p.length>1&&p[0].classList.add('on')}
+ const gi=$('.foot .giant'),fit=()=>{if(!gi.offsetWidth)return;gi.style.cssText='--fit:100px;width:max-content';const w=gi.getBoundingClientRect().width;gi.style.cssText=`--fit:${(100*(innerWidth-2*parseFloat(getComputedStyle(gi.parentElement).paddingLeft))/w).toFixed(1)}px`};if(gi){for(const v of['kit:layout','kit:paint'])document.addEventListener(v,()=>requestAnimationFrame(fit));gi.addEventListener('kit:text',fit);addEventListener('resize',fit);document.fonts?.addEventListener?.('loadingdone',fit);fit()}
+ for(const s of $$('.strip'))run(s);const r=$('[data-reel]');if(r)reel(r)}})();

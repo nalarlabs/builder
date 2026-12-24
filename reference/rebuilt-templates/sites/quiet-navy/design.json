@@ -1,0 +1,67 @@
+{
+ "id": "quiet-navy",
+ "name": "Quiet Navy",
+ "kind": "Menswear shop that sells clothes and shoes online and in one street shop",
+ "fits": [
+  "shoe shop",
+  "reseller of several brands",
+  "watch or eyewear shop",
+  "leather bags",
+  "barber with products",
+  "tailor"
+ ],
+ "actions": [
+  "buy",
+  "visit",
+  "notify",
+  "preorder"
+ ],
+ "added": [
+  "Try it on in the shop: pick a day, a time and your size",
+  "Tell me when it's back, on every crossed-out size and sold-out product",
+  "Pre-order page for the next drop, linked from the opening photo",
+  "Cart and thank-you pages in the same style",
+  "Saved products behind the heart",
+  "Groups of products and a search that work"
+ ],
+ "oneLine": "A dark full-screen opening, then very small, neat letters and rows of products on one pale tile, closed by a deep navy bottom with the shop's hours.",
+ "style": [
+  "quiet",
+  "neat",
+  "masculine",
+  "small capitals",
+  "lots of white",
+  "dark film opening",
+  "one pale tile behind every product",
+  "navy bottom"
+ ],
+ "tags": [
+  "menswear",
+  "men",
+  "shoes",
+  "boots",
+  "shirt",
+  "clothing",
+  "fashion",
+  "boutique",
+  "navy",
+  "minimal",
+  "reseller",
+  "street shop",
+  "เสื้อผ้าผู้ชาย",
+  "รองเท้า",
+  "ร้านเสื้อผ้า",
+  "มินิมอล",
+  "baju pria",
+  "sepatu pria",
+  "toko baju",
+  "kemeja",
+  "minimalis"
+ ],
+ "feeling": "Calm and sure of itself, like a good shop where nobody rushes you.",
+ "voice": "Plain, short and friendly. Says what a piece is and how it fits.",
+ "layouts": 36,
+ "fonts": "Helvetica Neue > Arimo (wordmark: Inter Tight Light)",
+ "group": "Fashion",
+ "order": 5
+}

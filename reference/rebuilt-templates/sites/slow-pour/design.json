@@ -1,0 +1,70 @@
+{
+ "id": "slow-pour",
+ "name": "Slow Pour",
+ "kind": "Coffee roastery with bags, tools and classes",
+ "fits": [
+  "coffee roaster",
+  "tea shop",
+  "chocolate maker",
+  "bakery with gift boxes",
+  "craft food in bags and jars",
+  "ceramics for the table"
+ ],
+ "actions": [
+  "buy",
+  "book",
+  "sample",
+  "preorder",
+  "trade",
+  "visit",
+  "event",
+  "notify",
+  "quote"
+ ],
+ "added": [
+  "Class booking form with day and time",
+  "Tasting sample order, up to 4 coffees",
+  "Pre-order for a new lot and for coffee every month",
+  "Wholesale request for cafes and offices",
+  "Visit the roastery and coffee for an event",
+  "Ask us something, from the round chat button",
+  "Tell me when it's back on a sold-out cup",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A calm coffee roaster with slanted book letters, frosted bags on earth colours, a black shop band and one dark red page of its own.",
+ "style": [
+  "calm",
+  "editorial",
+  "slanted serif",
+  "earth colours",
+  "black and cream",
+  "square photos",
+  "small black buttons",
+  "huge name at the bottom"
+ ],
+ "tags": [
+  "coffee",
+  "roaster",
+  "beans",
+  "espresso",
+  "filter",
+  "gift box",
+  "class",
+  "samples",
+  "wholesale",
+  "cafe",
+  "kopi",
+  "biji kopi",
+  "kelas kopi",
+  "กาแฟ",
+  "เมล็ดกาแฟ",
+  "คั่วกาแฟ",
+  "ชุดของขวัญ"
+ ],
+ "feeling": "The first quiet cup before the shop opens.",
+ "voice": "Plain and warm, with one dry joke at most.",
+ "layouts": 39,
+ "fonts": "Original serif and grotesk > Newsreader and Libre Franklin",
+ "group": "Food and drink",
+ "order": 29
+}

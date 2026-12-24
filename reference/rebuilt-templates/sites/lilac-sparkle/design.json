@@ -1,0 +1,73 @@
+{
+ "id": "lilac-sparkle",
+ "group": "Jewellery",
+ "order": 28,
+ "name": "Lilac Sparkle",
+ "kind": "Playful jewellery shop with many small pieces in gold and silver",
+ "fits": [
+  "Jewellery and accessories shops",
+  "Hair clips and phone charms",
+  "Piercing studios that also sell",
+  "Watches and small gifts",
+  "Nail and beauty shops with many small products"
+ ],
+ "actions": [
+  "buy",
+  "book",
+  "preorder",
+  "quote",
+  "visit",
+  "notify"
+ ],
+ "added": [
+  "Book ear styling or a piercing",
+  "Order a birthstone piece",
+  "Put a gift together",
+  "Plan a visit",
+  "Tell me when it is back",
+  "Three small cards for these on the home page",
+  "Offers box behind the side button"
+ ],
+ "oneLine": "A bright, friendly jewellery shop: lilac, yellow and sky blue bars, rounded letters and calm pale product cards.",
+ "style": [
+  "playful",
+  "bright",
+  "rounded letters",
+  "pastel bars",
+  "pale product cards",
+  "big photo banners",
+  "many products",
+  "festive"
+ ],
+ "tags": [
+  "jewellery",
+  "jewelry",
+  "earrings",
+  "rings",
+  "necklace",
+  "bracelet",
+  "birthstone",
+  "gifts",
+  "sale",
+  "lilac",
+  "yellow",
+  "colour dots",
+  "accessories",
+  "เครื่องประดับ",
+  "ต่างหู",
+  "แหวน",
+  "สร้อยคอ",
+  "ของขวัญ",
+  "perhiasan",
+  "anting",
+  "cincin",
+  "kalung",
+  "gelang",
+  "kado",
+  "aksesoris"
+ ],
+ "feeling": "Cheerful and easy, like a sweet shop for jewellery.",
+ "voice": "Short, warm and a little cheeky. Never promises more than the piece is.",
+ "layouts": 42,
+ "fonts": "Outfit and Geist > Outfit and Geist (both free on Google Fonts, so the same letters)"
+}

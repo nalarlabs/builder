@@ -1,0 +1,12 @@
+# Pictures of other shops, and heavy work files: only on your own computer
+.captures/
+shots/
+.shots/
+final/
+drafts/
+.public/
+kit/.slots/
+photo-studio/node_modules/
+photo-studio/.build-*
+photo-studio/.queue/
+photo-studio/.lock

@@ -1,0 +1,65 @@
+{
+ "id": "night-torque",
+ "group": "Cars and parts",
+ "order": 18,
+ "name": "Night Torque",
+ "kind": "Truck wheels",
+ "fits": [
+  "Wheels and tyres",
+  "Car and truck parts",
+  "Motorbike parts",
+  "Workshops that fit what they sell",
+  "Outdoor and off-road gear"
+ ],
+ "actions": [
+  "book",
+  "quote",
+  "buy",
+  "trade",
+  "notify",
+  "visit"
+ ],
+ "added": [
+  "Book a fitting",
+  "Ask for a price",
+  "Buy in the cart",
+  "Become a dealer",
+  "Tell me when it is back",
+  "Visit the shop",
+  "Compare and saved wheels"
+ ],
+ "oneLine": "Black pages, wide slanted letters and one big wheel that changes as you scroll.",
+ "style": [
+  "dark",
+  "loud",
+  "slanted letters",
+  "wide mono headings",
+  "pinned scroll story",
+  "sliding doors",
+  "cut-corner tabs",
+  "thin outlines",
+  "red accents"
+ ],
+ "tags": [
+  "wheels",
+  "truck",
+  "pickup",
+  "off-road",
+  "tyres",
+  "car parts",
+  "workshop",
+  "fitting",
+  "ล้อแม็ก",
+  "รถกระบะ",
+  "อะไหล่รถ",
+  "แต่งรถ",
+  "velg",
+  "mobil pikap",
+  "suku cadang",
+  "bengkel"
+ ],
+ "feeling": "Strong, fast and technical. The product stands alone in the dark like a machine on show.",
+ "voice": "Short, hard words. Numbers and names first, then plain facts about size and fit.",
+ "layouts": 26,
+ "fonts": "IBM Plex Mono > IBM Plex Mono, Montserrat > Montserrat, Oxanium > Oxanium"
+}

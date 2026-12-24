@@ -1,0 +1,63 @@
+{
+ "id": "tin-parade",
+ "name": "Tin Parade",
+ "kind": "Tinned and jarred food shop",
+ "fits": [
+  "sauces and sambal",
+  "coffee in tins",
+  "snacks in jars",
+  "pet food",
+  "candles in tins",
+  "small drinks brands"
+ ],
+ "actions": [
+  "buy",
+  "trade",
+  "preorder",
+  "notify",
+  "contact"
+ ],
+ "added": [
+  "Order by the case (shops and restaurants)",
+  "Order the next harvest",
+  "Tell me when it's back on sold-out tins",
+  "Cart page and thank-you page",
+  "Drag to turn the tin on the product page"
+ ],
+ "oneLine": "Neon panels, huge thin words and live 3D tins that tumble as you scroll, with two columns of photos moving against each other.",
+ "style": [
+  "neon",
+  "playful",
+  "flat colour",
+  "oversized light type",
+  "rounded panels",
+  "endless scroll",
+  "live 3D",
+  "graphic labels"
+ ],
+ "tags": [
+  "tinned food",
+  "canned",
+  "jars",
+  "pantry",
+  "sauce",
+  "bright green",
+  "yellow",
+  "bold menu",
+  "split screen",
+  "3D product",
+  "makanan kaleng",
+  "sambal",
+  "toko makanan",
+  "warna cerah",
+  "อาหารกระป๋อง",
+  "ร้านของกิน",
+  "สีสด"
+ ],
+ "feeling": "Awake, funny, a little absurd, sure of itself",
+ "voice": "Short and dry, says one plain thing at a time",
+ "layouts": 31,
+ "fonts": "Ambiant Light Sans > Inter Tight 250; Maison Neue > Instrument Sans; drawn logo > Bodoni Moda with cuts",
+ "group": "Food and drink",
+ "order": 10
+}

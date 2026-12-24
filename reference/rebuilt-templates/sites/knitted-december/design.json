@@ -1,0 +1,73 @@
+{
+ "id": "knitted-december",
+ "group": "Learning and events",
+ "order": 17,
+ "name": "Knitted December",
+ "kind": "Advent calendar of digital gifts, sold for a few weeks a year",
+ "fits": [
+  "advent calendar",
+  "seasonal gift box",
+  "online course bundle",
+  "design event",
+  "font and template shop",
+  "bakery or tea gift box",
+  "beauty box",
+  "pre-order drop"
+ ],
+ "actions": [
+  "buy",
+  "preorder",
+  "trade",
+  "notify",
+  "quote"
+ ],
+ "added": [
+  "Pre-order for the printed box",
+  "Order for a team",
+  "Tell me about the next box",
+  "A present with the day to send it",
+  "Single packs next to the full box",
+  "Every door can be pressed and lights up",
+  "Sold-out box that offers a message if it comes back",
+  "Cart that asks for no address when the order is only a link"
+ ],
+ "oneLine": "A long red winter page that looks knitted, with torn paper between the parts and a box of 24 doors that opens as you scroll.",
+ "style": [
+  "knitted",
+  "festive",
+  "torn paper",
+  "script and capitals",
+  "deep red and gold",
+  "ticket corners",
+  "warm",
+  "playful",
+  "handmade"
+ ],
+ "tags": [
+  "advent calendar",
+  "christmas",
+  "gift box",
+  "design",
+  "event",
+  "course",
+  "season",
+  "pre-order",
+  "24 doors",
+  "kado",
+  "kalender advent",
+  "natal",
+  "hampers",
+  "kotak hadiah",
+  "kelas online",
+  "ของขวัญ",
+  "คริสต์มาส",
+  "ปฏิทินนับถอยหลัง",
+  "กล่องของขวัญ",
+  "พรีออเดอร์",
+  "คอร์สออนไลน์"
+ ],
+ "feeling": "Like finding a wrapped box on your desk on the first cold morning of December.",
+ "voice": "Warm and a little cheeky. One small joke, then the plain facts.",
+ "layouts": 28,
+ "fonts": "Jubilee + Altesse + Inter > Forum + Pinyon Script + Inter, Julius Sans One for the knitted name"
+}

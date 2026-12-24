@@ -1,0 +1,68 @@
+{
+ "id": "quiet-timber",
+ "name": "Quiet Timber",
+ "kind": "Furniture workshop, made to order",
+ "fits": [
+  "furniture workshop",
+  "custom sofa maker",
+  "cabinet and kitchen maker",
+  "lamp or rug studio",
+  "ceramics studio",
+  "interior shop with a showroom"
+ ],
+ "actions": [
+  "preorder",
+  "visit",
+  "sample",
+  "quote",
+  "trade",
+  "notify",
+  "buy"
+ ],
+ "added": [
+  "Showroom visit form with day and time",
+  "Wood and cloth sample order, up to 6, picked with a plus on each swatch",
+  "Ask-for-a-price form",
+  "Pre-order form that keeps the chosen timber, cloth and metal",
+  "Waiting time row on every piece",
+  "Prices on the cards",
+  "Tell me when it's back on a sold-out piece",
+  "Order for a business form",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A very quiet furniture shop: big warm photos, tiny capitals, numbered lists and a lot of empty space.",
+ "style": [
+  "quiet",
+  "big photos",
+  "thin wordmark",
+  "numbered lists",
+  "tiny capitals",
+  "soft serif",
+  "square corners",
+  "warm neutrals"
+ ],
+ "tags": [
+  "furniture",
+  "wood",
+  "sofa",
+  "made to order",
+  "pre-order",
+  "showroom",
+  "wood samples",
+  "material library",
+  "mebel kayu",
+  "pesan dulu",
+  "furnitur custom",
+  "contoh kain",
+  "เฟอร์นิเจอร์ไม้",
+  "สั่งทำ",
+  "โชว์รูม",
+  "ตัวอย่างผ้า"
+ ],
+ "feeling": "A clean workshop on a slow morning.",
+ "voice": "Plain and calm. Say what it is made of, then stop.",
+ "layouts": 43,
+ "fonts": "Monument Grotesk + Plantin Infant > Hanken Grotesk + Cormorant Infant",
+ "group": "Home and furniture",
+ "order": 16
+}

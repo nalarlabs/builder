@@ -1,0 +1,70 @@
+{
+ "id": "one-good-shelf",
+ "name": "One Good Shelf",
+ "kind": "One piece of furniture, before it goes on sale",
+ "fits": [
+  "a gadget before launch",
+  "one lamp or chair",
+  "a small furniture workshop",
+  "a bicycle or tool maker",
+  "a coffee machine brand",
+  "a kitchen tool",
+  "made-to-measure shelves"
+ ],
+ "actions": [
+  "notify",
+  "preorder",
+  "quote",
+  "visit"
+ ],
+ "added": [
+  "Waiting-list form that asks which size people want",
+  "Own-size request with width, height and plates filled in",
+  "Pre-order page for spare parts",
+  "Workshop visit",
+  "Parts and sets page",
+  "Product page with a 3D size chooser",
+  "Thank-you page",
+  "Sold-out part with its own list"
+ ],
+ "oneLine": "One product shown like a new phone: a big hello, loose parts on grey tiles, one loud orange block.",
+ "style": [
+  "industrial",
+  "calm",
+  "big plain letters",
+  "dotted grid",
+  "one loud colour",
+  "product launch",
+  "technical drawing",
+  "metal",
+  "rounded cards"
+ ],
+ "tags": [
+  "furniture",
+  "shelf",
+  "rack",
+  "metal",
+  "launch",
+  "waiting list",
+  "coming soon",
+  "pre-order",
+  "3D",
+  "configurator",
+  "rak besi",
+  "meja samping",
+  "daftar tunggu",
+  "segera hadir",
+  "pre-order furnitur",
+  "ชั้นวางของ",
+  "โต๊ะข้าง",
+  "เปิดตัวเร็ว ๆ นี้",
+  "ลงชื่อรอ",
+  "เฟอร์นิเจอร์"
+ ],
+ "feeling": "Precise, friendly and sure of itself.",
+ "voice": "Short and dry. Says what it is made of and stops.",
+ "layouts": 25,
+ "fonts": "Neue Montreal > Inter Tight, Supply Mono > Share Tech Mono",
+ "group": "Home and furniture",
+ "order": 13
+}

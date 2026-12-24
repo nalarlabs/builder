@@ -1,0 +1,37 @@
+// Everything a shop owner can change: actions, colours, letters, layouts, products.
+(()=>{const P=(id,name,primary,accent,background,text,sale='#b3261e')=>({id,name,primary,accent,background,text,sale}),SZ=[{name:'Size',values:['XS','S','M','L','XL']}],L=(...a)=>a.map(([id,name])=>({id,name})),G='https://fonts.googleapis.com/css2?display=swap&family=';
+window.SITE={id:'quiet-rail',name:'Nalar',currency:'฿',main:'buy',
+actions:['buy','visit','preorder','quote','notify'],
+acts:{
+ visit:{label:'Book a fitting',short:'Fittings',item:'Try it on at a fitting',title:'Book a fitting',intro:'Come and try things on. Pick a day and a time, and the shop confirms it in chat.',fields:['day','time','itemOpt','name','phone','note']},
+ preorder:{label:'Pre-order next season',short:'Next season',title:'Pre-order',intro:'These pieces come with the next season. Choose one and a size, and the shop confirms the price and the date in chat.'},
+ quote:{label:'Ask about made to measure',short:'Made to measure',item:'Ask for a price',title:'Made to measure',intro:'Tell us what you have in mind. We answer with a price in chat.',fields:['item','area',{id:'fit',label:'How do you want to be measured?',type:'choice',values:['At a fitting','I send my measurements','Not sure yet']},{id:'colour',label:'Colour or cloth',hint:'For example: black wool'},'when','name','phone'],send:'Ask for a price'},
+ notify:{intro:'Leave your number. The shop writes to you when your size is here again.'}},
+palettes:[P('original','Original','#231f20','#e9e8e6','#ffffff','#17140f'),P('ecru','Ecru','#3b3126','#ddd2bf','#fbf8f2','#2a241c'),P('slate','Slate','#2f3d47','#cfd8dc','#f3f5f6','#1c2328'),P('clay','Clay','#7a3f30','#e3c9bd','#f8f2ef','#2c1f1b'),P('night','Night','#f1efeb','#55524c','#161616','#f1efeb','#ff9a8a')],
+derive:(p,h)=>({'on-photo':'#ffffff','tile':h.original?'#e9e8e6':h.mix(p.background,p.text,.09)}),
+fonts:[{id:'original',name:'Garamond and grotesk',head:"'EB Garamond',Georgia,serif",body:"'Schibsted Grotesk',Arial,sans-serif",href:G+'Bellefair&family=EB+Garamond:ital,wght@0,400;1,400&family=Schibsted+Grotesk:wght@400;500'},
+ {id:'soft',name:'Cormorant and round',head:"'Cormorant Garamond',Georgia,serif",body:"'Figtree',Arial,sans-serif",href:G+'Cormorant+Garamond:ital,wght@0,300;0,500;1,500&family=Figtree:wght@400;500'},
+ {id:'plain',name:'Newsreader and Karla',head:"'Newsreader',Georgia,serif",body:"'Karla',Arial,sans-serif",href:G+'Italiana&family=Karla:wght@400;500&family=Newsreader:ital,wght@0,400;1,400'}],
+blocks:{
+ header:{name:'Menu bar',layouts:L(['original','Name in the middle'],['left','Name on the left'],['stack','Name above the menu'])},
+ hero:{name:'Banner',layouts:L(['original','Full photo'],['split','Words beside photo'],['frame','Photo in a white frame'])},
+ pair:{name:'Two photos',layouts:L(['original','Side by side'],['offset','Large and small'],['edge','Edge to edge'])},
+ edit:{name:'Second banner',layouts:L(['original','Full photo'],['split','Photo beside words'],['low','Low, words in the middle'])},
+ strip:{name:'Product row',layouts:L(['original','Photos only'],['named','With names and prices'],['grid','Grid of eight'])},
+ care:{name:'Fittings and orders',layouts:L(['original','Three columns'],['rows','Lines'],['photo','Photo beside lines'])},
+ footer:{name:'Bottom of the page',layouts:L(['original','Giant name'],['centre','Everything in the middle'],['small','Small name first'])}},
+items:[
+ {id:'column-dress',name:'Column Dress, black',kind:'Dresses',cloth:'Cotton jersey',price:3900,img:'photos/i1.webp',tag:'Low stock',gone:['XL'],options:SZ,text:'A long, straight dress with full sleeves and a small buttoned neck. It falls close to the body without holding it.'},
+ {id:'slip-dress',name:'Slip Dress, ivory',kind:'Dresses',cloth:'Satin',price:3200,img:'photos/i2.webp',options:SZ,text:'A light satin dress on thin straps. Wear it alone when it is warm, or over a thin knit when it is not.'},
+ {id:'long-scarf',name:'Long Scarf, oat',kind:'Accessories',cloth:'Woven wool blend',price:1290,img:'photos/i3.webp',text:'A long, wide scarf with a short fringe. Large enough to wear as a shawl.'},
+ {id:'gathered-dress',name:'Gathered Dress, coal',kind:'Dresses',cloth:'Crepe',price:3600,img:'photos/i4.webp',tag:'Sold out',soldOut:true,options:SZ,text:'Thin straps, a held waist and a wide gathered skirt that moves when you walk.'},
+ {id:'rib-set',name:'Rib Knit Set, chalk',kind:'Knitwear',cloth:'Cotton knit',price:2400,img:'photos/i5.webp',tag:'Back in stock',options:SZ,text:'Two knits that work together or apart: one ribbed, one plain.'},
+ {id:'long-tunic',name:'Long Tunic, pine',kind:'Dresses',cloth:'Cotton jersey',price:2900,img:'photos/i6.webp',tag:'Next season',action:'preorder',ready:'next season',options:SZ,text:'A loose tunic with a small row of buttons. Part of the next season, open for pre-order now.'},
+ {id:'fine-shirt',name:'Fine Stripe Shirt',kind:'Shirts',cloth:'Cotton poplin',price:1890,img:'photos/i7.webp',options:SZ,text:'A crisp striped shirt with a soft collar. Cut straight, so it can be worn open.'},
+ {id:'satin-wrap',name:'Satin Wrap, cream',kind:'Accessories',cloth:'Satin',price:1450,img:'photos/i8.webp',text:'A wide piece of soft satin for the shoulders, the head or the evening.'},
+ {id:'crew-tee',name:'Crew Tee, ink',kind:'Knitwear',cloth:'Heavy cotton',price:790,img:'photos/i9.webp',options:SZ,text:'A heavy cotton T-shirt with a close neck. The one you reach for.'},
+ {id:'straight-tunic',name:'Straight Tunic, night',kind:'Dresses',cloth:'Cotton jersey',price:2900,img:'photos/i10.webp',tag:'Next season',action:'preorder',ready:'next season',options:SZ,text:'A knee-length tunic with long sleeves. Part of the next season, open for pre-order now.'},
+ {id:'canvas-tote',name:'Canvas Tote, natural',kind:'Accessories',cloth:'Cotton canvas',price:590,img:'photos/i11.webp',text:'A flat canvas bag that holds a folded coat, a book and lunch.'},
+ {id:'made-to-measure',name:'Made to Measure',kind:'Made to measure',cloth:'Your choice of cloth',price:null,img:'photos/i12.webp',text:'A dress or a coat, cut for you. It starts with a talk and a few measurements.'}],
+openDays:[2,3,4,5,6],hours:[11,19],actImage:'photos/act.webp',
+ready(Kit){window.Site&&Site.draw(Kit)}}})();

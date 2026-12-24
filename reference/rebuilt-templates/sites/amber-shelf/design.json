@@ -1,0 +1,71 @@
+{
+ "id": "amber-shelf",
+ "group": "Beauty",
+ "order": 32,
+ "name": "Amber Shelf",
+ "kind": "Skincare shop with a short range, stories and an ethos page",
+ "fits": [
+  "skincare",
+  "handmade soap",
+  "hair care",
+  "perfume",
+  "candles and home scent",
+  "herbal and jamu brands",
+  "tea and honey",
+  "baby care"
+ ],
+ "actions": [
+  "buy",
+  "book",
+  "sample",
+  "preorder",
+  "notify"
+ ],
+ "added": [
+  "Book product advice, by video or at the shop",
+  "Sample set: pick four small sizes",
+  "Pre-order from the next batch",
+  "Tell me when it is back",
+  "A home section, Not sure yet, that leads to these",
+  "Gift box with a written card",
+  "Cart and order pages"
+ ],
+ "oneLine": "A very large, light page with upright capitals mixed with slanted serif words, a thin line that draws itself as you scroll, and products on pastel cards.",
+ "style": [
+  "light",
+  "airy",
+  "very large words",
+  "mixed letters",
+  "pastel cards",
+  "organic shapes",
+  "drawn line",
+  "close-up textures",
+  "dark journal"
+ ],
+ "tags": [
+  "skincare",
+  "beauty",
+  "cream",
+  "serum",
+  "cosmetics",
+  "natural",
+  "amber glass",
+  "sample set",
+  "pre-order",
+  "booking",
+  "journal",
+  "perawatan kulit",
+  "kecantikan",
+  "sabun",
+  "jamu",
+  "สกินแคร์",
+  "ครีม",
+  "ความงาม",
+  "สบู่",
+  "พรีออเดอร์"
+ ],
+ "feeling": "Like opening a clean bathroom cabinet with the morning sun on it.",
+ "voice": "Plain and calm. Says what a thing is, never what it cures.",
+ "layouts": 21,
+ "fonts": "PP Mori + Editorial New > Instrument Sans + Instrument Serif"
+}

@@ -1,0 +1,69 @@
+{
+ "id": "navy-flask",
+ "group": "Home and furniture",
+ "order": 26,
+ "name": "Navy Flask",
+ "kind": "Steel and glass bottles that can be engraved",
+ "fits": [
+  "engraved gifts",
+  "mugs and tumblers",
+  "kitchen tools",
+  "candles and home scent",
+  "tea or coffee shop with goods",
+  "company gifts",
+  "leather goods with a name on them"
+ ],
+ "actions": [
+  "buy",
+  "quote",
+  "trade",
+  "preorder",
+  "notify"
+ ],
+ "added": [
+  "Engraving on the bottle page: type the words, pick the letters and see them on the picture",
+  "Engraving request form for drawings and longer lines",
+  "Order with your logo: which bottles, how many, how the logo looks, where it goes",
+  "Pre-order of the artist bottle",
+  "Tell me when it's back, on the sold-out flask and on a sold-out colour",
+  "Extras that go into the cart together with the bottle",
+  "Cart and thank-you pages in the same style"
+ ],
+ "oneLine": "A white shop with navy buttons and light serif headings, where words and pictures take turns down the page and every bottle changes colour with a tap.",
+ "style": [
+  "clean",
+  "navy and white",
+  "light serif headings",
+  "small bold capitals",
+  "words and picture take turns",
+  "colour dots",
+  "pale tiles",
+  "calm"
+ ],
+ "tags": [
+  "bottle",
+  "tumbler",
+  "flask",
+  "drinkware",
+  "glass",
+  "tea",
+  "engraving",
+  "name on it",
+  "gift",
+  "company gift",
+  "botol minum",
+  "tumbler custom",
+  "ukir nama",
+  "hadiah",
+  "souvenir kantor",
+  "ขวดน้ำ",
+  "แก้วเก็บความเย็น",
+  "สลักชื่อ",
+  "ของขวัญ",
+  "ของพรีเมียมบริษัท"
+ ],
+ "feeling": "Neat and sure, like a well made thing in a plain box.",
+ "voice": "Plain and friendly. Says what a bottle is, how it closes and what it is not for.",
+ "layouts": 0,
+ "fonts": "PT Serif and Lato, the same free fonts (wordmark: stretched Lato Black)"
+}

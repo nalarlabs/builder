@@ -1,0 +1,67 @@
+{
+ "id": "loud-holiday",
+ "name": "Loud Holiday",
+ "kind": "Photo prints, posters and one book, plus photo shoots",
+ "fits": [
+  "poster and art print shop",
+  "streetwear drop",
+  "record shop or band",
+  "tattoo studio",
+  "street food stall",
+  "workshop or event",
+  "sneaker and cap shop"
+ ],
+ "actions": [
+  "buy",
+  "quote",
+  "book",
+  "preorder",
+  "notify"
+ ],
+ "added": [
+  "Ask the price page and button on prints without a price",
+  "Book a shoot page with day, time and place (the original sends people to an outside form)",
+  "Pre-order page for the book",
+  "Tell me when it's back on sold-out items",
+  "Cart and thank-you page in the same style",
+  "Series pages, filters and a shoots list"
+ ],
+ "oneLine": "Huge squeezed black letters, a typewriter for the small print, flat yellow and red bands, everything pinned slightly crooked.",
+ "style": [
+  "loud",
+  "poster-like",
+  "giant condensed letters",
+  "typewriter text",
+  "flat colour bands",
+  "tilted photos",
+  "moving ribbons",
+  "round buttons"
+ ],
+ "tags": [
+  "poster",
+  "art print",
+  "photography",
+  "photo book",
+  "bold",
+  "yellow",
+  "red",
+  "ticker",
+  "summer",
+  "beach",
+  "foto",
+  "cetak foto",
+  "huruf besar",
+  "warna berani",
+  "poster dinding",
+  "ร้านโปสเตอร์",
+  "ภาพถ่าย",
+  "ตัวหนังสือใหญ่",
+  "สีสด"
+ ],
+ "feeling": "Awake, sunny, a bit cheeky. Like a wall of posters outside a cinema.",
+ "voice": "Short, dry, friendly. One true thing, then a small joke.",
+ "layouts": 24,
+ "fonts": "Druk Condensed > League Gothic (thickened with an outline), Special Elite > Special Elite",
+ "group": "Art and prints",
+ "order": 3
+}

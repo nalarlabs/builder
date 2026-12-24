@@ -1,0 +1,66 @@
+{
+ "id": "tile-library",
+ "name": "Tile Library",
+ "kind": "Tile, stone and bathroom shop",
+ "fits": [
+  "flooring shop",
+  "furniture maker",
+  "interior designer",
+  "builder",
+  "fabric seller",
+  "architect",
+  "printing shop"
+ ],
+ "actions": [
+  "quote",
+  "sample",
+  "visit",
+  "trade",
+  "notify",
+  "buy"
+ ],
+ "added": [
+  "Ask for a price (form that already knows the tile, size and area)",
+  "Price helper: price per tile, tiles, boxes and total for your own floor",
+  "Order samples",
+  "Visit the showroom with day and time",
+  "Trade programme form",
+  "Tell me when it's back",
+  "Three boxes on the home page for samples, visit and trade"
+ ],
+ "oneLine": "A calm material library: huge plain capitals over a dark room photo, thin black lines, and small typewriter labels.",
+ "style": [
+  "quiet",
+  "architectural",
+  "huge capitals",
+  "thin lines",
+  "square corners",
+  "typewriter labels",
+  "white pages",
+  "material close-ups"
+ ],
+ "tags": [
+  "tiles",
+  "terrazzo",
+  "marble",
+  "flooring",
+  "bathroom",
+  "showroom",
+  "quote",
+  "samples",
+  "keramik",
+  "ubin",
+  "toko keramik",
+  "lantai",
+  "กระเบื้อง",
+  "หินอ่อน",
+  "ร้านกระเบื้อง",
+  "โชว์รูม"
+ ],
+ "feeling": "Like walking through a quiet showroom with good light.",
+ "voice": "Plain and exact. Names the material, the size and the price, then stops.",
+ "layouts": 7,
+ "fonts": "PP Neue Montreal > Inter Tight; PP Neue Mono > JetBrains Mono",
+ "group": "Home and furniture",
+ "order": 4
+}

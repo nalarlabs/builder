@@ -1,0 +1,63 @@
+{
+ "id": "morning-spoon",
+ "name": "Morning Spoon",
+ "kind": "Coffee and matcha powder shop",
+ "fits": [
+  "tea shop",
+  "coffee roaster",
+  "skincare",
+  "vitamins and protein powder",
+  "honey and syrup",
+  "candles",
+  "spa packages"
+ ],
+ "actions": [
+  "buy",
+  "preorder",
+  "trade",
+  "notify"
+ ],
+ "added": [
+  "Monthly box: product, form and a card on the home page",
+  "Order for cafés and offices: form, home card, list card, menu link",
+  "Tell me when it's back, for the sold out flavour",
+  "Cart, order and thank you pages",
+  "How many pouches, chosen as cards with the full price"
+ ],
+ "oneLine": "A calm shop for something you make every morning: one wide sky photo, small quiet headings, black buttons, and the name as a giant at the end.",
+ "style": [
+  "calm",
+  "flared serif",
+  "small headings",
+  "wide photos",
+  "black buttons",
+  "sand and brown bands",
+  "thin lines",
+  "giant name"
+ ],
+ "tags": [
+  "coffee",
+  "matcha",
+  "powder",
+  "tea",
+  "monthly box",
+  "subscription",
+  "calm",
+  "beige",
+  "brown",
+  "kopi",
+  "bubuk kopi",
+  "teh hijau",
+  "langganan",
+  "กาแฟ",
+  "มัทฉะ",
+  "ชาเขียว",
+  "สั่งรายเดือน"
+ ],
+ "feeling": "Early light, a clean table, nobody in a hurry.",
+ "voice": "Short, warm and plain. Says what is in the pouch and how to make it. No promises about health.",
+ "layouts": 25,
+ "fonts": "Optima > Marcellus; Inter > Inter; the drawn brand name > Rufina",
+ "group": "Food and drink",
+ "order": 6
+}

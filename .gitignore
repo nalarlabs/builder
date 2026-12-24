@@ -12,8 +12,10 @@ test-results/
 .claude/settings.local.json
 .playwright-mcp/
 
-# Study screenshots of other shops: for learning only, never committed
-reference/layout-study/shots/
+# Study of other shops (their names, addresses, screenshots): for learning only, never committed.
+# The version we share is reference/rebuilt-templates/
+reference/layout-study/
+screenshots/
 
 # Phase 3 apps
 .astro/

@@ -1,0 +1,69 @@
+{
+ "id": "misty-studio",
+ "name": "Misty Studio",
+ "kind": "One-person or small design studio that sells services",
+ "fits": [
+  "Photographer",
+  "Interior designer",
+  "Wedding planner",
+  "Printing service",
+  "Tutor or coach",
+  "Architect",
+  "Make-up artist",
+  "Web or content maker"
+ ],
+ "actions": [
+  "book",
+  "quote",
+  "visit"
+ ],
+ "added": [
+  "Book a call page with day and time",
+  "Start a project page with budget and start time",
+  "Visit the studio page",
+  "Thank-you page",
+  "Services and work list with starting prices",
+  "One page for each service, sample project and paid hour",
+  "Prices inside the opened service rows",
+  "Day and night switch that works with every palette"
+ ],
+ "oneLine": "A calm dark studio page with misty hills, very big soft letters and a page colour that changes as you read.",
+ "style": [
+  "dark forest",
+  "misty hills",
+  "big soft headline",
+  "cream pill buttons",
+  "round arrow",
+  "floating header",
+  "hairlines under titles",
+  "rounded picture panels",
+  "day and night",
+  "page colour changes while scrolling"
+ ],
+ "tags": [
+  "studio",
+  "portfolio",
+  "services",
+  "designer",
+  "dark",
+  "forest",
+  "mist",
+  "calm",
+  "book a call",
+  "day night",
+  "jasa desain",
+  "portofolio",
+  "studio foto",
+  "gelap elegan",
+  "สตูดิโอออกแบบ",
+  "รับออกแบบ",
+  "พอร์ตโฟลิโอ",
+  "โทนมืด"
+ ],
+ "feeling": "Calm, sure of itself, a little outdoorsy, like a cabin studio after sunset.",
+ "voice": "Plain, warm and direct. One person talking to one shop owner. No big claims.",
+ "layouts": 27,
+ "fonts": "Little River > Urbanist, Krona One (small labels, same family look), Instrument Sans (same)",
+ "group": "Services",
+ "order": 2
+}

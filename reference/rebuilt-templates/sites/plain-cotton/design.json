@@ -1,0 +1,71 @@
+{
+ "id": "plain-cotton",
+ "group": "Fashion",
+ "order": 31,
+ "name": "Plain Cotton",
+ "kind": "Plain heavyweight T-shirts and sweatshirts",
+ "fits": [
+  "T-shirt and basics brand",
+  "uniform maker",
+  "print and embroidery shop",
+  "socks and underwear",
+  "tote bags and caps",
+  "towels and bed linen",
+  "small streetwear label"
+ ],
+ "actions": [
+  "buy",
+  "trade",
+  "sample",
+  "preorder",
+  "notify",
+  "visit"
+ ],
+ "added": [
+  "Order for a team: print, embroidery or own neck label",
+  "Type a name and see it on the shirt",
+  "Fabric samples form, up to 4 fabrics",
+  "Pre-order for colours that are being dyed next",
+  "Tell me when it's back on a sold-out colour",
+  "Visit the sewing room form",
+  "Size guide table",
+  "Cart line that explains the buy-3 offer",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A quiet shop for plain clothes: light grey, typewriter letters, flat garments in many colours and small brown tags.",
+ "style": [
+  "plain",
+  "typewriter",
+  "light grey",
+  "tidy grid",
+  "many colours",
+  "flat garments",
+  "thin lines",
+  "small tags"
+ ],
+ "tags": [
+  "t-shirt",
+  "hoodie",
+  "sweatshirt",
+  "blanks",
+  "basics",
+  "uniform",
+  "team order",
+  "print",
+  "fabric samples",
+  "pre-order",
+  "kaos polos",
+  "sweater",
+  "sablon",
+  "seragam",
+  "เสื้อยืด",
+  "เสื้อเปล่า",
+  "ฮู้ด",
+  "สั่งทำ",
+  "สกรีนเสื้อ"
+ ],
+ "feeling": "A clean workbench with everything folded.",
+ "voice": "Short, dry and factual, with a small wink.",
+ "layouts": 41,
+ "fonts": "Antarctican Mono > JetBrains Mono"
+}
