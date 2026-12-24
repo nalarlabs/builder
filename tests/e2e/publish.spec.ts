@@ -23,7 +23,8 @@ test('nothing is public before Publish; versions, restore, and the address stays
   await address.locator('input').fill(slug)
   await expect(address.locator('.btn-primary')).toBeEnabled()
   await address.locator('.btn-primary').click()
-  await expect(page.locator('.toast, [role=status]').first()).toBeVisible()
+  await expect(page.locator('.toast')).toBeVisible()
+  await expect(address.locator('[role=status]')).toHaveCount(0) // "this address is free" goes away once it is really saved
 
   // "Coming soon", the same words for every shop, and nothing about this one
   const before = await buyer(browser, `${STORES}/s/${slug}`), secret = await before.page.content()
