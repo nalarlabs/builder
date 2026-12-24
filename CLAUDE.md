@@ -45,7 +45,7 @@ Design the web builder so that omnichannel and sales can plug in later (product 
 - AI persona results (`/panel`, `docs/research/synthetic-study/`) are ideas, not evidence. Never present them as what real sellers said.
 
 ### Working with more than one person
-- **One branch per task**, started from the latest `main`, then a pull request. Never push to `main` directly and never force push. Merging to `main` can put things online (`docs/setup/5-DEPLOYMENT.md`), so the founder approves each merge. While `docs/handover/merge-plan.md` exists, `main` is still old: follow that file.
+- **One branch per task**, started from the latest `main`, then a pull request. Never push to `main` directly and never force push. Merging to `main` can put things online (`docs/setup/5-DEPLOYMENT.md`), so the founder approves each merge.
 - **Say what you are working on** by opening a draft pull request early, so two people or two Claudes don't change the same files.
 - **Decisions log:** only the founder approves entries. Propose one in a pull request. Add new entries at the bottom and name the entry they replace; don't rewrite old ones.
 - Two Claude sessions on one computer: give each its own folder with `git worktree add`, and never switch branches in a folder another session is using.

@@ -1,6 +1,6 @@
 # Why we did it this way
 
-Written 2026-12-23 from the founder's working sessions with Claude, 15 to 23 December. **The founder should check this before it is shared.**
+Written 2026-12-23 from the founder's working sessions with Claude, 15 to 23 December. **The founder has not checked this page yet.** If something here surprises you, ask.
 
 The [Decisions log](../../CLAUDE.md) says what was decided. This page adds the discussion behind it that was never written down. If the two disagree, the log wins.
 

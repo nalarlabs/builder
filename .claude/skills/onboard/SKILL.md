@@ -10,7 +10,7 @@ The person may not be technical. Use plain words and explain any term you can't 
 ## 1. Check the version (silently)
 1. Run `git status` and `git branch --show-current`. Never switch branches, pull or stash if there are uncommitted changes; say so instead.
 2. Run `git fetch`, then read `START-HERE.md`.
-3. If `landing/` or `docs/research/interviews/` is missing, the branches are not merged yet. Read `docs/handover/merge-plan.md`, and use the branch it names for the part they choose. Files that are only on another branch can be read with `git show origin/<branch>:<path>`.
+3. If they are not on `main`, or `main` is behind `origin/main`, say so and offer to switch or update before they start.
 
 ## 2. Ask, in one go
 - **What will you work on?** Code / Design / Research and business / Not sure yet

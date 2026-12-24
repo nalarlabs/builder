@@ -29,8 +29,6 @@ A website builder for shop owners who can't code. They already sell on marketpla
 
 **The biggest open question** is whether sellers will move enough orders to their own store to pay for it. Only real interviews can answer that.
 
-> **Check your version.** If there is no `landing/` folder here, the branches are not merged yet. You can already read everything and run the app from the `handover` branch, just without the new sample photos. Wait for the merges before you start changing code. See the [merge plan](docs/handover/merge-plan.md).
-
 ## What to read
 
 Everyone: [CLAUDE.md](CLAUDE.md), then [why we did it this way](docs/handover/why.md). After that, only your part:
@@ -96,7 +94,7 @@ Putting the app online is not on this list: the founder has already started it.
 
 | Part | Task |
 |---|---|
-| Code | Look at the automatic checks on [pull request 1](https://github.com/nalarlabs/builder/pull/1) and fix what fails, if anything does |
+| Code | Make GitHub also run the landing page's own tests. Today they only run by hand, with `npm test` inside `landing/` |
 | Code | The small known problems in [progress](docs/product/progress.md): look for "Known, small, left for later" |
 | Design | Try the app on a real iPhone and a mid-range Android, and list what feels wrong |
 | Design | The Thai sample photos. First ask the founder whether Thailand comes now or later |
