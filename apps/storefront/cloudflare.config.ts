@@ -9,8 +9,8 @@ export default {
     compatibilityDate: '2026-12-01',
     compatibilityFlags: ['nodejs_compat'],
     env: {
-      // on your machine this comes from the environment; on Cloudflare it is stored as a secret
-      DATABASE_URL: { type: 'secret' as const },
+      // on your machine the database address comes from the environment; on Cloudflare the store uses a database link (Hyperdrive)
+      ...(process.env.HYPERDRIVE_ID ? { HYPERDRIVE: { type: 'hyperdrive' as const, id: process.env.HYPERDRIVE_ID } } : { DATABASE_URL: { type: 'secret' as const } }),
       ...text('MEDIA_BASE_URL'),
       ...text('STORE_ROOT_DOMAIN'),
     },
