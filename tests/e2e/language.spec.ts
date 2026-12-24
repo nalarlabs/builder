@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
-import { buyer, complaints, onboard, publish, saved, signIn } from './help'
+import { buyer, complaints, onboard, publish, saved, selectAll, signIn } from './help'
 
 test('a second store language: written in the editor, read by a buyer who switches', async ({ page, browser, isMobile }) => {
   await signIn(page)
   const id = await onboard(page, { country: 'TH', name: 'ร้านพลอย', handle: '@ploy', also: true, products: [['เซรั่ม', '390']] })
   const heading = page.locator('.cv-store .sf-hero [data-field=heading]').first()
-  const write = async (words: string) => { await heading.click(); await heading.click(); await expect(page.locator('.cv-store [contenteditable=true]')).toBeFocused(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.insertText(words); await page.keyboard.press('Escape'); await expect(heading).toHaveText(words) }
+  const write = async (words: string) => { await heading.click(); await heading.click(); await expect(page.locator('.cv-store [contenteditable=true]')).toBeFocused(); await selectAll(page); await page.keyboard.insertText(words); await page.keyboard.press('Escape'); await expect(heading).toHaveText(words) }
   await write('ผิวสวย')
   if (!isMobile) {
     await page.locator('.tb select').last().selectOption('en')

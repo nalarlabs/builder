@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
-import { buyer, complaints, onboard, publish, saved, signIn } from './help'
+import { buyer, complaints, onboard, publish, saved, selectAll, signIn } from './help'
 
 const start = async (page: Page, products: [string, string][] = [['Serum', '390'], ['Sunscreen', '290']]) => { await signIn(page); return onboard(page, { country: 'TH', name: 'Ploy Bloom', handle: '@ploybloom', products }) }
 const order = (page: Page) => page.locator('.cv-store [data-section-id]').evaluateAll((all) => all.map((e) => (e as HTMLElement).dataset.sectionType!))
@@ -73,8 +73,8 @@ test.describe('laptop', () => {
     await text.click(); await text.click()
     const box = page.locator('.cv-store [contenteditable=true]')
     await expect(box).toBeFocused()
-    await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.type('Fresh every day')
-    await page.keyboard.press('ControlOrMeta+a')
+    await selectAll(page); await page.keyboard.type('Fresh every day')
+    await selectAll(page)
     await page.locator('.ov-editbar [title=Bold]').click()
     await page.locator('.ov-editbar [title=Link]').click()
     await page.locator('.ov-link input').fill('instagram.com/ploy'); await page.keyboard.press('Enter')
@@ -92,7 +92,7 @@ test.describe('laptop', () => {
     await start(page)
     const heading = page.locator('.cv-store .sf-hero [data-field=heading]').first()
     await heading.click(); await heading.click()
-    await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.type('My own words'); await page.keyboard.press('Escape')
+    await selectAll(page); await page.keyboard.type('My own words'); await page.keyboard.press('Escape')
     await saved(page)
     const url = await publish(page)
     const b = await buyer(browser, url), was = await b.page.locator('.sf-root').getAttribute('style')
@@ -115,7 +115,7 @@ test.describe('laptop', () => {
     const id = await start(page), state = await page.context().storageState()
     const other = await browser.newContext({ storageState: state, viewport: { width: 1440, height: 900 } }), p2 = await other.newPage()
     await p2.goto(`http://localhost:3100/stores/${id}/editor`); await open(p2)
-    const say = async (p: Page, words: string) => { const h = p.locator('.cv-store .sf-hero [data-field=heading]').first(); await h.click(); await h.click(); await p.keyboard.press('ControlOrMeta+a'); await p.keyboard.type(words); await p.keyboard.press('Escape') }
+    const say = async (p: Page, words: string) => { const h = p.locator('.cv-store .sf-hero [data-field=heading]').first(); await h.click(); await h.click(); await selectAll(p); await p.keyboard.type(words); await p.keyboard.press('Escape') }
     await say(page, 'From the first'); await saved(page)
     await say(p2, 'From the second')
     const ask = p2.locator('[role=dialog]')
@@ -148,7 +148,7 @@ test.describe('laptop', () => {
     const id = await start(page); await saved(page)
     await page.route('**/draft', (r) => r.abort())
     const h = page.locator('.cv-store .sf-hero [data-field=heading]').first()
-    await h.click(); await h.click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.type('Almost lost'); await page.keyboard.press('Escape')
+    await h.click(); await h.click(); await selectAll(page); await page.keyboard.type('Almost lost'); await page.keyboard.press('Escape')
     await expect(page.locator('[data-save]')).toHaveAttribute('data-save', 'offline', { timeout: 15_000 })
     await page.close({ runBeforeUnload: false })
     const again = await context.newPage()
@@ -171,7 +171,7 @@ test.describe('phone', () => {
     await expect(page.locator('.cv-store [contenteditable=true]')).toHaveCount(0)
     await h.tap()
     await expect(page.locator('.cv-store [contenteditable=true]')).toBeFocused()
-    await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.type('Written by thumb')
+    await selectAll(page); await page.keyboard.type('Written by thumb')
     await page.locator('.ov-done').tap()
     await expect(h).toHaveText('Written by thumb')
 

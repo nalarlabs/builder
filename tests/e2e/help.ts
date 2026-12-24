@@ -54,6 +54,8 @@ export async function onboard(page: Page, s: Shop) {
   await expect(page.locator('.cv-store .sf-hdr')).toBeVisible({ timeout: 20_000 })
   return /stores\/([\w-]+)/.exec(page.url())![1]
 }
+/** Selects all the words. The key follows the device the page thinks it is on: an iPhone tested on Linux still wants Command (there Ctrl+A only goes to the start). */
+export const selectAll = async (page: Page) => page.keyboard.press(await page.evaluate(() => /Mac|iP(hone|[oa]d)/.test(navigator.platform)) ? 'Meta+a' : 'Control+a')
 export const saved = (page: Page) => expect(page.locator('[data-save]')).toHaveAttribute('data-save', 'saved', { timeout: 20_000 })
 /** Publishes from the editor and gives back the store's address. */
 export async function publish(page: Page) {

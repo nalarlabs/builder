@@ -1,6 +1,6 @@
 // The one thing Part 1 must do: from nothing to a live store a buyer can open.
 import { expect, test } from '@playwright/test'
-import { STORES, buyer, complaints, noSidewaysScroll, onboard, photo, publish, saved, signIn, type Shop } from './help'
+import { buyer, complaints, noSidewaysScroll, onboard, photo, publish, saved, selectAll, type Shop, signIn, STORES } from './help'
 
 const SHOPS: Shop[] = [
   { country: 'TH', name: 'ร้านดอกไม้ของพลอย', handle: '@ploybloom', also: true },
@@ -18,7 +18,7 @@ for (const shop of SHOPS) {
     await heading.click()
     const box = page.locator('.cv-store [contenteditable=true]')
     await expect(box).toBeFocused()
-    await page.keyboard.press('ControlOrMeta+a')
+    await selectAll(page)
     await page.keyboard.insertText(words)
     await page.keyboard.press('Escape')
     await expect(heading).toHaveText(words)

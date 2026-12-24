@@ -1,11 +1,11 @@
 import { expect, test, type Page } from '@playwright/test'
-import { STORES, buyer, complaints, onboard, publish, saved, signIn } from './help'
+import { buyer, complaints, onboard, publish, saved, selectAll, signIn, STORES } from './help'
 
 const say = async (p: Page, words: string) => {
   const h = p.locator('.cv-store .sf-hero [data-field=heading]').first()
   await h.click(); await h.click()
   await expect(p.locator('.cv-store [contenteditable=true]')).toBeFocused()
-  await p.keyboard.press('ControlOrMeta+a'); await p.keyboard.insertText(words); await p.keyboard.press('Escape')
+  await selectAll(p); await p.keyboard.insertText(words); await p.keyboard.press('Escape')
   await expect(h).toHaveText(words); await saved(p)
 }
 

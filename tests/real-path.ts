@@ -16,7 +16,7 @@ async function walk(s: (typeof sellers)[number]) {
   if (!page.url().includes('/onboarding')) return console.log(`${s.country}: already has a shop, left as it is`)
   const id = await step(s.country, 'shop made', () => H.onboard(page, s))
   const h = page.locator('.cv-store .sf-hero [data-field=heading]').first()
-  await h.click(); await h.click(); await page.keyboard.press('ControlOrMeta+a'); await page.keyboard.insertText(s.heading); await page.keyboard.press('Escape')
+  await h.click(); await h.click(); await H.selectAll(page); await page.keyboard.insertText(s.heading); await page.keyboard.press('Escape')
   await step(s.country, 'heading saved', () => H.saved(page))
   await page.goto(`/stores/${id}/products`)
   await page.locator('.d-plink').first().click()
