@@ -1,6 +1,6 @@
 # Merge plan: making `main` the real current version
 
-Written 2026-12-23. **Nothing here has been done yet.** The founder approves before each merge. Delete this file when every step is done.
+Written 2026-12-23. **Steps 1 and 2 are done; nothing is merged yet.** Step 3 has started: [pull request 1](https://github.com/nalarlabs/builder/pull/1) brings `nalar-photos` into `main`. The founder approves before each merge. Delete this file when every step is done.
 
 ## Why
 
@@ -39,15 +39,15 @@ Not tested: GitHub's own checks, real phones, and anything online.
 
 ## Steps
 
-### 1. Fix GitHub's automatic checks
+### 1. Fix GitHub's automatic checks (done on `nalar-photos`)
 
-Every check of the real app on GitHub has failed after 0 seconds. The file `.github/workflows/ci.yml` can't be read, so no test ever started. The mistake is in its last lines. Replace this:
+Every check of the real app on GitHub had failed after 0 seconds. The file `.github/workflows/ci.yml` couldn't be read, so no test ever started. The mistake was in its last lines. This:
 
 ```yaml
         with: { name: browser-tests-${{ matrix.browser }}, path: playwright-report, retention-days: 7 }
 ```
 
-with this:
+became this:
 
 ```yaml
         with:
@@ -56,16 +56,16 @@ with this:
           retention-days: 7
 ```
 
-Do it on `nalar-photos`. The first real run on GitHub may still find problems that don't show on a laptop.
+The first real run on GitHub may still find problems that don't show on a laptop.
 
-### 2. Save the go-live work
+### 2. Save the go-live work (done on `nalar-photos`)
 
-It exists only on the founder's laptop, in the `webbuilder-photos` folder, not committed:
+It existed only on the founder's laptop:
 
 - `scripts/live-setup.mjs`, `scripts/live-deploy.mjs` and `scripts/live.json` (names and addresses, no keys)
 - a change to `apps/storefront/cloudflare.config.ts`
 
-Commit these on `nalar-photos` too.
+The scripts have not been run to the end, so the app is not online yet.
 
 ### 3. Merge, one pull request at a time
 

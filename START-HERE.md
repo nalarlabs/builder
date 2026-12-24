@@ -96,7 +96,7 @@ Putting the app online is not on this list: the founder has already started it.
 
 | Part | Task |
 |---|---|
-| Code | Get GitHub's automatic checks working: step 1 of the [merge plan](docs/handover/merge-plan.md), if it isn't done yet |
+| Code | Look at the automatic checks on [pull request 1](https://github.com/nalarlabs/builder/pull/1) and fix what fails, if anything does |
 | Code | The small known problems in [progress](docs/product/progress.md): look for "Known, small, left for later" |
 | Design | Try the app on a real iPhone and a mid-range Android, and list what feels wrong |
 | Design | The Thai sample photos. First ask the founder whether Thailand comes now or later |
