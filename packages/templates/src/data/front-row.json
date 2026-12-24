@@ -1,0 +1,165 @@
+{
+ "schemaVersion": 2,
+ "id": "front-row",
+ "name": {
+  "en": "Front Row",
+  "th": "แถวหน้า",
+  "id": "Baris Depan"
+ },
+ "type": "fashion",
+ "mood": "bold",
+ "suits": {
+  "en": "Party looks and statement pieces",
+  "th": "ชุดออกงานและชุดเด่น",
+  "id": "Baju pesta dan gaya mencolok"
+ },
+ "style": {
+  "palette": {
+   "primary": "#B80F2E",
+   "accent": "#F7B7C4",
+   "background": "#FBE3E7",
+   "text": "#2A0A12",
+   "sale": "#8E0B23"
+  },
+  "heading": {
+   "font": "Fahkwang",
+   "weight": 700,
+   "scale": 1.3
+  },
+  "body": {
+   "font": "K2D"
+  },
+  "corners": "sharp",
+  "spacing": "comfortable",
+  "photos": "3:4",
+  "titles": "left",
+  "line": "none",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "logo-left",
+  "hero": "words",
+  "collection-list": "panels",
+  "product-grid": "lead",
+  "card": "caption",
+  "featured-product": "poster",
+  "image-with-text": "letter",
+  "product-page": "sheet",
+  "footer": "simple",
+  "chat-order-banner": "bar",
+  "trust-strip": "icons-row",
+  "testimonials": "carousel",
+  "faq": "two-column",
+  "gallery": "mosaic"
+ },
+ "home": [
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-4"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FBE3E7",
+   "surface": "#FEF5F7",
+   "text": "#2A0A12",
+   "textMuted": "#795C63",
+   "heading": "#2A0A12",
+   "buttonPrimaryBg": "#B80F2E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2A0A12",
+   "buttonSecondaryBorder": "#2A0A12",
+   "border": "#DAC0C5",
+   "inputBorder": "#93777D",
+   "link": "#B80F2E",
+   "badgeBg": "#8E0B23",
+   "badgeText": "#FFFFFF",
+   "saleText": "#8E0B23"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#F4CED5",
+   "surface": "#FCF0F2",
+   "text": "#2A0A12",
+   "textMuted": "#77545C",
+   "heading": "#2A0A12",
+   "buttonPrimaryBg": "#B80F2E",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#2A0A12",
+   "buttonSecondaryBorder": "#2A0A12",
+   "border": "#D4AFB6",
+   "inputBorder": "#8F6C74",
+   "link": "#B80F2E",
+   "badgeBg": "#8E0B23",
+   "badgeText": "#FFFFFF",
+   "saleText": "#8E0B23"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#B80F2E",
+   "surface": "#A60E29",
+   "text": "#FFFFFF",
+   "textMuted": "#F5DDE2",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#B80F2E",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#C3354F",
+   "inputBorder": "#E39FAC",
+   "link": "#FFFFFF",
+   "badgeBg": "#FFFFFF",
+   "badgeText": "#B80F2E",
+   "saleText": "#FBD0D8"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#300811",
+   "surface": "#3E1922",
+   "text": "#FBE3E7",
+   "textMuted": "#AE9096",
+   "heading": "#FBE3E7",
+   "buttonPrimaryBg": "#F7B7C4",
+   "buttonPrimaryText": "#300811",
+   "buttonSecondaryText": "#FBE3E7",
+   "buttonSecondaryBorder": "#FBE3E7",
+   "border": "#502B33",
+   "inputBorder": "#96767C",
+   "link": "#F7B7C4",
+   "badgeBg": "#8E0B23",
+   "badgeText": "#FFFFFF",
+   "saleText": "#F25571"
+  }
+ ]
+}

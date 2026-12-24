@@ -1,0 +1,27 @@
+/* Small signature details a template can switch on: title side (tt-), lines (tl-), pattern (tp-), edge (te-).
+   They decorate only: never behind small text at a strength that hurts reading. */
+.tl-thin .sf-section + .sf-section { border-top: 1px solid var(--s-border); }
+.tl-thick :is(.sf-img, .sf-btn, .sf-btn2, .sf-pill, .hv-frame-mat) { border: 2.5px solid var(--s-text); } .tl-thick .sf-fill, .tl-thick .hv-cover .sf-img { border: 0; }
+.tl-thick .sf-img.fill { border-width: 0; } .tl-thick .hv-half-photo { border-left: 2.5px solid var(--s-text); } .tl-thick .k-boxed { border-color: var(--s-text); box-shadow: 4px 4px 0 var(--s-text); } .tl-thick .sf-section + .sf-section { border-top: 2.5px solid var(--s-text); }
+.tl-thick .sf-hdr { border-bottom-color: var(--s-text); }
+
+/* awning: the striped roof of a market stall, hanging under the header */
+.tp-awning .sf-header.sf-hdr { border-bottom: 0; }
+.tp-awning .sf-header.sf-hdr::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 24px; pointer-events: none; z-index: 6;
+  background: repeating-linear-gradient(90deg, var(--s-btn-border) 0 24px, #fff 24px 48px);
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% 12px no-repeat, radial-gradient(12px at 50% 0, #000 97%, transparent) 0 12px / 24px 12px repeat-x; mask: linear-gradient(#000 0 0) top / 100% 12px no-repeat, radial-gradient(12px at 50% 0, #000 97%, transparent) 0 12px / 24px 12px repeat-x; filter: drop-shadow(0 2px 2px rgba(0,0,0,.12)); }
+.tp-awning .sf-hero > :first-child { padding-top: max(56px, var(--awn, 0px)); }
+.tp-awning .sf-page-in { padding-top: 40px; }
+
+.tp-dots .sf-section:is([data-scheme='scheme-3'], [data-scheme='scheme-2']) { background-image: radial-gradient(color-mix(in srgb, var(--s-text) 13%, transparent) 2px, transparent 2.5px); background-size: 20px 20px; }
+.tp-check .sf-section:is([data-scheme='scheme-3'], [data-scheme='scheme-2']) { background-image: linear-gradient(90deg, color-mix(in srgb, var(--s-text) 5%, transparent) 50%, transparent 50%), linear-gradient(color-mix(in srgb, var(--s-text) 5%, transparent) 50%, transparent 50%); background-size: 32px 32px; }
+
+/* edge: the hero and the footer end in scallops or zigzags instead of a straight cut */
+:is(.te-scallop, .te-zigzag) :is(.sf-hero, .sf-footer)::before { content: ''; position: absolute; left: 0; right: 0; height: 14px; background: var(--s-bg); pointer-events: none; z-index: 3; }
+:is(.te-scallop, .te-zigzag) .sf-hero::before { top: calc(100% - 1px); } :is(.te-scallop, .te-zigzag) .sf-footer::before { bottom: calc(100% - 1px); }
+:is(.te-scallop, .te-zigzag) .sf-hero.v-cover::before { background: #17130f; }
+.te-scallop .sf-hero::before { -webkit-mask: radial-gradient(14px at 50% 0, #000 97%, transparent) 0 0 / 28px 14px repeat-x; mask: radial-gradient(14px at 50% 0, #000 97%, transparent) 0 0 / 28px 14px repeat-x; }
+.te-scallop .sf-footer::before { -webkit-mask: radial-gradient(14px at 50% 100%, #000 97%, transparent) 0 0 / 28px 14px repeat-x; mask: radial-gradient(14px at 50% 100%, #000 97%, transparent) 0 0 / 28px 14px repeat-x; }
+.te-zigzag .sf-hero::before { -webkit-mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 0 / 24px 14px repeat-x; mask: conic-gradient(from -45deg at 50% 100%, #000 90deg, transparent 0) 0 0 / 24px 14px repeat-x; transform: scaleY(-1); }
+.te-zigzag .sf-footer::before { -webkit-mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 0 / 24px 14px repeat-x; mask: conic-gradient(from 135deg at 50% 0, #000 90deg, transparent 0) 0 0 / 24px 14px repeat-x; }
+@container store (max-width: 767px) { .tp-awning .sf-hero > :first-child { padding-top: max(44px, var(--awn, 0px)); } }

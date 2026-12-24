@@ -1,0 +1,70 @@
+/* Publish dialog and version history. The kit's Modal is reshaped where it holds them. */
+.modal:has(.pub, .hist, .restore) { display: flex; flex-direction: column; overflow: hidden; max-height: calc(100dvh - 32px); }
+.modal:has(.pub, .hist, .restore) .modal-head, .modal:has(.pub, .hist, .restore) .modal-foot { flex: none; }
+.modal:has(.pub, .hist, .restore) .modal-body { min-height: 0; overflow-y: auto; }
+
+.pub { display: grid; grid-template-columns: minmax(0, 1fr) 250px; gap: 24px; }
+.pub > p { grid-column: 1 / -1; }
+.pub-main { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.pub-main h3 { margin-top: 8px; }
+.pub-side { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.pub-phone { width: 236px; height: 424px; }
+.pub-phone .fr-box, .vpic.phone .fr-box { border: 4px solid #1c1b1a; border-radius: 16px; }
+.pub-phone .fr, .vpic.phone .fr { padding: 4px; }
+.pub-lines { margin: 0; padding-left: 18px; }
+.pub-links { display: flex; flex-wrap: wrap; gap: 4px; }
+.pub-failed { padding: 10px 12px; border-radius: var(--r); background: var(--danger-bg); color: var(--danger); }
+.pub-failed p { margin: 4px 0 0; }
+.checks { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.checks > li { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 8px 10px; border-radius: var(--r); background: var(--draft-bg); }
+.checks > .warn { background: var(--warning-bg); }
+.checks > .ok { background: var(--success-bg); color: var(--success); }
+.checks form { align-self: stretch; }
+.checks .err { margin: 0; }
+.pub-empty { list-style: none; margin: 0; padding: 0; align-self: stretch; }
+.pub-empty li { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.linkbox { display: flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; padding: 8px 12px; border: 1px solid var(--color-border-strong); border-radius: var(--r); background: #faf9f8; }
+.linkbox svg { flex: none; }
+.linkbox span { min-width: 0; overflow-wrap: anywhere; user-select: all; }
+
+.pub.done { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; position: relative; }
+.check { width: 64px; height: 64px; flex: none; border-radius: 50%; background: var(--success); color: #fff; display: grid; place-items: center; animation: pop 560ms cubic-bezier(.34,1.56,.64,1); }
+@keyframes pop { from { transform: scale(0); } to { transform: scale(1); } }
+.burst { position: absolute; top: 32px; left: 50%; width: 0; height: 0; }
+.burst i { position: absolute; width: 8px; height: 8px; border-radius: 2px; animation: fly 800ms ease-out forwards; }
+@keyframes fly { from { translate: 0 0; transform: translateY(0); opacity: 1; } to { transform: translateY(-90px); opacity: 0; } }
+
+/* history: a drawer */
+.scrim:has(.hist) { place-items: stretch end; padding: 0; }
+.modal:has(.hist) { width: min(420px, 100%); height: 100dvh; max-height: 100dvh; border-radius: 0; }
+.hist > p { margin-top: 0; }
+.hist ul { list-style: none; margin: 0 -12px; padding: 0; }
+.vcard { display: flex; align-items: flex-start; gap: 12px; padding: 12px; border-bottom: 1px solid var(--color-border); }
+.vcard.live { background: var(--color-primary-tint); border-radius: var(--r); }
+.vopen { flex: none; position: relative; }
+/* the button lies over the picture: a store has buttons of its own, which may not sit inside one */
+.vopen > button { position: absolute; inset: 0; border: 0; background: none; cursor: pointer; border-radius: var(--r); }
+.vbody { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; flex: 1; }
+.vbody .row { flex-wrap: wrap; }
+.vsum { overflow-wrap: anywhere; }
+.vpic { display: block; overflow: hidden; }
+.vpic.desktop { width: 112px; height: 100px; border: 1px solid var(--color-border-strong); border-radius: var(--r); background: #fff; }
+.vpic.phone { width: 80px; height: 136px; }
+/* a small picture does not scroll */
+.vpic:not(.big) .fr-page { overflow: hidden; }
+.vpic.big { align-self: center; flex: none; }
+.vpic.desktop.big { width: 100%; height: 320px; }
+.vpic.phone.big { width: 208px; height: 364px; }
+.restore { display: flex; flex-direction: column; gap: 8px; }
+.restore > p { margin: 0; }
+.restore ul { margin: 0; padding-left: 18px; }
+
+@media (max-width: 767px) {
+  .scrim:has(.pub, .restore) { place-items: end stretch; padding: 0; }
+  .modal:has(.pub, .restore) { width: 100% !important; max-height: 92dvh; border-radius: var(--r-card) var(--r-card) 0 0; }
+  .modal:has(.hist) { width: 100%; }
+  .modal:has(.pub, .restore) .modal-foot { padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
+  .modal:has(.pub, .restore) .modal-foot .btn { flex: 1; }
+  .pub { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .pub-phone { width: 180px; height: 320px; }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "@store/storefront",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --port 4321",
+    "prebuild": "node ../../scripts/prep.mjs",
+    "build": "astro build",
+    "preview": "astro preview --port 4321",
+    "typecheck": "astro check --minimumSeverity error"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.0",
+    "@astrojs/react": "^7.1.11",
+    "@store/db": "*",
+    "@store/language": "*",
+    "@store/schema": "*",
+    "@store/sections": "*",
+    "@store/templates": "*",
+    "astro": "^7.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "wrangler": "^4.177.0"
+  }
+}

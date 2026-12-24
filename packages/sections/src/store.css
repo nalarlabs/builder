@@ -1,0 +1,8 @@
+/* Everything a store page needs, except the fonts. Widths are measured with @container store. */
+@import './css/base.css';
+@import './css/sections.css';
+@import './css/hero.css';
+@import './css/layouts.css';
+@import './css/decor.css';
+@import './css/page.css';
+@import './css/state.css';

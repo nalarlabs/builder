@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "sunday-market",
+ "name": {
+  "en": "Sunday Market",
+  "th": "ตลาดนัดวันอาทิตย์",
+  "id": "Pasar Minggu"
+ },
+ "type": "fashion",
+ "mood": "warm",
+ "suits": {
+  "en": "Many styles, new pieces often",
+  "th": "หลายแบบ มีของเข้าใหม่บ่อย",
+  "id": "Banyak model, sering ada yang baru"
+ },
+ "style": {
+  "palette": {
+   "primary": "#7A2E5D",
+   "accent": "#F2A900",
+   "background": "#FFF6DC",
+   "text": "#33142A",
+   "sale": "#C2361B"
+  },
+  "heading": {
+   "font": "Pridi",
+   "weight": 600,
+   "scale": 1
+  },
+  "body": {
+   "font": "Krub"
+  },
+  "corners": "round",
+  "spacing": "compact",
+  "photos": "1:1",
+  "titles": "center",
+  "line": "none",
+  "pattern": "awning",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "rotating",
+  "header": "stacked",
+  "hero": "shelf",
+  "collection-list": "circles",
+  "product-grid": "grid",
+  "card": "tag",
+  "featured-product": "stacked",
+  "image-with-text": "overlap",
+  "product-page": "side",
+  "footer": "centered",
+  "chat-order-banner": "card",
+  "trust-strip": "compact-bar",
+  "testimonials": "cards",
+  "faq": "accordion",
+  "gallery": "strip"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-3"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#FFF6DC",
+   "surface": "#FFFCF3",
+   "text": "#33142A",
+   "textMuted": "#816A6E",
+   "heading": "#33142A",
+   "buttonPrimaryBg": "#7A2E5D",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#33142A",
+   "buttonSecondaryBorder": "#33142A",
+   "border": "#DED2C0",
+   "inputBorder": "#998583",
+   "link": "#7A2E5D",
+   "badgeBg": "#C2361B",
+   "badgeText": "#FFFFFF",
+   "saleText": "#C2361B"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#F4E6D2",
+   "surface": "#FCF8F2",
+   "text": "#33142A",
+   "textMuted": "#6D535C",
+   "heading": "#33142A",
+   "buttonPrimaryBg": "#7A2E5D",
+   "buttonPrimaryText": "#FFFFFF",
+   "buttonSecondaryText": "#33142A",
+   "buttonSecondaryBorder": "#33142A",
+   "border": "#D5C4B7",
+   "inputBorder": "#947D7E",
+   "link": "#7A2E5D",
+   "badgeBg": "#C2361B",
+   "badgeText": "#FFFFFF",
+   "saleText": "#B9341A"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#7A2E5D",
+   "surface": "#6E2954",
+   "text": "#FFFFFF",
+   "textMuted": "#D7C0CE",
+   "heading": "#FFFFFF",
+   "buttonPrimaryBg": "#FFFFFF",
+   "buttonPrimaryText": "#7A2E5D",
+   "buttonSecondaryText": "#FFFFFF",
+   "buttonSecondaryBorder": "#FFFFFF",
+   "border": "#8F4F77",
+   "inputBorder": "#BD97AE",
+   "link": "#FFFFFF",
+   "badgeBg": "#C2361B",
+   "badgeText": "#FFFFFF",
+   "saleText": "#F1A89A"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#291020",
+   "surface": "#382130",
+   "text": "#FFF6DC",
+   "textMuted": "#AE9F95",
+   "heading": "#FFF6DC",
+   "buttonPrimaryBg": "#F2A900",
+   "buttonPrimaryText": "#291020",
+   "buttonSecondaryText": "#FFF6DC",
+   "buttonSecondaryBorder": "#FFF6DC",
+   "border": "#4B353E",
+   "inputBorder": "#94837E",
+   "link": "#F2A900",
+   "badgeBg": "#C2361B",
+   "badgeText": "#FFFFFF",
+   "saleText": "#E76A52"
+  }
+ ]
+}

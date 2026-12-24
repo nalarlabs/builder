@@ -1,0 +1,38 @@
+---
+// one hashed file, about 10 KB gzipped: too big to repeat inside every page
+import '@store/sections/store.css'
+import { jsonForHtml } from '../lib/meta'
+import type { Head } from '../lib/view'
+
+interface Props { head: Head }
+const { head } = Astro.props
+---
+<!doctype html>
+<html lang={head.lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{head.title}</title>
+    <meta name="description" content={head.description} />
+    {head.noindex && <meta name="robots" content="noindex" />}
+    {head.canonical && <link rel="canonical" href={head.canonical} />}
+    {head.alternates.map((a) => <link rel="alternate" hreflang={a.lang} href={a.href} />)}
+    <meta name="theme-color" content={head.themeColor} />
+    <link rel="icon" href={head.favicon} />
+    {head.fontPreload && <link rel="preload" href={head.fontPreload} as="font" type="font/woff2" crossorigin />}
+    {head.og.map(([p, c]) => <meta property={p} content={c} />)}
+    <meta name="twitter:card" content={head.twitterCard} />
+    <meta name="twitter:title" content={head.title} />
+    <meta name="twitter:description" content={head.description} />
+    <style is:inline set:html={head.fontCss + 'body{margin:0}'}></style>
+    {head.jsonLd && <script is:inline type="application/ld+json" set:html={jsonForHtml(head.jsonLd)}></script>}
+  </head>
+  <body>
+    <slot />
+    <script>
+      import { enhance } from '@store/sections/enhance'
+      const root = document.querySelector<HTMLElement>('.sf-root')
+      if (root) enhance(root)
+    </script>
+  </body>
+</html>

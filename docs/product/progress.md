@@ -68,3 +68,68 @@ Preview (this branch): https://template-gallery-builder-prototype.dika-460.worke
 - 2026-12-22: Final check: 144 pictures of the 24 templates without layout problems, 1,533 texts readable, 136 tests pass. Not tested: real phones, Safari.
 - 2026-12-22: Founder said ok to merge and deploy. Screens now open in English (they opened in Thai); the store itself still follows the country. Browsers that saved the old Thai default switch to English once.
 - Known limits: demo photos are computer-made; one product card and one product page layout apply to the whole shop; Footer "Simple" hides the shop description; "Side by side" promo shows only the first message on phones; shelf and one-product heroes hide the banner photo (kept, not deleted).
+
+---
+
+# Phase 3, Part 1: the real app
+
+Branch `phase3-part1` (from `main`). Resume from here after a usage limit. How it is built: [architecture.md](../engineering/architecture.md).
+
+| Stage | What | Status |
+|---|---|---|
+| 1 | Foundation: project, tables, access rules, sections and templates as shared packages, CI | Done |
+| 2 | Thin path: email code → onboarding → look → heading → product with photo → publish → live store | Done, proven by `tests/e2e/path.spec.ts` |
+| 3 | Full editor | Done, `tests/e2e/editor.spec.ts` |
+| 4 | Products and photos | Done, `tests/e2e/products.spec.ts` |
+| 5 | Publish and the live store | Done, `tests/e2e/publish.spec.ts` |
+| 6 | Language and quality | Edge cases done (`edge.spec.ts`); reviews and speed next |
+
+## Choices made without asking (please check)
+- Product and setting changes go live only on Publish, like the design.
+- Restore brings back the old design with today's products, so prices never go back by accident.
+- The store address can't change after the first publish.
+- The 10 version pictures are drawn from the saved versions, not stored as image files.
+- Until there is a domain, a store opens at `/s/<address>`.
+- One store per seller, at most 500 products.
+- The country is asked on the first onboarding question and can't change later, because prices depend on it.
+- The store is created when the look is picked, so nothing half-made is saved.
+- Photos are public to anyone who has their unguessable address, also before publishing.
+- Starter texts talk about chat only. No cart, payment or delivery words.
+- The footer says "Made with ProSeller". The name is still the working name from the prototype.
+- In long texts, bold and links are possible. No other styling.
+
+## Needs the founder
+1. A sender domain for email. `RESEND_API_KEY` is set, but the test sender only reaches the Resend account's own email, so nobody else can sign in yet.
+2. Done 2026-12-23: editor live at https://builder-editor.vercel.app.
+3. Done 2026-12-23: stores live at https://builder-storefront.dika-460.workers.dev/s/<name>.
+4. A domain for stores (`STORE_ROOT_DOMAIN`) and the store app's address (`STOREFRONT_URL`).
+5. Not needed for now: the editor serves the photos at `/media`.
+6. Done 2026-12-23: the live stores have their own read-only database login and a Hyperdrive link. The live version still uses the **development** database and photo bucket; make production ones before real sellers.
+7. Later: SMS and WhatsApp code provider, a Cloudflare token to clear one store's cache.
+8. A test on real phones, and one native read of the Thai and Indonesian words.
+9. Add these names to `.env.example` (the assistant is not allowed to open files that start with `.env`): `RESEND_API_KEY`, `EMAIL_FROM`, `STOREFRONT_URL`, `MEDIA_BASE_URL`, `STORE_ROOT_DOMAIN`, `R2_PUBLIC_URL`.
+
+## Log
+- 2026-12-23: Tables created in the shared dev database after checking it was empty of ours. Tests use a separate Postgres in Docker.
+- 2026-12-23: First public test version online (editor and stores). Two shops checked on the live address: every photo, font and file loads; the first byte took about 1.1 s in a test that entered Cloudflare in Washington, most likely the four trips to the database in Singapore. Not measured from Thailand or Indonesia yet; Cloudflare's `placement` setting (running the store next to the database) is the thing to try if it is slow there. Deploys are by hand with `node scripts/live-deploy.mjs`, not on push.
+- 2026-12-23: Thin path passes for one Thai and one Indonesian seller in Chrome.
+- 2026-12-23: First run with the real start command, dev database and photo bucket. Two made-up shops (`tests/sellers.json`) were made, with photos, and published. Found and fixed: the store app couldn't reach Supabase from Cloudflare's runtime; the photo bucket sometimes refused an upload; the shop name was cut at 40 letters at sign-up.
+- 2026-12-23: From this laptop the dev database answers in about 200 ms, so saving takes 3 to 6 seconds locally. Next to the database it should be far quicker (not measured yet). Put the editor in Vercel's Singapore region.
+- 2026-12-23: Speed of store pages, production build, as a mid-range phone on slow 4G (`node tests/speed.ts <address>`), middle of three runs:
+
+| Page | All | Script | Fonts | Biggest part shows after |
+|---|---|---|---|---|
+| Thai home | 289 KB | 2.7 KB | 86 KB | 0.9 s |
+| Thai product | 264 KB | 2.7 KB | 86 KB | 1.0 s |
+| Indonesian home | 413 KB | 2.7 KB | 65 KB | 2.0 s |
+| Indonesian product | 256 KB | 2.7 KB | 65 KB | 1.0 s |
+| Indonesian all products | 197 KB | 2.7 KB | 65 KB | 1.3 s |
+
+  Limits in the docs: script 75 KB, all 1 MB, biggest part 2.5 s. All pass. Thai fonts are 6 KB over the 80 KB estimate. Measured on a laptop, so the trip to Cloudflare and the database is not in it.
+- 2026-12-23: Security review done: no blockers. Fixed: a stranger could use up someone's sign-in codes; publishing had no limit (now 60 an hour, and no new version when nothing changed); faked visitor addresses outside Vercel; unanswered questions were stored in the public copy.
+- Known, small, left for later: broken photo files don't count towards the upload limit; five wrong guesses by a stranger cancel a seller's current code (they ask for a new one); old versions are never removed.
+- 2026-12-23: Shop-owner test and design review done. 4 blockers found, all fixed, each with a browser test (`tests/e2e/reviews.spec.ts`): a pasted tab stopped all saving; a shop without a chat contact could not be created; without a contact the shop still said "ask us in chat"; the category pictures at sign-up were far too tall.
+- Also fixed: Back on a phone closes the open sheet; Back asks before unsaved product text is lost; Back during sign-up goes one question back; our starter words are filled in for the extra language; "15rb" and "45.000,-" work as prices; hidden sections are called hidden, not removed; Products shows what waits for Publish; addresses typed with capitals work; the 96 gallery pictures were taken again (`tests/template-pictures.ts`).
+- Choice: "Shop by type" tiles reach buyers only with the seller's own photo, because the sample ones name goods the shop may not sell. Every tile still opens all products; real product groups come later.
+- Known, small, left for later: the Done button covers the line under a heading while typing on a phone; long Thai product names are cut in the round label on the banner; some Indonesian labels are tight in the side panels at 1440.
+- For the founder: the chat button says "Order via LINE" / "Pesan via WhatsApp" (from the prototype). If that promises too much for Part 1, change `sf_orderLine` and `sf_orderWa` in `packages/language/messages/store/`.

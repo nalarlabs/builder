@@ -1,0 +1,20 @@
+/* The scaled frame (preview, gallery demo, version pictures, publish check). */
+.fr { width: 100%; height: 100%; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.fr-box { flex: none; position: relative; overflow: hidden; background: #fff; box-sizing: content-box; }
+.fr-page { overflow: hidden auto; transform-origin: 0 0; overscroll-behavior: contain; }
+/* "100vh" would be the seller's window, not the framed screen */
+.fr-page .sf-page { min-height: var(--fr-h); }
+
+/* Full-screen preview */
+.prev { position: fixed; inset: 0; display: flex; flex-direction: column; background: var(--color-canvas); }
+.prev-banner { flex: none; background: var(--color-ink); color: #fff; text-align: center; font-size: 13px; padding: 6px 12px; }
+.prev-stage { flex: 1; min-height: 0; position: relative; }
+.prev-stage > .fr { position: absolute; inset: 0; }
+.prev-stage .fr-phone { padding: 24px; }
+.prev-stage .fr-phone .fr-box { border: 10px solid #1c1b1a; border-radius: 36px; }
+.prev-stage .fr-phone .fr-page { border-radius: 26px; scrollbar-width: none; }
+.prev-bar { flex: none; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--color-surface); border-top: 1px solid var(--color-border); }
+@media (max-width: 767px) {
+  .prev-bar .btn { flex: 1 1 0; }
+  .prev-bar .seg { flex-basis: 100%; justify-content: center; }
+}

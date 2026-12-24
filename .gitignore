@@ -14,3 +14,14 @@ test-results/
 
 # Study screenshots of other shops: for learning only, never committed
 reference/layout-study/shots/
+
+# Phase 3 apps
+.astro/
+.wrangler/
+.next-e2e/
+*.tsbuildinfo
+next-env.d.ts
+apps/*/public/_s/
+packages/language/src/paraglide/
+.data/
+tests/e2e/.out/

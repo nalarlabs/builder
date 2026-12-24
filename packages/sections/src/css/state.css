@@ -1,0 +1,22 @@
+/* Comes last: rules that must win over any layout. */
+.sf-root [hidden] { display: none !important; }
+.sf-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.sf-anchor { position: absolute; top: -72px; left: 0; }
+.sf-root :is(a, summary, button, [tabindex]):focus-visible { outline: 3px solid var(--s-btn-border, currentColor); outline-offset: 2px; }
+/* pictures and coloured blocks would swallow an outline drawn in the button colour */
+.sf-root :is(.hv-cover, .sf-camp) :focus-visible { outline-color: var(--s-on-brand); }
+.sf-root :is(.sf-card-name > a, .sf-pp-track):focus-visible { outline-offset: -3px; }
+.sf-all { display: flex; justify-content: center; margin-top: 32px; }
+.sf-fab-wrap { position: sticky; bottom: 20px; z-index: 40; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 16px; }
+.sf-fab-wrap .sf-copynote { position: absolute; right: 80px; bottom: 8px; background: #fff; color: #222; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
+.sf-root[data-mode='edit'] .sf-unwritten:empty { display: inline-block; min-width: 6ch; min-height: 1em; }
+.sf-root[data-mode='edit'] :is(.sf-ann-msg, .sf-hero-p, .sf-about, .sf-qa-a).sf-unwritten { display: block; }
+.sf-root[data-mode='edit'] [data-hidden] { opacity: .35; }
+@container store (max-width: 767px) {
+  .sf-root:not([data-mode='edit']) [data-off~='phone'] { display: none !important; }
+  .sf-root[data-mode='edit'] [data-off~='phone'] { opacity: .35; }
+}
+@container store (min-width: 768px) {
+  .sf-root:not([data-mode='edit']) [data-off~='desktop'] { display: none !important; }
+  .sf-root[data-mode='edit'] [data-off~='desktop'] { opacity: .35; }
+}

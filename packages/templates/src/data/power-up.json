@@ -1,0 +1,169 @@
+{
+ "schemaVersion": 2,
+ "id": "power-up",
+ "name": {
+  "en": "Power Up",
+  "th": "เพิ่มพลัง",
+  "id": "Tambah Daya"
+ },
+ "type": "gadgets",
+ "mood": "bold",
+ "suits": {
+  "en": "Gaming, audio and lights",
+  "th": "เกมมิ่ง เครื่องเสียง และไฟ",
+  "id": "Gaming, audio, dan lampu"
+ },
+ "style": {
+  "palette": {
+   "primary": "#FFC83D",
+   "accent": "#8FA2FF",
+   "background": "#1B1546",
+   "text": "#F4F1FF",
+   "sale": "#FF9A8A"
+  },
+  "heading": {
+   "font": "Chakra Petch",
+   "weight": 700,
+   "scale": 1.2
+  },
+  "body": {
+   "font": "Bai Jamjuree"
+  },
+  "corners": "sharp",
+  "spacing": "comfortable",
+  "photos": "1:1",
+  "titles": "left",
+  "line": "thin",
+  "pattern": "none",
+  "edge": "none"
+ },
+ "layouts": {
+  "announcement-bar": "static",
+  "header": "stacked",
+  "hero": "half",
+  "collection-list": "panels",
+  "product-grid": "lead",
+  "card": "tag",
+  "featured-product": "poster",
+  "image-with-text": "letter",
+  "product-page": "center",
+  "footer": "simple",
+  "chat-order-banner": "bar",
+  "trust-strip": "icons-row",
+  "testimonials": "carousel",
+  "faq": "two-column",
+  "gallery": "mosaic"
+ },
+ "home": [
+  {
+   "section": "announcement-bar",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "header",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "hero",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "product-grid",
+   "scheme": "scheme-2"
+  },
+  {
+   "section": "featured-product",
+   "scheme": "scheme-3"
+  },
+  {
+   "section": "collection-list",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "image-with-text",
+   "scheme": "scheme-1"
+  },
+  {
+   "section": "footer",
+   "scheme": "scheme-2"
+  }
+ ],
+ "schemes": [
+  {
+   "id": "scheme-1",
+   "name": "Base",
+   "background": "#1B1546",
+   "surface": "#2B2553",
+   "text": "#F4F1FF",
+   "textMuted": "#A29DB9",
+   "heading": "#F4F1FF",
+   "buttonPrimaryBg": "#FFC83D",
+   "buttonPrimaryText": "#1B1546",
+   "buttonSecondaryText": "#F4F1FF",
+   "buttonSecondaryBorder": "#F4F1FF",
+   "border": "#3E3864",
+   "inputBorder": "#8883A3",
+   "link": "#FFC83D",
+   "badgeBg": "#FF9A8A",
+   "badgeText": "#14121A",
+   "saleText": "#FF9A8A"
+  },
+  {
+   "id": "scheme-2",
+   "name": "Soft tint",
+   "background": "#302A57",
+   "surface": "#3E3963",
+   "text": "#F4F1FF",
+   "textMuted": "#B9B5CD",
+   "heading": "#F4F1FF",
+   "buttonPrimaryBg": "#FFC83D",
+   "buttonPrimaryText": "#1B1546",
+   "buttonSecondaryText": "#F4F1FF",
+   "buttonSecondaryBorder": "#F4F1FF",
+   "border": "#4F4A72",
+   "inputBorder": "#928EAB",
+   "link": "#FFC83D",
+   "badgeBg": "#FF9A8A",
+   "badgeText": "#14121A",
+   "saleText": "#FF9A8A"
+  },
+  {
+   "id": "scheme-3",
+   "name": "Brand",
+   "background": "#FFC83D",
+   "surface": "#FFCF54",
+   "text": "#1B1546",
+   "textMuted": "#5F4B43",
+   "heading": "#1B1546",
+   "buttonPrimaryBg": "#1B1546",
+   "buttonPrimaryText": "#FFC83D",
+   "buttonSecondaryText": "#1B1546",
+   "buttonSecondaryBorder": "#1B1546",
+   "border": "#DBAB3E",
+   "inputBorder": "#8D6F42",
+   "link": "#1B1546",
+   "badgeBg": "#1B1546",
+   "badgeText": "#FFC83D",
+   "saleText": "#A91700"
+  },
+  {
+   "id": "scheme-4",
+   "name": "Dark",
+   "background": "#0F0C27",
+   "surface": "#201D36",
+   "text": "#F4F1FF",
+   "textMuted": "#9D9AAD",
+   "heading": "#F4F1FF",
+   "buttonPrimaryBg": "#8FA2FF",
+   "buttonPrimaryText": "#0F0C27",
+   "buttonSecondaryText": "#F4F1FF",
+   "buttonSecondaryBorder": "#F4F1FF",
+   "border": "#34314A",
+   "inputBorder": "#827F93",
+   "link": "#8FA2FF",
+   "badgeBg": "#FF9A8A",
+   "badgeText": "#14121A",
+   "saleText": "#FF9A8A"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "webbuilder",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "prep": "node scripts/prep.mjs",
+    "dev": "node scripts/dev.mjs",
+    "pretypecheck": "npm run prep",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "pretest": "npm run prep",
+    "test": "vitest run",
+    "build": "npm run build --workspaces --if-present",
+    "test:production": "node tests/production.mjs",
+    "db:check": "node packages/db/scripts/migrate.mjs --check",
+    "db:migrate": "node packages/db/scripts/migrate.mjs",
+    "db:test:up": "node scripts/test-db.mjs up",
+    "e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.0.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "^16.5.3",
+    "typescript": "~6.0.0",
+    "typescript-eslint": "^8.77.0",
+    "vitest": "^5.1.2"
+  }
+}
