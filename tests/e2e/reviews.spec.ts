@@ -103,3 +103,25 @@ test('slow phone: words typed before the page is ready are kept, at sign-in and 
   await page.goBack()
   await expect(name).toHaveValue('Typed Early')
 })
+
+test('sign-up: every kind of shop has a picture', async ({ page }) => {
+  await signIn(page)
+  await page.locator('input[name=store-name]').fill('Pictures')
+  await page.locator('.seg button').first().click()
+  await page.locator('.onb-foot button[type=submit]').click()
+  await expect(page.locator('.onb-cat')).toHaveCount(9)
+  await expect.poll(() => page.locator('.onb-cat').evaluateAll((all) => all.filter((c) => (c.querySelector('img')?.naturalWidth ?? 0) < 100).length)).toBe(0)
+})
+
+test('"First one big": the big photo ends where the photos beside it end', async ({ page, isMobile }) => {
+  test.skip(isMobile, 'on a phone nothing stands beside the big photo')
+  await signIn(page)
+  await onboard(page, { country: 'ID', name: 'Rata', handle: '081234567890', products: [['Baju Satu', '125000'], ['Baju dengan nama yang panjang sekali sampai dua baris penuh di kartu', '145000'], ['Baju Tiga', '175000']] })
+  const grid = page.locator('.cv-store .sf-product-grid')
+  await grid.locator('.sf-sec-title').click(); await page.keyboard.press('Escape')
+  await page.locator('[data-layout=lead]').click()
+  await expect(grid.locator('.g-lead .sf-card')).toHaveCount(3)
+  const ends = await grid.locator('.sf-card .sf-img').evaluateAll((all) => all.map((e) => e.getBoundingClientRect().bottom))
+  expect(Math.abs(ends[0] - ends[2])).toBeLessThan(1)
+  await saved(page)
+})

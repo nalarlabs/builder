@@ -274,3 +274,10 @@ body[data-ed-overlay] .toasts { bottom: auto; top: 12px; z-index: 200; }
 .btn-text:disabled { background: none; border-color: transparent; }
 .pals { grid-template-columns: 1fr 1fr; } .pal { padding: 4px 6px; justify-content: center; } .pal:first-child { grid-column: 1 / -1; justify-content: flex-start; padding-left: 10px; }
 .pal .palette { padding: 0; gap: 4px; } .pal .palette i { width: 20px; height: 20px; }
+
+/* pages the seller adds */
+.page-tile .insp-ico { margin-bottom: 4px; }
+.page-path { overflow-wrap: anywhere; }
+.cv-start { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; pointer-events: auto; }
+.cv-start p { margin: 0; padding: 6px 12px; border-radius: 8px; background: #fff; color: var(--color-text-warm); }
+.prow .ellipsis { min-width: 0; }

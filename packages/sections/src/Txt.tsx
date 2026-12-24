@@ -29,7 +29,7 @@ export function Txt({ s, field, item, as: Tag = 'span', className }: Props) {
   const hint = str(props[field + 'Hint'])
   return (
     <Tag className={[className, !value && 'sf-unwritten'].filter(Boolean).join(' ') || undefined} data-field={field} data-item-id={item?.id} data-hint={value ? undefined : hint || undefined}>
-      {on && ctx.TextEditor ? <ctx.TextEditor sectionId={s.id} itemId={item?.id} field={field} value={value} rich={rich} max={spec?.max ?? 80} /> : rich ? <Rich text={value} /> : value}
+      {on && ctx.TextEditor ? <ctx.TextEditor sectionId={s.id} itemId={item?.id} field={field} value={value} rich={rich} max={spec?.max ?? 80} /> : rich && value ? <Rich text={value} /> : value /* nothing inside an empty text, or its hint does not show (base.css) */}
     </Tag>
   )
 }

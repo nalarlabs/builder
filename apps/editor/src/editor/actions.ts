@@ -1,15 +1,17 @@
 'use client'
 // Every change the editor makes to the design goes through here, so each one is one undo step.
-import { MAX_SECTIONS, SECTION_SPEC, cleanText, uid, type I18n, type Item, type PropValue, type Props, type Section, type SectionType, type StoreDoc } from '@store/schema'
-import { newItem, planTemplate, starterSection } from '@store/templates'
+import { MAX_PAGES, MAX_SECTIONS, SECTION_SPEC, allSections, cleanText, ownPages, pageSections, pageSlug, uid, type I18n, type Item, type OwnPage, type PropValue, type Props, type Section, type SectionType, type StoreDoc } from '@store/schema'
+import { newItem, planTemplate, starterPage, starterSection, type PageKind } from '@store/templates'
 import { tt } from '@/lib/words'
 import { replaceDoc, useApp } from '@/state/app'
 import { isBottom, isShared, isTop } from './catalog'
-import { scrollToSection, useUi, type Target } from './ui'
+import { askName, goPage, openPage, scrollToSection, useUi, type Target } from './ui'
 
 const app = useApp.getState
 const update = (recipe: (d: StoreDoc) => void) => { commitEdit(); app().updateDraft(recipe) }
-const find = (d: StoreDoc, id: string) => d.sections.find((s) => s.id === id)
+const find = (d: StoreDoc, id: string) => allSections(d).find((s) => s.id === id)
+/** The list a section stands in: Home's or that of a page. */
+const listOf = (d: StoreDoc, id: string) => ownPages(d).find((p) => p.sections.some((s) => s.id === id))?.sections ?? d.sections
 export const sectionName = (type: SectionType) => tt('editor.sec.' + type)
 const undoButton = () => ({ label: tt('core.undo'), run: () => app().undo() })
 
@@ -29,14 +31,14 @@ export function canMove(sections: Section[], id: string, dir: -1 | 1) {
 }
 const shift = <X extends { id: string }>(list: X[], from: number, to: number) => { list.splice(to, 0, ...list.splice(from, 1)) }
 export function moveSection(id: string, dir: -1 | 1) {
-  if (!canMove(app().draft.sections, id, dir)) return
-  update((d) => { const i = d.sections.findIndex((s) => s.id === id); shift(d.sections, i, i + dir) })
+  if (!canMove(listOf(app().draft, id), id, dir)) return
+  update((d) => { const list = listOf(d, id), i = list.findIndex((s) => s.id === id); shift(list, i, i + dir) })
   scrollToSection(id)
 }
 export function reorderSections(fromId: string, toId: string) {
   update((d) => {
-    const from = d.sections.findIndex((s) => s.id === fromId), to = d.sections.findIndex((s) => s.id === toId), { lo, hi } = insertBounds(d.sections)
-    if (from >= lo && from < hi && to >= lo && to < hi) shift(d.sections, from, to)
+    const list = listOf(d, fromId), from = list.findIndex((s) => s.id === fromId), to = list.findIndex((s) => s.id === toId), { lo, hi } = insertBounds(list)
+    if (from >= lo && from < hi && to >= lo && to < hi) shift(list, from, to)
   })
 }
 export function reorderItems(sectionId: string, fromId: string, toId: string) {
@@ -51,23 +53,24 @@ export function moveItem(sectionId: string, itemId: string, dir: -1 | 1) {
 }
 
 // ---------- sections ----------
-export const isFull = (d: StoreDoc) => d.sections.length >= MAX_SECTIONS
+/** Is the page that is open as long as a page may be? */
+export const isFull = (d: StoreDoc) => (openPage(d) ?? d).sections.length >= MAX_SECTIONS
 const full = () => { const no = isFull(app().draft); if (no) app().toast(tt('editor.full', { n: MAX_SECTIONS })); return no }
 function putIn(at: number, s: Section) {
-  update((d) => { d.sections.splice(at, 0, s) })
+  update((d) => { (openPage(d) ?? d).sections.splice(at, 0, s) })
   app().select({ sectionId: s.id })
   scrollToSection(s.id)
 }
 export function insertSection(index: number, type: SectionType) {
   if (full()) return
-  const { draft, country } = app(), { lo, hi } = insertBounds(draft.sections)
-  putIn(Math.min(Math.max(index, lo), hi), starterSection(type, draft, country))
+  // index counts what is drawn, so on a page it includes the shared top
+  const { draft, country } = app(), page = openPage(draft), { lo, hi } = insertBounds(pageSections(draft, page))
+  putIn(Math.min(Math.max(index, lo), hi) - (page ? lo : 0), starterSection(type, draft, country))
 }
 export function duplicateSection(id: string) {
   const s = find(app().draft, id)
   if (!s || isShared(s.type) || full()) return
-  const copy: Section = { ...structuredClone(s), id: uid('sec'), ...(s.items ? { items: s.items.map((i) => ({ ...structuredClone(i), id: uid('it') })) } : {}) }
-  putIn(app().draft.sections.indexOf(s) + 1, copy)
+  putIn(listOf(app().draft, id).indexOf(s) + 1, copyOf(s))
 }
 /** `off` = hidden by the seller: a template never switches it back on. */
 export function toggleHidden(id: string) {
@@ -85,7 +88,7 @@ export function switchOn(id: string) {
 export function deleteSection(id: string) {
   const s = find(app().draft, id)
   if (!s || isShared(s.type)) return
-  update((d) => { d.sections = d.sections.filter((x) => x.id !== id) })
+  update((d) => { const list = listOf(d, id); list.splice(list.findIndex((x) => x.id === id), 1) })
   app().select({})
   app().toast(tt('editor.toast.deleted', { name: sectionName(s.type) }), undoButton())
 }
@@ -98,6 +101,49 @@ export function sectionLabel(sections: Section[], s: Section) {
 }
 export const setSection = (id: string, x: Partial<Pick<Section, 'variant' | 'scheme'>>) => update((d) => { const s = find(d, id); if (s) Object.assign(s, x) })
 export const setShowOn = (id: string, device: 'phone' | 'desktop', show: boolean) => update((d) => { const s = find(d, id); if (s) s.hiddenOn = { ...s.hiddenOn, [device]: !show } })
+
+// ---------- pages ----------
+export function addPage(kind: PageKind) {
+  const { draft, country, store, toast } = app()
+  if (ownPages(draft).length >= MAX_PAGES) return toast(tt('editor.pages.full', { n: MAX_PAGES }))
+  const page = starterPage(kind, draft, country, !!store.chatHandle)
+  askName.page = kind === 'blank' ? page.id : undefined
+  putPage(page)
+}
+function putPage(page: OwnPage, after?: string) {
+  update((d) => { const own = ((d.pages ??= {}).own ??= []); own.splice(after ? own.findIndex((p) => p.id === after) + 1 : own.length, 0, page) })
+  goPage(page.id)
+}
+const copyOf = (s: Section): Section => ({ ...structuredClone(s), id: uid('sec'), ...(s.items ? { items: s.items.map((i) => ({ ...structuredClone(i), id: uid('it') })) } : {}) })
+export function duplicatePage(id: string) {
+  const { draft, toast } = app(), p = openPage(draft, id), own = ownPages(draft)
+  if (!p) return
+  if (own.length >= MAX_PAGES) return toast(tt('editor.pages.full', { n: MAX_PAGES }))
+  let n = 2
+  while (own.some((x) => x.title === `${p.title} ${n}`)) n++
+  const title = `${p.title.slice(0, 50)} ${n}`
+  putPage({ id: uid('pg'), path: pageSlug(title, own.map((x) => x.path), p.path), title, ...(p.noMenu ? { noMenu: true } : {}), sections: p.sections.map(copyOf) }, id)
+}
+export function deletePage(id: string) {
+  const p = openPage(app().draft, id)
+  if (!p) return
+  goPage('home')
+  update((d) => { d.pages!.own = d.pages!.own!.filter((x) => x.id !== id) })
+  app().toast(tt('editor.toast.deleted', { name: p.title }), undoButton())
+}
+export const setPage = (id: string, x: Partial<Pick<OwnPage, 'hidden' | 'noMenu'>>) => update((d) => { const p = openPage(d, id); if (p) Object.assign(p, x) })
+/** The address follows the name until the page is live; after that a shared link must keep working. */
+export function renamePage(id: string, typed: string) {
+  const { words, live } = app(), title = cleanText(typed).replace(/\n/g, ' '), known = live?.snapshot.doc.pages?.own?.some((p) => p.id === id)
+  liveEdit((d) => {
+    const p = openPage(d, id)
+    if (!p) return
+    if (words !== d.language) { if (title.trim()) (p.i18n ??= {})[words] = { title }; else if (p.i18n) delete p.i18n[words]; return }
+    if (!title.trim()) return // a page always has a name
+    p.title = title
+    if (!known) p.path = pageSlug(title, ownPages(d).filter((x) => x.id !== id).map((x) => x.path), p.path)
+  })
+}
 
 // ---------- items ----------
 export function addItem(sectionId: string) {
@@ -167,7 +213,7 @@ export function applyTemplate(themeId: string, keepColours: boolean) {
 }
 /** From Publish: "this text is still empty" leads straight to it. */
 export function scrollAndEdit(at: Target, phone: boolean) {
-  useUi.setState({ page: 'home', product: undefined, sheet: phone ? 'half' : 'closed', sheetPanel: undefined })
+  useUi.setState({ page: ownPages(app().draft).find((p) => p.sections.some((s) => s.id === at.sectionId))?.id ?? 'home', product: undefined, sheet: phone ? 'half' : 'closed', sheetPanel: undefined })
   app().select(phone ? { sectionId: at.sectionId, itemId: at.itemId } : at)
   scrollToSection(at.sectionId)
 }

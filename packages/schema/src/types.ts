@@ -49,6 +49,17 @@ export type CornerPreset = 'sharp' | 'soft' | 'round'
 export type SpacingPreset = 'compact' | 'comfortable' | 'airy'
 export type ButtonStyle = 'filled' | 'outline'
 
+/** A page the seller added. The top and bottom of the store are shared: they stay in StoreDoc.sections. */
+export interface OwnPage {
+  id: string
+  path: string // /pages/<path>; made once, so a new name never breaks a shared link
+  title: string
+  i18n?: Partial<Record<Locale, { title?: string }>>
+  noMenu?: boolean // not in the menu
+  hidden?: boolean // buyers can't open it
+  sections: Section[]
+}
+
 export interface StoreDoc {
   name: string
   themeId: string
@@ -62,7 +73,7 @@ export interface StoreDoc {
   language: Locale
   extraLanguage?: Locale
   sections: Section[]
-  pages?: { product?: { layout?: string; related?: boolean } }
+  pages?: { product?: { layout?: string; related?: boolean }; own?: OwnPage[] }
   seo?: { title?: string; description?: string } // home page title and text for Google and shared links; empty = made from the store
 }
 

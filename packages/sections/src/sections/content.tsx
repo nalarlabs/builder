@@ -1,4 +1,5 @@
 // Sections made of the seller's own words and pictures.
+import type { CSSProperties } from 'react'
 import { completeFaqItems, hasContent, str, withLayout, type Item } from '@store/schema'
 import { themeById } from '@store/templates'
 import { useStore, useStoreT, type SectionProps } from '../context'
@@ -174,6 +175,19 @@ export function ChatOrderBanner({ section }: SectionProps) {
   )
 }
 
+/** Mosaic on a laptop: one big photo and four small ones fill two rows; with another number some photos are wider, so no hole is left. */
+export function mosaicSize(i: number, n: number): string {
+  if (n === 1) return 'w4 h2'
+  if (i === 0 || n === 2) return 'w2 h2'
+  if (n === 3 || (n === 4 && i === 1)) return 'w2'
+  const left = n > 5 ? (n - 5) % 4 : 0
+  if (left === 1 && i === n - 1) return 'w4 h2'
+  return (left === 2 && i >= n - 2) || (left === 3 && i === n - 1) ? 'w2' : ''
+}
+
+/** Even grid on a laptop: three in a row, or two or four when that leaves no photo alone. */
+export const galleryColumns = (n: number) => (n <= 2 ? 2 : n % 3 === 1 ? 4 : 3)
+
 export function Gallery({ section }: SectionProps) {
   const edit = useStore().mode === 'edit'
   const has = useHasPic()
@@ -184,9 +198,9 @@ export function Gallery({ section }: SectionProps) {
   return (
     <SectionShell section={section} className="sf-gal">
       <div className="sf-container sf-pad">
-        <div className={`sf-gallery ${v}`} tabIndex={v === 'strip' && !edit ? 0 : undefined}>
+        <div className={`sf-gallery ${v}`} style={v === 'grid' ? ({ '--cols': galleryColumns(items.length) } as CSSProperties) : undefined} tabIndex={v === 'strip' && !edit ? 0 : undefined}>
           {items.map((it, i) => (
-            <div key={it.id} className={`sf-gitem g${i}`} data-item-id={edit ? it.id : undefined}>
+            <div key={it.id} className={`sf-gitem ${v === 'mosaic' ? mosaicSize(i, items.length) : ''}`.trim()} data-item-id={edit ? it.id : undefined}>
               <Img k={it.props.image} ratio={v === 'strip' ? '4:5' : v === 'mosaic' ? undefined : '1:1'} className={v === 'mosaic' ? 'fill' : ''} sizes="(max-width: 767px) 60vw, 400px" mark={mark('image', it.id)} />
             </div>
           ))}

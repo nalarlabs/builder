@@ -104,7 +104,9 @@ export function startSaving(onRecovered: (kind: 'restored' | 'older') => void): 
   const stop = useApp.subscribe((s, p) => {
     if (s.draft === p.draft || s.store?.id !== p.store?.id) return
     keepCopy()
-    if (stuck() || !unsaved()) return
+    if (stuck()) return
+    // undone back to what the server has, before the save began: there is nothing left to save
+    if (!unsaved()) { if (!running && s.save !== 'saved') { clearTimeout(timer); tries = 0; set({ save: 'saved' }) } return }
     if (s.save === 'saved' || s.save === 'error') set({ save: 'saving' })
     if (get().save === 'offline') return
     clearTimeout(timer)

@@ -10,6 +10,8 @@
 .sf-fab-wrap { position: sticky; bottom: 20px; z-index: 40; height: 0; display: flex; justify-content: flex-end; align-items: flex-end; padding-right: 16px; }
 .sf-fab-wrap .sf-copynote { position: absolute; right: 80px; bottom: 8px; background: #fff; color: #222; padding: 6px 12px; border-radius: 8px; white-space: nowrap; }
 .sf-root[data-mode='edit'] .sf-unwritten:empty { display: inline-block; min-width: 6ch; min-height: 1em; }
+/* a button without words is not on the live store either; it comes when its words are typed in the panel */
+.sf-root[data-mode='edit'] :is(.sf-btn, .sf-btn2):has(> .sf-unwritten:empty:not([data-hint])) { display: none; }
 .sf-root[data-mode='edit'] :is(.sf-ann-msg, .sf-hero-p, .sf-about, .sf-qa-a).sf-unwritten { display: block; }
 .sf-root[data-mode='edit'] [data-hidden] { opacity: .35; }
 @container store (max-width: 767px) {

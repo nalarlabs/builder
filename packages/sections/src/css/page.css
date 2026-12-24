@@ -4,6 +4,8 @@
 .sf-page-in { padding-top: 20px; padding-bottom: 64px; }
 .sf-page-in.narrow { max-width: 640px; }
 .sf-root .sf-back { margin-bottom: 4px; }
+.sf-title { background: var(--s-bg); color: var(--s-text); padding: 48px 0 0; } .sf-own { min-height: 45vh; }
+@container store (max-width: 767px) { .sf-title { padding-top: 28px; } }
 .sf-pt { padding: 4px 0 20px; }
 .sf-message { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; padding: 56px 0; }
 .sf-pager { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: 40px; }

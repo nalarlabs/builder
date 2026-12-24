@@ -2,6 +2,7 @@
 // Publish: save, show what changes and a few quick checks, then put it live.
 import { useEffect, useRef, useState } from 'react'
 import { Check, Copy, History as HistoryIcon, Link2, Undo2 } from 'lucide-react'
+import { allSections, ownPages } from '@store/schema'
 import { ApiError, call, errorKey } from '@/lib/api'
 import { copyText } from '@/lib/format'
 import { go } from '@/lib/nav'
@@ -19,7 +20,7 @@ import './publish.css'
 
 type Stage = 'saving' | 'review' | 'publishing' | 'done' | 'failed'
 
-export function PublishDialog({ onClose, onEdit }: { onClose: () => void; onEdit: (at: Selection) => void }) {
+export function PublishDialog({ onClose, onEdit }: { onClose: () => void; /** Leads to a place in the design; with `pageId` to a whole page. */ onEdit: (at: Selection, pageId?: string) => void }) {
   const t = useT(), narrow = useNarrow()
   const { never, lines, now } = useChanges()
   const draft = useApp((s) => s.draft), products = useApp((s) => s.products), store = useApp((s) => s.store), toast = useApp((s) => s.toast)
@@ -121,7 +122,7 @@ export function PublishDialog({ onClose, onEdit }: { onClose: () => void; onEdit
                       {t('pub.chk.empty', { n: checks.empty.length })}
                       <ul className="pub-empty">
                         {checks.empty.slice(0, 4).map((e) => {
-                          const section = t(`editor.sec.${draft.sections.find((s) => s.id === e.sectionId)!.type}`)
+                          const on = ownPages(draft).find((p) => p.sections.some((s) => s.id === e.sectionId)), type = t(`editor.sec.${allSections(draft).find((s) => s.id === e.sectionId)!.type}`), section = on ? `${on.title}: ${type}` : type
                           return (
                             <li key={e.sectionId}><span>{section}</span>
                               <button type="button" className="btn btn-text btn-sm" aria-label={`${t('pub.chk.write')}: ${section}`} onClick={() => { onClose(); onEdit({ sectionId: e.sectionId, itemId: e.itemId, field: e.field }) }}>{t('pub.chk.write')}</button>
@@ -132,6 +133,9 @@ export function PublishDialog({ onClose, onEdit }: { onClose: () => void; onEdit
                       </ul>
                     </li>
                   )}
+                  {checks.emptyPages.map((p) => (
+                    <li key={p.id} className="warn">{t('pub.chk.page', { name: p.title })}<button type="button" className="btn btn-text btn-sm" onClick={() => { onClose(); onEdit({}, p.id) }}>{t('pub.chk.openPage')}</button></li>
+                  ))}
                   {checks.bare && <li className="warn">{t('pub.chk.bare')}</li>}
                   {checks.unseen.map((s) => (
                     <li key={s.id} className="warn">{t('pub.chk.unseen', { name: t(`editor.sec.${s.type}`) })}<button type="button" className="btn btn-text btn-sm" onClick={() => { onClose(); onEdit({ sectionId: s.id, itemId: s.items?.[0]?.id, field: 'image' }) }}>{t('pub.chk.addPhoto')}</button></li>
@@ -140,7 +144,7 @@ export function PublishDialog({ onClose, onEdit }: { onClose: () => void; onEdit
                     <li className="warn">{t('pub.chk.products')}<button type="button" className="btn btn-secondary btn-sm" onClick={() => { onClose(); go('products') }}>{t('pub.chk.addProducts')}</button></li>
                   )}
                   {checks.noChat && <AddChat app={chat} />}
-                  {!checks.empty.length && !checks.bare && !checks.unseen.length && !checks.noProducts && !checks.noChat && <li className="ok">{t('pub.chk.ok')}</li>}
+                  {!checks.empty.length && !checks.emptyPages.length && !checks.bare && !checks.unseen.length && !checks.noProducts && !checks.noChat && <li className="ok">{t('pub.chk.ok')}</li>}
                 </ul>
 
                 <h3 className="t-title">{t('pub.address')}</h3>

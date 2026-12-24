@@ -5,7 +5,8 @@
 //  - Part 1 stores have a chat button only: no words about paying, carts or checkout.
 //  - Anything the seller must fill in is EMPTY text ('') plus a hint in the sibling prop `<field>Hint`
 //    (props.text = '', props.textHint = 'Write a few lines...'). The editor shows the hint; preview and live show nothing.
-import type { Country, I18n, Locale, Props, Section, SectionType, StoreDoc } from '@store/schema'
+import { allSections, ownPages, type Country, type I18n, type Locale, type Props, type Section, type SectionType, type StoreDoc } from '@store/schema'
+import { PAGE_WORDS } from './page-words'
 import { themeById, type SellerType } from './themes'
 
 export type Category = 'beauty' | 'fashion' | 'home' | 'food' | 'modest' | 'gadgets' | 'homewear' | 'streetwear' | 'other'
@@ -177,13 +178,14 @@ const collect = (x: unknown): void => {
   if (!x || typeof x !== 'object') return
   if ('en' in x && 'th' in x && 'id' in x) STARTERS.push(x as L3); else Object.values(x).forEach(collect)
 }
-collect(CONTENT); collect(COMMON)
+collect(CONTENT); collect(COMMON); collect(PAGE_WORDS)
 
 /** Our own starter words are known in every language: the extra one gets them. What the seller wrote is left alone. */
 export function fillExtra(doc: StoreDoc): void {
   const from = doc.language, to = doc.extraLanguage
   if (!to || to === from) return
-  const known = new Map(STARTERS.map((x) => [x[from], x[to]]))
+  // two of our words can be the same in one language (Thai "About" and "About us"): the first one listed wins
+  const known = new Map([...STARTERS].reverse().map((x) => [x[from], x[to]]))
   const fill = (h: { props: Props; i18n?: I18n }) => {
     for (const [k, v] of Object.entries(h.props)) {
       if (k.endsWith('Hint') || h.i18n?.[to]?.[k]?.length) continue
@@ -191,5 +193,6 @@ export function fillExtra(doc: StoreDoc): void {
       if (out) ((h.i18n ??= {})[to] ??= {})[k] = out
     }
   }
-  for (const s of doc.sections) { fill(s); s.items?.forEach(fill) }
+  for (const s of allSections(doc)) { fill(s); s.items?.forEach(fill) }
+  for (const p of ownPages(doc)) { const title = known.get(p.title); if (title && !p.i18n?.[to]?.title) (p.i18n ??= {})[to] = { title } }
 }

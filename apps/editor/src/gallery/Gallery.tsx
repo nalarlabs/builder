@@ -25,6 +25,8 @@ export interface GalleryProps {
   current?: string
   /** Seller type to filter by when it opens. */
   type?: SellerType
+  /** Where "Keep my colours" starts: on when the seller has just picked them. */
+  keepFirst?: boolean
   onClose: () => void
   /** "Use this template". keepColours = the "Keep my colours" switch. The caller saves the draft. */
   onUse: (themeId: string, keepColours: boolean) => void
@@ -39,7 +41,7 @@ type Shown = 'own' | 'examples'
 const depth = () => (window.history.state?.gallery as number | undefined) ?? 0
 const enter = (n: number) => { if (depth() < n) window.history.pushState({ gallery: n }, '') }
 
-export function Gallery({ doc, products, country, chatHandle, current, type, onClose, onUse }: GalleryProps) {
+export function Gallery({ doc, products, country, chatHandle, current, type, keepFirst = false, onClose, onUse }: GalleryProps) {
   const t = useT(), uiLocale = useUiLocale(), phone = useNarrow()
   const saved = useApp((s) => s.store?.chatHandle)
   const hasOwn = products.some((p) => p.photos.length)
@@ -50,7 +52,7 @@ export function Gallery({ doc, products, country, chatHandle, current, type, onC
   // demo choices stay while the seller steps from template to template
   const [device, setDevice] = useState<'desktop' | 'phone'>('desktop')
   const [show, setShow] = useState<Shown>(hasOwn ? 'own' : 'examples')
-  const [keep, setKeep] = useState(false)
+  const [keep, setKeep] = useState(keepFirst)
 
   // the shop's own type comes first; inside it, the template in use
   const [shopType] = useState<SellerType | undefined>(() => type ?? CATEGORY_TYPE[doc.category as Category] ?? (current ? themeById(current).type : undefined))

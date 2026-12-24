@@ -1,6 +1,6 @@
 // Small pieces shared by sections and pages: icons, pictures, prices, the chat button and the option picker.
 import type { ReactNode } from 'react'
-import { chatTakesMessage, chatUrl, fromPrice, hasContent, isBlank, isPlaceholder, money, parseOwnKey, singlePrice, str, variantKeys, variantPrice, widthsFor, type Product, type Section } from '@store/schema'
+import { chatTakesMessage, chatUrl, fromPrice, hasContent, isBlank, isPlaceholder, money, ownPages, pageReady, parseOwnKey, singlePrice, str, variantKeys, variantPrice, widthsFor, type Product, type Section } from '@store/schema'
 import { useStore, useStoreT } from './context'
 import { ANCHORS } from './SectionShell'
 
@@ -211,13 +211,15 @@ export function useShows() {
   return (type: string) => doc.sections.some((s: Section) => s.type === type && !s.hidden && (mode === 'edit' || hasContent(s)))
 }
 
-/** Menu entries whose target section exists (no "Questions" link without an FAQ). `index` is the place in props.menu. */
-export function useMenuLinks(): { label: string; href: string; index: number }[] {
+/** Menu entries whose target section exists (no "Questions" link without an FAQ), then the pages the seller added. `key` tells them apart. */
+export function useMenuLinks(): { label: string; href: string; key: string }[] {
   const ctx = useStore()
   const shows = useShows()
   const menu = ctx.doc.sections.find((s) => s.type === 'header')?.props.menu
-  return (Array.isArray(menu) ? menu : []).flatMap((label, index) => {
+  const fixed = (Array.isArray(menu) ? menu : []).flatMap((label, index) => {
     const id = (ANCHORS[index] ?? 'product-grid') as 'product-grid' | 'image-with-text' | 'faq'
-    return !isBlank(label) && shows(id) ? [{ label: str(label), href: ctx.href({ to: 'anchor', id }), index }] : []
+    return !isBlank(label) && shows(id) ? [{ label: str(label), href: ctx.href({ to: 'anchor', id }), key: String(index) }] : []
   })
+  const own = ownPages(ctx.doc).filter((p) => !p.hidden && !p.noMenu && (ctx.mode === 'edit' || pageReady(p)))
+  return [...fixed, ...own.map((p) => ({ label: p.title, href: ctx.href({ to: 'page', page: p }), key: p.id }))]
 }

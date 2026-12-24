@@ -1,6 +1,6 @@
 // The pages of a store. They draw from useStore() alone, so the editor, the preview and the live store share them.
 import type { CSSProperties, ReactNode } from 'react'
-import { layoutId, productLayout, type Product, type Section } from '@store/schema'
+import { layoutId, pageSections, productLayout, type OwnPage, type Product, type Section } from '@store/schema'
 import { schemeVars, themeById } from '@store/templates'
 import { useStore, useStoreT } from './context'
 import { StoreRoot } from './StoreRoot'
@@ -11,11 +11,11 @@ import { BuyBox, ChatLink, EmptyProducts, Icon, Price, ProductImg, useChat } fro
 
 export const PRODUCTS_PER_PAGE = 24
 
-/** The round chat button that stays in the corner of the home page. */
-function FloatingChat() {
+/** The round chat button that stays in the corner of the home page and the seller's own pages. */
+function FloatingChat({ page }: { page?: OwnPage }) {
   const { doc, mode } = useStore()
   const { chat, label } = useChat()
-  const s = doc.sections.find((x) => x.type === 'chat-order-banner' && !x.hidden && layoutId(x.type, x.variant) === 'floating-button')
+  const s = [...(page?.sections ?? []), ...doc.sections].find((x) => x.type === 'chat-order-banner' && !x.hidden && layoutId(x.type, x.variant) === 'floating-button')
   if (!s || !chat || mode === 'edit') return null
   const off = [s.hiddenOn?.phone && 'phone', s.hiddenOn?.desktop && 'desktop'].filter(Boolean).join(' ')
   const colours = schemeVars(doc, 'scheme-1')
@@ -26,9 +26,18 @@ function FloatingChat() {
   )
 }
 
-export function HomePage() {
+/** The name of a page, above its sections. A banner on top already says what the page is. */
+function PageTitle({ page }: { page: OwnPage }) {
+  const { doc, mode } = useStore()
+  const banner = page.sections.find((s) => mode === 'edit' || !s.hidden)?.type === 'hero'
+  if (banner) return <h1 className="sf-sr">{page.title}</h1>
+  return <div className="sf-title" style={schemeVars(doc, 'scheme-1') as CSSProperties}><div className="sf-container"><h1 className="sf-h sf-h1">{page.title}</h1></div></div>
+}
+
+/** Home, or with `page` a page the seller added: the same top and bottom around other sections. */
+export function HomePage({ page }: { page?: OwnPage }) {
   const ctx = useStore()
-  const all = ctx.doc.sections
+  const all = pageSections(ctx.doc, page)
   const chrome = (s: Section) => s.type === 'announcement-bar' || s.type === 'header'
   let a = 0, b = all.length
   while (a < b && chrome(all[a])) a++
@@ -37,12 +46,12 @@ export function HomePage() {
   return (
     <StoreRoot>
       {draw(all.slice(0, a))}
-      <main>
-        {!mainHero(ctx) && <h1 className="sf-sr">{ctx.doc.name}</h1>}
+      <main className={page && 'sf-own'}>
+        {page ? <PageTitle page={page} /> : !mainHero(ctx) && <h1 className="sf-sr">{ctx.doc.name}</h1>}
         {draw(all.slice(a, b))}
       </main>
       {draw(all.slice(b))}
-      <FloatingChat />
+      <FloatingChat page={page} />
     </StoreRoot>
   )
 }

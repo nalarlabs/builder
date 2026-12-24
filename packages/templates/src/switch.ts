@@ -1,6 +1,6 @@
 // Switching templates. One function for both "Try" and "Use this template", so the result of Use always equals the try.
 // Rule: the look changes, the content never does. Every section, text, photo and product stays in the store.
-import { hasContent, layoutId, type Section, type SectionType, type StoreDoc } from '@store/schema'
+import { hasContent, layoutId, ownPages, type Section, type SectionType, type StoreDoc } from '@store/schema'
 import { themeById } from './themes'
 
 /** What a section says, without its look: used to see whether the seller changed it. */
@@ -38,6 +38,11 @@ export function planTemplate(doc: StoreDoc, themeId: string, keepColours: boolea
     if (home.includes(s.type)) {
       if (s.hidden && !s.off && s.optional && SELF_FILLING.includes(s.type) && (s.type === 'collection-list' || hasContent(s))) { s.hidden = false; s.auto = contentOf(s) }
     } else if (!s.hidden && s.auto !== undefined && s.auto === contentOf(s)) { s.hidden = true; s.optional = true; delete s.auto } // switched on by a template, never touched
+  }
+  // The seller's own pages get the new layouts too; nothing on them is moved, added or hidden.
+  for (const s of ownPages(next).flatMap((p) => p.sections)) {
+    s.variant = layoutId(s.type, th.layouts[s.type] ?? s.variant)
+    if (!th.schemes.some((x) => x.id === s.scheme)) s.scheme = th.schemes[0].id
   }
   // Order: promo bar on top and footer last, always; between them the template's order; sections it does not use come after, before the footer, in their old order.
   const at = (s: Section, i: number) => { if (s.type === 'footer') return 1e6; if (s.type === 'announcement-bar') return -1; const k = home.indexOf(s.type); return k >= 0 && next.sections.findIndex((x) => x.type === s.type) === i ? k : 1000 + i }

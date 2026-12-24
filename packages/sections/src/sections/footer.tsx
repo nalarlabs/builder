@@ -12,7 +12,7 @@ export function Footer({ section }: SectionProps) {
   const v = withLayout(section).variant
   const name = (big?: boolean) => <p className={`sf-h ${big ? 'sf-h2' : 'sf-h3'} sf-fname`}>{ctx.doc.name}</p>
   const about = <Txt s={section} field="about" as="p" className="sf-about" />
-  const links = menu.length > 0 && <nav className="sf-flinks" aria-label={t('sf_menu')}>{menu.map((m) => <a key={m.index} className="sf-nav-link" href={m.href}>{m.label}</a>)}</nav>
+  const links = menu.length > 0 && <nav className="sf-flinks" aria-label={t('sf_menu')}>{menu.map((m) => <a key={m.key} className="sf-nav-link" href={m.href}>{m.label}</a>)}</nav>
   const contact = chat && <div><ChatLink className="sf-link"><Icon name="chat" size={16} />{app} {chat.handle}</ChatLink></div>
   return (
     <SectionShell section={section} as="footer" className="sf-footer">

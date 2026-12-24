@@ -47,10 +47,16 @@ const product = (hidden: boolean) => ({ id: 'p', code: 'c', name: 'Tee', descrip
 describe('quick checks', () => {
   it('lists each section with empty text once, and not hidden sections', () => {
     const draft = doc([section('a', { headingHint: 'x', textHint: 'y' }), section('b', { headingHint: 'x' }, true), section('c', { headingHint: 'x', heading: 'Hi' })])
-    expect(quickChecks({ draft, products: [product(false)], chatHandle: '@shop' })).toEqual({ empty: [{ sectionId: 'a', field: 'heading' }], noProducts: false, noChat: false, bare: false, unseen: [] })
+    expect(quickChecks({ draft, products: [product(false)], chatHandle: '@shop' })).toEqual({ empty: [{ sectionId: 'a', field: 'heading' }], noProducts: false, noChat: false, bare: false, unseen: [], emptyPages: [] })
   })
   it('says when buyers would see no products and cannot chat', () => {
-    expect(quickChecks({ draft: doc([]), products: [product(true)], chatHandle: '' })).toEqual({ empty: [], noProducts: true, noChat: true, bare: true, unseen: [] })
+    expect(quickChecks({ draft: doc([]), products: [product(true)], chatHandle: '' })).toEqual({ empty: [], noProducts: true, noChat: true, bare: true, unseen: [], emptyPages: [] })
+  })
+  it('names a page with nothing on it once, not every empty text in it', () => {
+    const draft = doc([section('a', { heading: 'Hi' })])
+    draft.pages = { own: [{ id: 'p', path: 'size-guide', title: 'Size guide', sections: [{ ...section('b', { textHint: 'x' }), type: 'image-with-text' }] }] }
+    const c = quickChecks({ draft, products: [product(false)], chatHandle: '@shop' })
+    expect([c.empty, c.emptyPages.map((p) => p.id)]).toEqual([[], ['p']])
   })
 })
 
@@ -60,6 +66,12 @@ describe('what changed', () => {
     const was = live([section('a', { heading: 'A' }), section('b', { heading: 'B' })])
     const draft = doc([section('a', { heading: 'A' }, true)])
     expect(listChanges(buildPublicStore({ country: 'TH', doc: draft, products: [] }), was, draft).map((l) => l.key)).toEqual(['section_hidden', 'section_removed'])
+  })
+  it('names the pages that came, changed and went', () => {
+    const page = (id: string, text: string, hidden?: boolean) => ({ id, path: id, title: id, ...(hidden ? { hidden } : {}), sections: [{ ...section('s-' + id, { text }), type: 'image-with-text' as const }] })
+    const all = (own: ReturnType<typeof page>[]): StoreDoc => ({ ...doc([section('a', { heading: 'A' })]), pages: { own } }), pub = (d: StoreDoc) => buildPublicStore({ country: 'TH', doc: d, products: [] })
+    const draft = all([page('kept', 'new words'), page('off', 'x', true), page('added', 'x')])
+    expect(listChanges(pub(draft), pub(all([page('kept', 'x'), page('off', 'x'), page('gone', 'x')])), draft)).toEqual([['page_changed', 'kept'], ['page_added', 'added'], ['page_hidden', 'off'], ['page_removed', 'gone']].map(([key, name]) => ({ key, values: { name } })))
   })
 })
 
