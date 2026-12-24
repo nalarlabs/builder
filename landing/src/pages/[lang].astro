@@ -1,0 +1,101 @@
+---
+import Calculator from '../components/Calculator.astro'
+import Join from '../components/Join.astro'
+import Page from '../components/Page.astro'
+import { COPY, LANGS, LANG_NAMES, fill } from '../i18n'
+import type { Lang } from '../lib/numbers'
+import { BRAND, DRAFT } from '../site.config'
+
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }))
+const lang = Astro.params.lang as Lang
+const t = COPY[lang]
+const TILES = 15, YOURS = 7
+---
+<Page lang={lang} title={t.title} description={t.description}>
+  <a class="skip" href="#main">{t.skip}</a>
+  {DRAFT && <aside class="draft" aria-label={t.draft}>{t.draft} {t.nativeRead && <span lang="en">{t.nativeRead}</span>}</aside>}
+
+  <header class="top">
+    <div class="wrap">
+      <span class="brand">{BRAND}</span>
+      <nav aria-label={t.languages}>
+        <ul>{LANGS.map((l) => <li><a href={`/${l}/`} lang={l} hreflang={l} aria-current={l === lang ? 'page' : undefined}>{LANG_NAMES[l]}</a></li>)}</ul>
+      </nav>
+      <a class="button ghost" href="#join" data-want="wait">{t.headerCta}</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero wrap">
+      <div class="hero-copy">
+        <h1>
+          <span class="line">{t.hero.before}<mark>{t.hero.mark}</mark>{t.hero.after}</span>{' '}
+          <span class="line">{t.hero.second}</span>
+        </h1>
+        <p class="lead">{t.hero.sub}</p>
+        <p class="actions">
+          <a class="button primary" href="#join" data-want="wait">{t.hero.cta}</a>
+          <a class="button ghost" href="#fees">{t.hero.ctaFees}</a>
+        </p>
+        <p class="status">{t.hero.status} <a href="#join" data-want="talk">{t.hero.ctaTalk}</a></p>
+      </div>
+
+      <div class="street">
+        <figure class="shop">
+          <div class="sign"><span>{t.hero.stillOpen}</span></div>
+          <div class="front market" role="img" aria-label={t.hero.market.alt}>
+            <div class="tiles" aria-hidden="true">
+              {Array.from({ length: TILES }, (_, i) => <span class:list={[{ yours: i === YOURS }]}>{i === YOURS && t.hero.market.yours}</span>)}
+            </div>
+          </div>
+          <figcaption><strong>{t.hero.market.name}</strong>{t.hero.market.line}</figcaption>
+        </figure>
+        <figure class="shop">
+          <div class="sign"><span>{t.hero.soon}</span></div>
+          <div class="front">
+            <img src={`/shots/sunday-market-${lang}.webp`} width="540" height="1080" alt={t.hero.own.alt} fetchpriority="high" />
+          </div>
+          <figcaption><strong>{t.hero.own.name}</strong>{t.hero.own.line}</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="templates" aria-labelledby="templates-h">
+      <div class="wrap">
+        <h2 id="templates-h">{t.templates.heading}</h2>
+        <p class="lead">{t.templates.intro}</p>
+      </div>
+      <div class="strip" role="region" aria-label={t.templates.strip} tabindex="0">
+        <ul>
+          {Object.entries(t.templates.items).map(([key, kind]) => (
+            <li>
+              <img src={`/shots/${key}-${lang}.webp`} width="540" height="1080" loading="lazy" decoding="async" alt={fill(t.templates.alt, { kind })} />
+              <p>{kind}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="how wrap" aria-labelledby="how-h">
+      <h2 id="how-h">{t.how.heading} <span class="tag">{t.how.soon}</span></h2>
+      <ol>{t.how.steps.map((s) => <li><h3>{s.title}</h3><p>{s.body}</p></li>)}</ol>
+    </section>
+
+    <Calculator lang={lang} t={t.calc} cta={t.hero.cta} />
+
+    <section class="faq wrap" aria-labelledby="faq-h">
+      <h2 id="faq-h">{t.faq.heading}</h2>
+      <div>
+        {t.faq.items.map((f, i) => <details open={i === 0}><summary>{f.q}</summary><p>{f.a}</p></details>)}
+      </div>
+    </section>
+
+    <Join t={t.join} />
+  </main>
+
+  <footer class="wrap">
+    <p>{t.footer.marks}</p>
+    <p>{t.footer.privacy}</p>
+  </footer>
+</Page>
