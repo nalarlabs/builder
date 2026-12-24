@@ -4,10 +4,11 @@ import postgres from 'postgres'
 
 export interface LiveStore { storeId: string; version: number; publishedAt: string; store: PublicStore }
 /** null = no such store. 'unpublished' = the address exists, nothing to show yet. */
-export async function readLiveStore(url: string, slug: string): Promise<LiveStore | 'unpublished' | null> {
-  // Hyperdrive (Cloudflare's database link) does the encryption itself, and its inside address refuses to be asked for it
-  const local = /@(localhost|127\.0\.0\.1|[\w.-]+\.hyperdrive\.local)[:/]/.test(url)
-  const client = postgres(url, { max: 1, prepare: false, fetch_types: false, connect_timeout: 8, idle_timeout: 5, onnotice: () => {}, ssl: local ? false : 'require' })
+export async function readLiveStore(url: string, slug: string, { hyperdrive = false } = {}): Promise<LiveStore | 'unpublished' | null> {
+  // Hyperdrive (Cloudflare's database link) encrypts the way to the database itself and never answers when asked to; it also needs prepared
+  // statements, which Supabase's pooled address can't have. The caller says which one it is: the link's inside address is not a promise.
+  const local = /@(localhost|127\.0\.0\.1)[:/]/.test(url)
+  const client = postgres(url, { max: 1, prepare: hyperdrive, fetch_types: false, connect_timeout: 8, idle_timeout: 5, onnotice: () => {}, ssl: local || hyperdrive ? false : 'require' })
   try {
     const rows = await client.begin('read only', async (tx) => {
       await tx`select set_config('role', 'store_reader', true)`

@@ -99,18 +99,19 @@ Branch `phase3-part1` (from `main`). Resume from here after a usage limit. How i
 - In long texts, bold and links are possible. No other styling.
 
 ## Needs the founder
-1. Email provider: `RESEND_API_KEY` and `EMAIL_FROM`, with a sender domain. Until then nobody can sign in outside a developer's laptop.
-2. Vercel project for `apps/editor`.
-3. Cloudflare Worker project for `apps/storefront`, named `builder-storefront`.
+1. A sender domain for email. `RESEND_API_KEY` is set, but the test sender only reaches the Resend account's own email, so nobody else can sign in yet.
+2. Done 2026-12-23: editor live at https://builder-editor.vercel.app.
+3. Done 2026-12-23: stores live at https://builder-storefront.dika-460.workers.dev/s/<name>.
 4. A domain for stores (`STORE_ROOT_DOMAIN`) and the store app's address (`STOREFRONT_URL`).
-5. A public address for the photo bucket (`R2_PUBLIC_URL`).
-6. At deploy: a separate database login for the live store that may only use the role `store_reader`, and a Cloudflare Hyperdrive link to the database (the store can't reach Supabase without it).
+5. Not needed for now: the editor serves the photos at `/media`.
+6. Done 2026-12-23: the live stores have their own read-only database login and a Hyperdrive link. The live version still uses the **development** database and photo bucket; make production ones before real sellers.
 7. Later: SMS and WhatsApp code provider, a Cloudflare token to clear one store's cache.
 8. A test on real phones, and one native read of the Thai and Indonesian words.
 9. Add these names to `.env.example` (the assistant is not allowed to open files that start with `.env`): `RESEND_API_KEY`, `EMAIL_FROM`, `STOREFRONT_URL`, `MEDIA_BASE_URL`, `STORE_ROOT_DOMAIN`, `R2_PUBLIC_URL`.
 
 ## Log
 - 2026-12-23: Tables created in the shared dev database after checking it was empty of ours. Tests use a separate Postgres in Docker.
+- 2026-12-23: First public test version online (editor and stores). Two shops checked on the live address: every photo, font and file loads; the first byte took about 1.1 s in a test that entered Cloudflare in Washington, most likely the four trips to the database in Singapore. Not measured from Thailand or Indonesia yet; Cloudflare's `placement` setting (running the store next to the database) is the thing to try if it is slow there. Deploys are by hand with `node scripts/live-deploy.mjs`, not on push.
 - 2026-12-23: Thin path passes for one Thai and one Indonesian seller in Chrome.
 - 2026-12-23: First run with the real start command, dev database and photo bucket. Two made-up shops (`tests/sellers.json`) were made, with photos, and published. Found and fixed: the store app couldn't reach Supabase from Cloudflare's runtime; the photo bucket sometimes refused an upload; the shop name was cut at 40 letters at sign-up.
 - 2026-12-23: From this laptop the dev database answers in about 200 ms, so saving takes 3 to 6 seconds locally. Next to the database it should be far quicker (not measured yet). Put the editor in Vercel's Singapore region.

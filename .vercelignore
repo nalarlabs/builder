@@ -1,0 +1,26 @@
+# What the editor's deploy leaves out. Vercel reads this list instead of .gitignore, so secrets and caches are named here too.
+.env
+.env.*
+.git
+.claude
+.github
+node_modules
+.next
+.next-e2e
+.astro
+.cloudflare
+.wrangler
+.vercel
+.supabase
+.data
+.playwright-mcp
+.DS_Store
+*.tsbuildinfo
+coverage
+playwright-report
+test-results
+/docs
+/prototype
+/reference
+/spikes
+/tests

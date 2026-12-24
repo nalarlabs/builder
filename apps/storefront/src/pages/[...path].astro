@@ -17,10 +17,10 @@ try {
   view = await viewFor({
     url: Astro.url, rootDomain: STORE_ROOT_DOMAIN, mediaBase: MEDIA_BASE_URL || DEFAULT_MEDIA, build: __BUILD__,
     read: (slug) => {
-      // a Hyperdrive binding can replace the plain address later without code changes
-      const url = (env as { HYPERDRIVE?: { connectionString: string } }).HYPERDRIVE?.connectionString ?? DATABASE_URL
+      const link = (env as { HYPERDRIVE?: { connectionString: string } }).HYPERDRIVE?.connectionString // Cloudflare's database link, when live
+      const url = link ?? DATABASE_URL
       if (!url) throw Object.assign(new Error('not set'), { code: 'NO_DATABASE_URL' })
-      return readLiveStore(url, slug)
+      return readLiveStore(url, slug, { hyperdrive: !!link })
     },
   })
 } catch (e) {

@@ -3,6 +3,8 @@
 How each part of the product goes live from GitHub (`nalarlabs/builder`), what runs where, and what the owner has to click.
 **No secrets in this file.** Values go only into the Cloudflare, Vercel, GitHub and Supabase dashboards, and into your local `.env`.
 
+**Now (2026-12-23):** a public test version of the editor and the stores is online, deployed by hand with `node scripts/live-deploy.mjs`. Nothing below about deploying on push is switched on for those two yet. Vercel's free plan is for non-commercial use, so it needs Pro before real sellers.
+
 Written 2026-12-20. Context: `CLAUDE.md` decisions log (Next.js editor and dashboard on Vercel; storefront on Cloudflare Workers with Astro or our own renderer; Supabase Postgres in Singapore; images in R2) and `docs/setup/4-ACCOUNTS-SETUP.md`.
 
 ---

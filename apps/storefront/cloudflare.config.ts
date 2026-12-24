@@ -8,6 +8,7 @@ export default {
     name: 'builder-storefront',
     compatibilityDate: '2026-12-01',
     compatibilityFlags: ['nodejs_compat'],
+    observability: { logs: { enabled: true } }, // the store logs error codes only, never data
     env: {
       // on your machine the database address comes from the environment; on Cloudflare the store uses a database link (Hyperdrive)
       ...(process.env.HYPERDRIVE_ID ? { HYPERDRIVE: { type: 'hyperdrive' as const, id: process.env.HYPERDRIVE_ID } } : { DATABASE_URL: { type: 'secret' as const } }),
