@@ -7,6 +7,7 @@ import { COUNTRY, currencyOf, parsePrice, type Country, type Locale } from '@sto
 import { CATEGORY_TYPE, assetPath, templatePicture, type Category } from '@store/templates'
 import { Gallery } from '@/gallery/Gallery'
 import { ApiError, call, errorKey } from '@/lib/api'
+import { useReady } from '@/lib/ready'
 import { useT } from '@/lib/words'
 import { Field, Segmented } from '@/ui/kit'
 import { Card, Shell } from './Shell'
@@ -23,18 +24,19 @@ const here = () => window.history.state?.onb as Step | undefined
 const deep = () => (window.history.state?.n as number | undefined) ?? 0
 
 export function Onboarding() {
-  const t = useT(), root = useRef<HTMLDivElement>(null)
+  const t = useT(), ready = useReady(), root = useRef<HTMLDivElement>(null), nameBox = useRef<HTMLInputElement>(null)
   const [step, setStep] = useState<Step>('name'), [a, setA] = useState<Answers>(EMPTY), [tried, setTried] = useState(false), [fail, setFail] = useState('')
   const set = (x: Partial<Answers>) => { setA((o) => ({ ...o, ...x })); setTried(false) }
 
   useEffect(() => {
+    const typed = nameBox.current?.value, early = typed ? { name: typed } : {} // typed before the page was ready
     try {
       const kept = JSON.parse(sessionStorage.getItem(KEEP) ?? 'null') as { a: Answers; step: Step } | null
       if (kept?.a) { const at = kept.step === 'building' ? 'look' : kept.step
-        setA({ ...EMPTY, ...kept.a }); setStep(at); if (here() !== at) window.history.replaceState({ onb: at, n: 0 }, ''); return
+        setA({ ...EMPTY, ...kept.a, ...early }); setStep(at); if (here() !== at) window.history.replaceState({ onb: at, n: 0 }, ''); return
       }
     } catch { /* start fresh */ }
-    setA((o) => ({ ...o, country: guessCountry(Intl.DateTimeFormat().resolvedOptions().timeZone) }))
+    setA((o) => ({ ...o, ...early, country: guessCountry(Intl.DateTimeFormat().resolvedOptions().timeZone) }))
   }, [])
   useEffect(() => { if (a !== EMPTY) try { sessionStorage.setItem(KEEP, JSON.stringify({ a, step })) } catch { /* private window */ } }, [a, step])
   useEffect(() => { window.scrollTo(0, 0) }, [step])
@@ -76,7 +78,7 @@ export function Onboarding() {
     <div className="onb-foot sticky">
       {skip && <button type="button" className="btn btn-text" onClick={() => { if (step === 'chat') set({ handle: '' }); if (step === 'products') set({ prods: EMPTY.prods }); if (step === 'cat') set({ cats: [] }); next() }}>{t('core.skip')}</button>}
       <span className="spacer" />
-      <button type="submit" className="btn btn-primary btn-lg" onClick={(e) => { e.preventDefault(); if (ok) next(); else setTried(true) }}>{t('core.next')}</button>
+      <button type="submit" className="btn btn-primary btn-lg" disabled={!ready} onClick={(e) => { e.preventDefault(); if (ok) next(); else setTried(true) }}>{t('core.next')}</button>
     </div>
   )
   const head = (h: string, lead: string) => <div><h1 className="onb-h">{h}</h1><p className="onb-lead">{lead}</p></div>
@@ -88,7 +90,7 @@ export function Onboarding() {
   if (step === 'name') body = <>
     {head(t('onb.name.h'), t('onb.name.lead'))}
     <Field label={t('onb.name.label')} error={tried && !a.name.trim() ? t('onb.name.err') : undefined}>
-      <input className="input" name="store-name" autoFocus autoComplete="organization" value={a.name} onChange={(e) => set({ name: e.target.value })} placeholder={t('onb.name.ph')} maxLength={60} />
+      <input ref={nameBox} className="input" name="store-name" autoFocus autoComplete="organization" value={a.name} onChange={(e) => set({ name: e.target.value })} placeholder={t('onb.name.ph')} maxLength={60} />
     </Field>
     <div className="field">
       <span className="t-label">{t('onb.country.h')}</span>

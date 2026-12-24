@@ -1,6 +1,6 @@
 // One test for each problem the overnight reviews found, so none of them comes back.
 import { expect, test } from '@playwright/test'
-import { buyer, complaints, onboard, publish, saved, signIn } from './help'
+import { buyer, codeFor, complaints, newEmail, onboard, publish, saved, signIn } from './help'
 
 test('sign-up: pictures have a normal size, Back goes one question back, and a chat contact is not needed', async ({ page, browser, isMobile }) => {
   await signIn(page)
@@ -71,4 +71,35 @@ test('phone: Back closes the open sheet first', async ({ page, isMobile }) => {
   await expect(page.locator('.sheet')).toHaveCount(0)
   await page.goBack()
   await expect(page).toHaveURL(new RegExp(`/stores/${id}$`))
+})
+
+test('slow phone: words typed before the page is ready are kept, at sign-in and at the shop name', async ({ page }) => {
+  // hold back the app's code, so the page can be seen and typed in but does not work yet
+  const slow = async (typeEarly: () => Promise<void>) => {
+    let go = () => {}
+    const wait = new Promise<void>((ok) => { go = ok })
+    await page.route(/\/_next\/static\/.*\.js/, async (r) => { await wait; await r.continue() })
+    try { await typeEarly() } finally { go() }
+    await page.unrouteAll({ behavior: 'wait' })
+  }
+  const email = newEmail(), field = page.locator('input[name=email]')
+  await page.setExtraHTTPHeaders({ 'x-real-ip': `test-${email}` })
+  await slow(async () => {
+    await page.goto('/signin', { waitUntil: 'commit' })
+    await field.fill(email)
+    await expect.soft(page.locator('form button')).toBeDisabled() // pressing it now would reload the page with the address in the link
+  })
+  await page.locator('form button').click()
+  await expect(page.locator('.onb-code input')).toHaveCount(6)
+  await page.locator('.onb-code input').first().fill(await codeFor(email))
+  await page.waitForURL(/\/onboarding/)
+  const name = page.locator('input[name=store-name]')
+  await slow(async () => {
+    await page.goto('/onboarding', { waitUntil: 'commit' })
+    await name.fill('Typed Early')
+  })
+  await page.locator('.onb-foot button[type=submit]').click()
+  await expect(page.locator('.onb-cat').first()).toBeVisible()
+  await page.goBack()
+  await expect(name).toHaveValue('Typed Early')
 })

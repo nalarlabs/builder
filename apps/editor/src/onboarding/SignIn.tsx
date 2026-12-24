@@ -3,14 +3,16 @@
 // SMS and WhatsApp codes come later: they add a way to say who you are, the code step stays the same.
 import { useEffect, useRef, useState } from 'react'
 import { call, errorKey } from '@/lib/api'
+import { useReady } from '@/lib/ready'
 import { useT } from '@/lib/words'
 import { Field } from '@/ui/kit'
 import { Card, Shell } from './Shell'
 
 const AGAIN = 45
 export function SignIn() {
-  const t = useT()
+  const t = useT(), ready = useReady(), box = useRef<HTMLInputElement>(null)
   const [email, setEmail] = useState(''), [sentTo, setSentTo] = useState(''), [err, setErr] = useState(''), [busy, setBusy] = useState(false)
+  useEffect(() => { if (box.current?.value) setEmail(box.current.value) }, []) // typed before the page was ready
   useEffect(() => {
     const pop = () => { if (!window.history.state?.code) setSentTo('') }
     window.addEventListener('popstate', pop)
@@ -30,9 +32,9 @@ export function SignIn() {
         <div className="onb-hero"><h1>{t('onb.welcome.h')}</h1><p className="onb-lead">{t('onb.welcome.lead')}</p></div>
         <form className="onb-stack" style={{ gap: 16 }} noValidate onSubmit={(e) => { e.preventDefault(); void send() }}>
           <Field label={t('in.email.label')} error={err} help={t('in.email.help')}>
-            <input className={`input ${err ? 'error' : ''}`} type="email" name="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={200} value={email} onChange={(e) => { setEmail(e.target.value); setErr('') }} placeholder="you@example.com" />
+            <input ref={box} className={`input ${err ? 'error' : ''}`} type="email" name="email" inputMode="email" autoComplete="email" autoCapitalize="none" spellCheck={false} maxLength={200} value={email} onChange={(e) => { setEmail(e.target.value); setErr('') }} placeholder="you@example.com" />
           </Field>
-          <button className="btn btn-primary btn-lg" disabled={busy}>{t('onb.sendCode')}</button>
+          <button className="btn btn-primary btn-lg" disabled={busy || !ready}>{t('onb.sendCode')}</button>
         </form>
         <p className="t-helper onb-note">{t('in.same')}</p>
       </Card>
