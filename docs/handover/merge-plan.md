@@ -1,16 +1,16 @@
 # Merge plan: making `main` the real current version
 
-Written 2026-12-23. **The real app is in `main` now** ([pull request 1](https://github.com/nalarlabs/builder/pull/1), merged 2026-12-23). Next: `interview-pack`. The founder approves before each merge. Delete this file when every step is done.
+Written 2026-12-23. **The real app and the interview pack are in `main` now** ([pull request 1](https://github.com/nalarlabs/builder/pull/1) and [2](https://github.com/nalarlabs/builder/pull/2)). Next: `landing-page`. The founder approves before each merge. Delete this file when every step is done.
 
 ## Why
 
-`main` only had the prototype. The real app is in now; the interview pack, the landing page and these handover pages still sit on their own branches.
+`main` only had the prototype. The real app and the interview pack are in now; the landing page and these handover pages still sit on their own branches.
 
 | Branch | What is in it | Goes in |
 |---|---|---|
 | `phase3-part1` | The real app: sign-up, editor, products, publish, live store | Done, with `nalar-photos` |
 | `nalar-photos` | The real app plus our own sample photos for Indonesian stores | Done |
-| `interview-pack` | Everything for the seller interviews | Second |
+| `interview-pack` | Everything for the seller interviews | Done |
 | `landing-page` | Landing page with the fee calculator | Third |
 | `handover` | This folder, `START-HERE.md`, `/onboard`, new rules in `CLAUDE.md` | Last |
 | `prototype-v1`, `template-gallery` | Already in `main` | Nothing to do |
@@ -70,7 +70,7 @@ Since then a first test version of the editor and the stores is online. It is up
 ### 3. Merge, one pull request at a time
 
 1. `nalar-photos` → `main`. Done, all four checks green.
-2. `interview-pack` → `main`
+2. `interview-pack` → `main`. Done, all four checks green.
 3. `landing-page` → `main`. GitHub doesn't run this folder's own tests yet, so run `npm test` inside `landing/` by hand.
 4. `handover` → `main`
 
