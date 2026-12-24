@@ -49,6 +49,15 @@
 .sf-grid.g-lead > :first-child { grid-column: span 2; grid-row: span 2; }
 .sf-grid.g-lead > :first-child .sf-card-pic { flex: 1; } .sf-grid.g-lead > :first-child .sf-card-body { flex: none; }
 .sf-grid.g-lead > :first-child :is(.sf-card-media, .sf-img) { height: 100%; } .sf-grid.g-lead > :first-child .sf-card-name { font-size: 20px; } .sf-grid.g-lead > :first-child .sf-price { font-size: 20px; }
+/* photos and words share the same grid lines, so the big photo ends exactly where the photos beside it end, whatever the names are */
+@supports (grid-template-rows: subgrid) {
+  @container store (min-width: 768px) {
+    .sf-grid.g-lead { --lead-gap: calc(var(--t-gap-d) * 1.4); row-gap: 0; margin-bottom: calc(var(--lead-gap) * -1); }
+    .sf-grid.g-lead > .sf-card { display: grid; grid-template-rows: subgrid; grid-template-columns: minmax(0, 1fr); grid-row: span 2; row-gap: 0; margin-bottom: var(--lead-gap); }
+    .sf-grid.g-lead > :first-child { grid-row: span 4; }
+    .sf-grid.g-lead > :first-child .sf-card-pic { grid-row: span 3; } .sf-grid.g-lead > :first-child .sf-card-media { position: absolute; inset: 0; }
+  }
+}
 /* campaign: a solid block in the shop's colour; each card gets its own ground so the words stay readable */
 .sf-camp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 32px; background: var(--s-btn-border); border-radius: var(--t-r-card); padding: 32px 0 32px 36px; overflow: hidden; }
 .sf-camp.few { grid-template-columns: minmax(0, 1fr) auto; }
@@ -67,7 +76,7 @@
 .sf-feat-img { position: relative; } .sf-feat-img > a { display: block; width: 100%; border: 0; padding: 0; background: none; cursor: pointer; }
 .sf-feat-text { display: flex; flex-direction: column; gap: 14px; align-items: flex-start; min-width: 0; }
 .sf-feat-text .sf-buybox { width: 100%; max-width: 420px; }
-.v-side-by-side .sf-feat-img { max-width: 520px; justify-self: end; width: 100%; }
+.v-side-by-side .sf-feat-img { max-width: 520px; width: 100%; }
 .v-stacked .sf-feat-in { display: flex; flex-direction: column; gap: 28px; }
 .v-stacked .sf-feat-img { width: min(100%, 460px); } .v-stacked .sf-feat-text { align-items: center; text-align: center; max-width: 620px; } .v-stacked :is(.sf-buybox, .sf-opt) { align-items: center; } .v-stacked .sf-pills { justify-content: center; }
 /* band on a plain section: a light tint, or the band would be invisible */
@@ -87,10 +96,17 @@
 .sf-root .sf-coltile-name { margin-top: 12px; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; } .tt-center .sf-coltile-name { text-align: center; }
 .c-tiles { grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); grid-template-columns: none; }
 .c-circles { display: flex; justify-content: center; gap: 28px 48px; flex-wrap: wrap; } .tt-left .c-circles { justify-content: flex-start; } .c-circles .sf-coltile { width: 150px; } .c-circles .sf-coltile-name { text-align: center; }
+/* six and more: two rows, so every photo stays big enough to see */
+@container store (min-width: 768px) { .c-tiles:is(.n6, .n7, .n8) { grid-auto-flow: row; grid-template-columns: repeat(4, minmax(0, 1fr)); } .c-tiles.n6 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* panels: tall blocks that touch each other, name on a solid label so any photo works */
 .c-panels { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-radius: var(--t-r-card); overflow: hidden; }
 .c-panels .sf-coltile + .sf-coltile .sf-ph { box-shadow: inset 2px 0 0 var(--s-bg); } .c-panels .sf-coltile { position: relative; aspect-ratio: 3 / 4; max-height: 560px; width: 100%; } .c-panels .sf-coltile-btn { position: absolute; inset: 0; height: 100%; } .c-panels .sf-img { border-radius: 0; border: 0 !important; }
 .sf-root .c-panels .sf-coltile-name { position: absolute; left: 0; bottom: 28px; margin: 0; background: var(--s-bg); color: var(--s-heading); padding: 10px 22px 10px 20px; font-size: var(--t-fs-h3-d); max-width: 90%; text-align: left; }
+/* five and more: two rows, the lower one stretched to the full width */
+@container store (min-width: 768px) {
+  .c-panels:is(.n5, .n6, .n7, .n8) { display: flex; flex-wrap: wrap; } .c-panels:is(.n5, .n6) .sf-coltile { flex: 1 0 30%; } .c-panels:is(.n7, .n8) .sf-coltile { flex: 1 0 22%; }
+  .c-panels:is(.n5, .n6, .n7, .n8) .sf-coltile { aspect-ratio: auto; height: 340px; }
+}
 
 /* ---------- story ---------- */
 .sf-iwt-text { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; min-width: 0; }
@@ -110,6 +126,7 @@
 @container store (max-width: 767px) {
   .sf-card-name, .sf-grid .sf-price { font-size: 15px; } .sf-grid.g-lead > :first-child :is(.sf-card-name, .sf-price) { font-size: 17px; }
   .sf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: calc(var(--t-gap-m) * 1.8) var(--t-gap-m); }
+  .sf-grid.g-lead > :last-child:nth-child(even) { grid-column: span 2; }
   .sf-grid.g-grid-large { grid-template-columns: 1fr; gap: 28px; } .sf-grid.g-few { grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); }
   .sf-grid.g-carousel { margin: 0 calc(var(--t-gutter-m) * -1); padding: 0 var(--t-gutter-m) 8px; scroll-padding-left: var(--t-gutter-m); scrollbar-width: none; } .sf-grid.g-carousel > * { flex-basis: 62%; }
   .sf-camp, .sf-camp.few { grid-template-columns: minmax(0, 1fr); gap: 16px; margin: 0 calc(var(--t-gutter-m) * -1); border-radius: 0; padding: 24px 0 24px var(--t-gutter-m); } .sf-camp-row { gap: 10px; padding-right: var(--t-gutter-m); } .sf-camp-row > * { flex-basis: 58%; }

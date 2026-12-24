@@ -23,7 +23,6 @@
 .onb-cat[aria-pressed='true'] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
 .onb-cat .pic { display: block; overflow: hidden; aspect-ratio: 4 / 3; background: var(--color-canvas); }
 .onb-cat .pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.onb-cat .pic .ico { width: 100%; height: 100%; display: grid; place-items: center; color: var(--text-3); }
 .onb-reassure { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--color-primary-tint); color: #04396b; font-size: 14px; line-height: 1.45; }
 .onb input, .onb button { scroll-margin-bottom: calc(var(--onb-bar-h, 0px) + 24px); }
 .onb-cat .lbl { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }

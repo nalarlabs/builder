@@ -2,7 +2,7 @@
 // Six short questions, three looks, and the store is made. Answers stay in this tab until it exists,
 // so a reload or a lost connection never asks them again.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Check, Plus, Shirt, Smartphone, Sparkles, Watch, X } from 'lucide-react'
+import { ArrowLeft, Check, Plus, X } from 'lucide-react'
 import { COUNTRY, currencyOf, parsePrice, type Country, type Locale } from '@store/schema'
 import { CATEGORY_TYPE, assetPath, templatePicture, type Category } from '@store/templates'
 import { Gallery } from '@/gallery/Gallery'
@@ -16,8 +16,8 @@ import { EMPTY, chatHandle, chatOk, firstDoc, guessCountry, lookChoices, mainLan
 const STEPS = ['name', 'cat', 'where', 'chat', 'lang', 'products'] as const
 type Step = (typeof STEPS)[number] | 'look' | 'building'
 const CATS: Category[] = ['beauty', 'fashion', 'streetwear', 'home', 'food', 'modest', 'gadgets', 'homewear', 'other']
-const CAT_ART: Partial<Record<Category, string>> = { beauty: 'beauty-1', fashion: 'fashion-3', home: 'home-1', food: 'food-1', modest: 'modest-1' }
-const CAT_ICON: Partial<Record<Category, typeof Shirt>> = { streetwear: Watch, gadgets: Smartphone, homewear: Shirt, other: Sparkles }
+/** One of our own product photos per kind of shop. Every kind has one: a card without a picture looks broken. */
+const CAT_PHOTO: Record<Category, string> = { beauty: 'soft-glow-beauty-3', fashion: 'clean-minimal-fashion', streetwear: 'loud-tee-3', home: 'calm-home-living-1', food: 'bake-list-3', modest: 'modest-elegant-1', gadgets: 'phone-charm-4', homewear: 'sunday-market-2', other: 'big-deal-3' }
 const KEEP = 'onboarding'
 /** The question this place in the browser's history belongs to, and how many came before it. */
 const here = () => window.history.state?.onb as Step | undefined
@@ -105,16 +105,13 @@ export function Onboarding() {
     body = <>
       {head(t('onb.cat.h'), t('onb.cat.lead'))}
       <div className="onb-cats" role="group" aria-label={t('onb.cat.h')}>
-        {CATS.map((c) => {
-          const Icon = CAT_ICON[c]
-          return (
+        {CATS.map((c) => (
             <button key={c} type="button" aria-pressed={a.cats.includes(c)} className="onb-cat" onClick={() => flip(c)}>
-              <span className="pic">{CAT_ART[c] ? <img src={assetPath(CAT_ART[c])} alt="" /> : <span className="ico">{Icon && <Icon size={28} strokeWidth={1.5} />}</span>}</span>
+              <span className="pic"><img src={assetPath('photo:' + CAT_PHOTO[c])} alt="" width={720} height={960} /></span>
               <span className="lbl"><b>{t('onb.cat.' + c)}</b><span className="d-sub">{t(`onb.cat.${c}.eg`)}</span></span>
               <span className="ck"><Check size={13} strokeWidth={3} /></span>
             </button>
-          )
-        })}
+        ))}
       </div>
       <p className="t-helper onb-note">{t('onb.cat.max')}</p>
       {foot(true)}

@@ -9,6 +9,21 @@ import { BuyBox, EmptyProducts, Price, ProductImg } from '../parts'
 
 const cols = (n: number) => ({ '--cols': n }) as CSSProperties
 
+/** "First one big": the big card takes four places, so 5, 9, 13... cards fill four columns and 3, 6, 9... fill three. */
+const leadFits = (n: number) => n >= 3 && (n % 4 === 1 || n % 3 === 0)
+/** How many cards to show. With more products waiting, "first one big" shows one or two extra, so its last row is full. */
+export function shownCount(layout: string, set: number, have: number) {
+  if (layout === 'lead') for (let n = Math.max(3, set); n <= Math.min(have, set + 2); n++) if (leadFits(n)) return n
+  return Math.min(set, have)
+}
+/** Columns on a laptop: the seller's choice, unless that leaves one card alone in the last row or a hole beside the big one. */
+export function columnsFor(layout: string, set: number, n: number) {
+  if (layout === 'lead') return n === 4 || (n % 3 === 0 && n % 4 !== 1) ? 3 : 4
+  if (layout === 'grid-large' && n === 4) return 2
+  const best = layout === 'grid' && n > set && n % set === 1 ? [3, 4].find((c) => c !== set && n % c !== 1) ?? set : set
+  return Math.min(best, Math.max(n, 3))
+}
+
 /**
  * grid: even rows · grid-large: big photos, one per row on a phone · carousel: one row you swipe
  * lead: the first product is big, the rest small · list: menu rows
@@ -19,14 +34,12 @@ export function ProductGrid({ section }: SectionProps) {
   const ctx = useStore()
   const t = useStoreT()
   const products = ctx.products
-  const shown = products.slice(0, Math.max(1, Number(section.props.count) || 8))
-  const n = shown.length
   const variant = withLayout(section).variant
+  const n = shownCount(variant, Math.max(1, Number(section.props.count) || 8), products.length)
+  const shown = products.slice(0, n)
   const v = n > 0 && n < 3 && variant !== 'list' && variant !== 'campaign' ? 'few' : variant
   const set = Number(section.props.columns)
   const columns = v === 'grid-large' ? Math.min(3, set || 3) : set || 4
-  // one big + five small fills three columns exactly; four columns would leave one card alone
-  const wide = v === 'lead' && n === 6 ? 3 : columns
   const heading = <Txt s={section} field="heading" as="h2" className="sf-h sf-h2 sf-sec-title" />
   const all = products.length > n && <p className="sf-all"><a className="sf-btn2" href={ctx.href({ to: 'products' })}>{t('sf_seeAll')}</a></p>
   if (v === 'campaign' && n)
@@ -47,7 +60,7 @@ export function ProductGrid({ section }: SectionProps) {
         {heading}
         {!n ? <div className="sf-grid" style={cols(3)}><EmptyProducts /></div>
           : v === 'list' ? <div className="sf-rows">{shown.map((p) => <ProductRow key={p.id} product={p} />)}</div>
-          : <div className={`sf-grid g-${v} n${n}`} style={cols(Math.min(wide, Math.max(n, v === 'few' ? 1 : 3)))}>{shown.map((p) => <ProductCard key={p.id} product={p} />)}</div>}
+          : <div className={`sf-grid g-${v} n${n}`} style={cols(v === 'few' ? n : columnsFor(v, columns, n))}>{shown.map((p) => <ProductCard key={p.id} product={p} />)}</div>}
         {all}
       </div>
     </SectionShell>
