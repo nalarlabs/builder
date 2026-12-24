@@ -1,5 +1,7 @@
 # Web Builder: Project Memory
 
+**New here?** `START-HERE.md` says where the project stands and how to run it. `/onboard` walks a new teammate through it. `docs/handover/why.md` has the discussion behind the big decisions.
+
 ## What we are building
 A **website builder for small and medium business (SMB) owners in Southeast Asia (SEA)** who sell on marketplaces (Shopee, Lazada, TikTok Shop, Tokopedia and similar) and want their **own online store** because marketplace platform fees keep rising.
 
@@ -28,20 +30,39 @@ Design the web builder so that omnichannel and sales can plug in later (product 
 ## Reference material
 - Design style: `docs/design-system.md` is the source of truth. It's adapted from the full Notion-style reference in `reference/DESIGN.md`: warm, calm, editorial.
 - Store template visual references: `reference/styles/*.md` (style files from refero.design, added over time). Each becomes a **store template / theme preset**, inspired by the style, never a copy of the brand (no logos, brand names, proprietary fonts, or signature illustrations).
-- Landing page (made by our team): `reference/landing-page/` or `<PASTE LANDING PAGE URL OR FIGMA LINK HERE>`
+- Landing page (made by our team): `landing/` is the current one. `reference/landing-page/` is the first draft and promises more than we are building (see its `NOTES.md`).
 - Research and specs Claude produces: `docs/research/`, `docs/product/`, `docs/design/`
 
 ## How to work in this repo
-- Work in **phases** and **stop at each checkpoint** for human approval (see the kickoff prompt in the first session's history and `docs/product/roadmap.md` once it exists).
+- Work in **phases** and **stop at each checkpoint** for human approval (see `docs/setup/2-KICKOFF-PROMPT.md` and `docs/strategy/roadmap.md`).
 - Use the subagents in `.claude/agents/` for research, UX, UI review and QA.
 - Use the **frontend-design** skill for all UI work, and follow `docs/design-system.md`.
 - Cite sources for all market claims (URL + date). Mark anything unverified as "unverified".
 - Before saying any UI work is done, check it in a real browser (Playwright) at desktop (1440px) and mobile (390px) widths, and look at screenshots.
 - Small, frequent git commits with clear messages. Never commit secrets (`.env*`).
-- Keep the project memory up to date: when a key decision is made (tech stack, data model, naming), add it to the "Decisions log" below.
+- Keep the project memory up to date: when a key decision is made (tech stack, data model, naming), propose it for the "Decisions log" below.
+- **If documents disagree**, the newest Decisions log entry wins, then the prototype. Many older documents were never updated.
+- AI persona results (`/panel`, `docs/research/synthetic-study/`) are ideas, not evidence. Never present them as what real sellers said.
+
+### Working with more than one person
+- **One branch per task**, started from the latest `main`, then a pull request. Never push to `main` directly and never force push. Merging to `main` can put things online (`docs/setup/5-DEPLOYMENT.md`), so the founder approves each merge.
+- **Say what you are working on** by opening a draft pull request early, so two people or two Claudes don't change the same files.
+- **Decisions log:** only the founder approves entries. Propose one in a pull request. Add new entries at the bottom and name the entry they replace; don't rewrite old ones.
+- Two Claude sessions on one computer: give each its own folder with `git worktree add`, and never switch branches in a folder another session is using.
+- Stage only the files you changed, never `git add -A`.
+- When a task changes where the project stands, update the status table in `START-HERE.md` in the same pull request.
+- Personal preferences (language, tone, level of detail) belong in each person's own Claude memory, not here.
+
+### Safety
+- Never open, print or commit `.env`. The apps read it themselves. Claude can't open `.env.example` either: for a new setting, tell the person which name to add to it.
+- Automated tests run only on the local Docker database, never on a shared one. Never drop, reset or empty a shared database or photo bucket.
+- Every read and write checks on the server that the seller owns that store. Drafts and seller contact details never reach the public store before Publish.
+- Test users are made up and use `example.com` addresses. Customer names, interview notes and recordings never go into this repo.
+- Ask the founder before anything that goes live, costs money, creates an account or contacts someone outside the team.
+- `prototype/` is online and builds on its own from `main`. Don't change it as a side effect of app work.
 
 ## Decisions log
-<!-- Claude: append decisions here as "YYYY-MM-DD: decision (why)". -->
+<!-- Claude: once the founder approves, append decisions at the bottom as "YYYY-MM-DD: decision (why)". -->
 - 2026-12-19: Checkpoint 1 approved. Beachhead is **Thailand and Indonesia together**: one shared product with a **country pack** per market (language, chat app, payment methods, couriers). Run 15 seller interviews in EACH country during Phase 2, before the Phase 3 build, using `docs/research/interview-kit.md` (why: founder fit, since our team can serve both; Thailand scored 3.53 and Indonesia 3.43, and Indonesia rises to 3.575 with founder fit, so the two are too close to pick one; see `docs/research/summary.md` section 2 and `market.md` 5e).
 - 2026-12-19: Payments are **model (a), the seller brings their own gateway**: an order-linked QR with automatic confirmation, plus bank transfer and COD as labelled fallbacks. We never hold funds. Revenue is subscription only, with no cut of sales. Thailand: Pay Solutions, Omise, Stripe TH and PromptPay. Indonesia (per `payments.md` 4.2): QRIS and virtual accounts through the seller's own Midtrans or DOKU Personal account, plus COD with WhatsApp reconfirmation. Xendit works only for registered sellers (direct accounts refuse individuals as of 2026-12-04), and xenPlatform or DOKU sub-accounts come at about 1,000 merchants (why: collecting funds ourselves is high licence risk in both countries; "did this order get paid" is the real pain; subscriptions beat a commission at our scale; `summary.md` Decision 2).
 - 2026-12-19: Tech is **path C, the hybrid**: our own schema and renderer, with dnd-kit, Tiptap 3, Zustand, Immer and Zod 4. A 3-day spike in Phase 2 settles path C against Puck, and Puck on our schema is the fallback. Stack: Next.js editor and dashboard on Vercel; a lean, Workers-compatible storefront renderer; Supabase Postgres in Singapore used as plain Postgres; Better Auth; images pre-generated into Cloudflare R2; next-intl in the editor and Paraglide in the storefront. Move the storefront to Cloudflare when monthly CDN requests reach about 100M (why: path C scored 89 against Puck's 81 and keeps the guardrails in our own code; `tech-options.md`, `summary.md` Decision 3).
