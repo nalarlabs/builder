@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import {
-  buildPublicStore, chatUrl, codeFromPath, formatRich, fromPrice, isSlug, isVisible, localizeStore, money, normalizeHandle, parseDoc, parsePrice, parseRich,
-  plainText, productPath, productSchema, soldOutState, storeSlug, variantKeys, widthsFor, type OwnerProduct, type StoreDoc,
+  allSections, buildPublicStore, chatUrl, codeFromPath, imageKeys, isPagePath, pageSections, pageSlug, formatRich, fromPrice, isSlug, isVisible, localizeStore, money, normalizeHandle, parseDoc, parsePrice, parseRich,
+  plainText, productPath, productSchema, soldOutState, storeSlug, variantKeys, widthsFor, type OwnPage, type OwnerProduct, type StoreDoc,
 } from '../src'
 
 const U = (n: number) => `0f8fad5b-d9cb-469f-a165-70867728950${n}`
@@ -112,5 +112,42 @@ describe('the public copy', () => {
     const en = localizeStore(pub, 'en')
     expect([en.doc.sections[0].props.menu, en.doc.sections[1].props.heading, en.products[0].name, en.doc.sections[2].props.about]).toEqual([['Shop'], 'Hello', 'Soap EN', 'x'])
     expect(localizeStore(pub, 'th')).toBe(pub)
+  })
+})
+
+describe('pages the seller adds', () => {
+  const PHOTO = `own:${U(5)}:800x600`
+  const page = (id: string, x: Partial<OwnPage> = {}, props: OwnPage['sections'][number]['props'] = { heading: 'h', text: 'words' }): OwnPage => ({ id, path: id, title: 'หน้า ' + id, sections: [{ id: 's-' + id, type: 'image-with-text', variant: 'image-left', scheme: 'scheme-1', props }], ...x })
+  const withPages = (...own: OwnPage[]): StoreDoc => ({ ...doc(), pages: { own } })
+  it('are checked like the rest', () => {
+    expect(parseDoc(withPages(page('p1'), page('p2'))).success).toBe(true)
+    const bad: [string, StoreDoc][] = [
+      ['two with one address', withPages(page('p1'), page('p2', { path: 'p1' }))],
+      ['no name', withPages(page('p1', { title: '  ' }))],
+      ['a strange address', withPages(page('p1', { path: '../x' }))],
+      ['an id of a built-in page', withPages(page('home'))],
+      ['a section id used at home', withPages(page('p1', { sections: [{ ...page('p1').sections[0], id: 'a' }] }))],
+      ['its own footer', withPages(page('p1', { sections: [{ ...doc().sections[3], id: 'f2' }] }))],
+      ['too many', withPages(...Array.from({ length: 21 }, (_, i) => page('p' + i)))],
+    ]
+    for (const [why, d] of bad) expect(parseDoc(d).success, why).toBe(false)
+  })
+  it('stay private while hidden or empty, and never show a hint', () => {
+    const d = withPages(page('p1', { i18n: { en: { title: 'One' }, id: { title: 'SECRET-LANGUAGE' } } }), page('p2', { hidden: true, title: 'SECRET-PAGE' }), page('p3', { title: 'SECRET-EMPTY' }, { heading: 'x', text: '', textHint: 'SECRET-HINT' }))
+    const s = buildPublicStore({ country: 'TH', doc: d, products: [] })
+    expect(JSON.stringify(s)).not.toContain('SECRET')
+    expect(s.doc.pages?.own?.map((p) => p.path)).toEqual(['p1'])
+    expect(localizeStore(s, 'en').doc.pages?.own?.[0].title).toBe('One')
+  })
+  it('are left out of a store that has none', () => expect(buildPublicStore({ country: 'TH', doc: doc(), products: [] }).doc.pages).toBeUndefined())
+  it('count when photos are checked and drawn', () => {
+    const d = withPages(page('p1', {}, { image: PHOTO }))
+    expect(imageKeys(d)).toContain(PHOTO)
+    expect(pageSections(d, d.pages!.own![0]).map((s) => s.type)).toEqual(['header', 'image-with-text', 'footer'])
+    expect(allSections(d)).toHaveLength(5)
+  })
+  it('get an address from their name', () => {
+    expect([pageSlug('Size guide!', []), pageSlug('Size guide', ['size-guide']), pageSlug('ตารางไซซ์', [], 'size-guide')]).toEqual(['size-guide', 'size-guide-2', 'size-guide'])
+    expect([isPagePath('a-b-2'), isPagePath('A'), isPagePath('a--b'), isPagePath('')]).toEqual([true, false, false, false])
   })
 })

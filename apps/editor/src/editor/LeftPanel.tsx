@@ -5,8 +5,8 @@ import { DndContext, KeyboardSensor, PointerSensor, closestCenter, useSensor, us
 import { restrictToVertical } from './drag'
 import { SortableContext, sortableKeyboardCoordinates, useSortable, verticalListSortingStrategy } from '@dnd-kit/sortable'
 import { CSS } from '@dnd-kit/utilities'
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Eye, EyeOff, GripVertical, Home, Monitor, Plus, Power, ShoppingBag, Smartphone } from 'lucide-react'
-import { SECTION_SPEC, str, type Section, type StoreDoc } from '@store/schema'
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Eye, EyeOff, FileText, GripVertical, Home, Monitor, Plus, Power, ShoppingBag, Smartphone } from 'lucide-react'
+import { SECTION_SPEC, ownPages, pageSections, str, type Section, type StoreDoc } from '@store/schema'
 import { THEMES, fontTheme, paletteTheme, templatePicture, themeById, type Theme } from '@store/templates'
 import { useT } from '@/lib/words'
 import { useApp } from '@/state/app'
@@ -14,7 +14,7 @@ import { Segmented } from '@/ui/kit'
 import { useStoreFonts } from '@/view/StoreView'
 import { canMove, insertBounds, isFull, moveItem, moveSection, reorderItems, reorderSections, sectionLabel, setLook, switchOn, toggleHidden } from './actions'
 import { CATALOG, mayHide } from './catalog'
-import { scrollToSection, useUi, type LeftTab } from './ui'
+import { goPage, scrollToSection, usePage, useUi, type LeftTab } from './ui'
 
 const TABS: LeftTab[] = ['pages', 'sections', 'style']
 export function LeftPanel() {
@@ -29,14 +29,20 @@ export function LeftPanel() {
 export const PanelTab = ({ tab, phone }: { tab: LeftTab; phone?: boolean }) => (tab === 'pages' ? <PagesTab phone={phone} /> : tab === 'sections' ? <Outline phone={phone} /> : <StyleTab phone={phone} />)
 
 function PagesTab({ phone }: { phone?: boolean }) {
-  const t = useT(), page = useUi((s) => s.page), set = useUi((s) => s.set), select = useApp((s) => s.select)
-  const open = (k: 'home' | 'product') => { select({}); set({ page: k, editing: undefined, hover: undefined, product: undefined, ...(phone ? { sheetPanel: undefined, sheet: k === 'product' ? 'half' : 'closed' } : {}) }) }
+  const t = useT(), page = useUi((s) => s.page), set = useUi((s) => s.set), own = ownPages(useApp((s) => s.draft))
+  const open = (k: string) => { goPage(k); if (phone) set({ sheetPanel: undefined, sheet: k === 'home' ? 'closed' : 'half' }) }
+  const row = (k: string, I: typeof Home, name: string, off?: boolean) => (
+    <button key={k} className={'prow' + (page === k ? ' active' : '')} aria-current={page === k} onClick={() => open(k)}><I size={16} /><span className="ellipsis">{name}</span>{off && <EyeOff size={14} className="muted" aria-label={t('editor.pages.hidden')} />}{page === k ? <span className="badge badge-info">{t('editor.here')}</span> : <ChevronRight size={14} className="muted" />}</button>
+  )
   return (
     <div className="pad">
-      {([['home', Home], ['product', ShoppingBag]] as const).map(([k, I]) => (
-        <button key={k} className={'prow' + (page === k ? ' active' : '')} aria-current={page === k} onClick={() => open(k)}><I size={16} /><span>{t('editor.page.' + k)}</span>{page === k ? <span className="badge badge-info">{t('editor.here')}</span> : <ChevronRight size={14} className="muted" />}</button>
-      ))}
-      <p className="t-helper" style={{ marginTop: 12 }}>{t('editor.pg.about.product')}</p>
+      {row('home', Home, t('editor.page.home'))}
+      {own.map((p) => row(p.id, FileText, p.title, p.hidden))}
+      {row('product', ShoppingBag, t('editor.page.product'))}
+      {phone ? <p className="phone-note" role="note">{t('editor.pages.phone')}</p> : <>
+        <button className="btn btn-ghost btn-block" style={{ marginTop: 14 }} data-add-page="" onClick={() => set({ addPage: true })}><Plus size={16} />{t('editor.pages.add')}</button>
+        <p className="t-helper" style={{ marginTop: 12 }}>{t('editor.pages.help')}</p>
+      </>}
     </div>
   )
 }
@@ -53,9 +59,9 @@ function Movers({ up, down }: { up?: () => void; down?: () => void }) {
 }
 
 function Row({ s, phone, fixed, open, onToggle, children }: { s: Section; phone?: boolean; fixed?: boolean; open: boolean; onToggle: () => void; children: ReactNode }) {
-  const t = useT(), { selection: sel, select, draft } = useApp(), hover = useUi((x) => x.hover), set = useUi((x) => x.set), drag = useDrag('s:' + s.id, fixed)
-  const on = sel.sectionId === s.id && !sel.itemId, name = sectionLabel(draft.sections, s), Icon = CATALOG[s.type].icon
-  const mover = (d: -1 | 1) => (canMove(draft.sections, s.id, d) ? () => moveSection(s.id, d) : undefined)
+  const t = useT(), { selection: sel, select, draft } = useApp(), sections = pageSections(draft, usePage()), hover = useUi((x) => x.hover), set = useUi((x) => x.set), drag = useDrag('s:' + s.id, fixed)
+  const on = sel.sectionId === s.id && !sel.itemId, name = sectionLabel(sections, s), Icon = CATALOG[s.type].icon
+  const mover = (d: -1 | 1) => (canMove(sections, s.id, d) ? () => moveSection(s.id, d) : undefined)
   return (
     <div ref={drag.ref} style={drag.style} className="orow-wrap">
       <div className={'orow' + (on ? ' sel' : '') + (hover?.sectionId === s.id && !hover.itemId ? ' hov' : '') + (phone ? ' big' : '') + (s.hidden ? ' hid' : '')} onMouseEnter={() => !phone && set({ hover: { sectionId: s.id } })} onMouseLeave={() => !phone && set({ hover: undefined })}>
@@ -84,11 +90,11 @@ function ItemRow({ s, i, phone }: { s: Section; i: number; phone?: boolean }) {
   )
 }
 function Outline({ phone }: { phone?: boolean }) {
-  const t = useT(), { draft, selection: sel } = useApp(), page = useUi((s) => s.page), set = useUi((s) => s.set), [open, setOpen] = useState<Record<string, boolean>>({})
+  const t = useT(), { draft, selection: sel } = useApp(), page = useUi((s) => s.page), own = usePage(), set = useUi((s) => s.set), [open, setOpen] = useState<Record<string, boolean>>({})
   // Dragging starts on the grip only, so a swipe on the list still scrolls and no long press is needed.
   const sensors = useSensors(useSensor(PointerSensor, { activationConstraint: { distance: 4 } }), useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }))
-  if (page !== 'home') return <div className="pad"><p>{t('editor.pg.about.product')}</p><button className="btn btn-ghost btn-block" onClick={() => set({ page: 'home', sheetPanel: undefined })}><Home size={16} />{t('editor.pg.goHome')}</button></div>
-  const all = draft.sections, { lo, hi } = insertBounds(all)
+  if (page === 'product') return <div className="pad"><p>{t('editor.pg.about.product')}</p><button className="btn btn-ghost btn-block" onClick={() => set({ page: 'home', sheetPanel: undefined })}><Home size={16} />{t('editor.pg.goHome')}</button></div>
+  const all = pageSections(draft, own), { lo, hi } = insertBounds(all)
   const ready = phone ? all.filter((s) => s.optional && s.hidden) : [], shown = (s: Section) => !ready.includes(s)
   const end = ({ active, over }: DragEndEvent) => {
     if (!over || active.id === over.id) return
@@ -107,7 +113,7 @@ function Outline({ phone }: { phone?: boolean }) {
       <DndContext id="outline" sensors={sensors} collisionDetection={closestCenter} modifiers={[restrictToVertical]} onDragEnd={end}>
         <div className="lp-h">{t('editor.outline.every')}</div>
         {all.slice(0, lo).filter(shown).map((s) => row(s, true))}
-        <div className="lp-h">{t('editor.outline.page')}</div>
+        <div className="lp-h">{own?.title ?? t('editor.outline.page')}</div>
         <SortableContext items={mid.map((s) => 's:' + s.id)} strategy={verticalListSortingStrategy}>{mid.map((s) => row(s))}</SortableContext>
         <div className="lp-h">{t('editor.outline.every')}</div>
         {all.slice(hi).map((s) => row(s, true))}

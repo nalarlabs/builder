@@ -28,7 +28,7 @@ export async function signIn(page: Page, email = newEmail()) {
   return email
 }
 export interface Shop { country: 'TH' | 'ID'; name: string; handle: string; category?: string; also?: boolean; products?: [string, string][] }
-/** The six questions, then the first look. Works in any screen language: it goes by position, not words. */
+/** The seven questions, then the first look. Works in any screen language: it goes by position, not words. */
 export async function onboard(page: Page, s: Shop) {
   const next = () => page.locator('.onb-foot button[type=submit]').click()
   await page.locator('input[name=store-name]').fill(s.name)
@@ -44,9 +44,11 @@ export async function onboard(page: Page, s: Shop) {
   await next()
   for (const [i, [name, price]] of (s.products ?? []).entries()) {
     if (i) await page.locator('.onb-stack > button').click()
-    const row = page.locator('.onb-prod').nth(i).locator('input')
+    const row = page.locator('.onb-prod').nth(i).locator('input:not([type=file])')
     await row.nth(0).fill(name); await row.nth(1).fill(price)
   }
+  await next()
+  await expect(page.locator('.onb-pal')).toHaveCount(9)
   await next()
   await expect(page.locator('.onb-look')).toHaveCount(3)
   await page.locator('.onb-look-foot .btn-primary').click()

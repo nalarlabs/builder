@@ -4,10 +4,10 @@
 //   preview = looks exactly like live
 //   live    = the published store
 import { createContext, useContext, type ComponentType } from 'react'
-import type { Chat, Country, Currency, Locale, Product, Section, StoreDoc } from '@store/schema'
+import type { Chat, Country, Currency, Locale, OwnPage, Product, Section, StoreDoc } from '@store/schema'
 import { storeT, type StoreT } from '@store/language/store'
 
-export type StoreLink = { to: 'home' } | { to: 'products'; page?: number } | { to: 'product'; product: Product } | { to: 'anchor'; id: 'product-grid' | 'image-with-text' | 'faq' }
+export type StoreLink = { to: 'home' } | { to: 'products'; page?: number } | { to: 'product'; product: Product } | { to: 'page'; page: OwnPage } | { to: 'anchor'; id: 'product-grid' | 'image-with-text' | 'faq' }
 
 export interface TextEditorProps { sectionId: string; itemId?: string; field: string; value: string; rich: boolean; max: number }
 

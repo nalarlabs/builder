@@ -10,6 +10,14 @@ export function storeSlug(name: string): string {
   return 'shop-' + h.toString(36).padStart(4, '0').slice(-4)
 }
 export const isSlug = (s: string) => /^[a-z0-9](?:[a-z0-9-]{1,38})[a-z0-9]$/.test(s) && !s.includes('--') && !RESERVED.has(s)
+export const isPagePath = (s: string) => /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s) && s.length <= 48
+/** The address of a new page: its name, or `fallback` when the name has no Latin letters. Never one already taken. */
+export function pageSlug(title: string, taken: string[], fallback = 'page'): string {
+  const a = ascii(title, 40), base = a.length >= 2 ? a : fallback
+  let out = base
+  for (let n = 2; taken.includes(out); n++) out = `${base}-${n}`
+  return out
+}
 /** /p/rose-toner-k3j9x2ab: the last part finds the product, the rest is for people. */
 export const productPath = (p: { name: string; code: string }) => { const a = ascii(p.name, 40); return `/p/${a ? a + '-' : ''}${p.code}` }
 export const codeFromPath = (part: string) => /(?:^|-)([a-z0-9]{8})$/.exec(part)?.[1] ?? null

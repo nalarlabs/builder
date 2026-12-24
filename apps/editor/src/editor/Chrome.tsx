@@ -2,6 +2,7 @@
 // Top bar, save state, the ⋯ menu and first-visit tips.
 import { useEffect, useState } from 'react'
 import { ArrowLeft, CircleHelp, ExternalLink, Eye, History, Link2, Monitor, MoreHorizontal, Redo2, Settings, Smartphone, Undo2, X, type LucideIcon } from 'lucide-react'
+import { ownPages } from '@store/schema'
 import { copyText } from '@/lib/format'
 import { go } from '@/lib/nav'
 import { useT } from '@/lib/words'
@@ -10,7 +11,7 @@ import { useChanges } from '@/state/changes'
 import { useStoreAddress } from '@/state/StoreApp'
 import { LANGUAGE } from './Inspector'
 import { redo, undo } from './actions'
-import { useUi } from './ui'
+import { goPage, useUi } from './ui'
 
 /** How many things would change for buyers. 0 when nothing would, or when the store was never published. */
 export function useWaiting() { const { never, lines } = useChanges(); return { never, n: never ? 0 : lines.length } }
@@ -69,13 +70,13 @@ export function PublishButton({ phone }: { phone?: boolean }) {
 }
 
 export function TopBar() {
-  const t = useT(), { draft, device, setDevice, select, past, future } = useApp(), page = useUi((s) => s.page), set = useUi((s) => s.set)
+  const t = useT(), { draft, device, setDevice, past, future } = useApp(), page = useUi((s) => s.page)
   return (
     <header className="tb">
       <button className="btn btn-text" aria-label={t('editor.back')} onClick={() => go()}><ArrowLeft size={16} /><span className="tb-hide-s">{t('editor.back')}</span></button>
       <span className="tb-name ellipsis" title={draft.name}>{draft.name}</span>
-      <select className="select tb-page" aria-label={t('editor.page')} value={page} onChange={(e) => { select({}); set({ page: e.target.value as typeof page, editing: undefined, hover: undefined, product: undefined }) }}>
-        <option value="home">{t('editor.page.home')}</option><option value="product">{t('editor.page.product')}</option>
+      <select className="select tb-page" aria-label={t('editor.page')} value={page} onChange={(e) => goPage(e.target.value)}>
+        <option value="home">{t('editor.page.home')}</option>{ownPages(draft).map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}<option value="product">{t('editor.page.product')}</option>
       </select>
       <div className="seg" role="group" aria-label={t('editor.device')}>
         <button aria-pressed={device === 'desktop'} aria-label={t('core.desktop')} onClick={() => setDevice('desktop')}><Monitor size={14} /> <span className="tb-hide-s">{t('core.desktop')}</span></button>
@@ -97,7 +98,7 @@ export function TopBar() {
 const TIPS = ['canvas', 'save', 'publish'] as const
 const readSeen = (): string[] => { try { return JSON.parse(localStorage.getItem('editor-tips') ?? '[]') } catch { return [] } }
 export function Tips() {
-  const t = useT(), blocked = useUi((s) => s.publish || s.history || s.gallery || !!s.picker || s.addAt !== null || s.page !== 'home' || !!s.editing), [seen, setSeen] = useState(readSeen), [at, setAt] = useState<{ x: number; y: number }>()
+  const t = useT(), blocked = useUi((s) => s.publish || s.history || s.gallery || !!s.picker || s.addAt !== null || s.addPage || s.page !== 'home' || !!s.editing), [seen, setSeen] = useState(readSeen), [at, setAt] = useState<{ x: number; y: number }>()
   const tip = TIPS.find((x) => !seen.includes(x))
   useEffect(() => { const again = () => setSeen([]); window.addEventListener('editor-tips', again); return () => window.removeEventListener('editor-tips', again) }, [])
   useEffect(() => {

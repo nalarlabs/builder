@@ -73,5 +73,11 @@
   "pub_line_section_hidden": "Hid \"{name}\"",
   "pub_chk_bare": "Your home page is almost empty: every section is hidden.",
   "pub_chk_unseen": "Buyers don't see \"{name}\" until you add your own photo there.",
-  "pub_chk_addPhoto": "Add photo"
+  "pub_chk_addPhoto": "Add photo",
+  "pub_chk_openPage": "Open the page",
+  "pub_chk_page": "\"{name}\" has nothing written on it yet, so buyers won't see it.",
+  "pub_line_page_added": "New page \"{name}\"",
+  "pub_line_page_changed": "Changed the page \"{name}\"",
+  "pub_line_page_hidden": "Took the page \"{name}\" offline",
+  "pub_line_page_removed": "Removed the page \"{name}\""
 }

@@ -1,5 +1,5 @@
 // Where a request points: which store, and which page inside it.
-import { codeFromPath, isSlug, type Locale } from '@store/schema'
+import { codeFromPath, isPagePath, isSlug, type Locale } from '@store/schema'
 
 /** base = what every link inside the store starts with ('' on a subdomain, '/s/<slug>' on a path). rest = the path after it. */
 export interface Address { slug: string; rest: string; base: string }
@@ -21,6 +21,7 @@ export type Page =
   | { kind: 'home' }
   | { kind: 'products'; page: number }
   | { kind: 'product'; code: string; part: string }
+  | { kind: 'own'; path: string }
   | { kind: 'robots' }
   | { kind: 'sitemap' }
   | { kind: 'notFound' }
@@ -28,9 +29,10 @@ export type Route = { locale: Locale; page: Page } | { redirect: string }
 
 export const prefixFor = (locale: Locale, main: Locale) => (locale === main ? '' : `/${locale}`)
 /** The path inside a store for one page. Home without a prefix is '/'. */
-export function pagePath(page: { kind: 'home' } | { kind: 'products'; page?: number } | { kind: 'product'; path: string }, prefix = ''): string {
+export function pagePath(page: { kind: 'home' } | { kind: 'products'; page?: number } | { kind: 'product'; path: string } | { kind: 'own'; path: string }, prefix = ''): string {
   if (page.kind === 'home') return prefix || '/'
   if (page.kind === 'product') return prefix + page.path
+  if (page.kind === 'own') return `${prefix}/pages/${page.path}`
   return `${prefix}/products${page.page && page.page > 1 ? `?page=${page.page}` : ''}`
 }
 
@@ -58,6 +60,8 @@ export function parseRoute(rest: string, search: string, main: Locale, extra?: L
     return n > 1 ? { locale, page: { kind: 'products', page: n } } : { redirect: pagePath({ kind: 'products' }, prefixFor(locale, main)) }
   }
   if (path !== path.toLowerCase()) return { redirect: rest.toLowerCase() + search } // typed with capitals
+  const own = /^\/pages\/([^/]+)$/.exec(path)
+  if (own && isPagePath(own[1])) return { locale, page: { kind: 'own', path: own[1] } }
   const m = /^\/p\/([^/]+)$/.exec(path)
   const code = m && codeFromPath(m[1])
   return { locale, page: m && code ? { kind: 'product', code, part: m[1] } : { kind: 'notFound' } }

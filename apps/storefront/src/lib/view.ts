@@ -1,5 +1,5 @@
 // From a web address to what must be sent back. No Astro or Workers here, so it can be tested on its own.
-import { codeFromPath, localizeStore, productPath, type Locale, type Product } from '@store/schema'
+import { codeFromPath, localizeStore, ownPages, productPath, type Locale, type OwnPage, type Product } from '@store/schema'
 import type { LiveStore } from '@store/db/reader'
 import { PRODUCTS_PER_PAGE, type StoreCtx, type StoreLink } from '@store/sections'
 import { paletteTheme } from '@store/templates'
@@ -12,7 +12,7 @@ import { WORDS } from './words'
 export type Reader = (slug: string) => Promise<LiveStore | 'unpublished' | null>
 export interface Input { url: URL; rootDomain?: string; mediaBase: string; read: Reader; build: string }
 
-export type StorePageData = { kind: 'home' } | { kind: 'products'; page: number } | { kind: 'product'; product: Product } | { kind: 'message'; title: string; text: string }
+export type StorePageData = { kind: 'home' } | { kind: 'products'; page: number } | { kind: 'product'; product: Product } | { kind: 'own'; page: OwnPage } | { kind: 'message'; title: string; text: string }
 export interface Head {
   lang: Locale; title: string; description: string; themeColor: string; favicon: string; fontCss: string; fontPreload?: string
   noindex: boolean; canonical?: string; alternates: { lang: string; href: string }[]
@@ -57,13 +57,14 @@ export async function viewFor({ url, rootDomain, mediaBase, read, build }: Input
     const prefix = prefixFor(l, main)
     if (to.to === 'anchor') return inStore(prefix || '/') + '#' + to.id
     if (to.to === 'product') return inStore(prefix + productPath(to.product))
+    if (to.to === 'page') return inStore(pagePath({ kind: 'own', path: to.page.path }, prefix))
     return inStore(pagePath(to.to === 'home' ? { kind: 'home' } : { kind: 'products', page: to.page }, prefix))
   }
   const absolute = (path: string) => (/^https?:/.test(path) ? path : url.origin + path)
 
   if (page.kind === 'robots') return text(`User-agent: *\nAllow: /\nSitemap: ${absolute(inStore('/sitemap.xml'))}\n`)
   if (page.kind === 'sitemap') {
-    const urls = (extra ? [main, extra] : [main]).flatMap((l) => [linkPath({ to: 'home' }, l), linkPath({ to: 'products' }, l), ...inLocale(l).products.map((product) => linkPath({ to: 'product', product }, l))])
+    const urls = (extra ? [main, extra] : [main]).flatMap((l) => [linkPath({ to: 'home' }, l), linkPath({ to: 'products' }, l), ...ownPages(live.store.doc).map((p) => linkPath({ to: 'page', page: p }, l)), ...inLocale(l).products.map((product) => linkPath({ to: 'product', product }, l))])
     return text(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `<url><loc>${xml(absolute(u))}</loc><lastmod>${live.publishedAt.slice(0, 10)}</lastmod></url>`).join('\n')}\n</urlset>\n`, 'application/xml')
   }
 
@@ -75,12 +76,15 @@ export async function viewFor({ url, rootDomain, mediaBase, read, build }: Input
     if (!product) page = { kind: 'notFound' }
     else if (`/p/${page.part}` !== productPath(product) && codeFromPath(page.part) === code) return { type: 'redirect', location: linkPath({ to: 'product', product }, locale) + url.search }
   }
+  const wanted = page.kind === 'own' ? page.path : undefined, own = ownPages(store.doc).find((p) => p.path === wanted)
+  if (page.kind === 'own' && !own) page = { kind: 'notFound' }
   if (page.kind === 'products' && page.page > Math.max(1, Math.ceil(store.products.length / PRODUCTS_PER_PAGE))) page = { kind: 'notFound' }
 
   // The same page in another language. A missing page sends people to that language's home.
   const sameIn = (l: Locale): string => {
     if (page.kind === 'product') return linkPath({ to: 'product', product: inLocale(l).products.find((p) => p.id === product!.id)! }, l)
     if (page.kind === 'products') return linkPath({ to: 'products', page: page.page }, l)
+    if (page.kind === 'own') return linkPath({ to: 'page', page: own! }, l)
     return linkPath({ to: 'home' }, l)
   }
   const other = extra ? (locale === main ? extra : main) : undefined
@@ -96,7 +100,7 @@ export async function viewFor({ url, rootDomain, mediaBase, read, build }: Input
   }
 
   const words = WORDS[locale]
-  const metaPage: MetaPage = page.kind === 'product' ? { kind: 'product', product: product! } : page.kind === 'products' ? page : page.kind === 'home' ? page : { kind: 'notFound', title: words.notFoundTitle }
+  const metaPage: MetaPage = page.kind === 'product' ? { kind: 'product', product: product! } : page.kind === 'own' ? { kind: 'own', page: own! } : page.kind === 'products' || page.kind === 'home' ? page : { kind: 'notFound', title: words.notFoundTitle }
   const meta = metaFor(store, locale, metaPage, words)
   const found = page.kind !== 'notFound'
   const canonical = found ? absolute(sameIn(locale)) : undefined
@@ -126,8 +130,8 @@ export async function viewFor({ url, rootDomain, mediaBase, read, build }: Input
   }
 
   const data: StorePageData = page.kind === 'product' ? { kind: 'product', product: product! }
-    : page.kind === 'products' ? page : page.kind === 'home' ? { kind: 'home' }
+    : page.kind === 'own' ? { kind: 'own', page: own! } : page.kind === 'products' ? page : page.kind === 'home' ? { kind: 'home' }
     : { kind: 'message', title: words.notFoundTitle, text: words.notFoundText }
-  const key = page.kind === 'product' ? `p${product!.code}` : page.kind === 'products' ? `l${page.page}` : page.kind
+  const key = page.kind === 'product' ? `p${product!.code}` : page.kind === 'products' ? `l${page.page}` : page.kind === 'own' ? `o${own!.id}` : page.kind
   return { type: 'page', status: found ? 200 : 404, ...(found ? { etag: `W/"${build}-${live.version}-${locale}-${key}"` } : {}), ctx, page: data, head }
 }

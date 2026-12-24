@@ -73,5 +73,11 @@
   "pub_line_section_hidden": "Menyembunyikan \"{name}\"",
   "pub_chk_bare": "Halaman depanmu hampir kosong: semua bagian disembunyikan.",
   "pub_chk_unseen": "Pembeli belum melihat \"{name}\" sampai kamu menambahkan fotomu sendiri.",
-  "pub_chk_addPhoto": "Tambah foto"
+  "pub_chk_addPhoto": "Tambah foto",
+  "pub_chk_openPage": "Buka halaman",
+  "pub_chk_page": "\"{name}\" belum ada isinya, jadi pembeli belum melihatnya.",
+  "pub_line_page_added": "Halaman baru \"{name}\"",
+  "pub_line_page_changed": "Mengubah halaman \"{name}\"",
+  "pub_line_page_hidden": "Menyembunyikan halaman \"{name}\"",
+  "pub_line_page_removed": "Menghapus halaman \"{name}\""
 }

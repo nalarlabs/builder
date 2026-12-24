@@ -7,6 +7,7 @@ export default function StorePage({ ctx, page }: { ctx: StoreCtx; page: StorePag
     <StoreProvider value={ctx}>
       {page.kind === 'home' ? <HomePage />
         : page.kind === 'products' ? <ProductsPage page={page.page} />
+        : page.kind === 'own' ? <HomePage page={page.page} />
         : page.kind === 'product' ? <ProductPage product={page.product} />
         : <MessagePage title={page.title} text={page.text} home />}
     </StoreProvider>

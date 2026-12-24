@@ -2,6 +2,8 @@ export * from './themes'
 export * from './fonts'
 export * from './generate'
 export * from './starter'
+export * from './page-words'
+export * from './pages'
 export * from './switch'
 export * from './demo'
 

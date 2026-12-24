@@ -11,7 +11,7 @@ export function ctx(doc: StoreDoc, over: Partial<StoreCtx> = {}): StoreCtx {
   const country = over.country ?? 'TH'
   return {
     mode: 'live', doc, products: products(3), country, currency: currencyOf(country), locale: doc.language, chat: CHAT[country],
-    href: (to) => (to.to === 'home' ? '/' : to.to === 'products' ? `/products${to.page && to.page > 1 ? `?page=${to.page}` : ''}` : to.to === 'product' ? productPath(to.product) : `/#${to.id}`),
+    href: (to) => (to.to === 'home' ? '/' : to.to === 'products' ? `/products${to.page && to.page > 1 ? `?page=${to.page}` : ''}` : to.to === 'product' ? productPath(to.product) : to.to === 'page' ? `/pages/${to.page.path}` : `/#${to.id}`),
     shareUrl: (p) => `https://baan.example${productPath(p)}`,
     img: (key, width) => (key.startsWith('own:') ? `/media/${key.slice(4, 12)}/${width}.webp` : `/_s/art/${key}.webp`),
     ...over,

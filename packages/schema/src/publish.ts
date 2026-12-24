@@ -1,8 +1,8 @@
 // The public copy of a store. Built by naming what may go out, never by removing what may not.
-import type { Country, I18n, Item, Locale, OwnerProduct, Props, PublicStore, Section, StoreDoc } from './types'
+import type { Country, I18n, Item, Locale, OwnPage, OwnerProduct, Props, PublicStore, Section, StoreDoc } from './types'
 import { SECTION_SPEC, isTextKind, type FieldSpec } from './spec'
 import { chatFor } from './chat'
-import { completeFaqItems, ownTiles } from './doc'
+import { allSections, completeFaqItems, ownPages, ownTiles, pageReady } from './doc'
 import { currencyOf } from './money'
 import { publicProducts } from './product'
 
@@ -33,12 +33,19 @@ function publicSection(s: Section, l?: Locale): Section {
     ...(i18n ? { i18n } : {}),
   }
 }
+const publicSections = (all: Section[], l?: Locale) => all.filter((s) => !s.hidden && !(s.hiddenOn?.phone && s.hiddenOn?.desktop)).map((s) => publicSection(s, l))
+function publicPage(p: OwnPage, l?: Locale): OwnPage {
+  const title = l && p.i18n?.[l]?.title?.trim()
+  return { id: p.id, path: p.path, title: p.title, ...(title ? { i18n: { [l]: { title } } } : {}), ...(p.noMenu ? { noMenu: true } : {}), sections: publicSections(p.sections, l) }
+}
 export function publicDoc(d: StoreDoc): StoreDoc {
-  const out: StoreDoc = { name: d.name, themeId: d.themeId, language: d.language, sections: d.sections.filter((s) => !s.hidden && !(s.hiddenOn?.phone && s.hiddenOn?.desktop)).map((s) => publicSection(s, d.extraLanguage)) }
+  const out: StoreDoc = { name: d.name, themeId: d.themeId, language: d.language, sections: publicSections(d.sections, d.extraLanguage) }
   for (const k of ['corners', 'spacing', 'buttons', 'card', 'paletteId', 'fontId', 'extraLanguage'] as const) if (d[k]) (out as unknown as Record<string, unknown>)[k] = d[k]
   if (d.seo?.title?.trim() || d.seo?.description?.trim()) out.seo = { ...(d.seo.title?.trim() ? { title: d.seo.title.trim() } : {}), ...(d.seo.description?.trim() ? { description: d.seo.description.trim() } : {}) }
   const p = d.pages?.product
   if (p) out.pages = { product: { ...(p.layout ? { layout: p.layout } : {}), ...(p.related === false ? { related: false } : {}) } }
+  const own = ownPages(d).filter((x) => !x.hidden && pageReady(x)).map((x) => publicPage(x, d.extraLanguage))
+  if (own.length) out.pages = { ...out.pages, own }
   return out
 }
 export function buildPublicStore(x: { country: Country; chatHandle?: string | null; doc: StoreDoc; products: OwnerProduct[] }): PublicStore {
@@ -48,11 +55,11 @@ export function buildPublicStore(x: { country: Country; chatHandle?: string | nu
     const { i18n: _drop, ...rest } = p
     return t && (t.name || t.description) ? { ...rest, i18n: { [doc.extraLanguage!]: { ...(t.name ? { name: t.name } : {}), ...(t.description ? { description: t.description } : {}) } } } : rest
   })
-  for (const s of doc.sections) if (s.type === 'collection-list') s.items = ownTiles(s)
-  doc.sections = doc.sections.filter((s) => s.type !== 'collection-list' || s.items!.length)
+  for (const s of allSections(doc)) if (s.type === 'collection-list') s.items = ownTiles(s)
+  for (const x of [doc, ...ownPages(doc)]) x.sections = x.sections.filter((s) => s.type !== 'collection-list' || s.items!.length)
   // a section may point at a product that is hidden: buyers get no trace of it
   const ids = new Set(products.map((p) => p.id))
-  for (const s of doc.sections) if (typeof s.props.productId === 'string' && !ids.has(s.props.productId)) delete s.props.productId
+  for (const s of allSections(doc)) if (typeof s.props.productId === 'string' && !ids.has(s.props.productId)) delete s.props.productId
   const chat = chatFor(x.country, x.chatHandle)
   return { v: 1, name: doc.name, country: x.country, currency: currencyOf(x.country), language: doc.language, ...(doc.extraLanguage ? { extraLanguage: doc.extraLanguage } : {}), ...(chat ? { chat } : {}), doc, products }
 }

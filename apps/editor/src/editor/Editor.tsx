@@ -11,19 +11,20 @@ import { History } from '@/publish/History'
 import { PublishDialog } from '@/publish/PublishDialog'
 import { useApp } from '@/state/app'
 import { useNarrow } from '@/view/Frame'
+import { AddPage } from './AddPage'
 import { AddSection } from './AddSection'
 import { Canvas, ProductNote } from './Canvas'
 import { MoreMenu, PublishButton, SaveState, Tips, TopBar, WordsSwitch } from './Chrome'
 import { Inspector, PhotoPicker } from './Inspector'
 import { LeftPanel, PanelTab } from './LeftPanel'
 import { applyTemplate, commitEdit, moveSection, redo, scrollAndEdit, undo } from './actions'
-import { cleanUi, useUi } from './ui'
+import { cleanUi, goPage, usePage, useUi } from './ui'
 import './editor.css'
 
-export interface Open { tab?: string; publish?: string; gallery?: string; new?: string; missed?: string }
+export interface Open { tab?: string; publish?: string; gallery?: string; new?: string; missed?: string; nophoto?: string }
 
 export function Editor({ open }: { open: Open }) {
-  const t = useT(), phone = useNarrow(), ui = useUi(), locale = useUiLocale()
+  const t = useT(), phone = useNarrow(), ui = useUi(), locale = useUiLocale(), page = usePage()
 
   useEffect(() => {
     // always starts on the page itself, with nothing open but what the link asked for
@@ -34,13 +35,19 @@ export function Editor({ open }: { open: Open }) {
     useUi.setState({ leftTab: open.tab === 'style' ? 'style' : 'sections', publish: open.publish === '1', gallery: open.gallery === '1' })
     const missed = Number(open.missed) || 0
     if (missed) s.toast(t('editor.missed', { n: missed }), { label: t('editor.pg.addProduct'), run: () => go('products/new') })
+    const noPhoto = Number(open.nophoto) || 0
+    if (noPhoto) s.toast(t('editor.noPhoto', { n: noPhoto }), { label: t('editor.noPhoto.open'), run: () => go('products') })
     // so that a reload does not open it again
     if (Object.values(open).some(Boolean)) history.replaceState(history.state, '', location.pathname)
     return () => { commitEdit(); cleanUi() }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  // undo can take away the page that is open
+  const lost = !page && ui.page !== 'home' && ui.page !== 'product'
+  useEffect(() => { if (lost) goPage('home') }, [lost])
+
   // toasts sit at the top while something is open below
-  const over = ui.publish || ui.history || ui.addAt !== null || !!ui.picker || ui.sheet !== 'closed' || !!ui.sheetPanel
+  const over = ui.publish || ui.history || ui.addAt !== null || ui.addPage || !!ui.picker || ui.sheet !== 'closed' || !!ui.sheetPanel
   useEffect(() => { document.body.toggleAttribute('data-ed-overlay', over); return () => document.body.removeAttribute('data-ed-overlay') }, [over])
 
   useEffect(() => {
@@ -54,8 +61,8 @@ export function Editor({ open }: { open: Open }) {
   }, [])
 
   const overlays = <>
-    <AddSection /><PhotoPicker />
-    {ui.publish && <PublishDialog onClose={() => ui.set({ publish: false })} onEdit={(at) => { if (at.sectionId) scrollAndEdit({ ...at, sectionId: at.sectionId }, phone) }} />}
+    <AddSection /><AddPage /><PhotoPicker />
+    {ui.publish && <PublishDialog onClose={() => ui.set({ publish: false })} onEdit={(at, pageId) => { if (pageId) goPage(pageId); else if (at.sectionId) scrollAndEdit({ ...at, sectionId: at.sectionId }, phone) }} />}
     {ui.history && <History onClose={() => ui.set({ history: false })} />}
     {ui.gallery && <Themes />}
   </>
@@ -83,7 +90,7 @@ function Themes() {
 const SHARE = { peek: 0.26, half: 0.5, full: 0.88 } as const // of the screen height
 
 function PhoneEditor({ overlays }: { overlays: ReactNode }) {
-  const t = useT(), locale = useUiLocale(), { selection: sel, past } = useApp(), ui = useUi()
+  const t = useT(), locale = useUiLocale(), { selection: sel, past } = useApp(), ui = useUi(), page = usePage()
   const [tip, setTip] = useState(() => !localStorage.getItem('editor-phone-tip'))
   const mode = ui.editing ? 'closed' : ui.sheetPanel ? 'full' : sel.sectionId || ui.page !== 'home' || ui.product !== undefined ? ui.sheet : 'closed'
   const closeSheet = () => ui.set({ sheetPanel: undefined, sheet: 'closed', product: undefined })
@@ -93,7 +100,7 @@ function PhoneEditor({ overlays }: { overlays: ReactNode }) {
     <div className="ed ed-phone ui" lang={locale}>
       <header className="tb tb-phone">
         <button className="btn btn-text btn-icon big" aria-label={t('core.back')} onClick={() => go()}><ArrowLeft size={20} /></button>
-        <button className="tb-name btn btn-text" onClick={() => ui.set({ sheetPanel: 'pages', editing: undefined })}><span>{t('editor.page.' + ui.page)}</span><ChevronDown size={14} /></button>
+        <button className="tb-name btn btn-text" onClick={() => ui.set({ sheetPanel: 'pages', editing: undefined })}><span className="ellipsis">{page?.title ?? t(ui.page === 'product' ? 'editor.page.product' : 'editor.page.home')}</span><ChevronDown size={14} /></button>
         <button className="btn btn-text btn-icon big" aria-label={t('core.undo')} disabled={!past.length} onClick={undo}><Undo2 size={18} /></button>
         <MoreMenu phone />
         <PublishButton phone />
@@ -107,7 +114,7 @@ function PhoneEditor({ overlays }: { overlays: ReactNode }) {
             {!ui.sheetPanel && <button className="grab" aria-label={t('editor.sheet.resize')} onClick={() => ui.set({ sheet: mode === 'peek' ? 'half' : mode === 'half' ? 'full' : 'peek' })} />}
             <button className="btn btn-text btn-icon big" aria-label={t('core.close')} onClick={closeSheet}><X size={18} /></button>
           </div>
-          <div className="sheet-body">{ui.sheetPanel ? <PanelTab tab={ui.sheetPanel} phone /> : ui.product !== undefined ? <ProductNote /> : <Inspector phone peek={mode === 'peek' && ui.page === 'home'} />}</div>
+          <div className="sheet-body">{ui.sheetPanel ? <PanelTab tab={ui.sheetPanel} phone /> : ui.product !== undefined ? <ProductNote /> : <Inspector phone peek={mode === 'peek' && ui.page !== 'product'} />}</div>
         </div>
       )}
       <nav className="btoolbar" aria-label={t('editor.toolbar')}>

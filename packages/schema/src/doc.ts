@@ -1,7 +1,23 @@
 // Rules about a store document: what is still empty, what a buyer sees, and the copy in the extra language.
-import type { I18n, Locale, Product, Props, PublicStore, Section, StoreDoc } from './types'
+import type { I18n, Locale, OwnPage, Product, Props, PublicStore, Section, StoreDoc } from './types'
 import { SECTION_SPEC, isTextKind } from './spec'
 import { isPlaceholder, parseOwnKey } from './images'
+
+const TOP = ['announcement-bar', 'header']
+export const ownPages = (doc: StoreDoc): OwnPage[] => doc.pages?.own ?? []
+/** Every section of the store: Home first (with the shared top and bottom), then each page of the seller's. */
+export const allSections = (doc: StoreDoc): Section[] => [...doc.sections, ...ownPages(doc).flatMap((p) => p.sections)]
+/** What one page shows, top to bottom. No page = Home. */
+export function pageSections(doc: StoreDoc, page?: OwnPage): Section[] {
+  if (!page) return doc.sections
+  const all = doc.sections
+  let a = 0, b = all.length
+  while (a < b && TOP.includes(all[a].type)) a++
+  while (b > a && all[b - 1].type === 'footer') b--
+  return [...all.slice(0, a), ...page.sections, ...all.slice(b)]
+}
+/** A page of ours starts with nothing but hints. Buyers get it once something is on it; a chat button alone is no page. */
+export const pageReady = (p: OwnPage) => p.sections.some((s) => !s.hidden && !(s.hiddenOn?.phone && s.hiddenOn?.desktop) && s.type !== 'chat-order-banner' && hasContent(s))
 
 export interface EmptyField { sectionId: string; itemId?: string; field: string }
 export const isBlank = (v: unknown) => typeof v !== 'string' || v.trim() === ''
@@ -14,11 +30,12 @@ function emptyIn(props: Props): string[] {
   return Object.keys(props).filter((k) => k.endsWith('Hint') && k.length > 4).map((k) => k.slice(0, -4)).filter((f) => isBlank(props[f]))
 }
 export function emptyFields(doc: StoreDoc): EmptyField[] {
-  return doc.sections.filter((s) => !s.hidden).flatMap((s) => [
+  return shownSections(doc).flatMap((s) => [
     ...emptyIn(s.props).map((field) => ({ sectionId: s.id, field })),
     ...(s.items ?? []).flatMap((it) => emptyIn(it.props).map((field) => ({ sectionId: s.id, itemId: it.id, field }))),
   ])
 }
+const shownSections = (doc: StoreDoc) => [...doc.sections, ...ownPages(doc).filter((p) => !p.hidden).flatMap((p) => p.sections)].filter((s) => !s.hidden)
 export const completeFaqItems = (s: Section) => (s.items ?? []).filter((it) => !isBlank(it.props.q) && !isBlank(it.props.a))
 
 /** Tiles with the seller's own photo. The sample ones name goods the shop may not sell, so buyers never get them. */
@@ -47,7 +64,8 @@ const over = (props: Props, i18n: I18n | undefined, l: Locale): Props => {
 /** The document in one language. A field without a translation keeps the main language. */
 export function localizeDoc(doc: StoreDoc, l: Locale): StoreDoc {
   if (l === doc.language) return doc
-  return { ...doc, sections: doc.sections.map((s) => ({ ...s, props: over(s.props, s.i18n, l), ...(s.items ? { items: s.items.map((i) => ({ ...i, props: over(i.props, i.i18n, l) })) } : {}) })) }
+  const words = (all: Section[]) => all.map((s) => ({ ...s, props: over(s.props, s.i18n, l), ...(s.items ? { items: s.items.map((i) => ({ ...i, props: over(i.props, i.i18n, l) })) } : {}) }))
+  return { ...doc, sections: words(doc.sections), ...(doc.pages?.own ? { pages: { ...doc.pages, own: doc.pages.own.map((p) => ({ ...p, title: p.i18n?.[l]?.title?.trim() || p.title, sections: words(p.sections) })) } } : {}) }
 }
 export function localizeProduct(p: Product, l: Locale): Product {
   const o = p.i18n?.[l]
@@ -61,7 +79,7 @@ export function localizeStore(s: PublicStore, l: Locale): PublicStore {
 export function missingTranslations(doc: StoreDoc): EmptyField[] {
   const l = doc.extraLanguage
   if (!l) return []
-  return doc.sections.filter((s) => !s.hidden).flatMap((s) => {
+  return shownSections(doc).flatMap((s) => {
     const spec = SECTION_SPEC[s.type]
     const need = (keys: string[], props: Props, i18n?: I18n) => keys.filter((k) => !isBlank(props[k]) && isBlank(i18n?.[l]?.[k]))
     return [
@@ -71,5 +89,5 @@ export function missingTranslations(doc: StoreDoc): EmptyField[] {
   })
 }
 /** Every photo of the seller's that a document uses. */
-export const imageKeys = (doc: StoreDoc): string[] => doc.sections.flatMap((s) => [s.props, ...(s.items ?? []).map((i) => i.props)]).flatMap((p) => [p.image, p.logo]).filter((k): k is string => typeof k === 'string' && k.startsWith('own:'))
+export const imageKeys = (doc: StoreDoc): string[] => allSections(doc).flatMap((s) => [s.props, ...(s.items ?? []).map((i) => i.props)]).flatMap((p) => [p.image, p.logo]).filter((k): k is string => typeof k === 'string' && k.startsWith('own:'))
 export const uid = (p = 'x') => p + Math.random().toString(36).slice(2, 9)

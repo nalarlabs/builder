@@ -1,9 +1,9 @@
 'use client'
 // Right panel (a bottom sheet on phones): simple settings first, the rest behind "More options".
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, Image as ImageIcon, LayoutTemplate, Pencil, Plus, ShoppingBag, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
-import { CARD_LAYOUTS, LAYOUTS, MAX_MENU, PRODUCT_LAYOUTS, SECTION_SPEC, SETTING_VALUES, cardLayout, hasContent, isPlaceholder, isTextKind, layoutId, money, currencyOf, productLayout, str, type FieldSpec, type Item, type Locale, type Section, type StoreDoc } from '@store/schema'
-import { ART_KEYS, paletteTheme, themeById } from '@store/templates'
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, FileText, Image as ImageIcon, LayoutTemplate, Pencil, Plus, ShoppingBag, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
+import { CARD_LAYOUTS, LAYOUTS, MAX_MENU, PRODUCT_LAYOUTS, SECTION_SPEC, SETTING_VALUES, allSections, cardLayout, hasContent, isPlaceholder, isTextKind, layoutId, pageReady, pageSections, money, currencyOf, productLayout, str, type FieldSpec, type Item, type Locale, type OwnPage, type Section, type StoreDoc } from '@store/schema'
+import { ART_KEYS, PAGE_WORDS, paletteTheme, themeById } from '@store/templates'
 import { errorKey } from '@/lib/api'
 import { go } from '@/lib/nav'
 import { uploadPhoto } from '@/lib/photo'
@@ -12,9 +12,9 @@ import { useT } from '@/lib/words'
 import { useApp } from '@/state/app'
 import { Modal, Segmented, Toggle } from '@/ui/kit'
 import { Thumb } from './Thumb'
-import { addItem, canMove, commitEdit, deleteItem, deleteSection, duplicateItem, duplicateSection, liveEdit, liveWords, moveItem, moveSection, sectionName, setLook, setProp, setSection, setShowOn, toggleHidden, wordsOf } from './actions'
+import { addItem, canMove, commitEdit, deleteItem, deletePage, deleteSection, duplicateItem, duplicatePage, duplicateSection, liveEdit, liveWords, moveItem, moveSection, renamePage, sectionName, setLook, setPage, setProp, setSection, setShowOn, toggleHidden, wordsOf } from './actions'
 import { CATALOG, isShared, mayHide } from './catalog'
-import { useUi, type Target } from './ui'
+import { usePage, useUi, type Target } from './ui'
 
 const isPicture = (f: string) => f === 'image' || f === 'logo'
 export const LANGUAGE: Record<Locale, string> = { en: 'English', th: 'ไทย', id: 'Bahasa Indonesia' }
@@ -45,10 +45,10 @@ function hiddenNote(s: Section, v: string) {
 }
 
 export function Inspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
-  const t = useT(), { draft, selection: sel, select, words } = useApp(), page = useUi((s) => s.page), set = useUi((s) => s.set)
-  const s = draft.sections.find((x) => x.id === sel.sectionId)
+  const t = useT(), { draft, selection: sel, select, words } = useApp(), page = useUi((s) => s.page), ownPage = usePage(), set = useUi((s) => s.set)
+  const sections = pageSections(draft, ownPage), s = sections.find((x) => x.id === sel.sectionId)
   if (page === 'product') return <ProductPageSettings />
-  if (!s) return <Start />
+  if (!s) return ownPage ? <PageSettings key={ownPage.id + words} page={ownPage} phone={phone} /> : <Start />
   const item = sel.itemId ? s.items?.find((i) => i.id === sel.itemId) : undefined, field = phone ? sel.field : undefined, spec = SECTION_SPEC[s.type].item, count = s.items?.length ?? 0
   const Icon = CATALOG[s.type].icon, itemName = item && t('editor.item.' + item.type), own = !isShared(s.type)
   return (
@@ -57,10 +57,10 @@ export function Inspector({ phone, peek }: { phone?: boolean; peek?: boolean }) 
         <div className="row">
           <span className="insp-ico"><Icon size={18} /></span>
           <h2 className="t-title">{field ? t('editor.f.' + field) : itemName ?? sectionName(s.type)}</h2>
-          {phone && own && !item && !field && <span className="insp-move">{([-1, 1] as const).map((d) => <button key={d} className="btn btn-secondary btn-icon" aria-label={t(d < 0 ? 'editor.moveUp' : 'editor.moveDown')} disabled={!canMove(draft.sections, s.id, d)} onClick={() => moveSection(s.id, d)}>{d < 0 ? <ArrowUp size={18} /> : <ArrowDown size={18} />}</button>)}</span>}
+          {phone && own && !item && !field && <span className="insp-move">{([-1, 1] as const).map((d) => <button key={d} className="btn btn-secondary btn-icon" aria-label={t(d < 0 ? 'editor.moveUp' : 'editor.moveDown')} disabled={!canMove(sections, s.id, d)} onClick={() => moveSection(s.id, d)}>{d < 0 ? <ArrowUp size={18} /> : <ArrowDown size={18} />}</button>)}</span>}
         </div>
         <div className="crumbs">
-          <button onClick={() => select({})}>{t('editor.page.home')}</button><ChevronRight size={12} />
+          <button onClick={() => select({})}>{ownPage?.title ?? t('editor.page.home')}</button><ChevronRight size={12} />
           <button onClick={() => select({ sectionId: s.id })} aria-current={!item && !field}>{sectionName(s.type)}</button>
           {item && <><ChevronRight size={12} /><button onClick={() => select({ sectionId: s.id, itemId: item.id })} aria-current={!field}>{itemName}</button></>}
         </div>
@@ -201,6 +201,7 @@ function MenuEditor({ s }: { s: Section }) {
         </div>
       ))}
       {!extra && main.length < MAX_MENU && <button className="btn btn-ghost btn-sm" onClick={() => setProp(at, [...main, t('editor.menu.new')])}><Plus size={14} />{t('editor.menu.add')}</button>}
+      <p className="t-helper lay-note">{t('editor.menu.pages')}</p>
     </div>
   )
 }
@@ -240,6 +241,36 @@ function ProductPageSettings() {
   )
 }
 
+/** A page the seller added: its name, and where buyers find it. */
+function PageSettings({ page: p, phone }: { page: OwnPage; phone?: boolean }) {
+  const t = useT(), { draft, words } = useApp(), extra = words !== draft.language, saved = extra ? p.i18n?.[words]?.title ?? '' : p.title
+  // the box may be empty for a moment while typing; the page keeps its last name
+  const [name, setName] = useState(saved), empty = !extra && !name.trim(), ready = pageReady(p), box = useRef<HTMLInputElement>(null), fresh = !phone && !extra && p.title === PAGE_WORDS.blank.title[draft.language]
+  // a new blank page asks for its name first; the menu it came from takes the keyboard back when it closes, so wait for that
+  useEffect(() => { if (!fresh) return; const id = setTimeout(() => box.current?.select(), 60); return () => clearTimeout(id) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  const flip = (label: string, help: string, on: boolean, run: (v: boolean) => void) => <div className="grp"><div className="row between"><span className="t-label">{label}</span><Toggle label={label} checked={on} onChange={run} /></div><p className="t-helper lay-note">{help}</p></div>
+  return (
+    <div className="insp">
+      <div className="insp-head"><div className="row"><span className="insp-ico"><FileText size={18} /></span><h2 className="t-title ellipsis">{p.title}</h2></div><p className="t-helper" style={{ margin: '6px 0 0' }}>{t('editor.pages.tip')}</p></div>
+      <div className="insp-body">
+        {!p.hidden && !ready && <p className="words-note" data-page-waiting="">{t('editor.pages.waiting')}</p>}
+        <div className="grp"><label className="field">
+          <span className="t-label">{t('editor.pages.name')}</span>
+          <input ref={box} className="input" name="page-name" value={name} maxLength={40} placeholder={extra ? p.title : undefined}
+            onChange={(e) => { setName(e.target.value); renamePage(p.id, e.target.value) }} onBlur={() => { commitEdit(); if (empty) setName(p.title) }} />
+          <span className="t-helper page-path">/pages/{p.path}</span>
+        </label></div>
+        {flip(t('editor.pages.inMenu'), t('editor.pages.inMenu.help'), !p.noMenu, (v) => setPage(p.id, { noMenu: !v }))}
+        {flip(t('editor.pages.visible'), t('editor.pages.visible.help'), !p.hidden, (v) => setPage(p.id, { hidden: !v }))}
+      </div>
+      {!phone && <div className="insp-foot">
+        <button className="btn btn-secondary btn-sm" onClick={() => duplicatePage(p.id)}><Copy size={14} />{t('editor.duplicate')}</button>
+        <button className="btn btn-danger btn-sm foot-danger" onClick={() => deletePage(p.id)}><Trash2 size={14} />{t('core.delete')}</button>
+      </div>}
+    </div>
+  )
+}
+
 /** Nothing chosen yet: what is left to do before the store is ready. */
 function Start() {
   const t = useT(), { draft, products, store, country, live, select } = useApp(), set = useUi((s) => s.set)
@@ -270,9 +301,9 @@ export function PhotoPicker() {
   const t = useT(), at = useUi((s) => s.picker), set = useUi((s) => s.set), { store, draft, toast } = useApp(), [busy, setBusy] = useState(false), [err, setErr] = useState('')
   if (!at) return null
   const close = () => { setErr(''); set({ picker: undefined }) }, target = { sectionId: at.sectionId, itemId: at.itemId, field: at.key }
-  const s = draft.sections.find((x) => x.id === at.sectionId), now = (at.itemId ? s?.items?.find((i) => i.id === at.itemId) : s)?.props[at.key]
+  const s = allSections(draft).find((x) => x.id === at.sectionId), now = (at.itemId ? s?.items?.find((i) => i.id === at.itemId) : s)?.props[at.key]
   // photos the store already has: products first, then other places on the page
-  const own = [...new Set([...useApp.getState().products.flatMap((p) => p.photos), ...draft.sections.flatMap((x) => [x.props.image, ...(x.items ?? []).map((i) => i.props.image)])])].filter((k): k is string => typeof k === 'string' && k.startsWith('own:')).slice(0, 24)
+  const own = [...new Set([...useApp.getState().products.flatMap((p) => p.photos), ...allSections(draft).flatMap((x) => [x.props.image, ...(x.items ?? []).map((i) => i.props.image)])])].filter((k): k is string => typeof k === 'string' && k.startsWith('own:')).slice(0, 24)
   const send = async (file?: File) => {
     if (!file) return
     setBusy(true); setErr('')

@@ -73,5 +73,11 @@
   "pub_line_section_hidden": "ซ่อน \"{name}\"",
   "pub_chk_bare": "หน้าแรกแทบว่างเปล่า ทุกส่วนถูกซ่อนอยู่",
   "pub_chk_unseen": "ลูกค้าจะยังไม่เห็น \"{name}\" จนกว่าคุณจะใส่รูปของคุณเอง",
-  "pub_chk_addPhoto": "เพิ่มรูป"
+  "pub_chk_addPhoto": "เพิ่มรูป",
+  "pub_chk_openPage": "เปิดหน้า",
+  "pub_chk_page": "“{name}” ยังไม่มีข้อความ ลูกค้าจึงยังไม่เห็นหน้านี้",
+  "pub_line_page_added": "เพิ่มหน้า “{name}”",
+  "pub_line_page_changed": "แก้ไขหน้า “{name}”",
+  "pub_line_page_hidden": "ซ่อนหน้า “{name}” จากลูกค้า",
+  "pub_line_page_removed": "ลบหน้า “{name}”"
 }

@@ -1,5 +1,5 @@
 // Title, description, shared-link picture and the structured data search engines read.
-import { isPlaceholder, plainText, str, variantKeys, variantPrice, fromMinor, money, type Product, type PublicStore } from '@store/schema'
+import { isPlaceholder, plainText, str, variantKeys, variantPrice, fromMinor, money, type OwnPage, type Product, type PublicStore } from '@store/schema'
 
 /** Cuts at about `max` characters without splitting a letter from its marks (Thai) and, where there are spaces, not mid-word. */
 export function cut(text: string, max = 155, locale = 'en'): string {
@@ -27,7 +27,7 @@ export const priceOf = (p: Product) => {
 }
 const hero = (s: PublicStore) => s.doc.sections.find((x) => x.type === 'hero')
 
-export type MetaPage = { kind: 'home' } | { kind: 'products'; page: number } | { kind: 'product'; product: Product } | { kind: 'notFound'; title: string }
+export type MetaPage = { kind: 'home' } | { kind: 'products'; page: number } | { kind: 'product'; product: Product } | { kind: 'own'; page: OwnPage } | { kind: 'notFound'; title: string }
 
 /** `store` is already in the page's language. */
 export function metaFor(store: PublicStore, locale: string, page: MetaPage, words: { products: string; page: string }): { title: string; description: string; image?: string } {
@@ -37,6 +37,13 @@ export function metaFor(store: PublicStore, locale: string, page: MetaPage, word
   if (page.kind === 'product') {
     const p = page.product
     return { title: `${p.name} | ${store.name}`, description: cut(join(money(priceOf(p), store.currency), p.description), 155, locale), image: p.photos[0] ?? heroImage }
+  }
+  if (page.kind === 'own') {
+    // the first words the seller wrote on it, and its first photo
+    const holders = page.page.sections.flatMap((s) => [s.props, ...(s.items ?? []).map((i) => i.props)])
+    const said = holders.map((p) => join(str(p.text), str(p.a))).filter(Boolean).join(' ')
+    const photo = holders.map((p) => p.image).find((k) => typeof k === 'string' && k.startsWith('own:')) as string | undefined
+    return { title: `${page.page.title} | ${store.name}`, description: cut(said || join(page.page.title, store.name), 155, locale), image: photo ?? heroImage }
   }
   if (page.kind === 'notFound') return { title: `${page.title} | ${store.name}`, description: cut(about || store.name, 155, locale) }
   if (page.kind === 'products') {

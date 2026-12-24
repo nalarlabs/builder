@@ -29,7 +29,7 @@ export function Header({ section }: SectionProps) {
   const { chat, label } = useChat()
   const links = useMenuLinks()
   const others = (ctx.languages ?? []).filter((l) => l.locale !== ctx.locale)
-  const nav = links.map((m) => <a key={m.index} className="sf-nav-link" href={m.href} data-menu-index={m.index}>{m.label}</a>)
+  const nav = links.map((m) => <a key={m.key} className="sf-nav-link" href={m.href}>{m.label}</a>)
   const langs = others.length > 0 && (
     <span className="sf-langs">{others.map((l) => <a key={l.locale} className="sf-lang" href={l.href} lang={l.locale} hrefLang={l.locale}>{LANGUAGE[l.locale]}</a>)}</span>
   )

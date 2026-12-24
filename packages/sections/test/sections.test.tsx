@@ -32,7 +32,7 @@ describe('the editor can reach every text', () => {
     const doc = docOf([head, hero, section('product-grid'), faq])
     const edit = draw(ctx(doc, { mode: 'edit' }), <HomePage />)
     expect(edit).not.toContain('<details class="sf-qa"')
-    expect(edit).toContain('data-menu-index="0"')
+    expect(edit).toContain('class="sf-nav-link"')
     expect(edit).toContain('data-store-name')
     expect(edit).toContain('data-img-field="image"')
     const out = draw(ctx(doc), <HomePage />)
@@ -176,5 +176,12 @@ describe('chat and products', () => {
     expect(draw(ctx(docOf([s])), <HomePage />)).toContain('data-off="phone"')
     expect(draw(ctx(docOf([{ ...s, hidden: true }])), <HomePage />)).not.toContain('sf-faq')
     expect(draw(ctx(docOf([{ ...s, hidden: true }]), { mode: 'edit' }), <HomePage />)).toContain('data-hidden="true"')
+  })
+})
+
+describe('an empty text in the editor', () => {
+  it('has nothing inside, so its hint shows: short and long texts', () => {
+    const html = draw(ctx(docOf([section('faq', 'accordion', { heading: '', headingHint: 'Heading' }, [{ id: 'q1', type: 'question', props: { q: 'Why?', a: '', aHint: 'Write your answer' } }])]), { mode: 'edit' }), <HomePage />)
+    for (const hint of ['Heading', 'Write your answer']) expect(html).toMatch(new RegExp(`data-hint="${hint}"></`))
   })
 })

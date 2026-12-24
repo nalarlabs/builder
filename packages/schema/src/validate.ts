@@ -1,7 +1,8 @@
 // What the server accepts. The browser is never trusted: every save runs through these.
 import { z } from 'zod'
-import { SECTION_TYPES, type Section, type StoreDoc } from './types'
-import { SECTION_SPEC, SETTING_VALUES, MAX_MENU, MAX_SECTIONS, isTextKind, type FieldSpec } from './spec'
+import { SECTION_TYPES, type OwnPage, type Section, type StoreDoc } from './types'
+import { isPagePath } from './slug'
+import { SECTION_SPEC, SETTING_VALUES, MAX_MENU, MAX_PAGES, MAX_SECTIONS, isTextKind, type FieldSpec } from './spec'
 import { CARD_LAYOUTS, LAYOUTS, PRODUCT_LAYOUTS } from './layouts'
 import { MAX_PHOTOS, OWN_KEY, isStoredImageKey } from './images'
 import { cleanText } from './doc'
@@ -47,19 +48,30 @@ const sectionSchemas = SECTION_TYPES.map((type) => {
     items: item ? z.array(item).max(sp.item!.max).optional() : z.undefined().optional(),
   })
 })
+const anySection = z.discriminatedUnion('type', sectionSchemas as unknown as [(typeof sectionSchemas)[0]])
+const pageTitle = words(60).refine((s) => s.trim().length > 0, 'page name is empty')
+const ownPage = z.strictObject({
+  id, path: z.string().refine(isPagePath, 'not a page address'), title: pageTitle,
+  i18n: z.partialRecord(localeSchema, z.strictObject({ title: words(60).optional() })).optional(),
+  noMenu: z.boolean().optional(), hidden: z.boolean().optional(), sections: z.array(anySection).max(MAX_SECTIONS),
+})
 export const docSchema = z.strictObject({
   name: words(60).refine((s) => s.trim().length > 0, 'name is empty'),
   themeId, corners: z.enum(['sharp', 'soft', 'round']).optional(), spacing: z.enum(['compact', 'comfortable', 'airy']).optional(),
   buttons: z.enum(['filled', 'outline']).optional(), card: z.enum(CARD_LAYOUTS).optional(), paletteId: themeId.optional(), fontId: themeId.optional(),
   category: z.string().max(40).optional(), language: localeSchema, extraLanguage: localeSchema.optional(),
-  sections: z.array(z.discriminatedUnion('type', sectionSchemas as unknown as [(typeof sectionSchemas)[0]])).min(1).max(MAX_SECTIONS + 10),
+  sections: z.array(anySection).min(1).max(MAX_SECTIONS + 10),
   seo: z.strictObject({ title: words(70).optional(), description: words(200).optional() }).optional(),
-  pages: z.strictObject({ product: z.strictObject({ layout: z.enum(PRODUCT_LAYOUTS).optional(), related: z.boolean().optional() }).optional() }).optional(),
+  pages: z.strictObject({ product: z.strictObject({ layout: z.enum(PRODUCT_LAYOUTS).optional(), related: z.boolean().optional() }).optional(), own: z.array(ownPage).max(MAX_PAGES).optional() }).optional(),
 }).superRefine((d, ctx) => {
   const secs = d.sections as unknown as Section[]
-  const ids = secs.flatMap((s) => [s.id, ...(s.items ?? []).map((i) => i.id)])
+  const own = (d.pages?.own ?? []) as unknown as OwnPage[]
+  const ids = [...secs, ...own.flatMap((p) => p.sections)].flatMap((s) => [s.id, ...(s.items ?? []).map((i) => i.id)]).concat(own.map((p) => p.id))
   if (new Set(ids).size !== ids.length) ctx.addIssue({ code: 'custom', message: 'two parts share an id' })
   for (const t of ['header', 'footer'] as const) if (secs.filter((s) => s.type === t).length !== 1) ctx.addIssue({ code: 'custom', message: `needs exactly one ${t}` })
+  if (own.some((p) => p.id === 'home' || p.id === 'product')) ctx.addIssue({ code: 'custom', message: 'not a page id' })
+  if (new Set(own.map((p) => p.path)).size !== own.length) ctx.addIssue({ code: 'custom', message: 'two pages share an address' })
+  if (own.some((p) => p.sections.some((s) => ['announcement-bar', 'header', 'footer'].includes(s.type)))) ctx.addIssue({ code: 'custom', message: 'the top and bottom are shared' })
   if (d.extraLanguage === d.language) ctx.addIssue({ code: 'custom', message: 'same language twice' })
 })
 export const parseDoc = (x: unknown) => docSchema.safeParse(x) as unknown as { success: true; data: StoreDoc } | { success: false; error: z.ZodError }

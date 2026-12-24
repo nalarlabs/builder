@@ -19,7 +19,7 @@ await Promise.all([0, 1, 2, 3].map(async () => {
   for (let j; (j = jobs.shift());) {
     const s = SIZE[j.d], th = j.l === 'th'
     await page.setViewportSize({ width: s.w, height: s.h })
-    const a = { country: th ? 'TH' : 'ID', name: th ? 'ร้านบ้านริน' : 'Rumah Rin', cats: [CAT[j.t.type] ?? j.t.type], where: [], handle: th ? '@baanrin' : '081234567890', noChat: false, lang: j.l, alsoEn: false, prods: [{ name: '', price: '' }] }
+    const a = { country: th ? 'TH' : 'ID', name: th ? 'ร้านบ้านริน' : 'Rumah Rin', cats: [CAT[j.t.type] ?? j.t.type], where: [], handle: th ? '@baanrin' : '081234567890', noChat: false, lang: j.l, alsoEn: false, prods: [{ name: '', price: '' }], palette: null }
     await page.evaluate((x) => sessionStorage.setItem('onboarding', x), JSON.stringify({ a, step: 'look' }))
     await page.goto('/onboarding')
     await page.locator('.onb-look-foot .btn-secondary').click()

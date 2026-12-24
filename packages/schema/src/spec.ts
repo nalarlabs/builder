@@ -28,6 +28,7 @@ export const SECTION_SPEC: Record<SectionType, SectionSpec> = {
 }
 
 export const MAX_SECTIONS = 25
+export const MAX_PAGES = 20
 export const MAX_MENU = 7
 export const isTextKind = (k: FieldKind) => k === 'text' || k === 'long'
 

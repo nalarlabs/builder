@@ -3,7 +3,7 @@
 // The store's own HTML is exactly what buyers get.
 import { useCallback, useDeferredValue, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type MouseEvent, type ReactNode } from 'react'
 import { ArrowDown, ArrowUp, Bold, Check, Copy, Eye, EyeOff, Image as ImageIcon, Link2, MoreHorizontal, Pencil, Plus, Trash2, Unlink, type LucideIcon } from 'lucide-react'
-import { SECTION_SPEC, chatFor, currencyOf, localizeDoc, localizeProduct, publicProducts, safeHref, type Section } from '@store/schema'
+import { SECTION_SPEC, chatFor, currencyOf, localizeDoc, localizeProduct, pageSections, publicProducts, safeHref, type Section } from '@store/schema'
 import { HomePage, ProductPage, StoreProvider, type StoreCtx } from '@store/sections'
 import '@store/sections/store.css'
 import { go } from '@/lib/nav'
@@ -15,7 +15,7 @@ import { linkTo, useStoreFonts } from '@/view/StoreView'
 import { TextEdit } from './TextEdit'
 import { canMove, deleteItem, deleteSection, duplicateItem, duplicateSection, insertBounds, moveSection, sectionName, toggleHidden } from './actions'
 import { isShared, mayHide } from './catalog'
-import { useUi, type Target } from './ui'
+import { openPage, usePage, useUi, type Target } from './ui'
 
 interface Box { x: number; y: number; w: number; h: number }
 const DESKTOP_W = 1280, PHONE_W = 390
@@ -38,8 +38,8 @@ function find(root: HTMLElement | null, t: Target): HTMLElement | null {
 }
 
 export function Canvas({ phone, bottomPad = 0 }: { phone?: boolean; bottomPad?: number }) {
-  const t = useT(), { host } = useStoreAddress(), ui = useUi()
-  const { draft: doc, selection, select } = useApp(), device = useApp((s) => (phone ? 'phone' : s.device))
+  const t = useT(), { host } = useStoreAddress(), ui = useUi(), page = usePage()
+  const { draft: doc, selection, select } = useApp(), device = useApp((s) => (phone ? 'phone' : s.device)), sections = pageSections(doc, page)
   const scrollRef = useRef<HTMLDivElement>(null), screenRef = useRef<HTMLDivElement>(null), stageRef = useRef<HTMLDivElement>(null), storeRef = useRef<HTMLDivElement>(null)
   const [room, setRoom] = useState({ w: 1000, h: 800 }), [height, setHeight] = useState(2000), [view, setView] = useState({ top: 0, bottom: 800 })
   const phoneScreen = !phone && device === 'phone' // a phone-shaped screen that scrolls inside its frame
@@ -47,7 +47,7 @@ export function Canvas({ phone, bottomPad = 0 }: { phone?: boolean; bottomPad?: 
   const scale = !phone && device === 'desktop' ? Math.min(1, room.w / DESKTOP_W) : 1
 
   // ---------- sizes ----------
-  const [boxes, setBoxes] = useState<{ sel?: Box; hov?: Box; secs: Record<string, Box> }>({ secs: {} })
+  const [boxes, setBoxes] = useState<{ sel?: Box; hov?: Box; body?: Box; secs: Record<string, Box> }>({ secs: {} })
   const measure = useCallback(() => {
     const stage = stageRef.current?.getBoundingClientRect(), root = storeRef.current
     if (!stage || !root) return
@@ -55,10 +55,10 @@ export function Canvas({ phone, bottomPad = 0 }: { phone?: boolean; bottomPad?: 
     const box = (el: HTMLElement | null): Box | undefined => { if (!el) return; const r = el.getBoundingClientRect(); return { x: r.left - stage.left, y: r.top - stage.top, w: r.width, h: r.height } }
     const { selection: sel, draft } = useApp.getState(), { hover } = useUi.getState()
     const secs: Record<string, Box> = {}
-    for (const s of draft.sections) { const b = box(find(root, { sectionId: s.id })); if (b) secs[s.id] = b }
+    for (const s of pageSections(draft, openPage(draft))) { const b = box(find(root, { sectionId: s.id })); if (b) secs[s.id] = b }
     // first the section, and inside the chosen section its items and texts
     const over = hover && (hover.sectionId === sel.sectionId ? hover : { sectionId: hover.sectionId })
-    const next = { sel: sel.sectionId ? box(find(root, sel as Target)) : undefined, hov: over && box(find(root, over)), secs }
+    const next = { sel: sel.sectionId ? box(find(root, sel as Target)) : undefined, hov: over && box(find(root, over)), body: box(root.querySelector('.sf-own')), secs }
     setBoxes((p) => (JSON.stringify(p) === JSON.stringify(next) ? p : next))
   }, [])
   useLayoutEffect(measure)
@@ -125,12 +125,12 @@ export function Canvas({ phone, bottomPad = 0 }: { phone?: boolean; bottomPad?: 
   }
 
   // ---------- marks ----------
-  const chosen = doc.sections.find((s) => s.id === selection.sectionId), hovered = doc.sections.find((s) => s.id === ui.hover?.sectionId)
+  const chosen = sections.find((s) => s.id === selection.sectionId), hovered = sections.find((s) => s.id === ui.hover?.sectionId)
   const label = (tg: Target, s: Section) => (tg.field && !isPicture(tg.field) ? t('editor.f.' + tg.field) : tg.itemId ? t('editor.item.' + s.items?.find((i) => i.id === tg.itemId)?.type) : tg.field ? t('editor.f.' + tg.field) : sectionName(s.type))
   const plus: Record<number, number> = {}
   if (!phone && !ui.editing) {
-    const { lo, hi } = insertBounds(doc.sections)
-    doc.sections.forEach((s, i) => { const b = boxes.secs[s.id]; if (!b || (s.id !== selection.sectionId && s.id !== ui.hover?.sectionId)) return; if (i >= lo && i <= hi) plus[i] = b.y; if (i + 1 >= lo && i + 1 <= hi) plus[i + 1] = b.y + b.h })
+    const { lo, hi } = insertBounds(sections)
+    sections.forEach((s, i) => { const b = boxes.secs[s.id]; if (!b || (s.id !== selection.sectionId && s.id !== ui.hover?.sectionId)) return; if (i >= lo && i <= hi) plus[i] = b.y; if (i + 1 >= lo && i + 1 <= hi) plus[i + 1] = b.y + b.h })
   }
   const small = !!selection.field || !!selection.itemId
   const barAt = () => {
@@ -155,6 +155,7 @@ export function Canvas({ phone, bottomPad = 0 }: { phone?: boolean; bottomPad?: 
         {showBar && <Bar phone={phone} section={chosen} style={{ top: barAt(), ...(phone ? { left: 8 } : { right: Math.max(8, W * scale - boxes.sel!.x - boxes.sel!.w) }) }} onEdit={edit} />}
         {ui.editing && boxes.sel && (phone || ui.rich) && <TypingBar phone={phone} style={{ top: boxes.sel.y + boxes.sel.h + 8, left: phone ? 8 : Math.max(8, boxes.sel.x) }} />}
         {!phone && ui.product !== undefined && boxes.sel && <div className="price-note" style={{ left: Math.max(8, boxes.sel.x + 16), top: Math.max(8, view.top + 24, boxes.sel.y + 16) }}><ProductNote /></div>}
+        {page && !page.sections.length && boxes.body && !phone && <div className="cv-start" style={{ top: boxes.body.y + 140 * scale }}><p>{t('editor.pages.empty')}</p><button className="btn btn-primary" onClick={() => ui.set({ addAt: insertBounds(sections).lo })}><Plus size={16} />{t('editor.addSection')}</button></div>}
         {Object.entries(plus).map(([i, y]) => <div key={i} className="ov-plus" style={{ top: y }}><button aria-label={t('editor.addSection')} title={t('editor.addSection')} onClick={() => ui.set({ addAt: Number(i) })}><Plus size={14} /></button></div>)}
       </div>
     </div>
@@ -185,7 +186,7 @@ function useDraftCtx(): StoreCtx {
     shareUrl: () => '', img: (k, w) => pictureUrl(site.mediaBase, store.id, k, w),
   }), [draft, words, products, country, store.chatHandle, store.id, site, editing])
 }
-function DraftStore() { return <StoreProvider value={useDraftCtx()}><HomePage /></StoreProvider> }
+function DraftStore() { const ctx = useDraftCtx(), id = useUi((s) => s.page); return <StoreProvider value={ctx}><HomePage page={openPage(ctx.doc, id)} /></StoreProvider> }
 
 /** The product page is the same for every product, so one product stands for all. */
 function ProductStage({ W, scale }: { W: number; scale: number }) {
@@ -205,7 +206,7 @@ function Btn({ icon: I, label, onClick, disabled, danger, text, primary, on }: {
 }
 
 function Bar({ phone, section: s, style, onEdit }: { phone?: boolean; section: Section; style: CSSProperties; onEdit: (t: Target & { field: string }) => void }) {
-  const t = useT(), { selection: sel, draft } = useApp(), set = useUi((x) => x.set), [more, setMore] = useState(false)
+  const t = useT(), { selection: sel, draft } = useApp(), page = usePage(), sections = pageSections(draft, page), set = useUi((x) => x.set), [more, setMore] = useState(false)
   const own = !isShared(s.type), spec = SECTION_SPEC[s.type].item, count = s.items?.length ?? 0
   const hide = { icon: s.hidden ? Eye : EyeOff, label: t(s.hidden ? 'editor.show' : 'editor.hide'), onClick: () => toggleHidden(s.id) }
   const copy = { icon: Copy, label: t('editor.duplicate'), onClick: () => duplicateSection(s.id) }, del = { icon: Trash2, label: t('core.delete'), danger: true, onClick: () => deleteSection(s.id) }
@@ -219,7 +220,7 @@ function Bar({ phone, section: s, style, onEdit }: { phone?: boolean; section: S
   else {
     const list = [own && copy, mayHide(s.type) && hide, own && del].filter((x) => !!x)
     body = <>
-      {own && <><Btn icon={ArrowUp} label={t('editor.moveUp')} disabled={!canMove(draft.sections, s.id, -1)} onClick={() => moveSection(s.id, -1)} /><Btn icon={ArrowDown} label={t('editor.moveDown')} disabled={!canMove(draft.sections, s.id, 1)} onClick={() => moveSection(s.id, 1)} /></>}
+      {own && <><Btn icon={ArrowUp} label={t('editor.moveUp')} disabled={!canMove(sections, s.id, -1)} onClick={() => moveSection(s.id, -1)} /><Btn icon={ArrowDown} label={t('editor.moveDown')} disabled={!canMove(sections, s.id, 1)} onClick={() => moveSection(s.id, 1)} /></>}
       {!phone && list.map((b) => <Btn key={b.label} {...b} />)}
       {phone && list.length > 0 && <Btn icon={MoreHorizontal} label={t('editor.more')} onClick={() => setMore(!more)} />}
       {more && <div className="ov-menu">{list.map((b) => <button key={b.label} className={'danger' in b ? 'danger' : ''} onClick={() => { setMore(false); b.onClick() }}><b.icon size={16} />{b.label}</button>)}</div>}

@@ -3,7 +3,7 @@
 // so "nothing to publish" is only said when buyers would really see no difference.
 import { useMemo } from 'react'
 import type { SummaryLine } from '@store/db'
-import { buildPublicStore, type PublicStore, type Section, type StoreDoc } from '@store/schema'
+import { buildPublicStore, ownPages, type PublicStore, type Section, type StoreDoc } from '@store/schema'
 import { useApp } from './app'
 import { same } from './save'
 
@@ -12,7 +12,7 @@ export function listChanges(now: PublicStore, live: PublicStore, draft?: StoreDo
   const add = (key: string, values?: SummaryLine['values']) => out.push(values ? { key, values } : { key })
   if (now.name !== live.name) add('name')
   if (!same(now.chat, live.chat)) add('chat')
-  const look = (s: PublicStore) => [s.doc.themeId, s.doc.paletteId, s.doc.fontId, s.doc.corners, s.doc.spacing, s.doc.buttons, s.doc.card, s.doc.pages]
+  const look = (s: PublicStore) => [s.doc.themeId, s.doc.paletteId, s.doc.fontId, s.doc.corners, s.doc.spacing, s.doc.buttons, s.doc.card, s.doc.pages?.product]
   if (now.doc.themeId !== live.doc.themeId) add('template', { theme: now.doc.themeId })
   else if (!same(look(now), look(live))) add('look')
   if (!same(now.doc.seo, live.doc.seo)) add('seo')
@@ -22,6 +22,9 @@ export function listChanges(now: PublicStore, live: PublicStore, draft?: StoreDo
   for (const s of live.doc.sections) if (!is.has(s.id)) add(draft?.sections.some((x) => x.id === s.id) ? 'section_hidden' : 'section_removed', { type: s.type })
   const order = (a: Section[], b: Map<string, Section>) => a.filter((s) => b.has(s.id)).map((s) => s.id).join()
   if (order(now.doc.sections, was) !== order(live.doc.sections, is)) add('order')
+  const w0 = new Map(ownPages(live.doc).map((p) => [p.id, p])), w1 = new Set(ownPages(now.doc).map((p) => p.id))
+  for (const p of ownPages(now.doc)) { const o = w0.get(p.id); if (!o) add('page_added', { name: p.title }); else if (!same(p, o)) add('page_changed', { name: p.title }) }
+  for (const p of ownPages(live.doc)) if (!w1.has(p.id)) add(draft && ownPages(draft).some((x) => x.id === p.id) ? 'page_hidden' : 'page_removed', { name: p.title })
   const p0 = new Map(live.products.map((p) => [p.id, p])), p1 = new Map(now.products.map((p) => [p.id, p]))
   const added = now.products.filter((p) => !p0.has(p.id)).length, gone = live.products.filter((p) => !p1.has(p.id)).length, changed = now.products.filter((p) => p0.has(p.id) && !same(p, p0.get(p.id))).length
   if (added) add('products_added', { n: added })

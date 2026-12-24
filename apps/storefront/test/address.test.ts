@@ -35,6 +35,8 @@ describe('pages and languages', () => {
     expect(r('/en')).toEqual({ locale: 'en', page: { kind: 'home' } })
     expect(r('/products', '?page=2')).toEqual({ locale: 'th', page: { kind: 'products', page: 2 } })
     expect(r('/en/p/rose-toner-abcd1234')).toEqual({ locale: 'en', page: { kind: 'product', code: 'abcd1234', part: 'rose-toner-abcd1234' } })
+    expect(r('/en/pages/size-guide')).toEqual({ locale: 'en', page: { kind: 'own', path: 'size-guide' } })
+    expect(pagePath({ kind: 'own', path: 'size-guide' }, '/en')).toBe('/en/pages/size-guide')
     expect(r('/robots.txt')).toMatchObject({ page: { kind: 'robots' } })
   })
   it('keeps one spelling per page', () => {
