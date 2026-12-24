@@ -1,7 +1,7 @@
 // node render.mjs <set> <draft|final> [scene ...]   e.g. node render.mjs beauty draft beauty-1 beauty-3
 // Draft: half size, about 10 s each -> ../drafts. Final: full size, 1-2 min each -> ../final. One render at a time (a queue protects the laptop).
 import {createRequire} from 'module';import fs from 'fs';import http from 'http';import path from 'path';import {execFileSync} from 'child_process';
-const dir=import.meta.dirname;process.chdir(dir);const {chromium}=createRequire(path.join(dir,'../../package.json'))('playwright');
+const dir=import.meta.dirname;process.chdir(dir);for(const f of ['drafts','final'])fs.mkdirSync(path.join(dir,'..',f),{recursive:true});const {chromium}=createRequire(path.join(dir,'../../package.json'))('playwright');
 const [,,set,mode='draft',...only]=process.argv,fin=mode=='final',N=fin?220:70,scale=fin?1:.5;
 const js=path.join(dir,`.build-${set}.js`);execFileSync('npx',['esbuild',`sets/${set}.js`,'--bundle','--outfile='+js,'--log-level=warning'],{stdio:'inherit'});
 const lock=path.join(dir,'.lock'),alive=p=>{try{process.kill(p,0);return true}catch{return false}};
