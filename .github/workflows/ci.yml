@@ -62,4 +62,7 @@ jobs:
       - run: npx playwright test --project=${{ matrix.browser }}-laptop --project=${{ matrix.browser }}-phone
       - if: failure()
         uses: actions/upload-artifact@v4
-        with: { name: browser-tests-${{ matrix.browser }}, path: playwright-report, retention-days: 7 }
+        with:
+          name: browser-tests-${{ matrix.browser }}
+          path: playwright-report
+          retention-days: 7
