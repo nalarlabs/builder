@@ -2,7 +2,7 @@
 // The overlay is a separate layer: the store's own HTML is exactly what shoppers get.
 import { storeSlug as slugify } from '../storefront/storeSlug'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, Bold, Check, Copy, Eye, EyeOff, Link2, Plus, Trash2, Pencil, Image as ImageIcon, MoreHorizontal } from 'lucide-react'
+import { ArrowDown, ArrowUp, Bold, Check, Copy, Eye, EyeOff, Link2, Plus, Delete, SquarePen, Image as ImageIcon, MoreHorizontal } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -280,7 +280,7 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
                 )}
                 {bar && boxes.sel && selSection && (
                   <div className={'ov-bar' + (phone ? ' ov-bar-phone' : '')} style={{ top: bar.y, ...(phone ? { left: 8 } : { right: Math.max(8, (stageRef.current?.clientWidth ?? 0) - (boxes.sel.x + boxes.sel.w)) }) }} onMouseDown={(e) => e.stopPropagation()}>
-                    {fieldSel && !isImageField && <Btn icon={Pencil} label={t('editor.bar.editText')} text={phone || undefined} onClick={startEdit} primary={phone} />}
+                    {fieldSel && !isImageField && <Btn icon={SquarePen} label={t('editor.bar.editText')} text={phone || undefined} onClick={startEdit} primary={phone} />}
                     {fieldSel && isImageField && <Btn icon={ImageIcon} label={t('editor.bar.photo')} text={phone || undefined} onClick={() => ui.set({ picker: { sectionId: selection.sectionId!, itemId: selection.itemId, key: selection.field! } })} hint />}
                     {!selection.itemId && !selection.field && !isShared(selSection.type) && <>
                       <Btn icon={ArrowUp} label={t('editor.moveUp')} disabled={!canMove(draft.sections, selSection.id, -1)} onClick={() => moveSection(selSection.id, -1)} />
@@ -288,10 +288,10 @@ export function Canvas({ phone, readOnly, bottomPad = 0 }: { phone?: boolean; re
                     </>}
                     {!selection.itemId && !selection.field && !isShared(selSection.type) && !phone && <Btn icon={Copy} label={t('editor.duplicate')} onClick={() => duplicateSection(selSection.id)} />}
                     {!selection.itemId && !selection.field && selSection.type !== 'header' && selSection.type !== 'footer' && !phone && <Btn icon={selSection.hidden ? Eye : EyeOff} label={selSection.hidden ? t('editor.show') : t('editor.hide')} onClick={() => toggleHidden(selSection.id)} />}
-                    {!selection.itemId && !selection.field && !isShared(selSection.type) && !phone && <Btn icon={Trash2} label={t('core.delete')} danger onClick={() => deleteSection(selSection.id)} />}
+                    {!selection.itemId && !selection.field && !isShared(selSection.type) && !phone && <Btn icon={Delete} label={t('core.delete')} danger onClick={() => deleteSection(selSection.id)} />}
                     {selection.itemId && itemDef && !phone && <>
                       <Btn icon={Copy} label={t('editor.duplicate')} onClick={() => duplicateItem(selSection.id, selection.itemId!)} />
-                      <Btn icon={Trash2} label={t('core.delete')} danger disabled={(selSection.items?.length ?? 0) <= itemDef.min} onClick={() => deleteItem(selSection.id, selection.itemId!)} />
+                      <Btn icon={Delete} label={t('core.delete')} danger disabled={(selSection.items?.length ?? 0) <= itemDef.min} onClick={() => deleteItem(selSection.id, selection.itemId!)} />
                     </>}
                     {phone && <PhoneMore section={selSection} />}
                   </div>
@@ -386,7 +386,7 @@ function PhoneMore({ section }: { section: Section }) {
         <div className="ov-menu">
           {!isShared(section.type) && <button onClick={() => { duplicateSection(section.id); setOpen(false) }}><Copy size={16} />{t('editor.duplicate')}</button>}
           {section.type !== 'header' && section.type !== 'footer' && <button onClick={() => { toggleHidden(section.id); setOpen(false) }}>{section.hidden ? <Eye size={16} /> : <EyeOff size={16} />}{section.hidden ? t('editor.show') : t('editor.hide')}</button>}
-          {!isShared(section.type) && <button className="danger" onClick={() => { deleteSection(section.id); setOpen(false) }}><Trash2 size={16} />{t('core.delete')}</button>}
+          {!isShared(section.type) && <button className="danger" onClick={() => { deleteSection(section.id); setOpen(false) }}><Delete size={16} />{t('core.delete')}</button>}
         </div>
       )}
     </>

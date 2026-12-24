@@ -1,6 +1,6 @@
 // Products list (PRD 6.4). Add/edit form and spreadsheet import live in their own files.
 import { useState } from 'react'
-import { ChevronRight, ImageIcon, Package, Plus, Upload } from 'lucide-react'
+import { ChevronRight, Image as ImageIcon, Box, Plus, Upload } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -45,7 +45,7 @@ function ProductList() {
       />
       {s.products.length === 0 ? (
         <div className="d-card">
-          <Empty icon={<Package size={28} />} title={t('dash.prod.emptyTitle')} line={t('dash.prod.emptyLine')}>
+          <Empty icon={<Box size={28} />} title={t('dash.prod.emptyTitle')} line={t('dash.prod.emptyLine')}>
             <button className="btn btn-primary" onClick={() => navigate('/dashboard/products/new')}>{t('dash.prod.add')}</button>
             <button className="btn btn-secondary" onClick={() => setImp(true)}>{t('dash.prod.import')}</button>
           </Empty>

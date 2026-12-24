@@ -1,6 +1,6 @@
 // Dashboard home (PRD 6.2 AC-ONB-6, 10.1 AC-PLAN-1/3): checklist, usage, orders needing action, live link.
 import { useState } from 'react'
-import { Check, ChevronRight, Copy, ExternalLink, Share2, X, Inbox, Clock } from 'lucide-react'
+import { Check, ChevronRight, Copy, ExternalLink, Share2, X, Inbox, Clock } from '../ui/icons'
 import { useApp, useCheckoutsUsed } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'

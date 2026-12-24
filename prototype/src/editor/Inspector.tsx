@@ -1,6 +1,6 @@
 // Right panel (or bottom sheet): Simple controls first, "More options" behind a disclosure.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, Image as ImageIcon, LayoutTemplate, Pencil, Plus, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, Image as ImageIcon, LayoutPanelTop, SquarePen, Plus, SlidersHorizontal, Delete, Upload, X } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -91,9 +91,9 @@ function HomeInspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
       </div>
       {phone && peek ? (
         <div className="peek-actions">
-          {field && !isImg && <button className="btn btn-primary" onClick={() => useUi.getState().set({ editing: { sectionId: section.id, field, itemId: sel.itemId }, sheet: 'closed' })}><Pencil size={16} />{t('editor.bar.editText')}</button>}
+          {field && !isImg && <button className="btn btn-primary" onClick={() => useUi.getState().set({ editing: { sectionId: section.id, field, itemId: sel.itemId }, sheet: 'closed' })}><SquarePen size={16} />{t('editor.bar.editText')}</button>}
           {field && isImg && <button className="btn btn-primary" onClick={() => useUi.getState().set({ picker: { sectionId: section.id, itemId: sel.itemId, key: field } })}><ImageIcon size={16} />{t('editor.bar.photo')}</button>}
-          {LAYOUTS[section.type].length > 1 && <button className="btn btn-secondary peek-layout" onClick={() => { select({ sectionId: section.id }); useUi.getState().set({ sheet: 'half' }) }}><LayoutTemplate size={16} />{t('editor.layout')}</button>}
+          {LAYOUTS[section.type].length > 1 && <button className="btn btn-secondary peek-layout" onClick={() => { select({ sectionId: section.id }); useUi.getState().set({ sheet: 'half' }) }}><LayoutPanelTop size={16} />{t('editor.layout')}</button>}
           <button className="btn btn-secondary" onClick={() => useUi.getState().set({ sheet: 'half' })}><SlidersHorizontal size={16} />{t('editor.peek.settings')}</button>
         </div>
       ) : (<>
@@ -104,13 +104,13 @@ function HomeInspector({ phone, peek }: { phone?: boolean; peek?: boolean }) {
         {item ? (
           <>
             <button className="btn btn-secondary btn-sm" onClick={() => duplicateItem(section.id, item.id)}><Copy size={14} />{t('editor.duplicate')}</button>
-            <button className="btn btn-danger btn-sm foot-danger" disabled={(section.items?.length ?? 0) <= (def.item?.min ?? 0)} onClick={() => deleteItem(section.id, item.id)}><Trash2 size={14} />{t('core.delete')}</button>
+            <button className="btn btn-danger btn-sm foot-danger" disabled={(section.items?.length ?? 0) <= (def.item?.min ?? 0)} onClick={() => deleteItem(section.id, item.id)}><Delete size={14} />{t('core.delete')}</button>
           </>
         ) : (
           <>
             {!isShared(section.type) && <button className="btn btn-secondary btn-sm" onClick={() => duplicateSection(section.id)}><Copy size={14} />{t('editor.duplicate')}</button>}
             {section.type !== 'header' && section.type !== 'footer' && <button className="btn btn-secondary btn-sm" onClick={() => toggleHidden(section.id)}>{section.hidden ? <Eye size={14} /> : <EyeOff size={14} />}{section.hidden ? t('editor.show') : t('editor.hide')}</button>}
-            {!isShared(section.type) && <button className="btn btn-danger btn-sm foot-danger" onClick={() => deleteSection(section.id)}><Trash2 size={14} />{t('core.delete')}</button>}
+            {!isShared(section.type) && <button className="btn btn-danger btn-sm foot-danger" onClick={() => deleteSection(section.id)}><Delete size={14} />{t('core.delete')}</button>}
           </>
         )}
       </div>
@@ -294,7 +294,7 @@ function ItemList({ section, phone }: { section: Section; phone?: boolean }) {
               <button className="btn btn-text btn-icon" aria-label={t('editor.moveUp')} disabled={i === 0} onClick={() => moveItem(section.id, it.id, -1)}><ArrowUp size={14} /></button>
               <button className="btn btn-text btn-icon" aria-label={t('editor.moveDown')} disabled={i === items.length - 1} onClick={() => moveItem(section.id, it.id, 1)}><ArrowDown size={14} /></button>
             </>}
-            <button className="btn btn-text btn-icon irow-del" aria-label={t('core.delete')} title={t('core.delete')} disabled={items.length <= def.min} onClick={() => deleteItem(section.id, it.id)}><Trash2 size={14} /></button>
+            <button className="btn btn-text btn-icon irow-del" aria-label={t('core.delete')} title={t('core.delete')} disabled={items.length <= def.min} onClick={() => deleteItem(section.id, it.id)}><Delete size={14} /></button>
           </div>
         ))}
       </div>

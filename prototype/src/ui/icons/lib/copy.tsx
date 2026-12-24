@@ -1,0 +1,41 @@
+// copy, from https://github.com/pqoqubbw/icons (MIT, see LICENSE)
+import { motion, useAnimation, type Transition } from 'motion/react'
+import { Svg, type IconProps } from '../Svg'
+
+const DEFAULT_TRANSITION: Transition = {
+  type: 'spring',
+  stiffness: 160,
+  damping: 17,
+  mass: 1,
+}
+
+export function Copy(p: IconProps) {
+  const controls = useAnimation()
+  return (
+    <Svg {...p} controls={controls}>
+      <motion.rect
+        animate={controls}
+        height="14"
+        rx="2"
+        ry="2"
+        transition={DEFAULT_TRANSITION}
+        variants={{
+          normal: { translateY: 0, translateX: 0 },
+          animate: { translateY: -3, translateX: -3 },
+        }}
+        width="14"
+        x="8"
+        y="8"
+      />
+      <motion.path
+        animate={controls}
+        d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"
+        transition={DEFAULT_TRANSITION}
+        variants={{
+          normal: { x: 0, y: 0 },
+          animate: { x: 3, y: 3 },
+        }}
+      />
+    </Svg>
+  )
+}

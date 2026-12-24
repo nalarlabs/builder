@@ -1,7 +1,7 @@
 // Onboarding (PRD 6.1, 6.2; flows A): demo phone sign-in, at most 6 questions, optional first products,
 // then the ready-made store, one "Pick a look" screen and the editor. Everything is fake: any 6-digit code works.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Check, Plus, X, Smartphone, Shirt, Sparkles, Watch } from 'lucide-react'
+import { ArrowLeft, Check, Plus, X, Smartphone, Shirt, Sparkles, Watch } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'

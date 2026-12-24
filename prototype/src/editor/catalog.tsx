@@ -1,6 +1,6 @@
 // What the editor knows about each section type: owner-facing fields, items, groups, starter content.
-import type { LucideIcon } from 'lucide-react'
-import { Megaphone, PanelTop, Image as ImageIcon, ShieldCheck, LayoutGrid, Star, Shapes, Columns2, MessageSquareQuote, CircleHelp, MessageCircle, Images, PanelBottom } from 'lucide-react'
+import type { IconType } from '../ui/icons'
+import { Megaphone, PanelTop, Image as ImageIcon, ShieldCheck, LayoutGrid, Star, Shapes, Columns2, MessageSquareQuote, CircleHelp, MessageCircle, GalleryThumbnails, PanelBottom } from '../ui/icons'
 import { ART_CATEGORIES, type Category } from '../data/sample'
 import { themeById } from '../themes'
 import { uid } from '../lib/format'
@@ -17,7 +17,7 @@ export interface ItemDef {
   make: (L: Locale) => Record<string, any>
 }
 export interface SectionDef {
-  icon: LucideIcon
+  icon: IconType
   group: 'banners' | 'products' | 'about' | 'trust' | 'questions' | 'chat' | 'photos' | 'shared'
   popular?: boolean
   fields: FieldDef[]
@@ -65,7 +65,7 @@ export const SECTION_DEFS: Record<SectionType, SectionDef> = {
   },
   'chat-order-banner': { icon: MessageCircle, group: 'chat', popular: true, fields: [f('heading', 'text', 60), f('text', 'long'), f('buttonLabel', 'text', 30)], synonyms: 'chat line whatsapp order แชท สั่ง pesan' },
   gallery: {
-    icon: Images, group: 'photos', fields: [], synonyms: 'gallery photos instagram รูป แกลเลอรี galeri foto',
+    icon: GalleryThumbnails, group: 'photos', fields: [], synonyms: 'gallery photos instagram รูป แกลเลอรี galeri foto',
     item: { type: 'photo', fields: [f('image', 'image')], summary: 'image', min: 1, max: 12, make: () => ({ image: 'ph-2' }) },
   },
   footer: { icon: PanelBottom, group: 'shared', fields: [f('about', 'long')], synonyms: 'footer bottom' },

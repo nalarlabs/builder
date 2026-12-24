@@ -1,7 +1,7 @@
 // Settings > Delivery (PRD 8, AC-DLV-1..5; flows N): shop city first, then ready-made zones the owner edits.
 // Default is one flat price per parcel per zone; per-kg prices are behind "Charge by weight instead".
 import { useState } from 'react'
-import { Store } from 'lucide-react'
+import { Store } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { money } from '../lib/format'

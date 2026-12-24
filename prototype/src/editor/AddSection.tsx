@@ -1,6 +1,6 @@
 // The Add section menu (editor-spec 5.2): groups by purpose, picture tiles, search in three languages.
 import { useMemo, useState } from 'react'
-import { Search } from 'lucide-react'
+import { Search } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { Modal } from '../ui/kit'
