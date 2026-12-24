@@ -1,0 +1,3 @@
+import {createRequire} from 'module';import fs from 'fs';import path from 'path';const {chromium}=createRequire(path.join(import.meta.dirname,'../../package.json'))('playwright');
+const [,,out,cols,w,...f]=process.argv;const b=await chromium.launch();const g=await b.newPage({viewport:{width:cols*(+w+6),height:200}});
+await g.setContent(`<body style="margin:0;display:grid;grid-template-columns:repeat(${cols},${w}px);gap:6px;font:12px sans-serif">`+f.map(x=>`<div>${path.basename(x)}<br><img style="width:${w}px" src="data:image/${x.endsWith('jpg')?'jpeg':'png'};base64,${fs.readFileSync(x).toString('base64')}"></div>`).join(''));await g.waitForTimeout(300);await g.screenshot({path:out,fullPage:true});await b.close();

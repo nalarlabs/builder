@@ -189,9 +189,10 @@ function TemplateDemo(p: DemoProps) {
     return () => clearTimeout(timer)
   }, [chatNote])
 
+  const wide = !p.phone && p.device === 'desktop'
   const store = useMemo(
-    () => demoStore({ doc: p.doc, products: p.products, country: p.country, chatHandle: p.chatHandle, themeId: p.id, keepColours: p.keep, examples: p.show === 'examples' }),
-    [p.doc, p.products, p.country, p.chatHandle, p.id, p.keep, p.show],
+    () => demoStore({ wide, doc: p.doc, products: p.products, country: p.country, chatHandle: p.chatHandle, themeId: p.id, keepColours: p.keep, examples: p.show === 'examples' }),
+    [p.doc, p.products, p.country, p.chatHandle, p.id, p.keep, p.show, wide],
   )
   const at = p.list.indexOf(p.id)
   const step = (d: number) => { setPage({ at: 'home' }); p.onOpen(p.list[(at + d + p.list.length) % p.list.length]) }

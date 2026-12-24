@@ -1,8 +1,10 @@
 // Stand-in products and pictures for the template gallery and the test bench. Never put into a seller's shop:
 // the gallery uses them only while the seller has no products of their own, and says so.
-// The pictures are made by us (spikes/layout-study/phone-photos.cjs): no real shop, brand or person.
-import { currencyOf, toMinor, type Country, type Locale, type Product, type StoreDoc } from '@store/schema'
-import type { Category } from './generate'
+// Every picture is made by us: no real shop, brand or person. Indonesian stores see each template's own set (demo-id.ts);
+// Thai stores see the general pictures below (spikes/layout-study/phone-photos.cjs) until the Thai set is made.
+import { currencyOf, toMinor, type Country, type I18n, type Locale, type Product, type Props, type StoreDoc } from '@store/schema'
+import { DEMO_ID } from './demo-id'
+import { CATEGORY_TYPE, CONTENT, type Category } from './generate'
 import { themeById } from './themes'
 
 type P = [en: string, th: string, id: string, thb: number, idr: number]
@@ -17,13 +19,17 @@ const SETS: Record<string, P[]> = {
 const SET_OF: Record<Category, string> = { food: 'food', beauty: 'beauty', fashion: 'clothes', streetwear: 'clothes', homewear: 'clothes', modest: 'modest', home: 'home', gadgets: 'gadgets', other: 'home' }
 const PHOTO_OF = (set: string) => (set === 'modest' ? 'clothes' : set)
 
-export const demoPhoto = (cat: Category, i = 0) => `photo:${PHOTO_OF(SET_OF[cat])}${i ? `-${i}` : ''}`
+/** Which stand-ins to show: the template's own set where it exists, else the general one for what the seller sells. */
+export interface DemoFor { category: Category; themeId: string; country: Country; language: Locale }
+const own = (x: DemoFor) => (x.country === 'ID' && x.language !== 'th' ? DEMO_ID[x.themeId] : undefined)
+const setOf = (x: DemoFor) => (own(x) ? x.themeId : PHOTO_OF(SET_OF[x.category]))
 
-export function demoProducts(cat: Category, lang: Locale, country: Country, n = 8): Product[] {
-  const set = SET_OF[cat], l = { en: 0, th: 1, id: 2 }[lang]
+export function demoProducts(x: DemoFor, n = 8): Product[] {
+  const mine = own(x), general = SETS[SET_OF[x.category]], pics = setOf(x)
   return Array.from({ length: n }, (_, k) => {
-    const i = k % 4, d = SETS[set][i]
-    return { id: `demo-${k + 1}`, code: `demo000${k + 1}`, name: d[l] as string, price: toMinor(country === 'TH' ? d[3] : d[4], currencyOf(country)), description: '', photos: [`photo:${PHOTO_OF(set)}-${i + 1}`, `photo:${PHOTO_OF(set)}`] }
+    const i = k % 4, g = general[i], m = mine?.products[i]
+    const name = m ? m[x.language === 'en' ? 0 : 1] : g[{ en: 0, th: 1, id: 2 }[x.language]] as string
+    return { id: `demo-${k + 1}`, code: `demo000${k + 1}`, name, price: toMinor(m ? m[2] : x.country === 'TH' ? g[3] : g[4], currencyOf(x.country)), description: '', photos: [`photo:${pics}-${i + 1}`, `photo:${pics}`] }
   })
 }
 
@@ -33,8 +39,25 @@ const STORY: Record<Locale, string> = {
   id: 'Cerita tokomu ada di sini: apa yang kamu jual, untuk siapa, dan bagaimana toko ini dimulai.',
 }
 
-/** Fills the empty picture places and the unwritten story with stand-ins. What the seller added stays. */
-export function withDemoPhotos(doc: StoreDoc, cat: Category): StoreDoc {
+type Words = Partial<Record<Locale, string>>
+/** Changes one of our starter words, in both of the store's languages. Words the seller wrote are never touched. */
+function reword(h: { props: Props; i18n?: I18n }, key: string, starter: Words[], to: Words, doc: StoreDoc) {
+  const L = doc.language, extra = doc.extraLanguage
+  if (!to[L] || !starter.some((w) => w[L] === h.props[key])) return
+  h.props[key] = to[L]
+  if (!extra || !h.i18n?.[extra]?.[key]) return
+  if (to[extra]) h.i18n[extra][key] = to[extra]; else delete h.i18n[extra][key]
+}
+
+/** Fills the empty picture places and the unwritten story with stand-ins. What the seller added stays.
+ *  wide: the laptop view, where the big-words hero shows its photo as a wide strip. */
+export function withDemoPhotos(doc: StoreDoc, x: Omit<DemoFor, 'language'> & { wide?: boolean }): StoreDoc {
+  const at: DemoFor = { ...x, language: doc.language }, mine = own(at), set = setOf(at)
+  const photo = (i = 0) => `photo:${set}${i ? `-${i}` : ''}`
+  // a template made for another kind of shop also says what its own stand-in products are
+  const type = themeById(x.themeId).type, was = CONTENT[x.category]
+  const now = mine && CATEGORY_TYPE[x.category] !== type ? CONTENT[(Object.keys(CONTENT) as Category[]).find((c) => CATEGORY_TYPE[c] === type)!] : undefined
+  const starterTypes = Object.values(CONTENT).flatMap((c) => c.collections)
   const d: StoreDoc = structuredClone(doc)
   const empty = (k?: unknown) => !/^(photo|own):/.test(typeof k === 'string' ? k : '')
   let story = false
@@ -43,9 +66,11 @@ export function withDemoPhotos(doc: StoreDoc, cat: Category): StoreDoc {
     const first = s.type === 'image-with-text' && !story
     if (first) story = true
     else if (s.type === 'image-with-text' && s.hidden) continue
-    if ('image' in s.props && empty(s.props.image)) s.props.image = demoPhoto(cat)
+    if ('image' in s.props && empty(s.props.image)) s.props.image = photo() + (mine && x.wide && s.type === 'hero' && s.variant === 'words' ? '-wide' : '')
+    if (now && s.type === 'hero') reword(s, 'heading', [was.heroHeading], now.heroHeading, d)
+    if (mine && s.type === 'collection-list') s.items?.forEach((it, i) => { const c = mine.types[i]; if (c) reword(it, 'name', starterTypes, { en: c[0], id: c[1] }, d) })
     if (first) { s.props.text ||= STORY[doc.language]; if (s.hidden && themeById(doc.themeId).home.some((h) => h.section === s.type)) s.hidden = false }
-    s.items?.forEach((it, i) => { if ('image' in it.props && empty(it.props.image)) it.props.image = demoPhoto(cat, (i % 4) + 1) })
+    s.items?.forEach((it, i) => { if ('image' in it.props && empty(it.props.image)) it.props.image = photo((i % 4) + 1) })
   }
   return d
 }

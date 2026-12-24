@@ -57,7 +57,7 @@ export function Hero({ section }: SectionProps) {
   if (v === 'cover') {
     // A tall phone photo is shown whole on a laptop, over a soft blurred copy of itself.
     const size = parseOwnKey(p.image)
-    const tall = !!size && size.height > size.width && hasPhoto
+    const tall = hasPhoto && (size ? size.height > size.width : str(p.image).startsWith('photo:')) // our stand-in photos are all tall here
     return shell(
       <div className={`hv-cover ${showPhoto ? '' : 'bare'} ${hasPhoto ? '' : 'empty'} ${tall ? 'tall' : ''}`}>
         {showPhoto && (
