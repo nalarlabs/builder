@@ -114,6 +114,8 @@ test('a blank page starts empty and asks for a section', async ({ page, isMobile
   await expect(page.locator('.cv-store main [data-section-type]')).toHaveCount(1)
   await expect(page.locator('.cv-start')).toHaveCount(0)
   await page.keyboard.press('Escape')
+  await page.waitForTimeout(300)
+  await expect(page.locator('input[name=page-name]')).not.toBeFocused() // it asks for the name once, or Undo would go into this box
   await page.keyboard.press('ControlOrMeta+z'); await page.keyboard.press('ControlOrMeta+z')
   await expect(page.locator('.cv-store .sf-hero')).toBeVisible() // the page is gone again, so Home is back
   await saved(page)

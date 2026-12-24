@@ -5,7 +5,7 @@ import { newItem, planTemplate, starterPage, starterSection, type PageKind } fro
 import { tt } from '@/lib/words'
 import { replaceDoc, useApp } from '@/state/app'
 import { isBottom, isShared, isTop } from './catalog'
-import { goPage, openPage, scrollToSection, useUi, type Target } from './ui'
+import { askName, goPage, openPage, scrollToSection, useUi, type Target } from './ui'
 
 const app = useApp.getState
 const update = (recipe: (d: StoreDoc) => void) => { commitEdit(); app().updateDraft(recipe) }
@@ -106,7 +106,9 @@ export const setShowOn = (id: string, device: 'phone' | 'desktop', show: boolean
 export function addPage(kind: PageKind) {
   const { draft, country, store, toast } = app()
   if (ownPages(draft).length >= MAX_PAGES) return toast(tt('editor.pages.full', { n: MAX_PAGES }))
-  putPage(starterPage(kind, draft, country, !!store.chatHandle))
+  const page = starterPage(kind, draft, country, !!store.chatHandle)
+  askName.page = kind === 'blank' ? page.id : undefined
+  putPage(page)
 }
 function putPage(page: OwnPage, after?: string) {
   update((d) => { const own = ((d.pages ??= {}).own ??= []); own.splice(after ? own.findIndex((p) => p.id === after) + 1 : own.length, 0, page) })

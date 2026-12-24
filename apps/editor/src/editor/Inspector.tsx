@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUp, ChevronDown, ChevronRight, Copy, Eye, EyeOff, FileText, Image as ImageIcon, LayoutTemplate, Pencil, Plus, ShoppingBag, SlidersHorizontal, Trash2, Upload, X } from 'lucide-react'
 import { CARD_LAYOUTS, LAYOUTS, MAX_MENU, PRODUCT_LAYOUTS, SECTION_SPEC, SETTING_VALUES, allSections, cardLayout, hasContent, isPlaceholder, isTextKind, layoutId, pageReady, pageSections, money, currencyOf, productLayout, str, type FieldSpec, type Item, type Locale, type OwnPage, type Section, type StoreDoc } from '@store/schema'
-import { ART_KEYS, PAGE_WORDS, paletteTheme, themeById } from '@store/templates'
+import { ART_KEYS, paletteTheme, themeById } from '@store/templates'
 import { errorKey } from '@/lib/api'
 import { go } from '@/lib/nav'
 import { uploadPhoto } from '@/lib/photo'
@@ -14,7 +14,7 @@ import { Modal, Segmented, Toggle } from '@/ui/kit'
 import { Thumb } from './Thumb'
 import { addItem, canMove, commitEdit, deleteItem, deletePage, deleteSection, duplicateItem, duplicatePage, duplicateSection, liveEdit, liveWords, moveItem, moveSection, renamePage, sectionName, setLook, setPage, setProp, setSection, setShowOn, toggleHidden, wordsOf } from './actions'
 import { CATALOG, isShared, mayHide } from './catalog'
-import { usePage, useUi, type Target } from './ui'
+import { askName, usePage, useUi, type Target } from './ui'
 
 const isPicture = (f: string) => f === 'image' || f === 'logo'
 export const LANGUAGE: Record<Locale, string> = { en: 'English', th: 'ไทย', id: 'Bahasa Indonesia' }
@@ -245,9 +245,9 @@ function ProductPageSettings() {
 function PageSettings({ page: p, phone }: { page: OwnPage; phone?: boolean }) {
   const t = useT(), { draft, words } = useApp(), extra = words !== draft.language, saved = extra ? p.i18n?.[words]?.title ?? '' : p.title
   // the box may be empty for a moment while typing; the page keeps its last name
-  const [name, setName] = useState(saved), empty = !extra && !name.trim(), ready = pageReady(p), box = useRef<HTMLInputElement>(null), fresh = !phone && !extra && p.title === PAGE_WORDS.blank.title[draft.language]
+  const [name, setName] = useState(saved), empty = !extra && !name.trim(), ready = pageReady(p), box = useRef<HTMLInputElement>(null)
   // a new blank page asks for its name first; the menu it came from takes the keyboard back when it closes, so wait for that
-  useEffect(() => { if (!fresh) return; const id = setTimeout(() => box.current?.select(), 60); return () => clearTimeout(id) }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => { if (askName.page !== p.id) return; const id = setTimeout(() => { askName.page = undefined; box.current?.select() }, 60); return () => clearTimeout(id) }, []) // eslint-disable-line react-hooks/exhaustive-deps
   const flip = (label: string, help: string, on: boolean, run: (v: boolean) => void) => <div className="grp"><div className="row between"><span className="t-label">{label}</span><Toggle label={label} checked={on} onChange={run} /></div><p className="t-helper lay-note">{help}</p></div>
   return (
     <div className="insp">

@@ -39,5 +39,7 @@ export const openPage = (d: StoreDoc, id = useUi.getState().page) => ownPages(d)
 export function usePage() { const id = useUi((s) => s.page); return useApp((s) => openPage(s.draft, id)) }
 /** Everything a page change must leave behind. */
 export const goPage = (page: string) => { useApp.getState().select({}); useUi.setState({ page, editing: undefined, hover: undefined, product: undefined }) }
+/** The blank page that was just added: its name box takes the keyboard once, never again. */
+export const askName: { page?: string } = {}
 let n = 0
 export const scrollToSection = (id: string) => useUi.setState({ scrollTo: { id, n: ++n } })
