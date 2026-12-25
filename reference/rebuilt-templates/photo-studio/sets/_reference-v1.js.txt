@@ -1,0 +1,98 @@
+import * as T from 'three';
+import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
+import { WebGLPathTracer, PhysicalCamera, DenoiseMaterial } from 'three-gpu-pathtracer';
+import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+
+let seed=7; const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646}; const rr=(a,b)=>a+(b-a)*R();
+const mat=o=>new T.MeshPhysicalMaterial({roughness:.6,metalness:0,...o});
+const mesh=(g,m,p=[0,0,0],r=[0,0,0])=>{const x=new T.Mesh(g,m);x.position.set(...p);x.rotation.set(...r);return x};
+const lathe=(pts,n=160)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),n);
+// rounded profile: corners [r,y,radius]
+function prof(c,seg=10){const o=[];for(let i=0;i<c.length;i++){const [x,y,rad=0]=c[i];if(!rad||i==0||i==c.length-1){o.push([x,y]);continue}
+ const a=new T.Vector2(c[i-1][0]-x,c[i-1][1]-y).normalize().multiplyScalar(rad),b=new T.Vector2(c[i+1][0]-x,c[i+1][1]-y).normalize().multiplyScalar(rad);
+ for(let k=0;k<=seg;k++){const t=k/seg,u=1-t;o.push([x+a.x*u*u+b.x*t*t,y+a.y*u*u+b.y*t*t])}}return o}
+function canvas(w,h,f,srgb=true){const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=8;return t}
+function normalFrom(w,h,draw,k){const c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');draw(g,w,h);const s=g.getImageData(0,0,w,h).data;
+ return canvas(w,h,g2=>{const im=g2.createImageData(w,h);const H=(x,y)=>s[(((y+h)%h)*w+((x+w)%w))*4]/255;
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const dx=(H(x-1,y)-H(x+1,y))*k,dy=(H(x,y+1)-H(x,y-1))*k,l=Math.hypot(dx,dy,1),i=(y*w+x)*4;im.data[i]=(dx/l*.5+.5)*255;im.data[i+1]=(dy/l*.5+.5)*255;im.data[i+2]=(1/l*.5+.5)*255;im.data[i+3]=255}g2.putImageData(im,0,0)},false)}
+const noise=(g,w,h,layers)=>{g.fillStyle='#808080';g.fillRect(0,0,w,h);for(const [n,r0,r1,a] of layers)for(let i=0;i<n;i++){g.fillStyle=`rgba(${R()<.5?'0,0,0':'255,255,255'},${a*R()})`;g.beginPath();g.ellipse(R()*w,R()*h,rr(r0,r1),rr(r0,r1),R()*3,0,7);g.fill()}};
+const TH='"Sukhumvit Set","Thonburi",sans-serif', EN='"Avenir Next","Helvetica Neue",sans-serif';
+const text=(g,s,x,y,f,c,ls='0px',al='left')=>{g.font=f;g.fillStyle=c;g.letterSpacing=ls;g.textAlign=al;g.fillText(s,x,y)};
+
+function serum(){const G=new T.Group();
+ const glass=mat({color:0xffffff,roughness:.02,transmission:1,ior:1.5,attenuationColor:new T.Color('#c4560a'),attenuationDistance:.22,thickness:1});
+ const o=prof([[0,0],[.5,0,.07],[.5,1.22,.2],[.2,1.3,.05],[.2,1.52]]), i=prof([[.15,1.52],[.15,1.27,.05],[.44,1.17,.17],[.44,.09,.06],[0,.09]]);
+ G.add(mesh(lathe([...o,...i]),glass));
+ G.add(mesh(lathe([...prof([[0,.095],[.435,.095,.055],[.435,.98]]),[0,.98]]),mat({roughness:0,transmission:1,ior:1.34,attenuationColor:new T.Color('#f0a030'),attenuationDistance:1.2,thickness:1})));
+ G.add(mesh(lathe(prof([[0,.2],[.03,.2],[.055,.4,.05],[.055,1.5]])),mat({roughness:.02,transmission:1,ior:1.45,thickness:.1})));
+ // ribbed collar
+ const cg=new T.CylinderGeometry(.27,.27,.34,360,1,true),p=cg.attributes.position;for(let k=0;k<p.count;k++){const a=Math.atan2(p.getZ(k),p.getX(k)),q=1+.014*Math.cos(a*60);p.setX(k,p.getX(k)*q);p.setZ(k,p.getZ(k)*q)}cg.computeVertexNormals();
+ const white=mat({color:'#f3eee6',roughness:.32});G.add(mesh(cg,white,[0,1.53,0]));
+ G.add(mesh(lathe(prof([[.268,0],[.268,.03,.025],[.14,.03]])),white,[0,1.7,0]));G.add(mesh(new T.CylinderGeometry(.268,.268,.004,120),white,[0,1.36,0]));
+ G.add(mesh(lathe(prof([[.15,1.72],[.16,1.8,.03],[.135,1.86,.04],[.15,2.2,.12],[.1,2.32,.08],[0,2.33]],14)),mat({color:'#efe8dc',roughness:.5})));
+ const lab=canvas(2048,1360,(g,w,h)=>{g.fillStyle='#f8f3ea';g.fillRect(0,0,w,h);const x=560;
+  text(g,'PLOY SKIN',x,250,`600 92px ${EN}`,'#4a2c14','18px');g.fillStyle='#d9701a';g.fillRect(x,310,120,8);
+  text(g,'เซรั่ม',x,560,`600 200px ${TH}`,'#3a2412');text(g,'วิตามินซี',x,800,`600 200px ${TH}`,'#3a2412');
+  text(g,'Vitamin C Serum',x,960,`500 78px ${EN}`,'#a0561c','2px');text(g,'30 ml',x,1190,`500 66px ${EN}`,'#6b4a30','2px')});
+ const a=2.7;G.add(mesh(new T.CylinderGeometry(.506,.506,.84,160,1,true,-a/2,a),mat({map:lab,roughness:.62,side:T.DoubleSide}),[0,.55,0]));return G}
+
+function tube(){const G=new T.Group(),H=2.05,N=200,M=120,pos=[],uv=[],idx=[];
+ for(let j=0;j<=M;j++){const v=j/M,s=Math.min(1,v/.93),e=Math.pow(s,1.5);let rx=.46+.15*e,rz=.46*Math.sqrt(Math.max(0,1-Math.pow(s,1.9)))+.014;
+  for(let i=0;i<=N;i++){const u=i/N,a=u*Math.PI*2-Math.PI; const crimp=v>.93?.004*Math.sin((v-.93)*900):0;pos.push(Math.sin(a)*rx,v*H,Math.cos(a)*(rz+crimp));uv.push(u,v)}}
+ for(let j=0;j<M;j++)for(let i=0;i<N;i++){const a=j*(N+1)+i,b=a+N+1;idx.push(a,a+1,b,b,a+1,b+1)}
+ const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+ const m=canvas(2048,2048,(c,w,h)=>{const gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#f6b43c');gr.addColorStop(1,'#fbd889');c.fillStyle=gr;c.fillRect(0,0,w,h);const x=w/2;
+  c.save();c.translate(x,0);c.scale(.63,1);
+  c.fillStyle='#fff6e0';c.beginPath();c.arc(0,560,150,0,7);c.fill();
+  text(c,'PLOY SKIN',0,900,`600 74px ${EN}`,'#5a3208','14px','center');text(c,'ครีมกันแดด',0,1130,`600 150px ${TH}`,'#4a2806','0px','center');
+  text(c,'SPF50',0,1420,`700 230px ${EN}`,'#ffffff','4px','center');text(c,'PA++++',0,1550,`600 84px ${EN}`,'#5a3208','6px','center');text(c,'50 ml',0,1800,`500 62px ${EN}`,'#5a3208','2px','center');c.restore()});
+ G.add(mesh(g,mat({map:m,roughness:.36,clearcoat:.25,clearcoatRoughness:.3,side:T.DoubleSide}),[0,.42,0]));
+ G.add(mesh(lathe(prof([[0,0],[.45,0,.04],[.465,.42,.03],[0,.42]])),mat({color:'#fffaf0',roughness:.28})));return G}
+
+function soap(){const G=new T.Group();
+ const g=new RoundedBoxGeometry(1.5,.46,.98,14,.15);
+ G.add(mesh(g,mat({color:'#efe0c0',roughness:.42,clearcoat:.2,clearcoatRoughness:.45,sheen:.3,sheenColor:new T.Color('#fff2d8'),normalMap:normalFrom(1024,1024,(c,w,h)=>noise(c,w,h,[[1500,2,14,.08],[200,20,70,.05]]),1.2)}),[0,.23,0]));
+ // debossed plate on top
+ const draw=(c,w,h)=>{c.fillStyle='#fff';c.fillRect(0,0,w,h);c.filter='blur(3px)';c.strokeStyle='#000';c.lineWidth=12;c.beginPath();c.roundRect(60,50,w-120,h-100,130);c.stroke();text(c,'PLOY',w/2,h/2+10,`600 200px ${EN}`,'#000','30px','center');text(c,'สบู่ข้าวหอม',w/2,h/2+140,`600 92px ${TH}`,'#000','2px','center')};
+ const pl=mesh(new T.PlaneGeometry(1.2,.68),mat({color:'#fff',roughness:.42,clearcoat:.2,clearcoatRoughness:.45,normalMap:normalFrom(1200,680,draw,5),map:canvas(1200,680,(c,w,h)=>{c.fillStyle='#efe0c0';c.fillRect(0,0,w,h);c.globalAlpha=.16;const k=document.createElement('canvas');k.width=w;k.height=h;draw(k.getContext('2d'),w,h);c.globalCompositeOperation='multiply';c.drawImage(k,0,0)})}),[0,.4605,0],[-Math.PI/2,0,0]);G.add(pl);return G}
+
+const stoneN=()=>normalFrom(1024,1024,(c,w,h)=>noise(c,w,h,[[9000,1,3,.35],[500,4,14,.12]]),1.3);
+function plinth(r,h,c){return mesh(lathe(prof([[0,0],[r,0,.03],[r,h,.045],[0,h]]),200),mat({color:c,roughness:.88,normalMap:stoneN()}))}
+function orange(r=.52){const G=new T.Group();
+ const face=(bump)=>(c,w)=>{const m=w/2;c.fillStyle=bump?'#777':'#ee8d12';c.fillRect(0,0,w,w);c.fillStyle=bump?'#999':'#fdeecb';c.beginPath();c.arc(m,m,m*.925,0,7);c.fill();
+  for(let i=0;i<10;i++){const a0=i/10*Math.PI*2+.035+rr(-.01,.02),a1=(i+1)/10*Math.PI*2-.035,r1=m*.85,mid=(a0+a1)/2,ox=m+Math.cos(mid)*m*.09,oy=m+Math.sin(mid)*m*.09;
+   c.save();c.beginPath();c.moveTo(ox,oy);c.lineTo(m+Math.cos(a0)*r1*.94,m+Math.sin(a0)*r1*.94);c.quadraticCurveTo(m+Math.cos(a0)*r1,m+Math.sin(a0)*r1,m+Math.cos(a0+.07)*r1,m+Math.sin(a0+.07)*r1);c.arc(m,m,r1,a0+.07,a1-.07);c.quadraticCurveTo(m+Math.cos(a1)*r1,m+Math.sin(a1)*r1,m+Math.cos(a1)*r1*.94,m+Math.sin(a1)*r1*.94);c.closePath();c.fillStyle=bump?'#808080':'#ee7606';c.fill();c.clip();
+   for(let k=0;k<130;k++){const a=rr(a0,a1),d=rr(.15,.86)*m,L=rr(.08,.2)*m;c.save();c.translate(m+Math.cos(a)*d,m+Math.sin(a)*d);c.rotate(a);const v=R();c.fillStyle=bump?`rgba(${v<.5?0:255},${v<.5?0:255},${v<.5?0:255},.3)`:(v<.4?'rgba(255,186,70,.42)':v<.75?'rgba(228,98,4,.35)':'rgba(255,214,120,.35)');c.beginPath();c.ellipse(0,0,L,m*.018,0,0,7);c.fill();c.restore()}c.restore()}};
+ const fm=mat({map:canvas(1024,1024,face(0)),normalMap:normalFrom(1024,1024,face(1),2.2),roughness:.2,clearcoat:.7,clearcoatRoughness:.12});
+ G.add(mesh(new T.CircleGeometry(r*.985,120),fm,[0,0,.002]));
+ const peel=mat({color:'#f08a14',roughness:.42,normalMap:normalFrom(1024,1024,(c,w,h)=>noise(c,w,h,[[7000,2,5,.4]]),1.4)});
+ const s=new T.SphereGeometry(r,120,80,0,Math.PI*2,0,Math.PI/2);G.add(mesh(s,peel,[0,0,0],[-Math.PI/2,0,0]));return G}
+function rice(G,cx,cz,n,s){const m=mat({color:'#e6d9ba',roughness:.42}),g=new T.SphereGeometry(1,20,14);for(let i=0;i<n;i++){const a=R()*7,d=Math.pow(R(),.75)*s,x=mesh(g,m,[cx+Math.cos(a)*d*1.5,.0165+(d<s*.4?R()*.045:0),cz+Math.sin(a)*d],[0,R()*7,rr(-.1,.1)]);x.scale.set(rr(.062,.08),.0165,.018);G.add(x)}}
+function drops(G,y,list){const m=mat({roughness:0,transmission:1,ior:1.4,attenuationColor:new T.Color('#f0981e'),attenuationDistance:.25,thickness:.2});for(const [x,z,r] of list){const g=new T.SphereGeometry(r,64,40);const d=mesh(g,m,[x,y+r*.18,z]);d.scale.y=.36;G.add(d)}}
+function palm(){const G=new T.Group(),m=mat({color:'#244a22',side:T.DoubleSide});const s=new T.Shape();s.moveTo(0,0);s.quadraticCurveTo(.5,.13,1,0);s.quadraticCurveTo(.5,-.13,0,0);const g=new T.ShapeGeometry(s,20);
+ for(let i=0;i<15;i++){const t=i/15;for(const d of [1,-1]){const L=1.9*Math.sin(Math.PI*(t*.8+.15))+.2,x=mesh(g,m,[0,t*4,0],[0,0,d>0?.55:Math.PI-.55]);x.scale.set(L,1.1,1);G.add(x)}}return G}
+function env(sun,pow,fill){const w=2048,h=1024,d=new Float32Array(w*h*4),v=new T.Vector3(),S=sun.clone().normalize(),B=new T.Vector3(1,.35,.35).normalize();
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){const th=(1-(y+.5)/h)*Math.PI,ph=((x+.5)/w-.5)*Math.PI*2;v.set(Math.cos(ph)*Math.sin(th),Math.cos(th),Math.sin(ph)*Math.sin(th));const i=(y*w+x)*4;
+  const up=v.y*.5+.5;let r=fill*(.55+.55*up),g=fill*(.53+.54*up),b=fill*(.5+.56*up);const k=T.MathUtils.smoothstep(v.dot(B),.86,.93)*2.6;r+=k;g+=k*.98;b+=k*.94;
+  const a=v.dot(S);const q=T.MathUtils.smoothstep(a,Math.cos(.031),Math.cos(.025))*pow*2.5;r+=q;g+=q*.88;b+=q*.72;d[i]=r;d[i+1]=g;d[i+2]=b;d[i+3]=1}
+ const t=new T.DataTexture(d,w,h,T.RGBAFormat,T.FloatType);t.mapping=T.EquirectangularReflectionMapping;t.minFilter=t.magFilter=T.LinearFilter;t.wrapS=T.RepeatWrapping;t.needsUpdate=true;return t}
+
+function build(name){const S=new T.Scene();const sun=new T.Vector3(-1.05,1.25,1.15);let W=1200,H=1500,wall='#e9b98a',cam=[0,1.9,9.2],look=[0,1.25,0],fov=24;
+ const add=(o,p,ry=0)=>{o.position.set(...p);o.rotation.y=ry;S.add(o);return o};
+ if(name=='serum'){add(plinth(1.15,.42,'#f0dcc2'),[0,0,0]);add(serum(),[-.08,.42,.1],.12);const o=orange();o.position.set(.72,.9,-.42);o.rotation.set(-.12,-.25,0);S.add(o);drops(S,0,[[-.75,1.75,.16],[-.45,1.98,.08],[-1.02,1.95,.055]])}
+ if(name=='sunscreen'){wall='#8fc3cf';add(plinth(1.0,.3,'#f6ead6'),[0,0,0]);add(tube(),[0,.3,.05],.16);look=[0,1.35,0];const b=mesh(new T.SphereGeometry(.3,80,60),mat({color:'#f29b2e',roughness:.5}),[1.2,.3,.75]);S.add(b)}
+ if(name=='soap'){wall='#b9c4a2';cam=[0,3.6,7.6];look=[0,.62,0];fov=22;add(plinth(1.25,.32,'#efe6d4'),[0,0,0]);const a=soap();a.position.set(0,.32,0);a.rotation.y=.28;S.add(a);const b=soap();b.position.set(.05,.785,-.03);b.rotation.y=-.2;S.add(b);rice(S,-.75,1.75,170,.42)}
+ if(name=='hero'){W=1800;H=1125;cam=[0,2.2,10.5];look=[0,1.2,0];fov=22;add(plinth(.98,.5,'#f0dcc2'),[-.05,0,-.25]);add(serum(),[-.05,.5,-.2],.05);add(tube(),[1.75,0,-.1],-.22);const a=soap();a.position.set(-1.72,0,.35);a.rotation.y=.42;S.add(a);const o=orange(.42);o.position.set(.72,.36,.95);o.rotation.set(-.35,-.2,0);S.add(o);rice(S,-1.35,1.6,110,.3);drops(S,0,[[.0,1.6,.12],[.25,1.78,.06]])}
+ // seamless backdrop
+ const c=[];for(const [x,y] of prof([[14,0],[-3.2,0,2.4],[-3.2,14]],40))c.push(new T.Vector2(x,y));const pos=[],idx=[],uv=[];c.forEach((p,i)=>{for(const s of [-20,20]){pos.push(s,p.y,p.x);uv.push(s/6,i/8)}if(i){const a=i*2;idx.push(a-2,a-1,a,a,a-1,a+1)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();S.add(new T.Mesh(g,mat({color:wall,roughness:.92,side:T.DoubleSide})));
+ // leaves between the sun and the wall, out of frame: only their shadow shows
+ const D=sun.clone().normalize();const place=(tx,ty,tz,dist,rot,s)=>{const p=palm();p.position.set(tx,ty,tz).addScaledVector(D,dist);p.lookAt(p.position.clone().add(D));p.rotateZ(rot);p.scale.setScalar(s);S.add(p)};
+ place(name=='hero'?3.6:2.4,name=='hero'?1.2:1.7,-3,name=='hero'?9:7.5,.75,.85);
+ S.environment=env(sun,name=='soap'?620:700,name=='sunscreen'?.75:.62);S.background=new T.Color(wall);
+ const C=new PhysicalCamera(fov,W/H,.1,100);C.position.set(...cam);C.lookAt(...look);C.updateMatrixWorld();C.fStop=2.2;C.focusDistance=C.position.distanceTo(new T.Vector3(0,look[1],.5));return {S,C,W,H}}
+
+window.start=async(name,scale=1)=>{const [nm,variant]=name.split(':');name=nm;await document.fonts.ready;const {S,C,W,H}=build(name);const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W*scale,H*scale);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=.74;document.body.appendChild(r.domElement);
+ const p=new WebGLPathTracer(r);p.tiles.set(2,2);p.bounces=9;p.transmissiveBounces=14;p.filterGlossyFactor=.6;p.multipleImportanceSampling=true;p.renderDelay=0;p.fadeDuration=0;p.minSamples=1;p.rasterizeScene=false;p.dynamicLowRes=false;p.textureSize.set(2048,2048);if(variant=='nocc')S.traverse(o=>{if(o.material)o.material.clearcoat=0});if(variant=='nonm')S.traverse(o=>{if(o.material)o.material.normalMap=null});if(variant=='nodof')C.fStop=1e6;p.setScene(S,C);
+ window.p=p;window.r=r;const loop=()=>{if(!window.__halt){p.renderSample();requestAnimationFrame(loop)}};loop();return [W,H]};
+
+window.finish=(sigma,thr)=>{window.__halt=true;const q=new FullScreenQuad(new DenoiseMaterial({map:p.target.texture,sigma,threshold:thr,kSigma:1}));r.setRenderTarget(null);r.autoClear=true;q.render(r);return r.domElement.toDataURL('image/png')};

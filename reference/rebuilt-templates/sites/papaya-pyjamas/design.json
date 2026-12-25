@@ -1,0 +1,66 @@
+{
+ "id": "papaya-pyjamas",
+ "group": "Fashion",
+ "order": 20,
+ "name": "Papaya Pyjamas",
+ "kind": "Printed pyjamas and nightwear for women, men and kids, with gifts and vouchers",
+ "fits": [
+  "sleepwear",
+  "batik dresses",
+  "kids clothes",
+  "bed linen",
+  "scarves and hijab",
+  "swimwear",
+  "gift boxes",
+  "towels and robes"
+ ],
+ "actions": [
+  "buy",
+  "quote",
+  "preorder",
+  "trade",
+  "notify"
+ ],
+ "added": [
+  "Order it as a gift: paper, ribbon, words for the card and the day",
+  "Pre-order a print that is still being sewn",
+  "Order for a hotel, spa, shop or wedding group",
+  "Tell me when it's back for sold-out prints",
+  "The four promises near the end became four things a customer can do",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A peach pyjama shop: full-screen slides, three tall products under tabs, big photo pairs with one narrow serif line, and a gift voucher corner.",
+ "style": [
+  "peach pink",
+  "narrow serif",
+  "big photo pairs",
+  "printed cloth",
+  "soft corners",
+  "tabs",
+  "slides",
+  "warm",
+  "white space"
+ ],
+ "tags": [
+  "pyjamas",
+  "nightwear",
+  "sleepwear",
+  "robe",
+  "print",
+  "gift",
+  "voucher",
+  "peach",
+  "serif",
+  "slideshow",
+  "baju tidur",
+  "piyama",
+  "kado",
+  "ชุดนอน",
+  "เสื้อคลุม",
+  "ของขวัญ"
+ ],
+ "feeling": "Cosy and cheerful, like opening a wrapped box on a Sunday morning.",
+ "voice": "Friendly and light. Names the print first, then the cloth.",
+ "layouts": 38,
+ "fonts": "Instrument Serif and Poppins, the same free Google fonts as the original"
+}

@@ -1,0 +1,65 @@
+{
+ "id": "quiet-dusk",
+ "group": "Home and furniture",
+ "order": 22,
+ "name": "Quiet Dusk",
+ "kind": "Home objects and furniture",
+ "fits": [
+  "home and tableware shop",
+  "candle maker",
+  "ceramics studio",
+  "gift shop",
+  "small furniture maker",
+  "kids' room shop"
+ ],
+ "actions": [
+  "buy",
+  "preorder",
+  "visit",
+  "trade",
+  "event",
+  "notify"
+ ],
+ "added": [
+  "Gifts for a whole team, with a form",
+  "Shop visit section and form",
+  "Order for a business form, from the Professionals link",
+  "Pre-order for furniture made after the order",
+  "Tell me when it's back on a sold-out clock",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A calm home shop: two dusky pictures side by side, big quiet letters, and rows of objects you can add to the cart in one tap.",
+ "style": [
+  "calm",
+  "Scandinavian",
+  "warm dusk photos",
+  "light serif",
+  "four columns",
+  "square corners",
+  "thin buttons",
+  "one deep wine red",
+  "off-white"
+ ],
+ "tags": [
+  "home",
+  "tableware",
+  "candles",
+  "furniture",
+  "gift card",
+  "kids",
+  "towels",
+  "lamp",
+  "peralatan rumah",
+  "lilin",
+  "hadiah",
+  "dekorasi rumah",
+  "ของแต่งบ้าน",
+  "เทียน",
+  "ของขวัญ",
+  "เฟอร์นิเจอร์"
+ ],
+ "feeling": "A set table, just before the guests come.",
+ "voice": "Quiet and short. Says what the thing is and where it could stand.",
+ "layouts": 45,
+ "fonts": "The original serif and sans > Marcellus and Inter Tight"
+}

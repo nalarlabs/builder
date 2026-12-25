@@ -1,0 +1,214 @@
+{
+ "id": "loud-frame",
+ "name": "Loud Frame",
+ "kind": "One bottled drink, plus a few branded goods",
+ "fits": [
+  "bottled coffee",
+  "cold brew",
+  "syrup and cordial",
+  "hot sauce",
+  "olive oil",
+  "perfume",
+  "candles",
+  "skincare with one hero product",
+  "craft chocolate",
+  "a small streetwear drop"
+ ],
+ "notGoodFor": [
+  "shops with more than about 20 products",
+  "price-drop and discount shops",
+  "shops with weak or mixed photos",
+  "formal or luxury brands that want to whisper"
+ ],
+ "actions": [
+  "buy",
+  "visit",
+  "reserve",
+  "preorder",
+  "event",
+  "trade",
+  "notify"
+ ],
+ "added": [
+  "Shop page, product pages for a drink, clothes and homeware, cart, checkout and thank-you page",
+  "Age question, only when the order has alcohol",
+  "Come and taste (visit)",
+  "Save a table",
+  "Pour a party (event)",
+  "Order for a business",
+  "Pre-order: Next Barrel",
+  "Tell me when it is back: Stripe Tee, sold out",
+  "A \"Join in\" column in the menu",
+  "Everything-at-once layout for the shop"
+ ],
+ "oneLine": "A bold one-page-feel shop for a single hero product. A thick bright frame runs around the whole screen, giant black capital letters are pushed to the far left and right, and the product stands in the middle while its story scrolls past.",
+ "summary": {
+  "en": "A bold one-page-feel shop for a single hero product. A thick bright frame runs around the whole screen, giant black capital letters are pushed to the far left and right, and the product stands in the middle while its story scrolls past.",
+  "id": "Toko yang berani untuk satu produk utama. Bingkai warna cerah mengelilingi layar, huruf kapital hitam yang sangat besar di kiri dan kanan, dan produk berdiri di tengah saat ceritanya digulir.",
+  "th": "ร้านที่โดดเด่นสำหรับสินค้าหลักชิ้นเดียว กรอบสีสดรอบหน้าจอ ตัวอักษรพิมพ์ใหญ่สีดำขนาดใหญ่ชิดซ้ายและขวา และสินค้าอยู่ตรงกลางขณะที่เรื่องราวเลื่อนผ่าน"
+ },
+ "style": [
+  "bold",
+  "loud",
+  "graphic",
+  "poster",
+  "bright frame",
+  "giant capitals",
+  "playful",
+  "square"
+ ],
+ "tags": [
+  "bold",
+  "loud",
+  "bright frame",
+  "thick border",
+  "green",
+  "big letters",
+  "huge text",
+  "capital letters",
+  "poster",
+  "graphic",
+  "brutalist",
+  "editorial",
+  "magazine",
+  "one product",
+  "single product",
+  "hero product",
+  "bottle",
+  "drink",
+  "rum",
+  "spirits",
+  "bar",
+  "cocktail",
+  "coffee",
+  "sauce",
+  "launch",
+  "drop",
+  "cool",
+  "young",
+  "confident",
+  "playful",
+  "scroll story",
+  "square",
+  "blocks",
+  "retro modern",
+  "berani",
+  "mencolok",
+  "bingkai tebal",
+  "hijau",
+  "huruf besar",
+  "poster",
+  "satu produk",
+  "botol",
+  "minuman",
+  "kopi",
+  "sambal",
+  "keren",
+  "anak muda",
+  "unik",
+  "kotak",
+  "modern",
+  "โดดเด่น",
+  "กล้า",
+  "กรอบหนา",
+  "สีเขียว",
+  "ตัวอักษรใหญ่",
+  "โปสเตอร์",
+  "สินค้าชิ้นเดียว",
+  "ขวด",
+  "เครื่องดื่ม",
+  "กาแฟ",
+  "ซอส",
+  "เท่",
+  "วัยรุ่น",
+  "ไม่เหมือนใคร",
+  "สี่เหลี่ยม",
+  "ทันสมัย"
+ ],
+ "feeling": "awake, curious, a bit cheeky, like a poster or a record sleeve, like a night with friends",
+ "voice": "Short, dry and warm. Says one true thing and stops.",
+ "character": {
+  "inOneLine": "A confident friend who throws good dinner parties",
+  "traits": [
+   "bold",
+   "confident",
+   "playful",
+   "graphic",
+   "a little strange",
+   "editorial"
+  ],
+  "isNot": [
+   "cute",
+   "soft",
+   "corporate",
+   "minimal and quiet",
+   "traditional"
+  ],
+  "scales": {
+   "quiet_loud": 5,
+   "serious_playful": 3,
+   "classic_modern": 4,
+   "cheap_premium": 4,
+   "simple_busy": 2,
+   "cold_warm": 3
+  }
+ },
+ "look": {
+  "colour": {
+   "role": "One very bright colour as a frame, black text, one quiet paper colour. Nothing else competes.",
+   "original": {
+    "primary": "#0daf1e",
+    "accent": "#e3ddc2",
+    "background": "#faf6e6",
+    "text": "#101010",
+    "sale": "#b3261e"
+   },
+   "words": [
+    "bright green",
+    "cream",
+    "black",
+    "high contrast",
+    "colour block"
+   ],
+   "changeable": true,
+   "howToChange": "site.js, palettes. The caps and cubes in the photos follow the main colour."
+  },
+  "shape": [
+   "square corners everywhere",
+   "thick frame",
+   "straight thin lines between columns",
+   "cube as the brand object",
+   "three equal columns"
+  ],
+  "type": {
+   "headline": "Archivo, narrow, heavy, all capitals, very large",
+   "text": "Libre Baskerville, a bookish serif",
+   "labels": "Sometype Mono, small capitals like a receipt",
+   "needsForThai": "Archivo and Sometype Mono have no Thai letters. Pick Thai fonts before using this for a Thai shop."
+  },
+  "photos": [
+   "one product, close and large",
+   "strong side light",
+   "plain coloured backdrops: mustard, olive, dark grey, green",
+   "square and portrait crops that touch each other with no gaps"
+  ],
+  "space": "Large empty areas between dense moments",
+  "motion": [
+   "headline words stick to the bottom of the screen, then settle",
+   "a small object turns in the middle as you scroll",
+   "a slow running text strip",
+   "words pile up at the top"
+  ],
+  "signature": [
+   "bright frame around the whole screen",
+   "headline split to the far left and right",
+   "black name tab at the top centre",
+   "product fixed in the middle while columns move",
+   "giant shop name in the footer"
+  ]
+ },
+ "layouts": 25,
+ "fonts": "Close free matches: Archivo (narrow) for headlines, Libre Baskerville for text, Sometype Mono for labels",
+ "group": "Food and drink",
+ "order": 1
+}

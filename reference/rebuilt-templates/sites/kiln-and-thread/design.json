@@ -1,0 +1,70 @@
+{
+ "id": "kiln-and-thread",
+ "name": "Kiln and Thread",
+ "kind": "Ceramics workshop with a shop and classes",
+ "fits": [
+  "ceramics studio",
+  "craft workshop",
+  "candle maker",
+  "lamp or furniture maker",
+  "cooking or art classes",
+  "small gallery",
+  "tableware for restaurants"
+ ],
+ "actions": [
+  "book",
+  "buy",
+  "quote",
+  "visit",
+  "trade",
+  "event",
+  "notify"
+ ],
+ "added": [
+  "Book a class: class, people, day and time",
+  "Ask for your own piece (custom request)",
+  "Visit the workshop with day and time",
+  "Order for a restaurant",
+  "Plan a group class",
+  "Tell me when it's back on a sold-out jar",
+  "Four ways to start, a list near the end of the home page",
+  "Main action in the top bar",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A dark clay-brown shop with the name as wide as the page, a vase standing in front of it, and a ball that rides down a thin line as you scroll.",
+ "style": [
+  "dark",
+  "earthy",
+  "huge serif name",
+  "thin letters",
+  "pale blue on brown",
+  "scattered photos",
+  "scroll motion",
+  "thin pill buttons",
+  "calm"
+ ],
+ "tags": [
+  "ceramics",
+  "pottery",
+  "vase",
+  "tableware",
+  "3d printed",
+  "workshop",
+  "classes",
+  "handmade",
+  "keramik",
+  "gerabah",
+  "kelas keramik",
+  "kerajinan tangan",
+  "เซรามิก",
+  "เครื่องปั้นดินเผา",
+  "เวิร์กช็อป",
+  "งานแฮนด์เมด"
+ ],
+ "feeling": "Like stepping into a quiet workshop on a warm afternoon.",
+ "voice": "Warm and plain, a little dry. Talks about clay, hands and time, and does not oversell.",
+ "layouts": 42,
+ "fonts": "Elgoc > Gloock (name, titles) and Newsreader Light at its largest cut (thin headings); Inter stays Inter",
+ "group": "Home and furniture",
+ "order": 19
+}

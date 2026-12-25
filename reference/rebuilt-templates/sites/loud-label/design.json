@@ -1,0 +1,72 @@
+{
+ "id": "loud-label",
+ "name": "Loud Label",
+ "group": "Music and fans",
+ "order": 25,
+ "kind": "Music label with news and a merch shop",
+ "fits": [
+  "music label",
+  "band merch",
+  "record shop",
+  "event organiser",
+  "streetwear drops",
+  "podcast or creator merch"
+ ],
+ "actions": [
+  "buy",
+  "preorder",
+  "reserve",
+  "event",
+  "trade",
+  "quote",
+  "notify"
+ ],
+ "added": [
+  "Guest list request with night, day and number of people",
+  "Book an artist for an event",
+  "Pre-order a record or box set",
+  "Tell me when it's back for sold out pieces",
+  "Order for a shop",
+  "Size choice on clothes",
+  "Search over the whole shop",
+  "A page for each news story"
+ ],
+ "oneLine": "A black and white label home: full-screen slides, very wide heavy letters, a merch row, a news mosaic and a moving row of posts.",
+ "style": [
+  "loud",
+  "black and white",
+  "very wide letters",
+  "full-screen photos",
+  "rounded pills",
+  "light grey tiles",
+  "moving rows",
+  "capitals"
+ ],
+ "tags": [
+  "music",
+  "label",
+  "band",
+  "merch",
+  "vinyl",
+  "cassette",
+  "records",
+  "concert",
+  "guest list",
+  "streetwear",
+  "musik",
+  "kaset",
+  "piringan hitam",
+  "merchandise band",
+  "kaos band",
+  "tiket konser",
+  "เพลง",
+  "ค่ายเพลง",
+  "แผ่นเสียง",
+  "เสื้อวง",
+  "คอนเสิร์ต"
+ ],
+ "feeling": "Like standing in front of a big screen just before the show starts.",
+ "voice": "Loud headline, short facts, no fuss.",
+ "layouts": 25,
+ "fonts": "Original extra-wide heavy grotesk > Archivo at its widest; original text grotesk > Inter Tight"
+}

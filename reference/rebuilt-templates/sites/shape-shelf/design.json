@@ -1,0 +1,70 @@
+{
+ "id": "shape-shelf",
+ "name": "Shape Shelf",
+ "kind": "A one-person interior design and styling studio with a small shop",
+ "fits": [
+  "architect or furniture maker",
+  "event and flower stylist",
+  "photographer",
+  "ceramic or craft studio with classes",
+  "paint and wallpaper shop",
+  "small gallery",
+  "beauty or hair studio that works by appointment"
+ ],
+ "actions": [
+  "book",
+  "quote",
+  "visit",
+  "buy"
+ ],
+ "added": [
+  "Page: book a first talk (topic, day, time, where)",
+  "Page: ask price for a room",
+  "Page: visit the studio",
+  "Cart and thank-you pages in the same style",
+  "Home section with three ways to start",
+  "Main button beside the first text",
+  "Price question at the end of every project",
+  "Tell me when it's back, on sold-out goods",
+  "Filters for projects"
+ ],
+ "oneLine": "A white page where rooms, circles, half circles and thin bars stand in one row like things on a shelf, tied together by a tall coffee-brown band.",
+ "style": [
+  "airy",
+  "playful shapes",
+  "pastel",
+  "editorial",
+  "delicate wide serif",
+  "scattered photos",
+  "sideways titles",
+  "thin pill buttons"
+ ],
+ "tags": [
+  "interior design",
+  "home styling",
+  "portfolio",
+  "studio",
+  "circles",
+  "half circle",
+  "geometric",
+  "pastel",
+  "pistachio",
+  "white space",
+  "appointment",
+  "small shop",
+  "desain interior",
+  "jasa interior rumah",
+  "warna pastel",
+  "portofolio desain",
+  "ออกแบบภายใน",
+  "ตกแต่งบ้าน",
+  "สีพาสเทล",
+  "พอร์ตโฟลิโอ"
+ ],
+ "feeling": "Light, curious and personal, like visiting the home of a friend with very good taste",
+ "voice": "First person, warm, short sentences, a small joke now and then. No big claims.",
+ "layouts": 24,
+ "fonts": "Velour > Trirong (has Thai), Utendo > Urbanist",
+ "group": "Services",
+ "order": 7
+}

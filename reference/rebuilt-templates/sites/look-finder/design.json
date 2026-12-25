@@ -1,0 +1,67 @@
+{
+ "id": "look-finder",
+ "group": "Fashion",
+ "order": 30,
+ "name": "Look Finder",
+ "kind": "Clothes shop with many makers, where people can also describe a look and have it found",
+ "fits": [
+  "second-hand and vintage clothes",
+  "personal shopper",
+  "multi-brand fashion shop",
+  "shoe shop",
+  "bag shop",
+  "reseller who finds things on request",
+  "homeware from many makers"
+ ],
+ "actions": [
+  "quote",
+  "buy",
+  "visit",
+  "preorder",
+  "notify"
+ ],
+ "added": [
+  "Show us a look: a request form instead of the original's photo upload",
+  "Styling hour: a booking page, plus one section on the home page",
+  "Tell me when it's back",
+  "Pre-order for pieces made after ordering",
+  "Cart, order and thank-you pages",
+  "A list page, a product page and a how-it-works page of our own",
+  "Add to cart and choose size on the cards"
+ ],
+ "oneLine": "A bright clothes finder: six small outfit pictures beside one big line, a numbered list of price cuts, and long rows of cut-out clothes with price pills.",
+ "style": [
+  "white and pale grey",
+  "rounded panels",
+  "one bold italic word",
+  "cut-out clothes",
+  "price pills",
+  "pink sale badge",
+  "numbered list",
+  "black footer"
+ ],
+ "tags": [
+  "fashion",
+  "clothes",
+  "outfit",
+  "stylist",
+  "personal shopper",
+  "multi brand",
+  "sale",
+  "discount",
+  "marketplace",
+  "jeans",
+  "baju",
+  "diskon",
+  "jasa titip",
+  "gaya",
+  "เสื้อผ้า",
+  "ลดราคา",
+  "สไตล์",
+  "แฟชั่น"
+ ],
+ "feeling": "Quick, clean and helpful, like a tidy search page that knows clothes.",
+ "voice": "Short and direct. Says what happens next.",
+ "layouts": 28,
+ "fonts": "Mona Sans, Montserrat, Inter and Manrope > the same four, from Google Fonts"
+}

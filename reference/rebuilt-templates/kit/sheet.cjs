@@ -1,0 +1,5 @@
+// node kit/sheet.cjs <id> ... : one overview picture of the captures, a row per site (4 screens of the home page and the phone) -> shots/captures-1.jpg, -2.jpg ... (6 sites each)
+const sharp=require('sharp'),fs=require('fs'),path=require('path'),R=path.join(__dirname,'..'),ids=process.argv.slice(2),W=380,H=250;fs.mkdirSync(R+'/shots',{recursive:true});
+(async()=>{for(let n=0;n*6<ids.length;n++){const part=ids.slice(n*6,n*6+6),p=[];for(const[y,id]of part.entries()){const D=`${R}/.captures/${id}`,see=fs.existsSync(D)?fs.readdirSync(D).filter(f=>f.startsWith('home-see-')).sort():[],k=see.length,f=['home-top.jpg',...[.25,.5,.8].map(t=>see[Math.floor(k*t)]),'phone-top.jpg'];
+ for(const[x,g]of f.entries())if(g&&fs.existsSync(D+'/'+g))p.push({input:await sharp(D+'/'+g).resize({width:W,height:H,fit:'cover',position:'top'}).toBuffer(),left:x*(W+8),top:y*(H+8)})}
+ const o=`shots/captures-${n+1}.jpg`;await sharp({create:{width:5*(W+8),height:part.length*(H+8),channels:3,background:'#888'}}).composite(p).jpeg({quality:82}).toFile(R+'/'+o);console.log(o,part.join(' '))}})()

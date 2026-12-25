@@ -1,0 +1,65 @@
+{
+ "id": "low-light",
+ "name": "Low Light",
+ "kind": "Made-to-order outdoor furniture",
+ "fits": [
+  "custom furniture maker",
+  "sofa and cushion workshop",
+  "ceramics studio",
+  "slow fashion made to order",
+  "villa or homestay",
+  "spa"
+ ],
+ "actions": [
+  "preorder",
+  "visit",
+  "sample",
+  "trade",
+  "notify",
+  "buy"
+ ],
+ "added": [
+  "Showroom visit section and form",
+  "Fabric sample order form, up to 4 fabrics",
+  "Pre-order form that keeps the chosen fabric and timber",
+  "Order for a business form",
+  "Tell me when it's back on a sold-out piece",
+  "Main action in the top bar",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A quiet furniture shop with a dark evening opening, small calm letters, big photos and a lot of empty space.",
+ "style": [
+  "quiet",
+  "cinematic",
+  "warm",
+  "spacious",
+  "small type",
+  "square photos",
+  "thin pill buttons",
+  "cream"
+ ],
+ "tags": [
+  "furniture",
+  "outdoor",
+  "hammock",
+  "bean bag",
+  "made to order",
+  "pre-order",
+  "showroom",
+  "fabric samples",
+  "mebel",
+  "furnitur taman",
+  "pesan dulu",
+  "kursi santai",
+  "เฟอร์นิเจอร์",
+  "สั่งทำ",
+  "เปลญวน",
+  "โชว์รูม"
+ ],
+ "feeling": "Late afternoon, nobody in a hurry.",
+ "voice": "Calm, short and plain. One true thing, then stop.",
+ "layouts": 30,
+ "fonts": "PP Neue Montreal > Inter Tight",
+ "group": "Home and furniture",
+ "order": 14
+}

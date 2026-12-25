@@ -1,0 +1,60 @@
+(()=>{
+const SZ=['XS','S','M','L','XL'],SZM=['S','M','L','XL'],KID=['2-3 years','4-5 years','6-7 years','8-9 years'];
+const I=(id,cat,style,fabric,name,price,text,more={})=>({id,cat,style,fabric,name,price,img:'photos/'+id+'.webp',text,options:[{name:'Size',values:cat==='men'?SZM:cat==='kids'?KID:SZ}],...more});
+const set='A button-up shirt with piping and a chest pocket, and wide trousers with an elastic waist and a cord.';
+const items=[
+ I('papaya','women','Short sleeves','Cotton','Papaya Tree Cotton Short Sleeve Pyjama Set',1490,'Halved papayas and long leaves on a dusty blue. '+set,{best:1,print:'Fruit',tone:'Blue'}),
+ I('kamboja','women','Long sleeves','Cotton','Frangipani Cotton Long Pyjama Set',1690,'Red frangipani, leaves and small berries on warm cream. '+set,{best:1,print:'Flowers',tone:'Cream'}),
+ I('night','women','Long sleeves','Satin','Night Garden Satin Long Sleeve Pyjama Set',1790,'Red and pink flowers on a blue that is almost black. '+set,{best:1,was:2250,print:'Flowers',tone:'Navy'}),
+ I('koi','women','Short sleeves','Satin','Pink Koi Satin Boxy Pyjama Set',1590,'Pale koi swimming in every direction on hot pink. '+set,{best:1,print:'Animals',tone:'Pink'}),
+ I('stripe','women','Long sleeves','Linen blend','Rose Stripe Linen Blend Pyjama Set',1890,'Narrow rose stripes on soft white. The linen feels dry and cool, and it creases. '+set,{linen:1,isNew:1,print:'Stripes and checks',tone:'Pink'}),
+ I('lemon','women','Nightdress','Cotton','Lemon Grove Cotton Nightdress',1390,'Lemons and white blossom on pale blue. A loose dress with short sleeves and a round neck.',{best:1,isNew:1,print:'Fruit',tone:'Blue'}),
+ I('argyle','women','Long sleeves','Cotton','Raspberry Harlequin Cotton Pyjama Set',1690,'Big diamonds in raspberry, pink and wine. '+set,{soldOut:true,best:1,print:'Stripes and checks',tone:'Red'}),
+ I('fern','women','Long sleeves','Satin','Fern and Feather Satin Pyjama Set',1890,'Rust and gold fronds with a blue eye here and there. '+set,{action:'preorder',ready:'about 5 weeks after you order',isNew:1,linen:1,print:'Animals',tone:'Brown'}),
+ I('robe','women','Robe','Velvet','Plum Velvet Robe with Striped Lining',2690,'A long robe in plum velvet. The collar is striped cotton and the belt ties at the waist.',{isNew:1,print:'Plain',tone:'Purple',options:[{name:'Size',values:['S to M','L to XL']}]}),
+ I('frond','men','Long sleeves','Cotton','Cobalt Frond Cotton Pyjama Set',1790,'Pale fronds on cobalt blue with tan piping. '+set,{isNew:1,print:'Animals',tone:'Blue'}),
+ I('check','kids','Long sleeves','Brushed cotton','Kids Orchard Check Brushed Cotton Pyjamas',990,'Orange and green checks with a plain green collar. Soft on the inside. '+set,{isNew:1,print:'Stripes and checks',tone:'Green'}),
+ I('papaya-plum','women','Short sleeves','Cotton','Papaya Tree in Plum Cotton Short Sleeve Set',1490,'The papaya print again, on a deep plum. '+set,{print:'Fruit',tone:'Purple'}),
+ I('koi-blue','women','Short sleeves','Satin','Blue Koi Satin Boxy Pyjama Set',1290,'The koi print on lake blue. '+set,{was:1590,linen:1,print:'Animals',tone:'Blue'}),
+ I('frond-green','men','Long sleeves','Cotton','Bottle Green Frond Cotton Pyjama Set',1790,'The frond print on bottle green, with tan piping. '+set,{print:'Animals',tone:'Green'}),
+ I('rose-shirt','women','Sleep shirt','Cotton','Rose Pinstripe Cotton Sleep Shirt',1190,'Only the shirt, for people who sleep in one. Rose stripes, small buttons, a proper collar.',{print:'Stripes and checks',tone:'Pink'}),
+ I('garden-shirt','men','Sleep shirt','Cotton','Garden Party Cotton Sleep Shirt',990,'Big white and orange flowers on green. Only the shirt.',{was:1190,print:'Flowers',tone:'Green'}),
+ {id:'voucher',cat:'gifts',style:'Gift',fabric:'Card',name:'Nalar Gift Voucher',price:500,priceText:'from ฿500',img:'photos/voucher.webp',text:'For someone whose size you do not know. They choose the print and the size themselves.',options:[{name:'Value',values:['500 baht','1000 baht','2000 baht']}],print:'Flowers',tone:'Red'},
+ {id:'box',cat:'gifts',style:'Gift',fabric:'Paper',name:'Gift Box with Paper and Ribbon',price:190,img:'photos/box.webp',text:'A flat box, one sheet of our printed paper and a green ribbon. It holds two pyjama sets.',print:'Plain',tone:'Pink'}];
+items.find(i=>i.id==='voucher').prices={'Value: 500 baht':500,'Value: 1000 baht':1000,'Value: 2000 baht':2000};
+const F='https://fonts.googleapis.com/css2?family=';
+window.SITE={id:'papaya-pyjamas',name:'Nalar',currency:'฿',main:'buy',actions:['buy','quote','preorder','trade','notify'],
+ acts:{buy:{label:'Shop pyjamas',short:'Shop'},
+  quote:{label:'Order it as a gift',short:'Gift order',item:'Order as a gift',title:'Order it as a gift',intro:'We fold it, wrap it in our own paper and write your words on the card. The shop confirms the price and the day in chat.',itemLabel:'What is inside?',fields:['item',{id:'paper',label:'Paper and ribbon',type:'choice',need:true,values:[{name:'Pink party, green ribbon',img:'photos/paper-party.webp'},{name:'Red stripe, wine ribbon',img:'photos/paper-stripe.webp'},{name:'Plain cream, green ribbon',img:'photos/paper-cream.webp'}]},{id:'card',label:'Words for the card',type:'area'},'day','name','phone'],send:'Ask for this gift'},
+  preorder:{label:'Pre-order a new print',item:'Pre-order',title:'Pre-order a new print',intro:'This print is being sewn now. Choose your size and we keep one for you. The shop confirms the price and the date in chat.',fields:['item','options','qty','how','name','phone','note']},
+  trade:{label:'Order for a hotel or shop',title:'For hotels, spas and shops',intro:'Matching sets for guests, a wedding party or your own shelves. We answer with a price in chat.',itemLabel:'Which prints do you like?',fields:['business','items','amount','when','name','phone','note'],send:'Ask for a group price'},
+  notify:{intro:'Leave your size and your number. The shop writes to you when this print is back on the rail.'}},
+ palettes:[{id:'original',name:'Peach and Cream',primary:'#f2c1ae',accent:'#f9eee6',background:'#ffffff',text:'#1d1d1b',sale:'#d5200f'},
+  {id:'tn-koi',name:'Koi Pond',primary:'#f29bbd',accent:'#fdebf1',background:'#ffffff',text:'#3a0f26',sale:'#b3133f'},
+  {id:'tn-lemon',name:'Lemon Grove',primary:'#f5d565',accent:'#eef4f3',background:'#fffefa',text:'#1f2d2b',sale:'#b23a12'},
+  {id:'tn-papaya',name:'Papaya and Sea',primary:'#a9c6c6',accent:'#fbeadb',background:'#fffdf9',text:'#1d2c30',sale:'#b93c14'},
+  {id:'tn-plum',name:'Plum Velvet',primary:'#5b2545',accent:'#f6e8e6',background:'#fffaf8',text:'#2c1022',sale:'#b3202a'},
+  {id:'tn-night',name:'Night Garden',primary:'#e77f92',accent:'#2a2a3f',background:'#1b1b2a',text:'#f8ece6',sale:'#ff9c8c'}],
+ derive:(p,h)=>{const calm=h.contrast(p.accent,p.background)<1.5,cream=calm?p.accent:h.mix(p.background,p.accent,.22),pale=h.original?'#f7f8ea':h.mix(p.background,p.primary,.14),onC1=h.readable(p.primary,p.text,p.background),tip=h.contrast(p.primary,p.text)>3?p.text:h.contrast(p.primary,p.background)>3?p.background:onC1;
+  return{cream,'on-cream':h.readable(cream,p.text),'cream-muted':h.fade(h.readable(cream,p.text),cream,.25),pale,'on-pale':h.readable(pale,p.text),'c1-soft':h.fade(onC1,p.primary,.2),'c1-line':h.mix(p.primary,onC1,.28),'c1-hover':h.mix(p.primary,onC1,.10),tip,'on-tip':h.original?p.background:h.readable(tip,p.primary,p.background),'inv-hover':h.mix(p.text,p.background,.18),chip:p.sale,'on-chip':h.readable(p.sale,'#ffffff'),photo:'#ffffff','photo-back':h.original?'#3b2a22':h.mix(p.text,'#1a1210',.75)}},
+ fonts:[{id:'original',name:'Narrow serif',head:"'Instrument Serif',Georgia,serif",body:"'Poppins',sans-serif",href:F+'Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;700&display=swap'},
+  {id:'book',name:'Old book',head:"'Gupter',Georgia,serif",body:"'Karla',sans-serif",href:F+'Gupter:wght@400&family=Karla:wght@400;500;700&display=swap'},
+  {id:'thai',name:'Narrow serif (Thai ready)',head:"'Noto Serif Thai',serif",body:"'IBM Plex Sans Thai',sans-serif",href:F+'Noto+Serif+Thai:wdth,wght@75,400&family=IBM+Plex+Sans+Thai:wght@400;500;700&display=swap'}],
+ blocks:{top:{name:'Menu bar',layouts:[{id:'original',name:'Name on the left'},{id:'centre',name:'Name in the middle'}]},
+  hero:{name:'Opening slides',layouts:[{id:'original',name:'Full screen photo'},{id:'split',name:'Words beside the photo'},{id:'frame',name:'Framed, words at the bottom'}]},
+  rows:{name:'Product row with tabs',layouts:[{id:'original',name:'Three across, slides'},{id:'grid',name:'Grid of four'},{id:'panel',name:'On a cream panel'}]},
+  kinds:{name:'Collections',layouts:[{id:'original',name:'Four with labels'},{id:'names',name:'Big names, small photos'},{id:'lead',name:'One large, three small'}]},
+  pair:{name:'Two big photos',layouts:[{id:'original',name:'Edge to edge'},{id:'under',name:'Words under the photos'},{id:'uneven',name:'One wide, one narrow'}]},
+  story:{name:'Large text',layouts:[{id:'original',name:'Left, full width'},{id:'centre',name:'In the middle'},{id:'side',name:'Label at the side'}]},
+  voucher:{name:'Gift voucher',layouts:[{id:'original',name:'Photo left'},{id:'swap',name:'Photo right'},{id:'colour',name:'On the main colour'}]},
+  two:{name:'Two banners',layouts:[{id:'original',name:'With a margin'},{id:'full',name:'Edge to edge'},{id:'low',name:'Words at the bottom'}]},
+  duo:{name:'Who we are',layouts:[{id:'original',name:'Colour and photo'},{id:'swap',name:'Photo first'},{id:'card',name:'Card on the photo'}]},
+  join:{name:'Community',layouts:[{id:'original',name:'In the middle'},{id:'band',name:'Colour band'},{id:'row',name:'Words and button in a row'}]},
+  perks:{name:'Four ways we help',layouts:[{id:'original',name:'Four in a row'},{id:'lines',name:'Lines'},{id:'cards',name:'Cards'}]},
+  foot:{name:'Bottom of the page',layouts:[{id:'original',name:'Links and sign-up'},{id:'big',name:'Large name first'}]},
+  head:{name:'Heading',layouts:[]},goods:{name:'Products',layouts:[{id:'original',name:'Four across'},{id:'three',name:'Three across'}]},
+  detail:{name:'Product',layouts:[{id:'original',name:'Photos left'},{id:'right',name:'Photos right'}]},about:{name:'Description',layouts:[]},more:{name:'Recommended',layouts:[]},say:{name:'Large sentence',layouts:[]},proud:{name:'Wide photo',layouts:[]},three:{name:'Three photos',layouts:[]},
+  cover:{name:'Opening',layouts:[]},began:{name:'How it began',layouts:[]},now:{name:'Now',layouts:[]},team:{name:'The team',layouts:[]},mission:{name:'Mission',layouts:[]},faq:{name:'Questions',layouts:[]},special:{name:'Someone special',layouts:[]}},
+ items,openDays:[1,2,3,4,5,6],hours:[10,18],actImage:'photos/gifts.webp',
+ ready(K){window.UI&&UI.ready(K)}};
+})();
