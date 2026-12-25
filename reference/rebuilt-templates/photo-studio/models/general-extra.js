@@ -23,7 +23,7 @@ function n3(x,y,z){const i=Math.floor(x),j=Math.floor(y),k=Math.floor(z),f=t=>t*
 const fbm=(x,y,z,o=3)=>{let s=0,a=.5;for(let i=0;i<o;i++){s+=a*n3(x,y,z);x*=2.03;y*=2.03;z*=2.03;a*=.5}return s};
 
 // ---- many small pieces merged into one mesh, coloured per vertex ----
-function blow({pinT,pucker,press,bar,zmax=0,Nu,Nv,init,du,dv,pressure,steps=260,iters=14,sealB=0,sealT=0,mirror,pinB=false,bend=.12,slack=.012,sf=5,gravity=0,U,V:VV,zig=0,thick=.004,side=0,nf=0}){
+function blow({pinT,pucker,press,bar,zmax=0,Nu,Nv,init,du,dv,pressure,steps=260,iters=14,sealB=0,sealT=0,mirror,pinB=false,bend=.12,slack=.012,sf=5,gravity=0,U,V:VV,zig=0,thick=.004,ply=()=>1,side=0,nf=0}){
  const N=Nu*Nv,P=new Float32Array(N*3),Q=new Float32Array(N*3),F=new Float32Array(N*3),id=(i,j)=>j*Nu+((i%Nu)+Nu)%Nu;
  for(let j=0;j<Nv;j++)for(let i=0;i<Nu;i++){const p=init(i,j),a=id(i,j)*3;P[a]=p[0]+rr(-1,1)*.0006;P[a+1]=p[1];P[a+2]=p[2]+rr(-1,1)*.0006}Q.set(P);const X0=P.slice();
  const L=[],Ln=[],K=[],D=(a,b)=>Math.hypot(P[a*3]-P[b*3],P[a*3+1]-P[b*3+1],P[a*3+2]-P[b*3+2]);
@@ -33,7 +33,7 @@ function blow({pinT,pucker,press,bar,zmax=0,Nu,Nv,init,du,dv,pressure,steps=260,
   if(pinT)for(let a=(Nv-1)*Nu*3;a<N*3;a++)P[a]=X0[a];
   if(pinB)for(let i=0;i<Nu;i++){const a=i*3;P[a]=Q[a];P[a+1]=0;P[a+2]=Q[a+2]}
   for(let j=0;j<Nv;j++)if(j<sealB||j>=Nv-sealT)for(let i=0;i<Nu;i++){const m=mirror(i);if(m<i)continue;const a=id(i,j)*3,b=id(m,j)*3;const x=(P[a]+P[b])/2,y=(P[a+1]+P[b+1])/2,z=(P[a+2]+P[b+2])/2,s=m==i?0:thick;P[a]=P[b]=x;P[a+1]=P[b+1]=y;P[a+2]=z+s;P[b+2]=z-s}
-  if(bar)for(let j=Nv-sealT;j<Nv;j++){let y=0;for(let i=0;i<Nu;i++)y+=P[id(i,j)*3+1];y/=Nu;for(let i=0;i<Nu;i++){const a=id(i,j)*3;P[a]=X0[a];P[a+1]=y;P[a+2]*=.8;const m=mirror(i);P[a+2]=i<m?thick:i>m?-thick:0}}
+  if(bar)for(let j=Nv-sealT;j<Nv;j++){let y=0;for(let i=0;i<Nu;i++)y+=P[id(i,j)*3+1];y/=Nu;for(let i=0;i<Nu;i++){const a=id(i,j)*3;P[a]=X0[a];P[a+1]=y;P[a+2]*=.8;const m=mirror(i);P[a+2]=(i<m?thick:i>m?-thick:0)*ply(i)}}   // ply: folded-in sides lie between front and back
   if(side)for(let j=0;j<Nv;j++)for(let i=-side;i<=nf+side;i++){if(i>side&&i<nf-side)continue;const a=id(i,j)*3,e=Math.min(Math.abs(i),Math.abs(nf-i));P[a+2]=(i>0&&i<nf?1:-1)*(e?thick:0)}
   if(zmax)for(let a=2;a<N*3;a+=3){const q=Math.abs(P[a]);if(q>zmax*.7)P[a]=Math.sign(P[a])*(zmax*.7+zmax*.3*Math.tanh((q-zmax*.7)/(zmax*.3)))}};
  for(let s=0;s<steps;s++){const pr=pressure*Math.min(1,s/40);F.fill(0);
@@ -52,7 +52,7 @@ const ridge=v=>1-2*Math.min(1,Math.abs(v)*3.2);
 // gusseted, block-bottomed bag; front face is u .02 to .72, drawn in 1200 x 2250 units by front(c)
 function gusset(W,D,H,{pressure=.00007}={}){const nW=84,nD=46,Nu=2*(nW+nD),Nv=130,dv=H/(Nv-1),hs=[],ds=[];let y=0,pd=D/2;for(let j=0;j<Nv;j++){const s=j/(Nv-1),d=D/2*(1-sm(s,.56,.93)*.5-T.MathUtils.clamp((s-.56)/.37,0,1)*.5)+.0001;if(j)y+=Math.sqrt(Math.max(dv*dv*.2,dv*dv-(d-pd)**2));pd=d;hs.push(y);ds.push(d)}
  const init=(i,j)=>{const d=ds[j],g=Math.sqrt(Math.max(0,D*D/4-d*d))*.98,y=hs[j];let k=i;if(k<=nW)return [(k/nW-.5)*W,y,d];k-=nW;if(k<=nD){const t=k/nD*2-1;return [W/2-g*(1-Math.abs(t)),y,-t*d]}k-=nD;if(k<=nW)return [(.5-k/nW)*W,y,-d];k-=nW;const t=k/nD*2-1;return [-W/2+g*(1-Math.abs(t)),y,t*d]};
- return blow({Nu,Nv,init,pressure,press:(i,j)=>i<nW||(i>nW+nD&&i<2*nW+nD)?1:(j<34?.7:j<70?.15:-.12),bar:true,pucker:(i,j,x,y)=>{if(i>nW||j>Nv-11)return 0;const e=(Nv-11-j)*dv,s=Math.min(i,nW-i)*W/nW;return (.014*ridge(fbm(x*5,e*.8,1,2))*Math.exp(-e/.22)*sm(e,0,.06)+.011*ridge(fbm(y*3.2+(x>0?7:0),s*2.5,2,2))*Math.exp(-s/.2)+.01*ridge(fbm(x*1.3+y*1.1+3,y*1.7-x*.7,6,2))*sm(y,.1,.4)*.6)*sm(s,0,.04)*sm(y,0,.12)},steps:200,iters:14,sealT:10,mirror:i=>{if(i<=nW)return 2*nW+nD-i;if(i>=nW+nD&&i<=2*nW+nD)return 2*nW+nD-i;const m=i<nW+nD?2*nW+nD-i:Nu+2*nW+nD-i;return m},pinB:true,bend:.2,slack:.014,sf:4,gravity:.00012,U:i=>i<=nW?.02+i/nW*.7:.72+(i-nW)/(Nu-nW)*.28,V:j=>j/(Nv-1)})}
+ return blow({Nu,Nv,init,pressure,press:(i,j)=>i<nW||(i>nW+nD&&i<2*nW+nD)?1:(j<34?.7:j<70?.15:-.12),bar:true,ply:i=>i<=nW||(i>=nW+nD&&i<=2*nW+nD)?1:.35,pucker:(i,j,x,y)=>{if(i>nW||j>Nv-11)return 0;const e=(Nv-11-j)*dv,s=Math.min(i,nW-i)*W/nW;return (.014*ridge(fbm(x*5,e*.8,1,2))*Math.exp(-e/.22)*sm(e,0,.06)+.011*ridge(fbm(y*3.2+(x>0?7:0),s*2.5,2,2))*Math.exp(-s/.2)+.01*ridge(fbm(x*1.3+y*1.1+3,y*1.7-x*.7,6,2))*sm(y,.1,.4)*.6)*sm(s,0,.04)*sm(y,0,.12)},steps:200,iters:14,sealT:10,mirror:i=>{if(i<=nW)return 2*nW+nD-i;if(i>=nW+nD&&i<=2*nW+nD)return 2*nW+nD-i;const m=i<nW+nD?2*nW+nD-i:Nu+2*nW+nD-i;return m},pinB:true,bend:.2,slack:.014,sf:4,gravity:.00012,U:i=>i<=nW?.02+i/nW*.7:.72+(i-nW)/(Nu-nW)*.28,V:j=>j/(Nv-1)})}
 const front=(c,w,h,f)=>{c.save();c.translate(.02*w,0);c.scale(.7*w/1200,h/2250);f(c);c.restore()};
 // painted loose rice; bump=true gives the height picture
 function ricePaint(c,w,h,n,L,bump,rnd){c.fillStyle=bump?'#404040':'#b79f73';c.fillRect(0,0,w,h);for(let k=0;k<n;k++){const x=rnd()*w,y=rnd()*h,a=rnd()*7,l=L*(.8+.35*rnd()),q=l*.165,v=rnd();c.save();c.translate(x,y);c.rotate(a);

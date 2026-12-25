@@ -1,6 +1,6 @@
 // Nightwear for the "ref-papaya-pyjamas" page: pyjama sets, robe and nightdress on hangers, our own drawn prints, wrapped gifts, a voucher card.
 // The draped cloth of tunicHanging (modest.js) is cut again into shirts here: front opened to a V, lapels, piping, buttons, trousers below.
-import { T, RoundedBoxGeometry, mat, mesh, lathe, prof, canvas, normalFrom, noise, text, weave } from '../kit.js';
+import { T, RoundedBoxGeometry, mat, mesh, lathe, prof, canvas, normalFrom, noise, text, weave, underCloth } from '../kit.js';
 import { tunicHanging, hanger, woodMat } from './modest.js';
 import { rep, vn, fbm, clamp, ss, tint } from './clothes.js';
 const PI=Math.PI,TAU=PI*2,V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z),lerp=(a,b,t)=>a+(b-a)*t;
@@ -97,7 +97,7 @@ export function nightwear({kind='set',m,trim='#f7efe2',button='#f7efe2',lapel=nu
    const fo=(.042*Math.sin(x*17+s*2+seed+1.6*vn(x*2+seed,v*1.8))*(.35+.8*v)*(.6+.5*vn(x*3+seed*2,v*1.2))+.050*vn(x*3.4+seed*3+s,v*2.6+s)+.030*Math.pow(1-Math.abs(vn(x*3+v*4+seed,v*5-x*2+s)),4)*(1-.5*v))*(sn>=0?1:.7);
    return V(cx+x*(1+.02*vn(v*5+s,seed)),lerp(yt,yl,v)+.012*Math.sin(x*9)*v,-.075+z+(sn>=0?1:-1)*Math.max(-.02,fo)+o*(sn>=0?1:-1))};
    I.add(mesh(sheet(150,130,(a,b)=>{const p=f(a,b);return[p.x,p.y,p.z,p.x*(Math.cos(a*TAU)>=0?1:-1)+.31*s+(Math.cos(a*TAU)>=0?0:.4),-b*(yt-yl)]}),m));const r=v=>Array.from({length:80},(_,i)=>f(i/80,v,.001));I.add(pipe(r(1),.011,tm,true));I.add(pipe(r(.93),.0075,tm,true))}low=yl}
- I.add(hang(wood));const G=new T.Group();G.add(I);G.userData={low,hook:.36};return G}
+ {const cl=[...I.children];I.add(underCloth(hang(wood),cl))}const G=new T.Group();G.add(I);G.userData={low,hook:.36};return G}
 // ---------- gifts ----------
 const bowOf=(m,k=1,w=.13)=>{const G=new T.Group();for(const s of[-1,1]){G.add(ribbon([[0,.02,0],[s*.20*k,.20*k,.02],[s*.40*k,.17*k,.03],[s*.40*k,.02,.03],[s*.18*k,.0,.02],[0,.02,0]],w,m,{side:V(0,1.05,.8)}));G.add(ribbon([[0,.02,.02],[s*.14*k,.03,.14*k],[s*.27*k,.012,.32*k],[s*.36*k,.008,.46*k]],w*.95,m,{side:V(1,0,-.4*s)}))}const n=mesh(new T.SphereGeometry(.075*k,28,18),m,[0,.05,0]);n.scale.set(1,.8,1);G.add(n);return G};
 /** wrapped box, rests on y=0. paper = material whose map repeats once per unit */
