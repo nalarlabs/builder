@@ -2871,7 +2871,7 @@ window.TEMPLATES=[
    "Journal note page",
    "Cart and thank-you pages"
   ],
-  "oneLine": "A calm skincare shop on warm stone, with white rounded cards, large tight headings and one slanted word in each. Pictures are plain places, ready for real photos.",
+  "oneLine": "A calm skincare shop on warm stone, with white rounded cards, large tight headings and one slanted word in each. Warm photos of amber glass, stone and linen.",
   "style": [
    "calm",
    "editorial",
