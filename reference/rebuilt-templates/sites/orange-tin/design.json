@@ -1,0 +1,17 @@
+{
+ "id": "orange-tin",
+ "name": "Orange Tin",
+ "group": "Beauty",
+ "order": 35,
+ "kind": "Soap, creams and scrubs in drawn tins",
+ "fits": ["handmade soap", "body care", "face masks", "candles and home scent", "tea or biscuits in tins", "hand cream gifts", "craft workshops", "gift boxes"],
+ "actions": ["buy", "book", "quote", "trade", "preorder", "notify"],
+ "added": ["Workshop request that shows on its own page too, with a thank-you page", "Gift sets by request", "Order for a shop or hotel", "Tell me when it's back on a sold-out tin", "Pre-order for the next batch", "Search, saved products and price filter that work", "Bag, checkout and thank-you pages"],
+ "oneLine": "A bright shop for illustrated orange tins: a split photo opening, light lower-case headings with one serif italic word, and a workshop calendar right on the home page.",
+ "style": ["bright", "playful", "lower-case", "lots of white", "round buttons", "floating menu", "serif italic accent", "illustrated packaging", "orange"],
+ "tags": ["cosmetics", "body care", "soap", "scrub", "body cream", "tin", "illustration", "workshop", "masterclass", "calendar", "gift set", "small batch", "sabun", "lulur", "kosmetik", "perawatan tubuh", "kelas membuat sabun", "hampers", "สบู่", "สครับ", "ครีมทาผิว", "เวิร์กช็อป", "ของขวัญ"],
+ "feeling": "Like opening a drawer full of pretty tins: cheerful, clean and a little cheeky.",
+ "voice": "Lower-case, short and friendly. Says what a thing is and how to use it, with no promises about skin.",
+ "layouts": 35,
+ "fonts": "Onest with a custom serif italic > Onest with Source Serif 4 italic"
+}

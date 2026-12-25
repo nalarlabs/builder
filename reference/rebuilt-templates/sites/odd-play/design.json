@@ -1,0 +1,71 @@
+{
+ "id": "odd-play",
+ "group": "Kids and toys",
+ "order": 45,
+ "name": "Odd Play",
+ "kind": "Art tools and small furniture for children",
+ "fits": [
+  "toy shop",
+  "stationery and craft shop",
+  "children's clothes",
+  "picture books",
+  "art classes and workshops",
+  "small furniture maker",
+  "nursery or playroom supplier"
+ ],
+ "actions": [
+  "buy",
+  "book",
+  "trade",
+  "quote",
+  "visit",
+  "preorder",
+  "notify"
+ ],
+ "added": [
+  "Play sessions with a booking form",
+  "Order for a school",
+  "Gift wrap with a choice of paper and a card",
+  "Visit the shop",
+  "Pre-order for furniture",
+  "Tell me when it's back on a sold-out product",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A warm grey shop with one big friendly sentence, yellow pill buttons, plain light cards for the products, hand-drawn characters and a name that rolls in at the end.",
+ "style": [
+  "playful",
+  "warm grey",
+  "hand-drawn lines",
+  "pill buttons",
+  "big friendly letters",
+  "light cards",
+  "lots of air",
+  "rolling letters"
+ ],
+ "tags": [
+  "kids",
+  "children",
+  "toys",
+  "stationery",
+  "crayons",
+  "art supplies",
+  "craft",
+  "workshop",
+  "furniture",
+  "doodle",
+  "mainan anak",
+  "alat tulis",
+  "krayon",
+  "kelas menggambar",
+  "kado",
+  "ของเล่นเด็ก",
+  "เครื่องเขียน",
+  "สีเทียน",
+  "เวิร์กช็อป",
+  "เฟอร์นิเจอร์เด็ก"
+ ],
+ "feeling": "A quiet room with a big table and nobody saying stop.",
+ "voice": "Short, dry and kind. Talks to children and grown-ups in the same way.",
+ "layouts": 36,
+ "fonts": "Macan > Schibsted Grotesk, drawn letters > Delius Unicase"
+}
