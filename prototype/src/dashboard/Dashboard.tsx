@@ -1,5 +1,5 @@
 // Owner dashboard shell: left nav on laptop, bottom nav on phone, routes to each screen.
-import { Home as HomeIc, Package, ShoppingBag, Users, Settings as SettingsIc, CreditCard, ExternalLink, Pencil, AlertCircle, Lock } from 'lucide-react'
+import { Home as HomeIc, Box, ShoppingBag, Users, Settings as SettingsIc, CreditCard, ExternalLink, SquarePen, BadgeAlert, Lock } from '../ui/icons'
 import { useRoute, navigate } from '../lib/router'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
@@ -17,7 +17,7 @@ import './dashboard.css'
 
 const NAV = [
   { key: 'home', path: '/dashboard', icon: HomeIc, label: 'dash.nav.home' },
-  { key: 'products', path: '/dashboard/products', icon: Package, label: 'dash.nav.products' },
+  { key: 'products', path: '/dashboard/products', icon: Box, label: 'dash.nav.products' },
   { key: 'orders', path: '/dashboard/orders', icon: ShoppingBag, label: 'dash.nav.orders' },
   { key: 'customers', path: '/dashboard/customers', icon: Users, label: 'dash.nav.customers' },
   { key: 'settings', path: '/dashboard/settings', icon: SettingsIc, label: 'dash.nav.settings' },
@@ -79,13 +79,13 @@ export function Dashboard() {
           <span className="spacer hide-phone" />
           <span className="hide-phone"><ScreenLang compact withLabel /></span>
           <button className="btn btn-text btn-sm" onClick={viewStore}><ExternalLink size={14} />{t('dash.viewStore')}</button>
-          <button className="btn btn-secondary btn-sm btn-edit" onClick={() => navigate('/editor')}><Pencil size={14} />{t('core.editor')}</button>
+          <button className="btn btn-secondary btn-sm btn-edit" onClick={() => navigate('/editor')}><SquarePen size={14} />{t('core.editor')}</button>
         </header>
 
         <main className="d-content">
           {late >= 1 && late <= 14 && (
             <div className="d-banner calm" role="status">
-              <AlertCircle size={18} />
+              <BadgeAlert size={18} />
               <div className="body">
                 <b>{t('dash.late.dueTitle')}</b> {t('dash.late.dueText', { pay: payWord })}
                 <div className="acts"><button className="btn btn-primary btn-sm" onClick={() => navigate('/dashboard/plan')}>{t('dash.late.pay', { pay: payWord })}</button></div>
@@ -103,7 +103,7 @@ export function Dashboard() {
           )}
           {late >= 31 && (
             <div className="d-banner info" role="status">
-              <AlertCircle size={18} />
+              <BadgeAlert size={18} />
               <div className="body"><b>{t('dash.late.freeTitle')}</b> {t('dash.late.freeText')}
                 <div className="acts"><button className="btn btn-primary btn-sm" onClick={payNow}>{t('dash.late.restore')}</button></div>
               </div>

@@ -1,6 +1,6 @@
 // Settings for the store pages (product, cart, checkout): a few toggles and at most one short text per page.
 import { useState } from 'react'
-import { ChevronDown, ChevronRight, CreditCard, Home, ShoppingBag, ShoppingCart } from 'lucide-react'
+import { ChevronDown, ChevronRight, CreditCard, Home, ShoppingBag, ShoppingCart } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'

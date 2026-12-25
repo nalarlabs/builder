@@ -4,7 +4,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { WebGLPathTracer, PhysicalCamera, DenoiseMaterial } from 'three-gpu-pathtracer';
 export { T, RoundedBoxGeometry };
 let seed=7; export const reseed=n=>{seed=n}; export const R=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646}; export const rr=(a,b)=>a+(b-a)*R();
-export const mat=o=>new T.MeshPhysicalMaterial({roughness:.6,metalness:0,...o});
+export const mat=o=>{const m=new T.MeshPhysicalMaterial({roughness:.6,metalness:0,...o});window.onMat?.(m);return m}; // onMat: cycles/page.js notes which model a material belongs to
 export const mesh=(g,m,p=[0,0,0],r=[0,0,0])=>{const x=new T.Mesh(g,m);x.position.set(...p);x.rotation.set(...r);return x};
 export const lathe=(pts,n=160)=>new T.LatheGeometry(pts.map(p=>new T.Vector2(...p)),n);
 // rounded profile: corners [r,y,radius]
@@ -54,15 +54,42 @@ export function cloth({w,h,nx=80,ny=80,place,collide=()=>{},pin=()=>false,steps=
 // Woven-fabric normal map (tile it with texture.repeat).
 export function weave(px=1024,threads=128,k=1.6){const t=normalFrom(px,px,(g,w)=>{const s=w/threads;for(let y=0;y<threads;y++)for(let x=0;x<threads;x++){const up=(x+y)%2,v=(up?170:95)+rr(-22,22);g.fillStyle=`rgb(${v},${v},${v})`;g.fillRect(x*s,y*s,s,s);g.fillStyle='rgba(0,0,0,.35)';if(up)g.fillRect(x*s,y*s,s*.18,s);else g.fillRect(x*s,y*s,s,s*.18)}},k);t.wrapS=t.wrapT=T.RepeatWrapping;return t}
 
+// A hanger under cloth. Cloth and hanger are made apart, so the wood can come through a shoulder: this lowers, shortens and slims the arms until every garment mesh lies over them.
+// h = hanger group (its first child is the wood), cloth = the garment meshes, all in the same space as h.
+export function underCloth(h,cloth,gap=.007){const w=h.children[0],o=h.position,g=w.geometry=w.geometry.clone(),p=g.attributes.position,rings=new Map();
+ for(let i=0;i<p.count;i++){p.setXYZ(i,p.getX(i)+o.x,p.getY(i)+o.y,p.getZ(i)+o.z);const k=Math.round(p.getX(i)*1e4);rings.has(k)?rings.get(k).push(i):rings.set(k,[i])}
+ const b=new T.Box3().setFromBufferAttribute(p).expandByVector(new T.Vector3(.02,.16,.22)),B=.02,cells=new Map(),a=new T.Vector3(),v=[0,1,2].map(()=>new T.Vector3());
+ for(const root of cloth)root.traverse(m=>{if(!m.isMesh)return;m.updateMatrix();const M=new T.Matrix4();for(let q=m;q;q=q===root?null:q.parent){q.updateMatrix();M.premultiply(q.matrix)}
+  const c=m.geometry.attributes.position,x=m.geometry.index,n=x?x.count:c.count;for(let i=0;i<n;i+=3){for(let k=0;k<3;k++)v[k].fromBufferAttribute(c,x?x.getX(i+k):i+k).applyMatrix4(M);const X=v.map(q=>q.x),Y=v.map(q=>q.y),Z=v.map(q=>q.z);
+   if(Math.max(...X)<b.min.x||Math.min(...X)>b.max.x||Math.max(...Y)<b.min.y||Math.min(...Y)>b.max.y||Math.max(...Z)<b.min.z||Math.min(...Z)>b.max.z)continue;const t=v.map(q=>q.clone());for(let s=Math.floor(Math.min(...X)/B);s<=Math.floor(Math.max(...X)/B);s++)cells.has(s)?cells.get(s).push(t):cells.set(s,[t])}});
+ const ray=new T.Ray(),hit=(x,y,z,dy,dz)=>{ray.origin.set(x,y,z);const l=Math.hypot(dy,dz)||1;ray.direction.set(0,dy/l,dz/l);let best=9;for(const t of cells.get(Math.floor(x/B))||[]){const q=ray.intersectTriangle(t[0],t[1],t[2],false,a);if(q)best=Math.min(best,q.distanceTo(ray.origin))}return best};
+ const box=r=>{let y0=9,y1=-9,z0=9,z1=-9;for(const i of r){y0=Math.min(y0,p.getY(i));y1=Math.max(y1,p.getY(i));z0=Math.min(z0,p.getZ(i));z1=Math.max(z1,p.getZ(i))}return{y:(y0+y1)/2,z:(z0+z1)/2,hh:(y1-y0)/2}};
+ const smooth=(A,n,f)=>A.map((_,i)=>{let s=0,k=0;for(let j=-n;j<=n;j++)if(A[i+j]!==undefined){s+=A[i+j];k++}return f(A.slice(Math.max(0,i-n),i+n+1),s/k)});
+ for(let pass=0;pass<3;pass++){const L=[...rings.values()].sort((q,r)=>p.getX(q[0])-p.getX(r[0]));
+  // the cloth roof above every ring: followed from the middle of each arm outwards, and inwards until it breaks off at the neck. Inside the neck the wood may be seen, so it only bends along.
+  const top=L.map(r=>{const x=p.getX(r[0]),c=box(r);let y=9;for(const z of[c.z-.010,c.z,c.z+.010]){const d=hit(x,c.y+.14,z,-1,0);if(d<.26)y=Math.min(y,c.y+.14-d)}return{x,y,own:c.y+c.hh}}),half0=top.at(-1).x,dy=top.map(()=>0);
+  for(const s of[-1,1]){const A=top.map((t,i)=>({...t,i})).filter(t=>t.x*s>=0).sort((a,b)=>Math.abs(a.x)-Math.abs(b.x)),m=A.findIndex(t=>Math.abs(t.x)>half0*.62);let k=m;while(k>0&&A[k-1].y<9&&Math.abs(A[k-1].y-A[k].y)<.022)k--;
+   for(let i=k;i<A.length;i++)if(A[i].y<9)dy[A[i].i]=Math.min(0,A[i].y-gap-A[i].own);const e=Math.min(0,...A.slice(k,k+4).map(t=>dy[t.i]));for(let i=0;i<k;i++)dy[A[i].i]=e*T.MathUtils.smoothstep(i/k,0,1)}
+  {const lo=dy.map((_,i)=>Math.min(...dy.slice(Math.max(0,i-2),i+3))),so=smooth(lo,3,(_,m)=>m);L.forEach((r,i)=>{for(const k of r)p.setY(k,p.getY(k)+so[i])})}
+  // the arms may not be longer than the shoulders
+  const half=p.getX(L.at(-1)[0]);let end=half;for(const r of L){const x=p.getX(r[0]),c=box(r);if(Math.abs(x)<half*.6||Math.abs(x)>half*.985)continue;if([[1,0],[0,1],[0,-1]].some(([q,s])=>hit(x,c.y,c.z,q,s)>8))end=Math.min(end,Math.abs(x)-.012)}
+  if(end<half&&!pass)for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)*end/half)}
+ const L=[...rings.values()].sort((q,r)=>p.getX(q[0])-p.getX(r[0]));let f=L.map(r=>{const x=p.getX(r[0]),c=box(r);return r.map(i=>{const Y=p.getY(i)-c.y,Z=p.getZ(i)-c.z,d=Math.hypot(Y,Z);return d<1e-4?1:Math.max(.12,Math.min(1,(hit(x,c.y,c.z,Y,Z)-gap)/d))})});
+ const n=f[0].length;for(let q=0;q<2;q++)f=f.map((r,i)=>r.map((_,j)=>{let m=1;for(let s=-2;s<=2;s++)for(let t=-2;t<=2;t++){const e=f[i+s]?.[(j+t+n)%n];if(e!==undefined)m=q?m:Math.min(m,e)}if(!q)return m;let s=0,k=0;for(let u=-2;u<=2;u++)for(let t=-2;t<=2;t++){const e=f[i+u]?.[(j+t+n)%n];if(e!==undefined){s+=e;k++}}return Math.min(r[j],s/k)}));
+ L.forEach((r,i)=>{const c=box(r);r.forEach((k,j)=>{p.setY(k,c.y+(p.getY(k)-c.y)*f[i][j]);p.setZ(k,c.z+(p.getZ(k)-c.z)*f[i][j])})});
+ for(let i=0;i<p.count;i++)p.setXYZ(i,p.getX(i)-o.x,p.getY(i)-o.y,p.getZ(i)-o.z);g.computeVertexNormals();return h}
+
 export const SIZE={product:[960,1280],hero:[960,1280],wide:[1620,1080]};
+// The backdrop curves up from z=-.8. How far must it move back, so that nothing at the back stands inside the curve?
+function clearance(S){let k=0;const v=new T.Vector3(),b=new T.Box3();S.updateMatrixWorld(true);S.traverse(m=>{if(!m.isMesh)return;b.setFromObject(m);if(b.min.z>-.8||b.max.x-b.min.x>8||b.min.z<-4.4||b.min.y>2.4)return;const p=m.geometry.attributes.position;for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i).applyMatrix4(m.matrixWorld);if(v.y>-.02&&v.y<2.4)k=Math.max(k,-3.2+2.4*(1-Math.sqrt(Math.max(0,v.y-.004)/2.4))**2-v.z)}});return k>.002?Math.min(k+.01,1.6):0}
 function stage(sc,name){reseed(sc.seed??7);const S=new T.Scene(),kind=name.endsWith('-wide')?'wide':/-\d$/.test(name)?'product':'hero';const [W,H]=SIZE[kind];
  const o={wall:'#e9b98a',cam:[0,1.9,9.2],look:[0,1.25,0],fov:24,sun:[-1.05,1.25,1.15],sunPower:700,fill:.62,exposure:.74,leaves:true,leafAt:[2.4,1.7,-3],leafRot:.75,leafScale:.85,leafDist:7.5,fStop:2.2,focus:null,floor:0,...sc};
  sc.build(S,o);
- if(o.backdrop!==false){const c=[];for(const [x,y] of prof([[14,0],[-3.2,0,2.4],[-3.2,14]],40))c.push(new T.Vector2(x,y));const pos=[],idx=[],uv=[];c.forEach((p,i)=>{for(const s of [-20,20]){pos.push(s,p.y,p.x);uv.push(s/6,i/8)}if(i){const a=i*2;idx.push(a-2,a-1,a,a,a-1,a+1)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();S.add(new T.Mesh(g,mat({color:o.wall,roughness:.92,side:T.DoubleSide})))}
+ if(o.backdrop!==false){const bk=-3.2-clearance(S),c=[];for(const [x,y] of prof([[14,0],[bk,0,2.4],[bk,14]],40))c.push(new T.Vector2(x,y));const pos=[],idx=[],uv=[];c.forEach((p,i)=>{for(const s of [-20,20]){pos.push(s,p.y,p.x);uv.push(s/6,i/8)}if(i){const a=i*2;idx.push(a-2,a-1,a,a,a-1,a+1)}});const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();S.add(new T.Mesh(g,mat({color:o.wall,roughness:.92,side:T.DoubleSide})))}
  const sun=new T.Vector3(...o.sun);if(o.leaves){const D=sun.clone().normalize(),p=palm();p.position.set(...o.leafAt).addScaledVector(D,o.leafDist);p.lookAt(p.position.clone().add(D));p.rotateZ(o.leafRot);p.scale.setScalar(o.leafScale);S.add(p)}
- S.environment=env(sun,o.sunPower,o.fill);S.background=new T.Color(o.wall);
+ S.environment=window.onMat?null:env(sun,o.sunPower,o.fill);S.background=new T.Color(o.wall);
  const C=new PhysicalCamera(o.fov,W/H,.1,100);C.position.set(...o.cam);C.lookAt(...o.look);C.updateMatrixWorld();C.fStop=o.fStop;C.focusDistance=C.position.distanceTo(new T.Vector3(...(o.focus||[o.look[0],o.look[1],.5])));return {S,C,W,H,o}}
-export function boot(scenes){window.names=Object.keys(scenes);
+export function boot(scenes){window.names=Object.keys(scenes);window.scene=n=>stage(scenes[n],n);
  window.start=async(name,scale)=>{await document.fonts.ready;const {S,C,W,H,o}=stage(scenes[name],name);const r=new T.WebGLRenderer({antialias:false,preserveDrawingBuffer:true});r.setPixelRatio(1);r.setSize(W*scale,H*scale);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=o.exposure;document.body.appendChild(r.domElement);
   const p=new WebGLPathTracer(r);p.tiles.set(2,2);p.bounces=o.bounces??9;p.transmissiveBounces=14;p.filterGlossyFactor=.6;p.renderDelay=0;p.fadeDuration=0;p.minSamples=1;p.rasterizeScene=false;p.dynamicLowRes=false;p.textureSize.set(2048,2048);p.setScene(S,C);window.p=p;window.r=r;const loop=()=>{if(!window.__halt){p.renderSample();requestAnimationFrame(loop)}};loop()};
  window.finish=()=>{window.__halt=true;const q=new FullScreenQuad(new DenoiseMaterial({map:p.target.texture,sigma:2,threshold:.05,kSigma:1}));r.setRenderTarget(null);q.render(r);

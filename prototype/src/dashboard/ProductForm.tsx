@@ -1,6 +1,6 @@
 // Add / edit product (PRD 6.4, AC-PRD-1..5, 8). Name and price are the only required fields.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, ImagePlus, Info, Plus, Trash2, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ImagePlus, Info, Plus, Delete, X } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -240,7 +240,7 @@ export function ProductForm({ id }: { id?: string }) {
               <div key={i} className="d-stack" style={{ gap: 8, padding: 12, background: 'var(--color-canvas)', borderRadius: 'var(--r)' }}>
                 <div className="row">
                   <input className="input" value={o.name} onChange={(e) => setOpt(i, { name: e.target.value })} aria-label={t('dash.prod.optName')} placeholder={t('dash.prod.optNamePh')} />
-                  <button className="btn btn-text btn-icon" aria-label={t('core.delete')} onClick={() => setOpts((x) => x.filter((_, j) => j !== i))}><Trash2 size={16} /></button>
+                  <button className="btn btn-text btn-icon" aria-label={t('core.delete')} onClick={() => setOpts((x) => x.filter((_, j) => j !== i))}><Delete size={16} /></button>
                 </div>
                 {o.values.length > 0 && (
                   <div className="row" style={{ flexWrap: 'wrap', gap: 6 }}>
@@ -313,7 +313,7 @@ export function ProductForm({ id }: { id?: string }) {
         <button className="btn btn-primary btn-lg" onClick={save}>{hidden && !existing ? t('dash.prod.saveHidden') : t('core.save')}</button>
         <button className="btn btn-text" onClick={() => navigate('/dashboard/products')}>{t('core.cancel')}</button>
         <span className="spacer" />
-        {existing && <button className="btn btn-danger" onClick={() => setConfirmDel(true)}><Trash2 size={14} />{t('core.delete')}</button>}
+        {existing && <button className="btn btn-danger" onClick={() => setConfirmDel(true)}><Delete size={14} />{t('core.delete')}</button>}
       </div>
 
       {confirmDel && existing && (

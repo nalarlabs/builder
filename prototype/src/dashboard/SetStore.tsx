@@ -1,6 +1,6 @@
 // Settings > Store (name, chat handle, languages) and Settings > Staff (by plan limit).
 import { useState } from 'react'
-import { UserPlus } from 'lucide-react'
+import { UserPlus } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'

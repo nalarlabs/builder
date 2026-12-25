@@ -4,7 +4,9 @@ const src=n=>[`${R}final/${n}.png`,`${R}drafts/${n}.png`].find(f=>fs.existsSync(
 // crop given as parts of the picture: x,y,w,h
 async function cut(n,out,[x,y,w,h],W,mod){const f=src(n);if(!f)return console.log('no picture yet:',n);const m=await sharp(f).metadata();let i=sharp(f).extract({left:Math.round(x*m.width),top:Math.round(y*m.height),width:Math.round(w*m.width),height:Math.round(h*m.height)});if(mod)i=i.modulate(mod);await i.resize({width:W}).webp({quality:80}).toFile(D+out+'.webp');console.log(out,f.includes('drafts')?'DRAFT':'')}
 const X=1620,Y=1080;
-await cut('ref-plain-cotton-sofa-wide','sofa',[0,.17,1,.681],1600);await cut('ref-plain-cotton-sofa-wide','sofa-m',[.06,.02,.62,.965],900);
+// first opening picture: photo by Ant Rozetsky on Unsplash, https://unsplash.com/photos/xgjo4iyXLQw (Unsplash licence)
+{const b=Buffer.from(await(await fetch('https://images.unsplash.com/photo-1600681276877-a173a61be534?fm=jpg&q=90&w=2700')).arrayBuffer()),m=await sharp(b).metadata();
+for(const[out,[x,y,w,h],W]of[['sofa',[0,.06,1,.6815],1600],['sofa-m',[.287,0,.6424,1],900]])await sharp(b).extract({left:Math.round(x*m.width),top:Math.round(y*m.height),width:Math.round(w*m.width),height:Math.round(h*m.height)}).resize({width:W}).webp({quality:82}).toFile(D+out+'.webp')}
 await cut('ref-plain-cotton-1','mill',[0,.09,1,.809],960);await cut('ref-plain-cotton-2','dye',[0,.09,1,.809],960);await cut('ref-plain-cotton-3','sew',[0,.09,1,.809],960);
 await cut('ref-plain-cotton-cut-wide','cut',[0,0,1,1],1400);await cut('ref-plain-cotton-mill-wide','loom',[0,.1,1,.8],1600);await cut('ref-plain-cotton-mill-wide','loom-full',[0,0,1,1],1400);
 // laid-out pictures: ground colour and a row of garments

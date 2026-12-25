@@ -1,6 +1,6 @@
 // #/preview — the store with no editor chrome (editor-spec 10.6).
 import { useState } from 'react'
-import { Link2, Monitor, Pencil, Send, Share2, Smartphone } from 'lucide-react'
+import { Link2, Monitor, SquarePen, Send, Share2, Smartphone } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useRoute, navigate } from '../lib/router'
 import { useT } from '../i18n'
@@ -40,7 +40,7 @@ export function Preview() {
           <button aria-pressed={device === 'desktop'} onClick={() => setDevice('desktop')}><Monitor size={14} /> <span>{t('core.desktop')}</span></button>
           <button aria-pressed={device === 'phone'} onClick={() => setDevice('phone')}><Smartphone size={14} /> <span>{t('core.phone')}</span></button>
         </div>}
-        <button className="btn btn-secondary" onClick={() => navigate('/editor')}><Pencil size={14} /><span>{t('editor.prev.back')}</span></button>
+        <button className="btn btn-secondary" onClick={() => navigate('/editor')}><SquarePen size={14} /><span>{t('editor.prev.back')}</span></button>
         <button className="btn btn-primary" onClick={() => setShare(true)}><Share2 size={14} /><span>{t('editor.prev.share')}</span></button>
       </div>
       {share && (

@@ -1,7 +1,7 @@
 // Small shared UI kit for owner screens (ui-system.md). Keep it tiny; screens add their own CSS.
 import { useEffect, useRef, type ReactNode } from 'react'
 import { useRoute } from '../lib/router'
-import { X } from 'lucide-react'
+import { X } from './icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import type { Country, Locale } from '../types'

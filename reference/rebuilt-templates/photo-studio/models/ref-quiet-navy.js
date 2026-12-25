@@ -30,7 +30,7 @@ export function shoe({kind='chukka',m,quarter=null,sole='#1c1a19',welt='#6b4a2c'
  const sg=nor(PI/2,.4).z>0?1:-1;const lift=(f,v,h)=>surf(f,v).addScaledVector(nor(f,v),h*sg);
  const sheetOf=(fn,nu,nv,t,h,mm)=>{const A=[];for(let j=0;j<=nv;j++){const r=[];for(let i=0;i<=nu;i++){const [f,v]=fn(i/nu,j/nv),p=lift(f,v,h);r.push([p.x,p.y,p.z,f*.5,v*1.1])}A.push(r)}const g=solid(A,t,false);return mesh(g,Object.assign(mm.clone(),{side:T.DoubleSide}))};
  // upper
- I.add(sheetOf((u,v)=>[-PI+2*PI*u,v],300,110,.0,.0,m));
+ I.add(sheetOf((u,v)=>[-PI+2*PI*u,v],300,110,-.012,.0,m));
  // lining: same shape, a little inside
  const lin=mat({color:lining,roughness:.8,side:T.DoubleSide,normalMap:rep(grainN(.5),3)});{const A=[];for(let j=0;j<=40;j++){const r=[];for(let i=0;i<=160;i++){const f=-PI+2*PI*i/160,v=.25+.755*j/40,p=lift(f,v,-.022);r.push(p.x,p.y,p.z)}A.push(r)}const P=[],u=[],x=[];A.forEach((r,j)=>{for(let i=0;i<=160;i++){P.push(r[i*3],r[i*3+1],r[i*3+2]);u.push(i/40,j/40);if(j&&i<160){const a=(j-1)*161+i;x.push(a,a+161,a+1,a+1,a+161,a+162)}}});I.add(mesh(geo(P,u,x),lin));
   const s=new T.Shape();for(let i=0;i<=80;i++){const [x,z]=outline(-PI+2*PI*i/80,mir,-.05);i?s.lineTo(x,-z):s.moveTo(x,-z)}I.add(mesh(new T.ShapeGeometry(s),lin,[0,S0+.05,0],[-PI/2,0,0]))}
