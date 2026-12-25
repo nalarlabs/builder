@@ -1,0 +1,65 @@
+{
+ "id": "calm-ritual",
+ "name": "Calm Ritual",
+ "kind": "Skincare and body care",
+ "fits": [
+  "skincare brand",
+  "handmade soap and body care",
+  "perfume and candles",
+  "spa or facial studio",
+  "tea or herbal shop",
+  "small beauty reseller"
+ ],
+ "actions": [
+  "buy",
+  "book",
+  "sample",
+  "notify",
+  "trade"
+ ],
+ "added": [
+  "Skin talk booking",
+  "Samples form, up to 4",
+  "Tell me when it is back on a sold-out product",
+  "Order for a shop or salon",
+  "Ways to start section",
+  "Lower set price that is counted in the cart",
+  "Journal note page",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A calm skincare shop on warm stone, with white rounded cards, large tight headings and one slanted word in each. Warm photos of amber glass, stone and linen.",
+ "style": [
+  "calm",
+  "editorial",
+  "warm stone",
+  "rounded cards",
+  "large headings",
+  "slanted serif word",
+  "pill buttons",
+  "long scroll moments"
+ ],
+ "tags": [
+  "skincare",
+  "beauty",
+  "body care",
+  "serum",
+  "samples",
+  "build a set",
+  "before and after",
+  "journal",
+  "perawatan kulit",
+  "sabun",
+  "kecantikan",
+  "paket hemat",
+  "สกินแคร์",
+  "ความงาม",
+  "ครีม",
+  "จัดเซ็ต"
+ ],
+ "feeling": "A slow morning at a clean shelf.",
+ "voice": "Quiet and plain. Short lines, no big promises.",
+ "layouts": 54,
+ "fonts": "Manrope > Manrope, Source Serif 4 > Source Serif 4",
+ "group": "Beauty",
+ "order": 33
+}

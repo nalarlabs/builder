@@ -1,0 +1,17 @@
+{
+ "id": "nordic-hush",
+ "group": "Fashion",
+ "order": 37,
+ "name": "Nordic Hush",
+ "kind": "Quiet black clothing",
+ "fits": ["minimal clothing brand", "outerwear shop", "uniform and workwear maker", "tailor", "modest wear in plain colours", "small design studio shop"],
+ "actions": ["buy", "visit", "repair", "preorder", "trade", "notify"],
+ "added": ["In person section: fitting, repair, made to order", "Fitting request form", "Repair or hand back request form", "Made to order form that asks for your height", "Order for a team form", "Tell me when it's back on a sold-out piece", "Search panel over our own pieces", "Care, sizes and orders page", "Cart and thank-you pages"],
+ "oneLine": "A nearly silent clothing shop: one dark opening, one letter size, a narrow column of labels, and black clothes on warm white.",
+ "style": ["quiet", "minimal", "black and warm white", "one letter size", "strict columns", "square photos", "no boxes", "plain text links"],
+ "tags": ["fashion", "black clothing", "coat", "down jacket", "minimal", "denim", "fitting", "repair", "made to order", "baju hitam", "jaket", "mantel", "baju polos", "coba baju", "เสื้อผ้าสีดำ", "มินิมอล", "เสื้อโค้ท", "ลองชุด"],
+ "feeling": "An empty room in winter, with good light.",
+ "voice": "Short and plain. Says what the piece is, then stops.",
+ "layouts": 33,
+ "fonts": "custom grotesque > Instrument Sans"
+}

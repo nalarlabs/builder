@@ -22,7 +22,7 @@ A website builder for shop owners who can't code. They already sell on marketpla
 | Research and product design | Done |
 | Clickable prototype | [Online](https://template-gallery-builder-prototype.dika-460.workers.dev). Use this link: the shorter `builder-prototype` address still shows an older version |
 | Real app, Part 1: sign-up (with product photos and colours), editor, own pages, products, publish, live store | Built and tested. A [first test version](https://builder-editor.vercel.app) is online, but only the founder can sign in: email codes don't reach anyone else yet |
-| Rebuilt templates | 32 designs to look at and change, [online](https://nalar-templates.vercel.app). Separate from the web builder, and too close to the shops we learned from to give to sellers. Add more with `/rebuild-sites`; see [how it works](reference/rebuilt-templates/README.md) |
+| Rebuilt templates | 46 designs to look at and change, [online](https://nalar-templates.vercel.app). Separate from the web builder, and too close to the shops we learned from to give to sellers. Add more with `/rebuild-sites`; see [how it works](reference/rebuilt-templates/README.md) |
 | Sample photos | Done for Indonesia. Thailand still has the older ones |
 | Landing page with fee calculator | Built, not online. Its form saves nothing yet |
 | Seller interviews | Everything is prepared. **No real seller interviewed yet** |

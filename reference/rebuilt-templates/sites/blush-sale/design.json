@@ -1,0 +1,17 @@
+{
+ "id": "blush-sale",
+ "group": "Fashion",
+ "order": 36,
+ "name": "Blush Sale",
+ "kind": "Fashion house: clothes, denim, shoes, bags and scarves, with appointments and reserving in the shop",
+ "fits": ["fashion label", "denim", "shoe shop", "bags and small leather", "scarves and knits", "vintage clothes", "eyewear", "jewellery", "streetwear"],
+ "actions": ["buy", "visit", "reserve", "preorder", "notify", "trade"],
+ "added": ["Book a store appointment, in the menu bar, on each product and in a home section", "Reserve in store page with size and day", "Pre-order for pieces made after ordering", "Tell me when it's back for sold-out pieces", "Order for a team page", "A home section called In the shop", "Our story page", "Search, filters and a save button that work", "Cart and thank-you pages"],
+ "oneLine": "Photos touch from edge to edge, one giant name stands still while they scroll past, and a full pink panel shouts the sale.",
+ "style": ["edge to edge", "giant name", "tiny labels", "pink panel", "blue links", "no gaps", "square corners", "cool and quiet"],
+ "tags": ["fashion", "clothes", "denim", "jeans", "bags", "shoes", "scarf", "sale", "minimal", "pink", "editorial", "baju", "celana jeans", "tas", "sepatu", "syal", "เสื้อผ้า", "กางเกงยีนส์", "กระเป๋า", "รองเท้า", "ผ้าพันคอ"],
+ "feeling": "Cool and sure of itself, then suddenly loud and pink.",
+ "voice": "Short labels and plain facts. No praise.",
+ "layouts": 35,
+ "fonts": "Their own round name and Helvetica Now > Urbanist for the name, Inter for everything else"
+}

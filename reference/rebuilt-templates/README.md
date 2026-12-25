@@ -1,6 +1,6 @@
 # Rebuilt templates
 
-32 website designs with our own brand, words and photos. Each can change colours, letters, layouts and sections, and each has order, booking or request pages. **See them online: https://nalar-templates.vercel.app**
+46 website designs with our own brand, words and photos. Each can change colours, letters, layouts and sections, and each has order, booking or request pages. **See them online: https://nalar-templates.vercel.app**
 
 This is separate from the web builder and its own store templates. The designs are studies and still look close to the shops they were learned from, so do not offer them to sellers.
 

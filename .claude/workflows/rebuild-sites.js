@@ -15,10 +15,18 @@ const review = (s, n) => agent(`Read ${K}/REVIEW.md and do what it says.\n${abou
 const good = r => r && !r.checkerProblems && r.likeness >= 8.5 && r.finish >= 8.5 && !r.problems.some(p => p.weight !== 'small')
 
 const done = await pipeline(sites,
-  s => s.state === 'built' ? 'built in an earlier run' : agent(`Read ${K}/HELPER.md and do what it says.${s.state === 'started' ? ` Another helper started this site and was interrupted: look first at what is in sites/${s.id}/, photo-studio/sets/ref-${s.id}.js, final/ref-${s.id}* and your scratch folder, and go on from there.` : ''}\n${about(s)}`, { label: `build ${s.id}`, phase: 'Build' }),
+  // A stage that gives nothing drops the site from the pipeline, so replacing a stopped builder has to happen inside this first stage.
+  async s => {
+    if (s.state === 'built') return 'built in an earlier run'
+    const goOn = ` Another helper started this site and was interrupted: look first at what is in sites/${s.id}/, photo-studio/sets/ref-${s.id}.js, final/ref-${s.id}* and your scratch folder, and go on from there.`
+    for (let n = 1; n <= 3; n++) {
+      const built = await agent(`Read ${K}/HELPER.md and do what it says.${s.state === 'started' || n > 1 ? goOn : ''}\n${about(s)}`, { label: `build ${s.id}${n > 1 ? ' again ' + n : ''}`, phase: 'Build' })
+      if (built) return built
+      log(`${s.id}: builder ${n} stopped`)
+    }
+    return null
+  },
   async (built, s) => {
-    if (!built) { log(`${s.id}: the builder stopped, a second one goes on from its files`)
-      built = await agent(`Read ${K}/HELPER.md and do what it says. Another helper started this site and stopped: look at what is already in sites/${s.id}/ and go on from there.\n${about(s)}`, { label: `build ${s.id} again`, phase: 'Build' }) }
     const reviews = []
     for (let n = 1; n <= 4; n++) {
       const r = await review(s, n) || await review(s, `${n} again`); reviews.push(r && { likeness: r.likeness, finish: r.finish, checker: r.checkerProblems, open: r.problems })

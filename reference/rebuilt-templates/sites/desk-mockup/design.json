@@ -1,0 +1,67 @@
+{
+ "id": "desk-mockup",
+ "group": "Art and prints",
+ "order": 46,
+ "name": "Desk Mockup",
+ "kind": "Digital shop for page templates and mockups",
+ "fits": [
+  "template seller",
+  "design studio",
+  "photographer selling presets",
+  "online course files",
+  "font or icon shop",
+  "print and poster shop",
+  "stationery shop"
+ ],
+ "actions": [
+  "buy",
+  "quote",
+  "trade",
+  "sample",
+  "notify"
+ ],
+ "added": [
+  "Free page to test before buying, with its own form",
+  "Ask for your own layout, answered with a price in chat",
+  "Licence for a team",
+  "Tell me when it is out, on a file that is not ready",
+  "Three small columns that hold these ways to ask",
+  "Bag that asks where the download link should go, never for an address",
+  "Six short notes to read, each on its own page",
+  "Search and filters that work"
+ ],
+ "oneLine": "A calm shop for digital pages: a warm wooden desk opening, tiny typewriter labels, round headings, big paper pictures 4 pixels apart and one blue.",
+ "style": [
+  "calm",
+  "editorial",
+  "typewriter labels",
+  "round headings",
+  "big pictures",
+  "beige and white",
+  "one blue",
+  "tight gaps"
+ ],
+ "tags": [
+  "digital product",
+  "download",
+  "template",
+  "mockup",
+  "canva",
+  "figma",
+  "photoshop",
+  "portfolio",
+  "design studio",
+  "produk digital",
+  "template desain",
+  "unduh",
+  "jual template",
+  "เทมเพลต",
+  "ไฟล์ดิจิทัล",
+  "ดาวน์โหลด",
+  "สตูดิโอออกแบบ"
+ ],
+ "feeling": "A tidy studio in the late afternoon, paper on the table.",
+ "voice": "Plain and friendly. Says what is in the file and how it arrives.",
+ "layouts": 43,
+ "fonts": "ES Build + PP Supply Mono > Outfit + Sometype Mono"
+}

@@ -1,6 +1,8 @@
 const T=window.TEMPLATES,$=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const q=new URLSearchParams(location.search);let kind=q.get('kind')||'',act=q.get('act')||'',words=q.get('q')||'';
 const ACT={buy:'Buy',preorder:'Pre-order',book:'Book a time',reserve:'Reserve a table',quote:'Ask for a price',visit:'Plan a visit',event:'Plan an event',trade:'Order for a business',sample:'Order samples',notify:'Get told when ready'};
+// a kind of request only one site has (repair, sell ...): use that site's own label
+for(const t of T)for(const a of t.actions)ACT[a]??=t.labels?.[a]||a;
 const SAME=[['book','booking','appointment','reserve','reservation','schedule','jadwal','reservasi','จอง'],['quote','price','estimate','harga','ราคา'],['visit','showroom','fitting','kunjungan'],['calm','quiet','soft','minimal','tenang','สงบ','clean'],['loud','bold','big','strong','berani'],['playful','fun','cute','lucu','น่ารัก'],['dark','black','moody','gelap'],['food','makanan','อาหาร','eat','snack'],['clothes','fashion','clothing','baju','เสื้อผ้า','wear'],['furniture','home','interior','sofa','perabot','เฟอร์นิเจอร์'],['coffee','kopi','กาแฟ','matcha','tea'],['sweets','candy','permen','ขนม'],['bag','leather','tas','กระเป๋า'],['designer','studio','service','agency','jasa','บริการ'],['tile','tiles','bathroom','kitchen','keramik','กระเบื้อง'],['print','photo','art','poster','foto']];
 const STOP=new Set('a an the and or with for i my want need shop store website site that can people of to in on is like toko yang dan untuk dengan'.split(' '));
 const count=(l,k)=>T.filter(t=>k===undefined||l(t)===k).length;
