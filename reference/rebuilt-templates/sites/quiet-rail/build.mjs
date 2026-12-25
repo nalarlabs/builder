@@ -1,0 +1,50 @@
+// node build.mjs : writes the pages from one shared header and footer
+import fs from 'fs';const D=import.meta.dirname;
+const ch='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M7.5 6l3 3-3 3"/></svg>',chl='<svg viewBox="0 0 18 18" aria-hidden="true"><path d="M10.5 6l-3 3 3 3"/></svg>',dn='<svg class="dn" viewBox="0 0 18 18" aria-hidden="true"><path d="M6 7.5l3 3 3-3"/></svg>';
+const kinds=['Dresses','Knitwear','Shirts','Accessories'];
+const header=`<a class="skip" href="#main">Skip to content</a>
+<div class="hd" data-block="header"><p class="note">Fittings by appointment, Tuesday to Saturday</p>
+<header><button class="burger" type="button" aria-label="Menu" aria-expanded="false" aria-controls="pmenu"><svg viewBox="0 0 30 40" aria-hidden="true"><path class="a" d="M6 16h18"/><path class="b" d="M6 24h18"/></svg></button>
+<nav class="nl" aria-label="Main"><a href="list.html" data-menu="shop">Shop</a><a href="about.html" data-menu="explore">Explore</a><a data-act="visit">Fittings</a></nav>
+<a class="mark" href="index.html">Nalar</a>
+<nav class="nr" aria-label="Tools"><button type="button" data-search aria-label="Search"><span>Search</span><svg viewBox="0 0 30 40" aria-hidden="true"><circle cx="14" cy="19" r="6"/><path d="M18.5 23.5L23 28"/></svg></button><a href="list.html?saved=1" aria-label="Saved"><span>Saved</span><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M10 13h10v14l-5-4-5 4z"/></svg></a><a href="cart.html" aria-label="Cart"><span>Cart</span><svg viewBox="0 0 30 40" aria-hidden="true"><path d="M9 16h12v11H9zM12 16c0-4 6-4 6 0"/></svg> <b data-cart-count></b></a></nav></header>
+<div class="mega" id="mega-shop" data-noedit><ul><li><a href="list.html">New arrivals</a></li><li><a data-act="preorder">Next season</a></li><li><a href="list.html">Shop all</a></li></ul><ul>${kinds.map(k=>`<li><a href="list.html?kind=${k}">${k}</a></li>`).join('')}<li><a href="item.html?id=made-to-measure">Made to measure</a></li></ul><a class="mpic" href="item.html?id=column-dress"><img src="photos/menu1.webp" alt="" loading="lazy">New arrivals</a></div>
+<div class="mega" id="mega-explore" data-noedit><ul><li><a href="about.html">Our story</a></li><li><a href="about.html#room">The fitting room</a></li><li><a href="about.html#care">Material and care</a></li></ul><ul><li><a data-act="visit">Book a fitting</a></li><li><a data-act="quote">Made to measure</a></li></ul><a class="mpic" href="about.html"><img src="photos/menu2.webp" alt="" loading="lazy">Our story</a></div>
+<form class="find" action="list.html" role="search" hidden><label for="q">Search</label><input id="q" name="q" placeholder="What are you looking for?" autocomplete="off"><button type="submit" aria-label="Search">${ch}</button></form>
+<div class="pmenu" id="pmenu" data-noedit hidden><div class="tabs" role="tablist"><button role="tab" type="button" aria-selected="true" aria-controls="t1" id="tb1">Shop</button><button role="tab" type="button" aria-selected="false" aria-controls="t2" id="tb2">Explore</button><button role="tab" type="button" aria-selected="false" aria-controls="t3" id="tb3">Fittings</button></div>
+<div role="tabpanel" id="t1" aria-labelledby="tb1"><a href="list.html">New arrivals</a><a data-act="preorder">Next season</a><a href="list.html">Shop all</a><i></i>${kinds.map(k=>`<a href="list.html?kind=${k}">${k}${ch}</a>`).join('')}<a href="item.html?id=made-to-measure">Made to measure</a><img src="photos/menu1.webp" alt="" loading="lazy"></div>
+<div role="tabpanel" id="t2" aria-labelledby="tb2" hidden><a href="about.html">Our story</a><a href="about.html#room">The fitting room</a><a href="about.html#care">Material and care</a><img src="photos/menu2.webp" alt="" loading="lazy"></div>
+<div role="tabpanel" id="t3" aria-labelledby="tb3" hidden><a data-act="visit">Book a fitting</a><a data-act="quote">Made to measure</a><a data-act="preorder">Pre-order next season</a></div></div></div>`;
+const footer=`<footer data-block="footer"><div class="fgrid"><form class="join" novalidate><h2>Join our mailing list</h2><p>New pieces first, and a short letter now and then</p><div class="line"><input name="email" type="email" aria-label="Your email" placeholder="Enter e-mail"><button type="submit" aria-label="Send">${ch}</button></div><p class="said" role="status"></p></form>
+<dl class="loc"><div><dt>Language:</dt><dd>English</dd></div><div><dt>Prices in:</dt><dd>Thai baht</dd></div></dl>
+<details open><summary>The brand${dn}</summary><ul><li><a href="about.html">Our story</a></li><li><a href="about.html#room">The fitting room</a></li><li><a href="about.html#care">Material and care</a></li><li><a href="list.html">Shop all</a></li><li><a data-act="preorder">Next season</a></li></ul></details>
+<details open><summary>Customer care${dn}</summary><ul><li><a data-act="visit">Book a fitting</a></li><li><a data-act="quote">Made to measure</a></li><li><a data-act="notify">Tell me when it's back</a></li><li><a href="list.html?saved=1">Saved pieces</a></li><li><a href="cart.html">Your cart</a></li></ul></details></div>
+<p class="giant" data-text>Nalar</p><p class="copy">© 2026 Nalar</p></footer>`;
+const page=(file,title,main,cls='')=>fs.writeFileSync(`${D}/${file}`,`<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>
+<script src="site.js"></script><script src="../../kit/palettes.js"></script><script src="../../kit/kit.js"></script><script src="site-ui.js"></script>
+<link rel="stylesheet" href="../../kit/kit.css"><link rel="stylesheet" href="style.css"></head>
+<body class="${cls}">
+${header}
+<main id="main">
+${main}
+</main>
+${footer}
+</body></html>
+`);
+const pic=(d,m,alt='')=>`<div class="ph"><img class="d" src="photos/${d}" alt="${alt}"><img class="m" src="photos/${m}" alt="" loading="lazy"></div>`;
+page('index.html','Nalar | A quiet wardrobe',`<section class="ban hero" data-block="hero">${pic('hero.webp','hero-m.webp','A long brown dress on a thin hanger against a grey wall')}<div class="say"><h1>New arrivals</h1><a class="lk" data-main></a></div></section>
+<section class="pair" data-block="pair"><a href="list.html?kind=Knitwear"><span class="ph"><img src="photos/pair1.webp" alt="Folded ribbed knit, close up" loading="lazy"></span><span class="lk">Knitwear</span></a><a href="about.html"><span class="ph"><img src="photos/pair2.webp" alt="Satin falling over a round block" loading="lazy"></span><span class="lk">Our story</span></a></section>
+<section class="ban edit" data-block="edit">${pic('edit.webp','edit-m.webp','A black dress and a dark scarf on a rail')}<div class="say"><h2>The evening edit</h2><a class="lk" href="list.html?kind=Dresses">See the dresses</a></div></section>
+<section class="strip" data-block="strip" aria-label="Pieces"><div class="row" data-noedit data-strip tabindex="0"></div><div class="arr"><button type="button" aria-label="Back">${chl}</button><button type="button" aria-label="Next">${ch}</button></div></section>
+<section class="care" data-block="care"><div class="ph"><img src="photos/rail-b.webp" alt="Dresses on a white rail" loading="lazy"></div><div class="cs"><div><h2>Fittings</h2><p>Try things on without hurry. You choose the day, we keep the room free.</p><a class="lk" data-act="visit">Book a fitting</a></div><div><h2>Made to measure</h2><p>A dress or a coat cut for you. Tell us the idea and we answer with a price.</p><a class="lk" data-act="quote:made-to-measure">Ask for a price</a></div><div><h2>Next season</h2><p>Two pieces are open for pre-order. Nothing is paid until the shop confirms.</p><a class="lk" data-act="preorder">Pre-order</a></div></div></section>`,'home');
+page('list.html','Shop | Nalar',`<div class="list" data-noedit data-list></div>`);
+page('item.html','Nalar',`<div class="item" data-noedit data-item></div>`);
+page('about.html','Our story | Nalar',`<section class="ab1" data-block="story"><div class="ph"><img src="photos/rail.webp" alt="Four dresses on a white rail"></div><div><h1>Our story</h1><p>Nalar makes a small wardrobe of quiet clothes. A few shapes, plain colours, and cloth that is good to touch.</p><p>We would rather make one dress again than ten new ones. When something sells out, we ask who is waiting for it before we cut more.</p><a class="lk" data-act="visit">Book a fitting</a></div></section>
+<section class="ab2" data-block="twophotos"><div class="ph"><img src="photos/pair2.webp" alt="Satin falling over a round block" loading="lazy"></div><div class="ph"><img src="photos/i3.webp" alt="A long oat scarf over a rail" loading="lazy"></div></section>
+<section class="abt" data-block="room" id="room"><h2>The fitting room</h2><p>The room is open by appointment. There is a rail, a mirror and enough time. Tell us before you come which pieces you want to see, and they will be waiting in your size.</p><a class="lk" data-act="visit">Pick a day</a></section>
+<section class="ab4" data-block="strip4"><div class="ph"><img src="photos/i1-b.webp" alt="Buttoned neck of a black dress" loading="lazy"></div><div class="ph"><img src="photos/i5.webp" alt="Folded knit set" loading="lazy"></div><div class="ph"><img src="photos/i2-b.webp" alt="Straps of an ivory dress" loading="lazy"></div><div class="ph"><img src="photos/i7.webp" alt="Folded striped shirt" loading="lazy"></div></section>
+<section class="abt" data-block="cloth" id="care"><h2>Material and care</h2><p>Wash knitwear cool and dry it flat. Hang dresses while they are still a little damp and most creases fall out by themselves. Satin likes a low iron on the inside.</p></section>
+<section class="abw" data-block="wide"><div class="ph"><img src="photos/edit.webp" alt="A black dress and a dark scarf on a rail" loading="lazy"></div></section>
+<section class="abt" data-block="quote"><h2>A customer's words</h2><p>A few honest words from a real customer go here.</p><p>Customer name</p></section>`);
+page('act.html','Nalar','<div data-kit="act"></div>');page('cart.html','Your order | Nalar','<div data-kit="cart"></div>');page('done.html','Thank you | Nalar','<div data-kit="done"></div>');

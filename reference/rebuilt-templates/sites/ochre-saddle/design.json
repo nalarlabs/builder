@@ -1,0 +1,65 @@
+{
+ "id": "ochre-saddle",
+ "name": "Ochre Saddle",
+ "kind": "Leather bag maker: bags, slides, belts and small leather goods, with repair and styling help",
+ "fits": [
+  "shoe maker",
+  "jewellery",
+  "eyewear",
+  "batik and woven cloth",
+  "watch straps",
+  "ceramics",
+  "small furniture",
+  "tailor or bridal atelier"
+ ],
+ "actions": [
+  "buy",
+  "visit",
+  "quote",
+  "preorder",
+  "notify"
+ ],
+ "added": [
+  "Book a styling appointment, as a full button on the home and product pages, in the menu and in the chat bubble",
+  "Repair and care request page",
+  "Pre-order for bags cut after ordering",
+  "Tell me when it's back for sold-out bags",
+  "A home section for styling and repair",
+  "Cart and thank-you pages"
+ ],
+ "oneLine": "A calm leather shop: two photo halves, one huge product, four cut-out bags on one shelf line, and the name in giant slab capitals at the end.",
+ "style": [
+  "typewriter",
+  "slab capitals",
+  "ochre and tan",
+  "square corners",
+  "touching photos",
+  "one shelf line",
+  "small labels",
+  "quiet"
+ ],
+ "tags": [
+  "leather",
+  "bag",
+  "handbag",
+  "shoes",
+  "belt",
+  "accessories",
+  "slab",
+  "typewriter",
+  "ochre",
+  "split photo",
+  "tas kulit",
+  "sepatu",
+  "aksesoris",
+  "กระเป๋าหนัง",
+  "รองเท้า",
+  "เครื่องหนัง"
+ ],
+ "feeling": "Warm, slow and sure of itself, like a good workshop with the door open.",
+ "voice": "Short and plain. Says what the leather does, not how special it is.",
+ "layouts": 25,
+ "fonts": "DLYP (their own) > Kreon Light for the name and big words, Sometype Mono for everything else",
+ "group": "Fashion",
+ "order": 11
+}

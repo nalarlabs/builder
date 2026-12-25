@@ -1,0 +1,57 @@
+{
+ "id": "gallery-floor",
+ "name": "Gallery Floor",
+ "kind": "Furniture and home shop",
+ "fits": [
+  "Furniture shops",
+  "Home and living",
+  "Lighting and decor",
+  "Interior studios with a showroom"
+ ],
+ "actions": [
+  "buy",
+  "visit",
+  "book",
+  "quote",
+  "notify"
+ ],
+ "added": [
+  "Showroom visit page",
+  "Design session booking",
+  "Made-to-size price request",
+  "Tell me when it is back"
+ ],
+ "oneLine": "A long, calm furniture shop with big photos, large light words and pieces that turn as you scroll.",
+ "style": [
+  "calm",
+  "wide white space",
+  "square photo blocks",
+  "pale grey tiles",
+  "one strong bar colour",
+  "big light words"
+ ],
+ "tags": [
+  "furniture",
+  "home",
+  "sofa",
+  "showroom",
+  "interior",
+  "shop the room",
+  "long page",
+  "calm",
+  "เฟอร์นิเจอร์",
+  "ของแต่งบ้าน",
+  "โซฟา",
+  "โชว์รูม",
+  "furnitur",
+  "dekorasi rumah",
+  "sofa",
+  "ruang pamer"
+ ],
+ "feeling": "Calm, modern and warm, like a tidy showroom.",
+ "voice": "Short and plain. Says what a piece is, never promises.",
+ "layouts": 44,
+ "fonts": "Mona Sans > Mona Sans (free on Google Fonts, so the same letters)",
+ "group": "Home and furniture",
+ "order": 12
+}

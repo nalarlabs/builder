@@ -1,0 +1,66 @@
+{
+ "id": "quiet-rail",
+ "name": "Quiet Rail",
+ "kind": "Quiet clothing label with its own pieces",
+ "fits": [
+  "modest wear",
+  "kebaya or gown rental",
+  "jewellery",
+  "ceramics",
+  "linen and bedding",
+  "spa"
+ ],
+ "actions": [
+  "buy",
+  "visit",
+  "preorder",
+  "quote",
+  "notify"
+ ],
+ "added": [
+  "Book a fitting",
+  "Made to measure request",
+  "Pre-order for next season",
+  "Tell me when it's back, also for one missing size",
+  "A short row on the home page for fittings, made to measure and next season",
+  "Saved pieces",
+  "Choice of names and prices in the product row"
+ ],
+ "oneLine": "A white, very quiet clothing shop with small words, big grey photos and the shop name across the whole bottom.",
+ "style": [
+  "quiet",
+  "white",
+  "editorial",
+  "small text",
+  "wide-spaced capitals",
+  "large photos",
+  "black and white",
+  "square corners",
+  "calm",
+  "no boxes"
+ ],
+ "tags": [
+  "fashion",
+  "womenswear",
+  "minimal",
+  "label",
+  "boutique",
+  "fitting",
+  "made to measure",
+  "baju wanita",
+  "butik",
+  "busana muslim",
+  "jahit khusus",
+  "minimalis",
+  "เสื้อผ้าผู้หญิง",
+  "มินิมอล",
+  "ร้านเสื้อผ้า",
+  "ตัดชุด"
+ ],
+ "feeling": "Like walking into a bright room with one rail of clothes and nobody rushing you.",
+ "voice": "Short and plain. Say what it is, then stop.",
+ "layouts": 21,
+ "fonts": "Original italic serif > EB Garamond Italic; original grotesk > Schibsted Grotesk; drawn name > Bellefair, thinned",
+ "group": "Fashion",
+ "order": 9
+}

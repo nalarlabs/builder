@@ -1,0 +1,73 @@
+{
+ "id": "tilted-can",
+ "group": "Food and drink",
+ "order": 23,
+ "name": "Tilted Can",
+ "kind": "canned drinks brand selling by the can and by the box",
+ "fits": [
+  "bubble tea or juice in bottles",
+  "cold brew coffee",
+  "kombucha and tea",
+  "snack brand with a few flavours",
+  "hot sauce or chilli oil",
+  "ice cream pots",
+  "soap or candles in a few scents",
+  "small brand with 4 to 8 products"
+ ],
+ "actions": [
+  "buy",
+  "trade",
+  "event",
+  "preorder",
+  "notify"
+ ],
+ "added": [
+  "order for a party or a cafe",
+  "plan a tasting",
+  "pre-order for the big party box",
+  "tell me when it's back for a sold-out flavour",
+  "page with every drink and prices",
+  "pack size, amount and cart on the drink page (the original sends buyers to a separate shop)",
+  "cart and order steps",
+  "all-drinks buttons on the About page"
+ ],
+ "oneLine": "Big wet cans tilt upright on full-screen colour bands, one strong colour per drink, with wide pale yellow names and hot pink buttons.",
+ "style": [
+  "bold",
+  "full-screen colour bands",
+  "one colour per flavour",
+  "product as hero",
+  "wide heavy letters",
+  "flat fruit drawings",
+  "floating cans",
+  "playful"
+ ],
+ "tags": [
+  "drinks",
+  "soda",
+  "mocktail",
+  "can",
+  "canned drink",
+  "juice",
+  "sparkling",
+  "fruit",
+  "teal",
+  "hot pink",
+  "colourful",
+  "minuman",
+  "minuman kaleng",
+  "soda buah",
+  "jus",
+  "segar",
+  "warna-warni",
+  "เครื่องดื่ม",
+  "น้ำผลไม้",
+  "โซดา",
+  "กระป๋อง",
+  "สดชื่น"
+ ],
+ "feeling": "Like opening a cool box at a party.",
+ "voice": "Cheerful, short and a little cheeky. Honest about what is in the can.",
+ "layouts": 32,
+ "fonts": "Nanjaune (paid) > Bricolage Grotesque at its smallest optical size, set 15% larger"
+}
