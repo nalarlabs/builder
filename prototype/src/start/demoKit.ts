@@ -6,6 +6,7 @@
 import { useApp } from '../state/store'
 import { useCart } from '../storefront/cart'
 import { useD } from '../dashboard/dstore'
+import { useAnswers } from '../onboarding/answers'
 import { useShopDetails, EMPTY_DETAILS } from '../dashboard/shopDetails'
 import type { Country } from '../types'
 
@@ -60,6 +61,7 @@ export function startInterview(country: Country) {
   st.setCountry(country) // resets the whole store for that country
   useApp.getState().matchUiLocale(country)
   useCart.getState().clear()
+  useAnswers.getState().reset()
   const d = useD.getState()
   d.resetDash()
   useD.setState({ onboardingStartedAt: undefined, signedIn: false, phone: '', demoKit: true })
@@ -67,10 +69,11 @@ export function startInterview(country: Country) {
   applyDemoKit() // onboarding applies it again once the store (and its name) exists
 }
 
-/** "Reset everything": the store, the dashboard state, shop details and the cart. */
+/** "Reset everything": the store, the dashboard state, shop details, onboarding answers and the cart. */
 export function resetEverything() {
   useApp.getState().resetDemo()
   useCart.getState().clear()
+  useAnswers.getState().reset()
   useD.getState().resetDash()
   useD.setState({ onboardingStartedAt: undefined, signedIn: false, phone: '', demoKit: false })
   useShopDetails.getState().setDetails(EMPTY_DETAILS)

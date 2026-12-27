@@ -30,7 +30,11 @@ The language check (`src/i18n/__tests__/untranslated.test.ts`) fails when a Thai
 ## What is new in V1
 
 - **Get paid directly:** PromptPay number (TH) or QRIS picture (ID) and bank, buyers see "Paying to <your shop>"; slips, unique amounts, and a demo "Get paid automatically" (Free plan: 1%).
-- **Chat-style onboarding**, no sample products or reviews, optional hidden sections.
+- **Onboarding starts with two big cards**, after sign-in:
+  - *Describe your business*: 6 short questions. Every answer is saved while typing (`proseller-onboarding-v1`) and copied to the store and to Settings: store name, About text, city, category, chat contact, languages, marketplace links, products. Then one recommended template, running live, with the other 23 below it, closest match first.
+  - *Pick a template myself*: all 24 templates with a filter. The store starts with neutral text for that kind of shop.
+  - *View demo* opens a template on its own: scroll it on a laptop, on a phone or full screen.
+- No sample products or reviews, optional hidden sections.
 - **Buyer store:** short checkout, per-parcel delivery, hidden products, photos or a neutral placeholder, return promise and shop details (name, city, phone, "Also on" links) in the footer, product page and checkout. Opening the store from the phone dashboard shows a "Back to dashboard" bar.
 - **Plan page** in seller words: orders counted per month, plan names Starter / Pro / Growth with a local subtitle.
 - **Language:** no leftover English in Thai or Indonesian screens; the screen-language list follows the country (TH: ไทย, English. ID: Bahasa Indonesia, English); one number format per language.
@@ -64,7 +68,8 @@ The language check (`src/i18n/__tests__/untranslated.test.ts`) fails when a Thai
 - `src/storefront/`: the one shared store renderer, used by the editor canvas, the preview and the live shop
 - `src/editor/`: editor
 - `src/dashboard/`: dashboard
-- `src/onboarding/`: onboarding
+- `src/onboarding/`: onboarding. `answers.ts` saves the answers, `build.ts` turns them into a store, `Templates.tsx` is the template page
+- `src/themes/match.ts`: which template fits which answers (what they sell, then their own words, then the feel)
 - `src/state/store.ts`: Zustand store
 - `src/lib/orders.ts`: orders-counted rules
 - `src/start/`: interviewer menu and demo kit

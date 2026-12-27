@@ -134,6 +134,13 @@ export const MessageSquareQuote = icon((c) => (
   </>
 ))
 
+export const Maximize = icon((c) => (
+  <>
+    <motion.path animate={c} variants={shift({ x: [0, 2, 0], y: [0, -2, 0] })} d="M15 3h6v6M21 3l-7 7" />
+    <motion.path animate={c} variants={shift({ x: [0, -2, 0], y: [0, 2, 0] })} d="M9 21H3v-6M3 21l7-7" />
+  </>
+))
+
 export const Monitor = icon((c) => (
   <>
     <motion.rect animate={c} variants={DRAW} width="20" height="14" x="2" y="3" rx="2" />
