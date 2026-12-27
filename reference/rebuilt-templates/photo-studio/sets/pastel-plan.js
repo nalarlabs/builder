@@ -18,7 +18,7 @@ boot({
   P(swatch(.5,.4,linen(TOM)),.36,.2,-.05);
   leanOn(S,b,-.18,1.95,.13,WZ);put(S,cyl(.42,.26,BUT),.95,.12);put(S,domeLamp({color:TOM}),.95,.12,.26)}},
  'pastel-plan-2':{...base,look:[-.03,1.3,0],fov:22,build(S){room(S,'#eccb7c');S.add(bunting([-1.75,2.95,WZ+.04],[1.75,2.75,WZ+.04],.42,8,[TOM,CREAM,SAGE],.19));
-  const X=-.62,Z=-.35;put(S,giftBox(.5,.42,.5,SAGE,'#fbf3e2'),X,Z);const B=[[0,1.95,0,.42,TOM],[-.38,1.5,.12,.36,CREAM],[.38,1.42,.16,.37,SAGE],[.02,1.12,.34,.33,PEACH],[-.3,2.2,-.3,.34,BUT]];
+  const X=-.62,Z=-.35;put(S,giftBox(.5,.42,.5,SAGE,'#fbf3e2'),X,Z);const B=[[0.16,2.18,0.07,0.42,TOM],[-0.52,1.45,0.11,0.36,CREAM],[0.55,1.37,0.13,0.37,SAGE],[-0.02,0.98,0.42,0.33,PEACH],[-0.46,2.18,-0.42,0.34,BUT]];
   for(const [x,y,z,r,c] of B){const b=balloon(r,c);b.position.set(X+x,y,Z+z);b.rotation.z=-x*.45;b.rotation.x=z*.35;S.add(b);S.add(mesh(pipe([[X+x,y-.02,Z+z],[X+x*.45,.42+(y-.42)*.45,Z+z*.4],[X,.42,Z]],()=>.006,40,6),mat({color:'#fbf3e2'})))}
   put(S,cakeStand({r:.72,h:.5}),.62,.3);put(S,cake({ice:'#f3e6cf',drip:TOM,dots:'#fbf3e2'}),.62,.3,.5,0,.9)}},
  'pastel-plan-3':{...base,look:[0,1.28,0],fov:21,build(S){room(S,'#dfa88c');const W=1.75,H=2.35,A=archFlowers(W,H);const p=cut(archShape(1.45,2.15),.1,mat({color:'#e9dcc6',roughness:.85}),.012);p.position.z=-.75;S.add(p);

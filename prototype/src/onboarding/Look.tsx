@@ -2,7 +2,7 @@
 // The store already exists (built with CATEGORY_THEME). Picking here runs the same planTemplate() as
 // "Use this template", but with no undo step and no toast: it is part of creating the store, not an edit.
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check } from '../ui/icons'
 import { replaceDoc, useApp } from '../state/store'
 import { useUi } from '../editor/ui'
 import { planTemplate } from '../editor/templates'

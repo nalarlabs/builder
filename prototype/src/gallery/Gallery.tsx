@@ -1,7 +1,7 @@
 // The template gallery: a theme store inside the editor and onboarding.
 // A grid of all templates with two filters, and a demo view that runs one template live in a frame.
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { ArrowLeft, ChevronLeft, ChevronRight, SlidersHorizontal, X } from 'lucide-react'
+import { ArrowLeft, ChevronLeft, ChevronRight, SlidersHorizontal, X } from '../ui/icons'
 import { SELLER_TYPES, THEMES, themeById, type Mood, type SellerType, type Theme } from '../themes'
 import { CATEGORY_TYPE, type Category } from '../data/sample'
 import { useApp } from '../state/store'

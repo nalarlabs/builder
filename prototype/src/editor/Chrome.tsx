@@ -1,6 +1,6 @@
 // Top bar, notices (plan usage, late bill, read-only), first-visit tips, save status.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, CircleHelp, Clock, Eye, History, Link2, Monitor, MoreHorizontal, Redo2, Settings, Smartphone, Undo2, X } from 'lucide-react'
+import { ArrowLeft, CircleHelp, Clock, Eye, History, Link2, Monitor, MoreHorizontal, Redo, Settings, Smartphone, Undo, X } from '../ui/icons'
 import { useApp, useCheckoutsUsed } from '../state/store'
 import { copyText, storeLink, useChangeCount, useDirty, useLiveStatus } from './lib'
 import { useT } from '../i18n'
@@ -58,9 +58,9 @@ export function MoreMenu({ phone }: { phone?: boolean }) {
       {open && <div className="more-scrim" onMouseDown={() => setOpen(false)} />}
       {open && (
         <div className="more-menu" role="menu">
-          {phone && s.future.length > 0 && item(Redo2, t('core.redo'), s.redo)}
+          {phone && s.future.length > 0 && item(Redo, t('core.redo'), s.redo)}
           {item(History, t('editor.history'), () => set({ historyOpen: true }))}
-          {s.versions.length >= 2 && item(Undo2, t('editor.back.last'), () => set({ restoreIdx: 1 }))}
+          {s.versions.length >= 2 && item(Undo, t('editor.back.last'), () => set({ restoreIdx: 1 }))}
           {item(Link2, t('editor.copyLink'), () => { copyText(link); s.toast(t('editor.toast.copied')) })}
           {item(Settings, t('editor.settings'), () => navigate('/dashboard/settings'))}
           {phone && item(Eye, t('core.preview'), () => navigate('/preview?device=phone'))}
@@ -93,8 +93,8 @@ export function TopBar({ readOnly }: { readOnly: boolean }) {
         <button aria-pressed={s.device === 'phone'} onClick={() => s.setDevice('phone')}><Smartphone size={14} /> {t('core.phone')}</button>
       </div>
       <span className="spacer" />
-      <button className="btn btn-text btn-icon" aria-label={t('core.undo')} title={t('core.undo')} disabled={!s.past.length || readOnly} onClick={s.undo}><Undo2 size={16} /></button>
-      <button className="btn btn-text btn-icon" aria-label={t('core.redo')} title={t('core.redo')} disabled={!s.future.length || readOnly} onClick={s.redo}><Redo2 size={16} /></button>
+      <button className="btn btn-text btn-icon" aria-label={t('core.undo')} title={t('core.undo')} disabled={!s.past.length || readOnly} onClick={s.undo}><Undo size={16} /></button>
+      <button className="btn btn-text btn-icon" aria-label={t('core.redo')} title={t('core.redo')} disabled={!s.future.length || readOnly} onClick={s.redo}><Redo size={16} /></button>
       <SaveState />
       <button className="btn btn-text btn-icon" aria-label={t('editor.history')} title={t('editor.history')} onClick={() => ui.set({ historyOpen: true })}><History size={16} /></button>
       <button className="btn btn-text tb-settings" aria-label={t('editor.settings')} title={t('editor.settings')} onClick={() => navigate('/dashboard/settings')}><Settings size={16} /><span className="tb-hide-s">{t('editor.settings.short')}</span></button>

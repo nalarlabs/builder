@@ -24,10 +24,10 @@ boot({
  'ref-tilted-can-top-wide':{...cut,cam:[0,22,56],look:[0,1.3,0],fov:3.18,focus:[0,1.6,.5],seed:9,build(S){strips(S);ALL.forEach((k,i)=>put(S,can(k,{wet:360,turn:-.1}),(i-2)*1.0,.18,0,[0,0,0],.82))}},
  'ref-tilted-can-pack-wide':{...cut,cam:[0,9,34],look:[0,1.72,0],fov:7.4,focus:[0,1.6,1],seed:3,build(S){strips(S,.8);put(S,carton(['cherry','lime','ginger','orange']),-1.78,.1,0,[0,-.5,0],.86);put(S,carton(['cherry','lime','ginger','orange','lime','orange','cherry','ginger','ginger','cherry','orange','lime'],{cols:4,rows:3}),1.68,.35,-1.0,[0,-.42,0],.6)}},
  'ref-tilted-can-table-wide':{leaves:false,backdrop:false,wall:'#f3b21c',sun:[-1.5,1.15,1.2],sunPower:620,fill:.6,exposure:.82,cam:[0,2.0,12],look:[0,1.45,0],fov:19,focus:[0,1.3,.6],fStop:3,seed:5,build(S){
-  S.add(tileWall({z:-1.7,size:.72,w:9,h:5,colors:['#f2ac14','#f6b622','#eea40c'],grout:'#d98a08'}));S.add(table({color:'#f7e3b4',w:12}));put(S,board({r:1.25,h:.12}),-1.35,0,.35);
-  put(S,can('ginger',{wet:500}),-1.75,.12,.1,[0,.1,0],.86);put(S,can('orange',{wet:500}),-.4,0,-.3,[0,.16,0],.86);
+  S.add(tileWall({z:-1.7,size:.72,w:9,h:5,colors:['#f2ac14','#f6b622','#eea40c'],grout:'#d98a08'}));S.add(table({color:'#f7e3b4',w:12}));put(S,board({r:1.38,h:.12}),-1.12,0,.18);
+  put(S,can('ginger',{wet:500}),-1.75,.12,.1,[0,.1,0],.86);put(S,can('orange',{wet:500}),-.46,.12,-.22,[0,.16,0],.86);
   put(S,glassOf({milk:'#e86a12',mid:'#f6952a',dark:'#ffc061',split:.5,swirl:.4}),1.0,0,.25,[0,.4,0],1);put(S,disc(.4,.07,...ORANGE),1.42,1.32,.42,[0,.25,.2]);
-  put(S,citrus(.42,...ORANGE),-2.55,.4,.75,[-.15,.25,0],.9);put(S,citrus(.42,...ORANGE),2.15,.4,.55,[-.3,.2,.4]);put(S,mesh(new T.SphereGeometry(.46,90,60),mat({color:'#f08a14',roughness:.42,clearcoat:.2})),2.35,.45,-.5);put(S,mesh(new T.SphereGeometry(.46,90,60),mat({color:'#f08a14',roughness:.42,clearcoat:.2})),-3.05,.45,-.35);
+  put(S,citrus(.42,...ORANGE),-2.72,.378,.80,[-.15,.25,0],.9);put(S,citrus(.42,...ORANGE),2.15,.4,.55,[-.3,.2,.4]);put(S,mesh(new T.SphereGeometry(.46,90,60),mat({color:'#f08a14',roughness:.42,clearcoat:.2})),2.35,.45,-.5);put(S,mesh(new T.SphereGeometry(.46,90,60),mat({color:'#f08a14',roughness:.42,clearcoat:.2})),-3.05,.45,-.35);
   put(S,disc(.3,.06,...LIME),-1.35,.16,1.05,[-PI/2,0,0]);put(S,disc(.3,.06,...LIME),-1.05,.24,1.15,[-PI/2+.22,.15,0]);put(S,mint(1.3),1.05,1.2,.15,[0,.6,0])}},
  'ref-tilted-can-teal-wide':{leaves:false,backdrop:false,wall:'#0a6a66',sun:[1.4,1.1,1.25],sunPower:620,fill:.62,exposure:.9,cam:[0,2.0,12],look:[0,1.42,0],fov:19,focus:[0,1.3,.6],fStop:3,seed:8,build(S){
   S.add(tileWall({z:-1.7,size:.5,w:9,h:5,colors:['#0b8178','#0f8f84','#08726c','#149a8c'],grout:'#075a55'}));S.add(table({color:'#d9efe2',w:12}));

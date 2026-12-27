@@ -1,5 +1,5 @@
 // Live 3D of the rack: the assembly film on the home page, the size chooser on the item page, and the cut-out part pictures.
-// Build: from photo-studio/  npx esbuild ../sites/one-good-shelf/rack-src.js --bundle --minify --outfile=../sites/one-good-shelf/rack.js   (three.js, MIT licence)
+// Build: from photo-studio/  npx esbuild ../sites/one-good-shelf/rack-src.js --bundle --minify --alias:three=./node_modules/three --outfile=../sites/one-good-shelf/rack.js   (three.js, MIT licence)
 import * as T from 'three';
 import { rackKit } from '../../photo-studio/models/ref-one-good-shelf.js';
 const K=rackKit(T),ease=t=>t<0?0:t>1?1:1-Math.pow(1-t,3),io=t=>t<0?0:t>1?1:t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
@@ -13,10 +13,24 @@ function studio(r){const S=new T.Scene();S.background=new T.Color(.5,.51,.52);co
  const p=new T.PMREMGenerator(r),t=p.fromScene(S,.015).texture;p.dispose();return t}
 function engine(canvas,{dpr=Math.min(devicePixelRatio||1,1.75),keep=false}={}){
  const r=new T.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power',preserveDrawingBuffer:keep});r.setPixelRatio(dpr);r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.02;r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;
- const S=new T.Scene();S.environment=studio(r);const L=new T.DirectionalLight('#fff',1.5);L.position.set(-3,8,4);L.castShadow=true;L.shadow.mapSize.set(1024,1024);Object.assign(L.shadow.camera,{left:-5,right:5,top:6,bottom:-6,near:.5,far:24});L.shadow.bias=-.0006;L.shadow.normalBias=.012;L.shadow.radius=5;S.add(L);
+ const S=new T.Scene();S.environment=studio(r);const L=new T.DirectionalLight('#fff',1.5);L.position.set(-3,8,4);L.castShadow=true;L.shadow.mapSize.set(1024,1024);Object.assign(L.shadow.camera,{left:-5,right:5,top:6,bottom:-6,near:.5,far:24});L.shadow.bias=-.0006;L.shadow.normalBias=.012;L.shadow.radius=7;S.add(L);
  const tex=brushed(),shade=sheen(),C=new T.PerspectiveCamera(26,1,.05,100);
- const alu=f=>f==='raw'||!f?new T.MeshStandardMaterial({color:FIN.raw,metalness:.95,roughness:.34,map:shade,bumpMap:tex,bumpScale:.5}):new T.MeshStandardMaterial({color:FIN[f]||f,metalness:.12,roughness:.46});
- const steel=new T.MeshStandardMaterial({color:'#b9bcbe',metalness:1,roughness:.12});
+ // Every surface gets its own unevenness, worked out on the graphics card from its place on the part (millimetres):
+ // roughness, a faint normal, colour drift, shade around rods, holes' neighbours and under plates, and a lighter edge at glancing angles.
+ const life=(m,{rough=.12,bump=.05,rim=.3,plate=false,seed=0}={})=>{const u=m.userData.rods={value:new T.Vector2(183,133)};m.customProgramCacheKey=()=>'life'+plate;m.onBeforeCompile=s=>{Object.assign(s.uniforms,{uR:u,uK:{value:new T.Vector4(rough,bump,rim,seed)}});
+  s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vO,vON;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;vON=normal;');
+  s.fragmentShader=s.fragmentShader.replace('#include <common>',`#include <common>
+varying vec3 vO,vON;uniform vec2 uR;uniform vec4 uK;
+float hh(vec3 p){p=fract(p*.3183+.1);p*=17.;return fract(p.x*p.y*p.z*(p.x+p.y+p.z));}
+float ns(vec3 x){vec3 i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(mix(mix(hh(i),hh(i+vec3(1,0,0)),f.x),mix(hh(i+vec3(0,1,0)),hh(i+vec3(1,1,0)),f.x),f.y),mix(mix(hh(i+vec3(0,0,1)),hh(i+vec3(1,0,1)),f.x),mix(hh(i+vec3(0,1,1)),hh(i+vec3(1,1,1)),f.x),f.y),f.z);}
+float fb(vec3 p){return ns(p)*.55+ns(p*2.1+7.)*.3+ns(p*4.3+3.)*.15;}
+float contact(){${plate?'vec2 d=abs(vO.xz)-uR;float r=length(d);return 1.-.5*(1.-smoothstep(9.,26.,r))-.18*(1.-smoothstep(-.9,.2,vON.y));':'return 1.;'}}`)
+  .replace('#include <color_fragment>','#include <color_fragment>\nvec3 pn=vO+uK.w;float wear=fb(pn*.021),fine=fb(pn*vec3(.05,.6,.6));diffuseColor.rgb*=(.95+.1*wear)*mix(1.,contact(),.55);')
+  .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\nroughnessFactor=clamp(roughnessFactor+(wear-.5)*2.*uK.x+(fine-.5)*uK.x,.04,1.);')
+  .replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n{float e=9.,a=ns(pn*.03);vec3 g=vec3(ns((pn+vec3(e,0,0))*.03)-a,ns((pn+vec3(0,e,0))*.03)-a,ns((pn+vec3(0,0,e))*.03)-a);normal=normalize(normal-uK.y*(g-normal*dot(g,normal)));}')
+  .replace('#include <opaque_fragment>','outgoingLight*=mix(1.,contact(),.6);\n{float f=pow(1.-saturate(dot(normal,normalize(vViewPosition))),4.);outgoingLight+=f*uK.z*vec3(.95,.98,1.)*(.35+.65*wear);}\n#include <opaque_fragment>')};return m};
+ const alu=f=>life(f==='raw'||!f?new T.MeshStandardMaterial({color:FIN.raw,metalness:.95,roughness:.34,map:shade,bumpMap:tex,bumpScale:.5}):new T.MeshStandardMaterial({color:FIN[f]||f,metalness:.12,roughness:.46}),{plate:true,rough:f==='raw'||!f?.09:.045,bump:f==='raw'||!f?.045:.02,rim:f==='raw'||!f?.16:.22,seed:f?f.length*37.7:0});
+ const steel=life(new T.MeshStandardMaterial({color:'#b9bcbe',metalness:1,roughness:.13}),{rough:.035,bump:.012,rim:.2,seed:91});
  const size=()=>{const w=canvas.clientWidth||1,h=canvas.clientHeight||1;r.setSize(w,h,false);C.aspect=w/h;C.updateProjectionMatrix()};
  return{r,S,C,alu,steel,size,draw:()=>r.render(S,C)}}
 const pose=(C,p,l,fov)=>{C.position.set(...p);C.fov=fov;C.updateProjectionMatrix();C.lookAt(...l)};
@@ -44,7 +58,7 @@ export function chooser(canvas,first,{still}={}){let E;try{E=engine(canvas)}catc
  const fit=()=>{const W=Math.hypot(o.w,o.d)/100,H=o.h/100,a=E.C.aspect,v=Math.tan(13*Math.PI/180);const z=Math.max((H*1.32+W*.35)/(2*v),(W*1.34)/(2*v*a));return z+W/2};let z=0;
  const draw=()=>{q=false;const k=grow<1?ease(grow):1,f=fit();z=z?mix(z,f,.16):f;if(Math.abs(z-f)<.01)z=f;G.rotation.set(0,ry,0);R.scale.set(.01,.01*mix(.94,1,k),.01);const y=o.h/200;pose(E.C,[0,y+Math.sin(rx)*z,Math.cos(rx)*z],[0,y*.96,0],26);E.draw();if(grow<1){grow=Math.min(1,grow+.05);ask()}else if(z!==f)ask();else if(Math.abs(vy)>.0005){ry+=vy;vy*=.93;ask()}};
  const ask=()=>{if(!q){q=true;requestAnimationFrame(draw)}};
- const set=n=>{o={...o,...n};if(R){G.remove(R)}R=K.rack({w:o.w,d:o.d,h:o.h,levels:o.levels,solid:o.solid!==false,alu:E.alu(o.finish),steel:E.steel});G.add(R);grow=still?1:0;if(still)z=0;ask()};
+ const set=n=>{o={...o,...n};if(R){G.remove(R)}R=K.rack({w:o.w,d:o.d,h:o.h,levels:o.levels,solid:o.solid!==false,alu:E.alu(o.finish),steel:E.steel});R.userData.parts.plates.forEach(p=>p.material.userData.rods.value.set(o.w/2-17,o.d/2-17));G.add(R);grow=still?1:0;if(still)z=0;ask()};
  E.size();set(first);new ResizeObserver(()=>{E.size();ask()}).observe(canvas);let px=null,py;canvas.style.touchAction='pan-y';canvas.addEventListener('pointerdown',e=>{px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)});canvas.addEventListener('pointermove',e=>{if(px==null)return;vy=(e.clientX-px)*.007;ry+=vy;rx=Math.max(-.02,Math.min(.75,rx+(e.clientY-py)*.004));px=e.clientX;py=e.clientY;ask()});for(const n of ['pointerup','pointercancel'])canvas.addEventListener(n,()=>{px=null;ask()});
  return{set,turn:d=>{vy=d*.05;ask()}}}
 /** One cut-out picture (used once to make photos/part-*.webp). */

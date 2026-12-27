@@ -1,0 +1,5 @@
+// Real scanned fruit and bread from Poly Haven (CC0, free to use). node cycles/scans.mjs   downloads them once into .cycles/scans
+import fs from 'fs';import path from 'path';
+const OUT=path.join(import.meta.dirname,'../.cycles/scans'),want=['food_avocado_01','food_ginger_01','food_pomegranate_01','food_lime_01','food_kiwi_01','food_pears_asian_01','lemon','hamburger_buns','carrot_cake','potted_plant_01','potted_plant_02','potted_plant_04','calathea_orbifolia_01','anthurium_botany_01','pachira_aquatica_01','fern_02'];
+const get=async(u,f)=>{if(fs.existsSync(f))return;const r=await fetch(u);if(!r.ok)throw Error(u+' '+r.status);fs.mkdirSync(path.dirname(f),{recursive:true});fs.writeFileSync(f,Buffer.from(await r.arrayBuffer()))};
+await Promise.all(want.map(async id=>{try{const j=await(await fetch('https://api.polyhaven.com/files/'+id)).json(),g=j.gltf['2k'].gltf;await get(g.url,path.join(OUT,id,id+'.gltf'));await Promise.all(Object.entries(g.include).map(([p,x])=>get(x.url,path.join(OUT,id,...p.split('/')))));console.log(id,'ok')}catch(e){console.log(id,'FAILED',e.message)}}));

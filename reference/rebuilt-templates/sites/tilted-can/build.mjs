@@ -31,7 +31,7 @@ const tilt=t=>`<section class="ticker tilt" data-block="ribbon"><div class="lane
 const bigfruit=c=>`<svg class="fruit ${c}" viewBox="-100 -100 200 200" aria-hidden="true"><path class="f1" d="${scallop}"/><path class="f2" d="${slice(9,90)}"/></svg>`;
 const range=(h='Our Range')=>`<section class="range" data-block="range"><div class="wrap"><div class="rhead up"><h2>${h}</h2><p class="hint"><span>Drag to view</span>${I.arrow}</p></div><div class="slider" data-range data-noedit tabindex="0" role="region" aria-label="${h}"></div></div></section>`;
 const cols=(a,c)=>`<div class="col ${c}">${[0,1].map(d=>`<div class="set"${d?' aria-hidden="true"':''}>${a.map(([s,t])=>`<img src="photos/${s}.webp" alt="${d?'':t}"${d?' data-dyn':''} loading="lazy">`).join('')}</div>`).join('')}</div>`;
-const A=[['t1','Cans on a yellow tiled table'],['t2','A lime mocktail in a glass'],['t3','Orange slices up close']],B=[['t4','A red can beside cherries'],['t5','A glass of orange spritz'],['t6','Limes and blood oranges']];
+const A=[['t1','Cans on a yellow tiled table'],['t2','A lime mocktail in a glass'],['t3','Lemons and limes up close']],B=[['t4','A red can beside a lemon'],['t5','A glass of orange spritz'],['t6','Lemons, limes and a pomegranate']];
 const nav=[['list.html','Shop now','list'],['about.html','What is inside?','about'],['act.html?do=trade','Party or cafe','act']];
 const links=nav.map(([h,t,p])=>`<a class="pill" href="${h}" data-p="${p}"><span>${t}</span></a>`).join('');
 const logo=`<a class="logo" href="index.html" aria-label="Nalar, home">${mark}<b>Nalar</b></a>`;

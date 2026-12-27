@@ -3,7 +3,7 @@ import { boot, T, RoundedBoxGeometry, mat, mesh, text } from '../kit.js';
 import { nightwear, cotton, plain, velvet, PRINT, gift, voucher, linen, pillow, panelWall, V, woodMat, sheet, seedP, bowOf } from '../models/ref-papaya-pyjamas.js';
 const put=(S,o,p,ry=0,s=1)=>{o.position.set(...p);o.rotation.y=ry;o.scale.setScalar(s);S.add(o);return o};
 const bar=(S,x,y,z,len,c='#c9b48c')=>S.add(mesh(new T.CylinderGeometry(.022,.022,len,28),mat({color:c,metalness:1,roughness:.3}),[x,y,z],[0,0,Math.PI/2]));
-const hung=(S,o,x,y,z,ry=0,s=1)=>put(S,o,[x,y-.36*s+.03,z],ry,s);
+const hung=(S,o,x,y,z,ry=0,s=1)=>{o.traverse(c=>{if(c.userData.hook)c.rotation.y=Math.PI/3-ry});return put(S,o,[x,y-.36*s+.03,z],ry,s)}; // however the clothes turn, the hook stays across the rail
 const WALL='#f0dccb',rail={wall:WALL,backdrop:false,leaves:false,sun:[-1.5,1.5,1.9],sunPower:170,fill:1.0,exposure:.86,cam:[0,2.1,17.5],look:[0,2.08,0],fov:18.6,fStop:9};
 const railStage=S=>{S.add(panelWall({plainWall:true,color:WALL,z:-.62,off:.2}));S.add(mesh(new T.PlaneGeometry(30,30),mat({color:'#e2cbb4',roughness:.8}),[0,0,0],[-Math.PI/2,0,0]));bar(S,0,4.62,0,12)};
 const split=(S,l,r,x=0,z=-.7)=>{for(const[c,s]of[[l,-1],[r,1]])S.add(mesh(new T.PlaneGeometry(9,14),c.isMaterial?c:mat({color:c,roughness:.9}),[x+s*4.5,2,z]))};

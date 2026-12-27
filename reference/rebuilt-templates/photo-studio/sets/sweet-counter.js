@@ -19,9 +19,9 @@ boot({
  'sweet-counter-3':{...base,wall:LEM,cam:[0,5.6,9.2],look:[0,.55,-.1],fov:22,build(S,o){room(S,o,MINT,-2.6);S.add(at(B.doughnutBox(),0,0,0,-.12,.84))}},
  'sweet-counter-4':{...base,wall:PINK,cam:[0,2.9,9.4],look:[0,.55,0],build(S,o){room(S,o,'#fff3c4');const [a,b,c]=three();S.add(at(a,-.78,0,.02,.1,1.0),at(c,.79,0,.04,-.1,1.0),at(b,.0,0,.7,0,1.0))}},
  'sweet-counter':{...base,wall:LEM,cam:[0,3.4,11],look:[0,.86,0],fov:20,build(S,o){room(S,o,MINT,-2.4);S.add(at(cakeStand({r:1.05,h:.92,color:'#fffaf0'}),-.35,0,-.6));
-   const L=[[-.48,.0,.32,0],[.46,.0,.34,1],[-.02,.0,-.42,2],[-.05,.0,.55,3]];[[-.52,.12,0],[.5,.1,4],[0,-.42,2],[0,.55,3]].forEach(([x,z,f],k)=>S.add(at(B.doughnut(B.FLAV[f]),-.35+x*.98,.92,-.6+z*.98,k,.98)));S.add(at(B.doughnut(B.FLAV[1]),-.35,1.2,-.55,.5,.98));
+   const L=[[-.48,.0,.32,0],[.46,.0,.34,1],[-.02,.0,-.42,2],[-.05,.0,.55,3]];[[-0.59,0.1,0],[0.59,-0.1,4],[-0.1,-0.59,2],[0.1,0.59,3]].forEach(([x,z,f],k)=>S.add(at(B.doughnut(B.FLAV[f]),-.35+x*.98,.92,-.6+z*.98,k,.86)));S.add(at(B.doughnut(B.FLAV[1]),-.35,1.18,-.6,.5,.86));
    S.add(at(slice(),-.62,0,1.05,.1,.7));const [a,b,c]=three();S.add(at(b,.52,0,1.1,0,.84),at(a,1.06,0,.4,-.1,.84),at(c,.2,0,.18,0,.84))}},
  'sweet-counter-wide':{...base,wall:LEM,cam:[0,3.0,11.4],look:[0,.82,0],fov:16.5,build(S,o){room(S,o,MINT,-2.4);S.add(at(cakeStand({r:1.05,h:.72,color:'#fffaf0'}),0,0,-.45));
-   [[-.52,.12,0],[.5,.1,4],[0,-.42,2],[0,.55,3]].forEach(([x,z,f],k)=>S.add(at(B.doughnut(B.FLAV[f]),x*.98,.72,-.45+z*.98,k,.98)));S.add(at(B.doughnut(B.FLAV[1]),0,1.0,-.4,.5,.98));
+   [[-0.59,0.1,0],[0.59,-0.1,4],[-0.1,-0.59,2],[0.1,0.59,3]].forEach(([x,z,f],k)=>S.add(at(B.doughnut(B.FLAV[f]),x*.98,.72,-.45+z*.98,k,.86)));S.add(at(B.doughnut(B.FLAV[1]),0,.98,-.45,.5,.86));
    S.add(at(slice(),-1.55,0,.35,.1,.82));const [a,b,c]=three();S.add(at(b,1.56,0,.85,0,.86),at(a,2.04,0,.06,-.1,.86),at(c,1.14,0,.06,0,.86))}},
 });

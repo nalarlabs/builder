@@ -10,3 +10,4 @@ photo-studio/node_modules/
 photo-studio/.build-*
 photo-studio/.queue/
 photo-studio/.lock
+photo-studio/.cycles/

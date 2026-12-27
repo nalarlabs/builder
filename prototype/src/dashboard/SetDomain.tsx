@@ -1,6 +1,6 @@
 // Settings > Domain (PRD 6.7, AC-DOM-1..3). Free: subdomain plus a short plan comparison, never a blocking screen.
 import { useEffect, useState } from 'react'
-import { Check, Globe } from 'lucide-react'
+import { Check, Earth } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -58,7 +58,7 @@ export function SetDomain() {
 
       {isFree ? (
         <section className="d-card pad d-stack" aria-labelledby="dm-cmp">
-          <div className="row"><Globe size={18} className="d-muted" /><h3 id="dm-cmp" className="t-title">{t('dash.dom.ownTitle')}</h3><span className="badge badge-info">{t('dash.plan.name.starter')}</span></div>
+          <div className="row"><Earth size={18} className="d-muted" /><h3 id="dm-cmp" className="t-title">{t('dash.dom.ownTitle')}</h3><span className="badge badge-info">{t('dash.plan.name.starter')}</span></div>
           <p className="t-warm" style={{ margin: 0 }}>{t('dash.dom.ownLine')}</p>
           <div className="d-grid2" style={{ gap: 12 }}>
             <div className="d-stack" style={{ gap: 6, padding: 14, border: '1px solid var(--color-border)', borderRadius: 'var(--r)' }}>

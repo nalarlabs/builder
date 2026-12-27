@@ -8,7 +8,7 @@ import { foldedKnit, foldedTee } from '../models/clothes.js';
 const WALL='#dbdbda',METAL='#a9a8a5',WOOD='#cfc8bd';
 const put=(S,o,p,ry=0,s=1)=>{o.position.set(...p);o.rotation.y=ry;Array.isArray(s)?o.scale.set(...s):o.scale.setScalar(s);S.add(o);return o};
 const LOOK={wall:WALL,backdrop:false,leaves:false,sun:[-2.0,1.5,1.7],sunPower:230,fill:.80,exposure:.86,cam:[0,2.0,9.4],look:[0,1.62,0]};
-const stage=S=>{S.add(room({color:WALL,wallZ:-.75,curve:1.0}))};
+const stage=S=>{S.add(room({color:WALL,wallZ:-1.32,curve:1.0}))};
 const bar=(S,x,y,z,len,r=.016)=>S.add(mesh(new T.CylinderGeometry(r,r,len,32),mat({color:METAL,metalness:1,roughness:.32}),[x,y,z],[0,0,Math.PI/2]));
 const dress=(S,color,x,y,z,s,ry=0)=>{const t=tunicHanging({color,button:color,label:'#efece6',labelInk:'#222222',showTag:false,wood:WOOD,hook:METAL,up:1.6});const k=Array.isArray(s)?s[1]:s;return put(S,t,[x,y+.02-t.userData.hookY*k,z],ry,s)};
 const hung=(S,o,x,y,z,s=1,ry=0)=>put(S,o,[x,y,z],ry,s);

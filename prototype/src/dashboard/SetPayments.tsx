@@ -1,6 +1,6 @@
 // Settings > Payments (PRD 7.5, 7.7; flows G). Gateway connect is a demo: no real keys, no real calls.
 import { useEffect, useRef, useState } from 'react'
-import { AlertTriangle, Banknote, Building2, CheckCircle2, ChevronRight, CreditCard, QrCode, Landmark, Wallet } from 'lucide-react'
+import { AlertTriangle, Banknote, Building2, CircleCheck, ChevronRight, CreditCard, QrCode, Wallet } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { Field, Modal, Toggle } from '../ui/kit'
@@ -66,8 +66,8 @@ function ConnectDialog({ gw, onClose }: { gw: GW; onClose: () => void }) {
         {state === 'checking' && <div className="row" role="status"><span className="d-spin" />{stage === 0 ? t('dash.pay.checkingKeys') : t('dash.pay.checkingHook')}</div>}
         {state === 'ok' && (
           <div className="d-stack" style={{ gap: 6 }} role="status">
-            <div className="row" style={{ color: 'var(--success)', fontWeight: 600 }}><CheckCircle2 size={18} />{t('dash.pay.connected')}</div>
-            <div className="row" style={{ color: 'var(--success)' }}><CheckCircle2 size={18} />{t('dash.pay.webhook')}</div>
+            <div className="row" style={{ color: 'var(--success)', fontWeight: 600 }}><CircleCheck size={18} />{t('dash.pay.connected')}</div>
+            <div className="row" style={{ color: 'var(--success)' }}><CircleCheck size={18} />{t('dash.pay.webhook')}</div>
             <p className="t-helper" style={{ margin: 0 }}>{t('dash.pay.test1', { amount: money(app.country === 'TH' ? 1 : 1000, app.country) })}</p>
           </div>
         )}
@@ -222,7 +222,7 @@ function AutoPartner({ c }: { c: 'TH' | 'ID' }) {
       )}
       {p.partner === 'active' && (
         <div className="d-stack" style={{ gap: 8 }}>
-          <div className="row" style={{ color: 'var(--success)', fontWeight: 600 }}><CheckCircle2 size={18} />{t('dash.pay.auto.active')}</div>
+          <div className="row" style={{ color: 'var(--success)', fontWeight: 600 }}><CircleCheck size={18} />{t('dash.pay.auto.active')}</div>
           <div><button className="btn btn-text btn-sm" onClick={() => setOff(true)}>{t('dash.pay.auto.turnOff')}</button></div>
         </div>
       )}
@@ -242,7 +242,7 @@ function AutoPartner({ c }: { c: 'TH' | 'ID' }) {
     </div>
   )
 }
-const Check2 = () => <CheckCircle2 size={14} aria-hidden />
+const Check2 = () => <CircleCheck size={14} aria-hidden />
 
 export function SetPayments() {
   const t = useT()

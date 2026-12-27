@@ -1,6 +1,6 @@
 // Manual (record only) order: a free record that never counts as a checkout (PRD AC-CNT-7).
 import { useState } from 'react'
-import { Plus, Trash2 } from 'lucide-react'
+import { Plus, Delete } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -45,7 +45,7 @@ export function ManualOrderDialog({ onClose }: { onClose: () => void }) {
                 {app.products.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
               <input className="input" style={{ width: 64 }} inputMode="numeric" value={l.qty} aria-label={t('dash.manual.qty')} onChange={(e) => setLines((ls) => ls.map((x, j) => (j === i ? { ...x, qty: e.target.value.replace(/\D/g, '') } : x)))} />
-              {lines.length > 1 && <button className="btn btn-text btn-icon" aria-label={t('core.delete')} onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}><Trash2 size={16} /></button>}
+              {lines.length > 1 && <button className="btn btn-text btn-icon" aria-label={t('core.delete')} onClick={() => setLines((ls) => ls.filter((_, j) => j !== i))}><Delete size={16} /></button>}
             </div>
           ))}
           <button className="btn btn-text btn-sm" style={{ alignSelf: 'flex-start' }} onClick={() => setLines((ls) => [...ls, { pid: app.products[0]?.id ?? '', qty: '1' }])}><Plus size={14} />{t('dash.manual.addItem')}</button>

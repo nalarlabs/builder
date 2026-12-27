@@ -1,6 +1,6 @@
 // Publish dialog (editor-spec 10.7) and the version history drawer (10.4).
 import { useEffect, useMemo, useState } from 'react'
-import { Check, ChevronDown, ChevronRight, Copy, History as HistoryIcon, Link2, MessageCircle, QrCode, Undo2, X } from 'lucide-react'
+import { Check, ChevronDown, ChevronRight, Copy, History as HistoryIcon, Link2, MessageCircle, QrCode, Undo, X } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'
@@ -137,7 +137,7 @@ export function PublishDialog() {
             <button className="btn btn-secondary" onClick={() => useUi.getState().set({ shareOpen: true })}><QrCode size={14} />QR</button>
           </div>
           <button className="btn btn-primary btn-lg" onClick={() => { close(); navigate('/shop') }}>{t('editor.pub.open')}</button>
-          {s.versions.length >= 2 && <button className="btn btn-text" onClick={() => { close(); set({ restoreIdx: 1 }) }}><Undo2 size={14} />{t('editor.back.last')}</button>}
+          {s.versions.length >= 2 && <button className="btn btn-text" onClick={() => { close(); set({ restoreIdx: 1 }) }}><Undo size={14} />{t('editor.back.last')}</button>}
           <button className="btn btn-text" onClick={close}>{t('core.close')}</button>
         </div>
         {shareOpen && <div className="qr-pop"><FakeQr seed={slug} /><span className="t-helper">{t('editor.qr.note')}</span><button className="btn btn-text btn-sm" onClick={() => useUi.getState().set({ shareOpen: false })}>{t('core.close')}</button></div>}
@@ -192,7 +192,7 @@ export function PublishDialog() {
 
           <div className="pub-links">
             <button className="btn btn-text btn-sm" onClick={() => { close(); set({ historyOpen: true }) }}><HistoryIcon size={14} />{t('editor.history')}</button>
-            {s.versions.length >= 2 && <button className="btn btn-text btn-sm" onClick={() => { close(); set({ restoreIdx: 1 }) }}><Undo2 size={14} />{t('editor.back.last')}</button>}
+            {s.versions.length >= 2 && <button className="btn btn-text btn-sm" onClick={() => { close(); set({ restoreIdx: 1 }) }}><Undo size={14} />{t('editor.back.last')}</button>}
           </div>
 
           {first && (

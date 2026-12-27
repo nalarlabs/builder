@@ -46,7 +46,7 @@ export function satinDress({color='#b50d28',wood='#e3b7a0',metal='#d9a441',tag={
  const top=(u,f)=>{const a=Math.abs(u);return a<sp?-(f?.10:.16)*(1-Math.pow(a/sp,2)):-.24*Math.pow((a-sp)/(1-sp),.8)};
  const px=.215,D=tube({half,top,len:2.65,spread:.2,sway:.30,fat:.10,bend:.09,smooth:12,pins:[[0,-sp,120,[-px,0,.045]],[0,sp,120,[px,0,.045]],[1,-sp,120,[-px,-.02,-.045]],[1,sp,120,[px,-.02,-.045]]],seed,ny:120}),m=satin(color);
  I.add(mesh(solid(D.F,.008,false),m),mesh(solid(D.grid(1,1),.008,true),m));
- for(const s of [-1,1])I.add(cord([[s*px,-.015,.05],[s*(px+.012),.18,.05],[s*(px+.03),.345,.03],[s*(px+.032),.372,0],[s*(px+.03),.345,-.03],[s*(px+.012),.16,-.045],[s*px,-.03,-.05]],.011,m,120));
+ for(const s of [-1,1])I.add(cord([[s*px,-.015,.05],[s*(px+.015),.18,.060],[s*(px+.028),.36,.057],[s*(px+.032),.413,.046],[s*(px+.033),.430,.006],[s*(px+.032),.413,-.036],[s*(px+.028),.36,-.045],[s*(px+.012),.16,-.050],[s*px,-.03,-.05]],.011,m,120));
  const h=hanger({wood,metal});h.position.y=.47;I.add(h);
  if(tag){const t=hangTag({w:.44,h:.68,size:340,...tag}),p=D.at(.30,.80),z=Math.max(...[.62,.7,.76,.8].flatMap(v=>[0,.25,.5,.7].map(u=>D.at(u,v)[2])))+.015;t.position.set(p[0]+.05,p[1]-t.userData.hole[1],z);t.rotation.z=-.03;I.add(t);const n=D.at(.52,.985);for(const d of [-1,1])I.add(cord([[n[0],n[1],n[2]-.005],[n[0]+d*.014,n[1]-.12,Math.max(n[2]+.03,z-.02)],[p[0]+.05+d*.012,p[1]+.06,z+.02],[p[0]+.05,p[1],z+.012]],.006,cordMat('#f0d9b0'),80))}
  I.position.y=-D.low;G.add(I);G.userData={rodY:-D.low+.47+.45-.0525};return G}

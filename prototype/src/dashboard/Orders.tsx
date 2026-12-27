@@ -1,6 +1,6 @@
 // Order list (PRD 9, AC-OM-1/2/7): one list for checkout, chat and manual orders with a status filter.
 import { useState } from 'react'
-import { ChevronRight, Inbox, Plus, ReceiptText } from 'lucide-react'
+import { ChevronRight, Inbox, Plus, ReceiptText } from '../ui/icons'
 import { useApp, useCheckoutsUsed } from '../state/store'
 import { PLAN_LIMITS } from '../data/sample'
 import { useT } from '../i18n'

@@ -1,6 +1,6 @@
 // Import products from a spreadsheet (PRD AC-PRD-6): template, preview with per-row errors, nothing saved until confirmed.
 import { useRef, useState } from 'react'
-import { Download, FileSpreadsheet } from 'lucide-react'
+import { Download, FileSpreadsheet } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { Modal } from '../ui/kit'

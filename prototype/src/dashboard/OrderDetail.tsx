@@ -1,6 +1,6 @@
 // Order detail with the right next step for each status (PRD 7.3, 7.7, 9; flows K and L).
 import { useState } from 'react'
-import { ArrowLeft, Copy, MessageCircle, Check, ReceiptText, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, Copy, MessageCircle, Check, ReceiptText, AlertTriangle } from '../ui/icons'
 import { useApp } from '../state/store'
 import { translate, useT } from '../i18n'
 import { navigate } from '../lib/router'

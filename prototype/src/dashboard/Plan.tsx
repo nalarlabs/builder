@@ -1,6 +1,6 @@
 // Plan and billing (PRD 10, AC-PLAN-1..9, AC-BILL-1..5; flows M). Fake money: nothing is charged.
 import { useState } from 'react'
-import { Check } from 'lucide-react'
+import { Check } from '../ui/icons'
 import { useApp, useCheckoutsUsed } from '../state/store'
 import { useT } from '../i18n'
 import { dateShort, money } from '../lib/format'

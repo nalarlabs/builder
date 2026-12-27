@@ -42,13 +42,13 @@ const SCENES={
      const sh=new T.Shape();[[1.04,-2.2],[7,2.4],[7,4.1],[-7,4.1],[-7,2.4]].forEach((p,i)=>i?sh.lineTo(...p):sh.moveTo(...p));I.add(mesh(new T.ExtrudeGeometry(sh,{depth:6,bevelEnabled:true,bevelSize:.02,bevelThickness:.02,bevelSegments:4}),mat({color:'#e2e1e0',roughness:.9}),[0,-6.02,0],[-Math.PI/2,0,0]),mesh(new T.PlaneGeometry(7.5,6),mat({color:'#8d8783',roughness:.95}),[4.07,-3.03,-.06],[0,.657,0]));put(tube({r:.8,H:5.3,color:'#d3d0cb'}),-2.25,0,-.6,.1)}}),
    cell({c:1,r:1,wall:null,base:0,tilt:0,build(I){I.add(mesh(new T.PlaneGeometry(12.7,8.9),mat({color:'#dcdcdc',roughness:1}),[0,0,-5]),...five())}}))}},
  'ref-navy-flask-dm-wide':{...CELLS,wall:'#000000',sunPower:0,fill:.02,exposure:1,build(S){const W=mat({color:'#000',roughness:1,emissive:'#fff',emissiveIntensity:6});S.add(cell({c:1,r:1,wall:null,base:0,tilt:0,build(I){for(const g of five()){g.traverse(o=>{if(o.isMesh){if(o.material.alphaMap)o.visible=false;o.material=W}});I.add(g)}}}))}},
- 'ref-navy-flask-items-wide':{...CELLS,wall:'#ffffff',sun:[-1.2,2.1,1.6],sunPower:0,fill:1.3,exposure:.84,build(S){const k={cols:3,rows:2,wall:'#fbfbfb',tilt:.1,base:-3.05,back:-4};
-  S.add(cell({...k,c:0,r:0,build(I,put){put(flask({r:.72,H:5.2,lidH:1,lid:'sport',color:TEAL}),-1.05,0,.1,.12);put(flask({r:.72,H:6.1,lidH:1,lid:'sport',color:TEAL}),1.05,0,-.1,.12)}}),
-   cell({...k,c:1,r:0,build(I,put){put(flask({r:.72,H:5.5,lidH:1.1,color:TEAL}),-.5,0,-.2,.08);put(infuser({r:.44,h:1.5}),.95,0,.75,.3)}}),
-   cell({...k,c:2,r:0,build(I,put){put(flask({r:.62,H:4.7,lidH:.85,color:TEAL}),0,0,0,.06)}}),
-   cell({...k,c:0,r:1,build(I,put){flags(I);put(clear({r:.72,H:5.4,color:TEAL}),0,0,0,.05)}}),
-   cell({...k,c:1,r:1,build(I,put){flags(I);put(clear({r:.72,H:5.2,walls:2,color:TEAL}),-.45,0,-.2,.05);put(infuser({r:.44,h:1.5}),.98,0,.75,.3)}}),
-   cell({...k,c:2,r:1,build(I,put){put(flask({r:.8,H:4.6,lidH:1,lid:'loop',color:TEAL}),0,0,0,.05)}}))}},
+ 'ref-navy-flask-items-wide':{...CELLS,wall:'#ffffff',sun:[-1.2,2.1,1.6],sunPower:0,fill:1.3,exposure:.84,paint:{color:TEAL},build(S){const P=typeof this.paint==='function'?this.paint():this.paint;const k={cols:3,rows:2,wall:'#fbfbfb',tilt:.1,base:-3.05,back:-4};
+  S.add(cell({...k,c:0,r:0,build(I,put){put(flask({r:.72,H:5.2,lidH:1,lid:'sport',...P}),-1.05,0,.1,.12);put(flask({r:.72,H:6.1,lidH:1,lid:'sport',...P}),1.05,0,-.1,.12)}}),
+   cell({...k,c:1,r:0,build(I,put){put(flask({r:.72,H:5.5,lidH:1.1,...P}),-.5,0,-.2,.08);put(infuser({r:.44,h:1.5}),.95,0,.75,.3)}}),
+   cell({...k,c:2,r:0,build(I,put){put(flask({r:.62,H:4.7,lidH:.85,...P}),0,0,0,.06)}}),
+   cell({...k,c:0,r:1,build(I,put){flags(I);put(clear({r:.72,H:5.4,...P}),0,0,0,.05)}}),
+   cell({...k,c:1,r:1,build(I,put){flags(I);put(clear({r:.72,H:5.2,walls:2,...P}),-.45,0,-.2,.05);put(infuser({r:.44,h:1.5}),.98,0,.75,.3)}}),
+   cell({...k,c:2,r:1,build(I,put){put(flask({r:.8,H:4.6,lidH:1,lid:'loop',...P}),0,0,0,.05)}}))}},
  'ref-navy-flask-use-wide':{...CELLS,wall:'#ffffff',sun:[-1.3,1.6,1.4],sunPower:150,fill:1.0,exposure:.84,seed:11,build(S){const k={cols:3,rows:2,base:-3.05};
   const deck=(I,a,b,n=11)=>{const tb=timber(a,b);for(let i=0;i<n;i++)I.add(limb([[-3.98,-.06,-3.4+i*.95],[3.98,-.06,-3.4+i*.95]],.9,.2,tb,{n:8,round:.03}))};
   const leaves=(I,cols,w,h,p,k=1)=>I.add(glow((g,W,H)=>{const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,cols[0]);q.addColorStop(1,cols[1]);g.fillStyle=q;g.fillRect(0,0,W,H);g.filter='blur(34px)';for(let i=0;i<70;i++){g.globalAlpha=.55;g.fillStyle=cols[2+i%(cols.length-2)];g.beginPath();g.ellipse(R()*W,H*R(),rr(60,190),rr(50,140),R()*3,0,7);g.fill()}},w,h,p,k));
@@ -108,4 +108,7 @@ const SCENES={
 // the two openings seen from a little further back, so the whole bottle stays in view on large screens
 SCENES['ref-navy-flask-open']={...SCENES['ref-navy-flask'],fov:31,look:[-.1,2.85,0]};
 SCENES['ref-navy-flask-sky-open']={...SCENES['ref-navy-flask-sky'],fov:32,look:[-.5,2.6,0]};
+// the same sheet in every colour the shop sells
+for(const [n,c] of Object.entries({amber:'#f7ae37',black:'#1d1c1f',cream:'#fbf5e4',lilac:'#b2afd0',mint:'#9fe6d0',navy:'#1d3464',red:'#ae1426',rose:'#d9aca2',sand:'#f7e1cf',white:'#f0f0ee',teal:'#1f6469'}))SCENES[`ref-navy-flask-items-${n}-wide`]={...SCENES['ref-navy-flask-items-wide'],paint:()=>({color:c,...(/^(cream|mint|sand|white)$/.test(n)?{nameMat:mat({color:'#8b8d92',roughness:.5})}:{})})};
+SCENES['ref-navy-flask-items-steel-wide']={...SCENES['ref-navy-flask-items-wide'],paint:()=>({body:steel(),lidMat:steel(),nameMat:mat({color:'#3c3f43',roughness:.5})})};
 boot(SCENES);

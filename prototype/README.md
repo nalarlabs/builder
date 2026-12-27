@@ -70,6 +70,7 @@ The language check (`src/i18n/__tests__/untranslated.test.ts`) fails when a Thai
 - `src/start/`: interviewer menu and demo kit
 - `src/themes/*.json`: copied from `docs/design/themes/`
 - `src/i18n/`: strings in en/th/id
+- `src/ui/icons/`: icons of the seller screens. They move when you hover or tap the button they sit in; the store itself keeps still icons. From [pqoqubbw/icons](https://github.com/pqoqubbw/icons) (MIT), plus our own for the ones it lacks
 
 How to use it in interviews: `docs/research/interview-prototype-guide.md`.
 

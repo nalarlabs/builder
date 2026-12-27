@@ -31,7 +31,7 @@ export function crepeDress({color='#9c0c24',wood='#e3b7a0',metal='#d9a441',folds
  I.add(stitches(front(SK,5,.007),th,.016,.026,.0028),stitches(front(BO,86,.003),th,.014,.024,.0026));
  for(const v of [.16,.84]){const p=[];for(let i=0;i<=120;i++){const q=band((-.5+i/120)*PI*.96,v);p.push(V(q[0],q[1],q[2]+.0085))}I.add(stitches(p,th,.014,.024,.0026))}
  // straps
- for(const s of [-1,1])I.add(cord([[s*px,-.02,.070],[s*(px+.012),.18,.055],[s*(px+.03),.345,.03],[s*(px+.032),.372,0],[s*(px+.03),.345,-.03],[s*(px+.012),.16,-.055],[s*px,-.03,-.070]],.010,m,120));
+ for(const s of [-1,1])I.add(cord([[s*px,-.02,.070],[s*(px+.015),.18,.060],[s*(px+.028),.36,.057],[s*(px+.032),.413,.046],[s*(px+.033),.430,.006],[s*(px+.032),.413,-.036],[s*(px+.028),.36,-.045],[s*(px+.012),.16,-.055],[s*px,-.03,-.070]],.010,m,120));
  const h=hanger({wood,metal});h.position.y=.47;I.add(h);
  if(tag){const t=hangTag({w:.42,h:.64,size:350,...tag}),z=.20,n=bod(Math.asin(.62),.12),hx=.27,hyy=-.50;t.position.set(hx,hyy-t.userData.hole[1],z);t.rotation.set(-.05,0,-.03);I.add(t);for(const d of [-1,1])I.add(cord([[n[0],n[1],n[2]-.004],[n[0]+d*.014,n[1]-.12,n[2]+.05],[hx+d*.012,hyy+.06,z+.022],[hx,hyy,z+.014]],.006,cordMat('#f0d9b0'),80))}
  let low=0;for(const p of SK[0])low=Math.min(low,p[1]);I.position.y=-low;G.add(I);G.userData={rodY:-low+.47+.45-.0525};return G}

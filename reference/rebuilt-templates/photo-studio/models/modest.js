@@ -7,7 +7,7 @@
 //   pashminaDraped({color,fringe,withFringe,cloth,tag,tagInk,block})  1.6 w x 1.25 h x 2.5 d; flows over a round block (r 0.62, h 1.05); block = its colour
 //   Every function also takes up (mesh detail: 1.6 close-up, 1.2 in groups).
 //   props: wedge, rail, wallRail, hanger, hangTag, slab, room, woodMat
-import { T, RoundedBoxGeometry, mat, mesh, lathe, prof, canvas, normalFrom, noise, weave, text, R, rr, stoneN } from '../kit.js';
+import { T, RoundedBoxGeometry, mat, mesh, lathe, prof, canvas, normalFrom, noise, weave, text, R, rr, stoneN, underCloth } from '../kit.js';
 export const BRAND='Nalar';let LINE='MODEST';
 // second line on every tag and label made after this call, e.g. setLine('HIJAB')
 export const setLine=s=>{LINE=s};
@@ -71,7 +71,8 @@ function flag(g,[u0,u1],bg,fg,w=.20,h=.115){const v=at(g,.5,0).z>at(g,.5,1).z?0:
 // wooden shirt hanger; origin at the middle of the arms, hook top at y=+0.36
 export function hanger({wood='#d3a670',dark='#8a5a2c',hook='#c9a25a'}={}){const G=new T.Group(),H=t=>V3(Math.sign(t)*Math.abs(t)*.575,-.05*Math.abs(t)-.15*t*t+.012*Math.exp(-t*t*30),.045*t*t);const m=woodMat(wood,dark,3,1);
  const n=120,k=28;G.add(mesh(build(k,n,(a,b)=>{const t=b*2-1,c=H(t),th=a*Math.PI*2,e=Math.abs(t),end=Math.sqrt(Math.max(0,1-Math.pow(e,30))),hy=(.040-.004*e)*end,hz=(.026+.014*e*e)*end;const cs=Math.cos(th),sn=Math.sin(th),P=(q)=>Math.sign(q)*Math.pow(Math.abs(q),.8);return V3(c.x,c.y+P(cs)*hy,c.z+P(sn)*hz)},(a,b)=>[b*1,a*.4]),(m.side=T.DoubleSide,m)));
- const pts=[V3(0,.03,0),V3(0,.12,0)];for(let i=0;i<=22;i++){const a=-Math.PI/2+.25+i/22*(Math.PI*1.38);pts.push(V3(Math.cos(a)*.095-.0,.265+Math.sin(a)*.095,0))}pts[2]=V3(.012,.168,0);G.add(tube(pts,.0105,metal(hook),160,false,16));G.add(mesh(new T.SphereGeometry(.0125,20,14),metal(hook),pts.at(-1).toArray()));G.add(mesh(lathe(prof([[0,0],[.026,0,.004],[.02,.02,.004],[0,.02]])),metal(hook),[0,.036,0]));return G}
+ const pts=[V3(0,.03,0),V3(0,.12,0)];for(let i=0;i<=22;i++){const a=-Math.PI/2+.25+i/22*(Math.PI*1.38);pts.push(V3(Math.cos(a)*.095-.0,.265+Math.sin(a)*.095,0))}pts[2]=V3(.012,.168,0);const hk=new T.Group();hk.userData.hook=true;hk.rotation.y=Math.PI/3;hk.add(tube(pts,.0105,metal(hook),160,false,16),mesh(new T.SphereGeometry(.0125,20,14),metal(hook),pts.at(-1).toArray()));G.add(hk); // the hook swivels: it goes over a rail, not through it
+ G.add(mesh(lathe(prof([[0,0],[.026,0,.004],[.02,.02,.004],[0,.02]])),metal(hook),[0,.036,0]));return G}
 // horizontal bar along x, centred on the origin
 export function rail({len=2.6,r=.045,wood='#d3a670',dark='#8a5a2c'}={}){const pr=lathe(prof([[0,-len/2],[r,-len/2,.012],[r,len/2,.012],[0,len/2]]),48);const m=woodMat(wood,dark,1,1);m.map.rotation=m.normalMap.rotation=Math.PI/2;return mesh(pr,m,[0,0,0],[0,0,Math.PI/2])}
 // bar on two wall brackets; the wall is at z=-out
@@ -99,7 +100,7 @@ export function tunicHanging({color='#22345c',button:bc='#d8b271',tag='#f6efe2',
  const v0=.004,v1=.30;I.add(patch(F,[.468,.532],[v0,v1],.010,FS.front,m,(a,b)=>[a*.075,-b*.6+.013],24,120,.1));for(const e of [.474,.526])I.add(stitches(F,t=>[e,.02+t*(v1-.03)],.55,FS.front,.0095,th));
  for(let i=0;i<4;i++)I.add(seat(button(.027,bc,shade(color,.8)),F,.5,.035+i*.075,FS.front,.0105,V3(0,1,0)));
  I.add(patch(B,[.42,.58],[.022,.066],.005,-FS.front,labelMat(label,labelInk),(a,b)=>[a,1-b],30,12,.03));
- I.add(hanger({wood,hook}));
+ {const cl=[...I.children];I.add(underCloth(hanger({wood,hook}),cl))}
  if(showTag){const x=.27,p=at(F,.5+.0,.0),q=V3(.0,0,0);const top=at(F,.532,.045),n=FS.front,hangAt=V3(top.x+.27,top.y-.30,0);let zz=-9;for(let u=.45;u<=1;u+=.01)for(let v=.05;v<.55;v+=.01){const c=at(F,u,v);if(Math.abs(c.x-hangAt.x)<.18&&c.y<hangAt.y+.06&&c.y>hangAt.y-.45)zz=Math.max(zz,c.z)}hangAt.z=zz+.012;const tg=hangTag({bg:tag,fg:tagInk});tg.position.copy(hangAt);tg.rotation.set(-.03,.05,.05);I.add(tg);const sm=mat({color:'#c9b48e',roughness:.8});for(const s of [-1,1])I.add(tube([top.clone().add(V3(-.012+s*.004,.0,.012)),V3(top.x+.10+s*.006,top.y-.15,Math.max(top.z,hangAt.z)+.016),V3(hangAt.x+s*.008,hangAt.y+.05,hangAt.z+.014),hangAt.clone().add(V3(0,-.004,.008))],.0035,sm,60))}
  const G=new T.Group();const y0=-lowest('tunic.front','tunic.back');I.position.y=y0;G.add(I);G.userData={hookY:y0+.36-.0105,wallZ:-.2};return G}
 export function blouseFolded({base='#f7f1e6',stripe='#6f8fae',collar,button:bc='#fbf6ec',standCollar=false,cloth,trim,buttons=4,stripeW=.028,gap=.072,label='#33466a',labelInk='#f4ecdd',tag='#f6efe2',tagInk='#33466a',showTag=true,up=1.6}={}){

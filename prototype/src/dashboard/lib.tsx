@@ -1,7 +1,7 @@
 // Helpers shared by dashboard screens.
 import { useState } from 'react'
 import type { ReactNode } from 'react'
-import { Check } from 'lucide-react'
+import { Check } from '../ui/icons'
 import { useApp, type AppState } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'

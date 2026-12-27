@@ -1,0 +1,3 @@
+# for match.py, crops.py, cutouts.py, compose.py and compare.py (Blender brings its own Python)
+numpy
+opencv-python-headless

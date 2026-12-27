@@ -1,6 +1,6 @@
 // Nalar clothes models. Every product returns a T.Group resting on y=0, centred on x/z. 1 unit = about 15 cm (hanging tee: 33 cm).
 // detail: 2 = close-up, 1 = lighter mesh for group pictures.
-import { T, RoundedBoxGeometry, mat, mesh, lathe, prof, canvas, normalFrom, text, SANS, R, rr } from '../kit.js';
+import { T, RoundedBoxGeometry, mat, mesh, lathe, prof, canvas, normalFrom, text, SANS, R, rr, underCloth } from '../kit.js';
 export const SERIF='"Didot","Bodoni 72",serif';
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{const t=clamp((x-a)/(b-a));return t*t*(3-2*t)};
 const tint=(c,to,k)=>new T.Color(c).lerp(new T.Color(to),k);
@@ -123,7 +123,8 @@ export function hanger({wood='#c98f55',metal='#d8d3ca'}={}){const G=new T.Group(
  const wm=mat({roughness:.42,clearcoat:.35,clearcoatRoughness:.3,side:T.DoubleSide,map:canvas(1024,256,(g,w,h)=>{g.fillStyle=wood;g.fillRect(0,0,w,h);for(let i=0;i<260;i++){g.globalAlpha=R()*.25;g.strokeStyle=R()<.6?dk:lt;g.lineWidth=rr(.5,3);g.beginPath();const y=R()*h;g.moveTo(0,y);g.bezierCurveTo(w*.3,y+rr(-14,14),w*.6,y+rr(-14,14),w,y+rr(-10,10));g.stroke()}})});
  for(let i=0;i<=N;i++){const x=(-1+2*i/N)*HW,k=Math.sqrt(Math.max(0,1-Math.pow(Math.abs(x)/HW,14)))*.98+.02;for(let j=0;j<=M;j++){const a=j/M*Math.PI*2,c=Math.cos(a),s=Math.sin(a);pos.push(x,hy(x)-.035+Math.sign(s)*Math.pow(Math.abs(s),.8)*.05*k,hz(x)+Math.sign(c)*Math.pow(Math.abs(c),.8)*.034*k);uv.push(i/N,j/M)}if(i)for(let j=0;j<M;j++){const a=(i-1)*(M+1)+j,b=a+M+1;idx.push(a,b,a+1,b,b+1,a+1)}}
  G.add(mesh(geo(pos,uv,idx),wm));
- const steel=mat({color:metal,metalness:1,roughness:.22}),p=[[0,-.04,0],[0,.1,0],[0,.19,0]];for(let k=0;k<=12;k++){const a=-Math.PI*.4+k/12*Math.PI*1.36;p.push([Math.cos(a)*.115,.335+Math.sin(a)*.115,0])}G.add(cord(p,.0125,steel));G.add(mesh(lathe(prof([[0,0],[.028,0,.006],[.028,.03,.008],[0,.03]]),40),steel,[0,.022,0]));return G}
+ const steel=mat({color:metal,metalness:1,roughness:.22}),p=[[0,-.04,0],[0,.1,0],[0,.19,0]];for(let k=0;k<=12;k++){const a=-Math.PI*.4+k/12*Math.PI*1.36;p.push([Math.cos(a)*.115,.335+Math.sin(a)*.115,0])}const hk=cord(p,.0125,steel);hk.rotation.y=Math.PI/3;G.add(hk); // the hook swivels: it goes over a rail, not through it
+ G.add(mesh(lathe(prof([[0,0],[.028,0,.006],[.028,.03,.008],[0,.03]]),40),steel,[0,.022,0]));return G}
 
 // T-shirt hanging on its wooden hanger, draped by a cloth solver. About 2.0 wide x 2.6 high incl. hook, hem at y=0.
 // userData.rodY = y for the centre of a rod of radius .04 to hang it on. color | stripe {bg,fg,n,ratio} | collar | label | print(ctx,w,h) on a clear square, 1.0 wide on the chest | wood | tag = hangTag options or null | seed changes the folds
@@ -157,7 +158,7 @@ export function hangingTee({color='#f5efe3',stripe=null,collar=null,label={bg:'#
  I.add(ribBand(pts,.082,.026,.0165,fabric(cc,{color:cc}),.003));
  const q=v3(id[1][ny][nx/2]);I.add(mesh(new T.PlaneGeometry(.25,.125),labelMat(label),[q.x,q.y-.06,q.z+.03],[-.1,0,0]));
  if(tag){const t=hangTag({w:.4,h:.62,size:340,...tag}),[hx,hyy]=[.30,-.62],z=Math.max(...[[-.2,0],[.2,0],[0,-.5],[-.2,-.5],[.2,-.5]].map(([a,b])=>at(hx+a,hyy+b)[2]))+.012;t.position.set(hx,hyy-t.userData.hole[1],z);I.add(t);const n0=at(.255,-.165),k=at(.27,-.4)[2]+.014;for(const d of [-1,1])I.add(cord([[n0[0],n0[1],n0[2]-.01],[.255+d*.014,-.28,Math.max(k,at(.26,-.28)[2]+.014)],[.28+d*.02,-.45,Math.max(k,z)],[hx+d*.004,hyy+.03,z+.026],[hx,hyy-.005,z+.004]],.0065,cordMat(),100))}
- I.add(hanger({wood}));let low=0;for(let i=1;i<S.length;i+=3)low=Math.min(low,S[i]);I.position.y=-low;G.add(I);G.userData={rodY:-low+.45-.0525};return G}
+ {const cl=[...I.children];I.add(underCloth(hanger({wood}),cl))}let low=0;for(let i=1;i<S.length;i+=3)low=Math.min(low,S[i]);I.position.y=-low;G.add(I);G.userData={rodY:-low+.45-.0525};return G}
 
 // ---- knits: smooth folded shapes with a deep stockinette relief (two soft strands per stitch, 16 x 20 stitches per tile)
 const KS=.046; // stitch width

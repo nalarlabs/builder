@@ -1,5 +1,5 @@
 // Customers: a simple list built from orders. Same phone number = same customer (PRD AC-OM-5).
-import { Users } from 'lucide-react'
+import { Users } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { navigate } from '../lib/router'

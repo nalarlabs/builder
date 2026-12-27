@@ -11,7 +11,7 @@ const P=[
  S=>{at(S,bottle({color:G1,cap:Y}),-.22,0,-.8,.0,.92);at(S,bottle({color:Y,cap:G1,ink:'#1f5c46'}),.72,0,-1.2,.2,.72)},
  S=>{const s=.86,g=new T.Group(),p=plateMark(plate({...PL,stamp:false}));p.rotation.x=Math.PI/2-.2;g.add(p);g.scale.setScalar(s);S.add(g);rest(g,0);back(g,-D+.02);at(S,stack(3,PL),.1,0,-.75,0,.8)},
  S=>{at(S,sleeved(),-.42,0,-.98,.12,.98);const g=new T.Group(),u=umbrella({color:Y,handle:G1});u.rotation.set(0,0,-Math.PI/2);g.add(u);g.scale.setScalar(.9);g.rotation.y=.08;g.position.x=-1.1;S.add(g);rest(g,0);g.position.z=-.36},
- S=>{const g=new T.Group(),n=notebook({color:G1,band:Y});n.rotation.x=-.17;g.add(n);g.rotation.y=.0;S.add(g);g.position.x=-.18;rest(g,0);back(g,-D+.02);const f=new T.Group(),m=notebook({color:Y,band:G1,ink:'#1f5c46'});m.rotation.x=-Math.PI/2;f.add(m);f.scale.setScalar(.72);f.rotation.y=-.35;f.position.set(.42,0,-.42);S.add(f);rest(f,0);f.position.z+=.0;at(S,pencil({color:'#e8efe9',end:Y}),-.62,0,-.45,.25,.62)},
+ S=>{const g=new T.Group(),n=notebook({color:G1,band:Y});n.rotation.x=-.17;g.add(n);g.rotation.y=.0;S.add(g);g.position.x=-.46;rest(g,0);back(g,-D+.02);const f=new T.Group(),m=notebook({color:Y,band:G1,ink:'#1f5c46'});m.rotation.x=-Math.PI/2;f.add(m);f.scale.setScalar(.6);f.rotation.y=-.03;f.position.set(.80,0,-.10);S.add(f);rest(f,0);f.position.z+=.0;at(S,pencil({color:'#e8efe9',end:Y}),-.62,0,-.45,.25,.62)},
 ];
 const one=k=>({...L,build(S){S.add(shelf({xs:[-3.85,-1.25,1.25,3.85],ys:[-2.85,0,2.75,5.6],d:D}));P[k](S)}});
 const bay=(S,k,x,y)=>{const g=new T.Group();g.position.set(0,0,0);S.add(g);P[k](g);g.position.set(x,y,0)};
