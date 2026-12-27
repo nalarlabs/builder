@@ -67,7 +67,15 @@ Add what this kind of business needs (booking, reservation, price request, visit
 - Everything hidden by motion must show without motion and by keyboard. Do not leave things at opacity 0 when a scroll event never comes.
 - Repeated words (tickers, letters split for motion): one `data-text` element, copies `aria-hidden`.
 - Photo studio: a scene can turn black with about 18 fabrics or many blurred canvas strokes ("pure black" warning): fewer materials, render again. Changing a set also changes its renders still waiting in the queue.
+- **Closing windows on the original**: `capture.cjs` refuses cookies and closes country, discount and news windows by their own cross. A window that only offers "Accept" stays: look past it and never press it.
+- **Only the home page could be captured** (inner pages refuse automated visitors): design list, item and about from the home page's own system, never open the live site, and say so in the report.
+- **Blank pictures asked for**: every picture place keeps its size, crop and corners, filled with one flat tone near the original's. Small plain files in `photos/`, with places and sizes listed in `PHOTOS.md`, so real photos drop in later.
+- **Free photos asked for** (Unsplash): the site refuses scripts, so browse it in the in-app browser with `?license=free`, start from one photographer with a matching series (`/s/photos/<word>?user=<name>`), cut out brand names, and list every photo with its photographer in `PHOTOS.md` (see `sites/calm-ritual`).
+- A side-scrolling row needs `overflow-y:hidden` next to `overflow-x:auto`, or it swallows the page's own scrolling.
+- Words are part of what we never take: headings, product lines and button labels of the original are easy to copy without noticing. Read them side by side once.
 - Full-page test pictures show motion half done and "Skip" links that people never see. Check with `kit/walk.cjs` before you call it a bug.
+- Words laid over a photo with `pointer-events:none` cannot be clicked, so the owner cannot edit them. Add `[contenteditable]{pointer-events:auto!important}` to that site's `style.css`.
+- A kind of request only one site has (`repair`, `sell`) needs a `label` in its `site.js`; the list page shows that label.
 
 ## Check before you say done
 From `reference/rebuilt-templates/` (server http://localhost:5200/ is already running; do not start or stop it):

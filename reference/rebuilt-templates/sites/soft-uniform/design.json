@@ -1,0 +1,12 @@
+{
+ "id": "soft-uniform", "group": "Fashion", "order": 34, "name": "Soft Uniform",
+ "kind": "Everyday activewear and basics in a few colours",
+ "fits": ["Activewear and leggings", "Hoodies, sweats and basics", "Modest sportswear", "Socks, caps and small extras", "Any shop that sells one shape in many colours"],
+ "actions": ["buy", "visit", "book", "trade", "preorder", "notify"],
+ "added": ["Fitting visit and size help", "Studio and team orders", "Pre-order and back in stock", "Usual size, remembered on every product", "Saved pieces"],
+ "oneLine": "Big photos, small words, and every piece shown in all its colours.",
+ "style": ["White and black", "Full-width slides", "Rows you can slide", "Colour squares", "Quick add", "Tiles by colour", "Square thin buttons", "12 pixel words", "Large name at the bottom"],
+ "tags": ["activewear", "sportswear", "leggings", "hoodie", "basics", "sweatshirt", "yoga", "fashion", "minimal", "white", "colour", "ชุดออกกำลังกาย", "เลกกิ้ง", "เสื้อฮู้ด", "เสื้อผ้าผู้หญิง", "baju olahraga", "legging", "jaket hoodie", "pakaian wanita"],
+ "feeling": "Clean, soft, easy", "voice": "Short and plain, like a label",
+ "layouts": 44, "fonts": "Favorit > Host Grotesk"
+}

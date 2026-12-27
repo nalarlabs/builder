@@ -1,0 +1,17 @@
+{
+ "id": "field-carry",
+ "order": 43,
+ "group": "Sport and outdoor",
+ "name": "Field Carry",
+ "kind": "shop for travel bags, camera gear and phone mounts",
+ "fits": ["bag and luggage shop","camera gear shop","outdoor gear shop","phone case and mount shop","bike accessories shop","leather goods maker","travel goods shop","tool and equipment maker"],
+ "actions": ["buy","preorder","visit","quote","trade","notify"],
+ "added": ["repair request form","try it in the shop form with day and time","order for a team form","pre-order for the next batch","tell me when it's back on sold-out products","repairs, teams and next batch cards at the end of the home page","product page with colours, sizes and an extra piece","list with kind, colour, new and ready-to-buy choices","cart and order form","page about why the shop sews"],
+ "oneLine": "Well-made bags and gear: a deep green opening with a soft serif, a moving row of products on white, and a wall of nine richly coloured tiles with round capitals.",
+ "style": ["deep green","split opening","soft serif headings","round capitals","coloured tiles","round arrows","black strip on top","wide menu with pictures","moving row with tabs","dark photo card","calm white pages"],
+ "tags": ["bags","luggage","suitcase","backpack","sling","duffel","camera gear","camera strap","tripod","phone case","phone mount","bike","wallet","travel","outdoor","gear","repair","pre-order","tas","koper","ransel","tas selempang","aksesoris kamera","dompet","perlengkapan outdoor","servis tas","กระเป๋า","กระเป๋าเดินทาง","เป้","อุปกรณ์กล้อง","ขาตั้งกล้อง","เคสมือถือ","กระเป๋าสตางค์","ซ่อมกระเป๋า"],
+ "feeling": "Like opening a well-packed case: everything has its place and nothing is there by accident.",
+ "voice": "Short, dry and practical. Says how it works, never how great it is.",
+ "layouts": 36,
+ "fonts": "Exposure > Gelasio, Bryant > Nunito, Geist > Geist and Geist Mono (the same family, free)"
+}

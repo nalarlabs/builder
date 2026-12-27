@@ -1,0 +1,80 @@
+(()=>{
+// one line per article. the same `type` in another colour shows as a small picture on the product page
+const S5=['XS','S','M','L','XL'],J=['28','29','30','31','32','33','34'],F=['36','37','38','39','40','41','42','43'];
+const I=(id,cat,type,title,tone,price,text,points,more={})=>{const{size,back,...r}=more;return{id,cat,type,title,tone,name:title+' in '+tone,price,img:'photos/'+id+'.webp',back:back?'photos/'+id+'-back.webp':'',text,points,options:size?[{name:'Size',values:size}]:undefined,...r}};
+const holdall='A boxy travel bag with two long zips and one round handle. The front pocket is deep enough for a laptop, and the strap comes off.',scarf='A wide checked scarf with a twisted fringe. Long enough to go round twice.',patent='Shiny leather, folded once and stitched on three sides. Finger marks wipe off with a dry cloth.',puffer='A short padded jacket with deep channels and a high collar. The outer cloth is smooth and very shiny, so the colour looks deep.';
+const bagP=['Leather outside','Cotton lining','Metal zips','Strap comes off','Wipe with a dry cloth'],scP=['Woven check','Twisted fringe on both ends','Dry clean','Fold it, do not hang it'],slP=['Shiny leather','Six card slots','Fits a front pocket','Name pressed in silver'],jnP=['Heavy denim, no stretch','Mid waist','Button front','Faded by washing','Turn inside out to wash'];
+const items=[
+ I('holdall-black','bags','holdall','Zip holdall','Black',12900,holdall,bagP,{isNew:1}),
+ I('scarf-tartan','scarves','narrow','Narrow check scarf','Straw',2400,'A narrow, light scarf in a fine check. It folds to the size of a hand.',scP),
+ I('jacket-sand','clothes','blouson','Zip blouson','Sand',5900,'A short jacket with a wide band at the waist, a high collar and two slanted pockets.',['Cotton outside','Wide band at the waist','Metal zip','Cut roomy: take your usual size'],{size:S5}),
+ I('jean-blue','denim','straight','Straight jeans','Faded Blue',4200,'Straight from hip to hem with a long leg that stacks over the shoe. The fade is washed in, so every pair differs a little.',jnP,{size:J,back:1}),
+ I('flap-red','small','flap','Flap wallet','Red',2900,patent,slP),
+ I('jacket-black','clothes','blouson','Zip blouson','Black',5900,'A short jacket with a wide band at the waist, a high collar and two slanted pockets.',['Cotton outside','Wide band at the waist','Metal zip','Cut roomy: take your usual size'],{size:S5}),
+ I('scarf-mono','scarves','narrow','Narrow check scarf','Black and White',2400,'A narrow, light scarf in a fine check. It folds to the size of a hand.',scP),
+ I('jean-black','denim','flare','Flared jeans','Washed Black',4400,'Close at the thigh and open from the knee. Long enough to cover the heel.',jnP,{size:J}),
+ I('puffer-red','clothes','puffer','Short puffer','Red',7900,puffer,['Padded all over','High collar','Metal zip','Two inside pockets'],{size:S5,isNew:1}),
+ I('hobo-tan','bags','hobo','Round shoulder bag','Tan',6900,'A soft bag with a round base and one long handle that sits under the arm.',bagP),
+ I('scarf-brown','scarves','broad','Wide check scarf','Brown',3200,scarf,scP),
+ I('jean-wide','denim','wide','Wide jeans','Washed Black',4400,'Wide from the hip down with a soft break at the ankle. Wear them low or pull them in with a belt.',jnP,{size:J,back:1}),
+ I('holdall-brown','bags','holdall','Zip holdall','Dark Cherry',12900,holdall,bagP,{action:'preorder',ready:'about 4 weeks after you order'}),
+ I('scarf-aqua','scarves','broad','Wide check scarf','Aqua',3200,scarf,scP,{isNew:1}),
+ I('loafer-black','shoes','loafer','Flat loafer','Black',5400,'A low slip-on with a soft top and a flat rubber sole. Snug when new, softer with wear.',['Leather outside and inside','Rubber sole','Small tassel','Half sizes: take the next one up'],{size:F}),
+ I('puffer-blue','clothes','puffer','Short puffer','Denim Blue',7900,puffer,['Padded all over','High collar','Snap buttons','Two inside pockets'],{size:S5,back:1}),
+ I('case-red','small','case','Card case','Red',1500,patent,slP),
+ I('moon-red','bags','moon','Half moon bag','Red',5200,'A small stiff bag shaped like a half moon. It holds a phone, keys and a card case.',bagP),
+ I('jean-indigo','denim','straight','Straight jeans','Dark Indigo',4200,'Straight from hip to hem with a long leg that stacks over the shoe. The fade is washed in, so every pair differs a little.',jnP,{size:J}),
+ I('sweat-pink','clothes','sweat','Crew sweatshirt','Pink',2600,'Heavy cotton, brushed inside, with a ribbed neck, cuffs and hem.',['Heavy cotton','Brushed inside','Ribbed neck, cuffs and hem','Wash cold, dry flat'],{size:S5,back:1}),
+ I('flare-blue','denim','flare','Flared jeans','Bright Blue',4400,'Close at the thigh and open from the knee. Long enough to cover the heel.',jnP,{size:J,back:1}),
+ I('bucket-cherry','bags','bucket','Drawstring bucket','Dark Cherry',6400,'A tall bucket that closes with a cord. Wide enough for a water bottle and a book.',bagP),
+ I('loafer-red','shoes','loafer','Flat loafer','Dark Red',5400,'A low slip-on with a soft top and a flat rubber sole. Snug when new, softer with wear.',['Leather outside and inside','Rubber sole','Small tassel','Half sizes: take the next one up'],{size:F}),
+ I('scarf-pink','scarves','broad','Wide check scarf','Pink',3200,scarf,scP,{soldOut:true}),
+ I('fold-red','small','fold','Folded wallet','Red',2400,patent,slP),
+ I('jean-pale','denim','straight','Straight jeans','Pale Blue',4200,'Straight from hip to hem with a long leg that stacks over the shoe. The fade is washed in, so every pair differs a little.',jnP,{size:J}),
+ I('hobo-black','bags','hobo','Round shoulder bag','Black',6900,'A soft bag with a round base and one long handle that sits under the arm.',bagP),
+ I('coat-navy','clothes','coat','Long button coat','Navy',9800,'A long coat, close at the waist and open at the hem. We cut each one after you order it.',['Cut after you order','Eight buttons','Two side pockets','Dry clean'],{size:S5,action:'preorder',ready:'about 5 weeks after you order'}),
+ I('chukka-sand','shoes','chukka','Lace boot','Sand',5900,'An ankle boot in brushed leather with two pairs of eyelets and a flat sole.',['Brushed leather','Flat sole','Round laces','Brush when dry'],{size:F}),
+ I('jean-grey','denim','straight','Straight jeans','Stone Grey',4200,'Straight from hip to hem with a long leg that stacks over the shoe. The fade is washed in, so every pair differs a little.',jnP,{size:J}),
+ I('sweat-grey','clothes','sweat','Crew sweatshirt','Grey',2600,'Heavy cotton, brushed inside, with a ribbed neck, cuffs and hem.',['Heavy cotton','Brushed inside','Ribbed neck, cuffs and hem','Wash cold, dry flat'],{size:S5,back:1}),
+ I('flap-black','small','flap','Flap wallet','Black',2900,patent,slP),
+ I('moon-black','bags','moon','Half moon bag','Black',5200,'A small stiff bag shaped like a half moon. It holds a phone, keys and a card case.',bagP),
+ I('jean-ecru','denim','straight','Straight jeans','Ecru',4200,'Straight from hip to hem with a long leg that stacks over the shoe. The fade is washed in, so every pair differs a little.',jnP,{size:J}),
+ I('handle-black','bags','handle','Top handle bag','Black',7400,'A small structured bag with a front flap and a short round handle.',bagP,{soldOut:true}),
+ I('tote-olive','bags','tote','Long tote','Olive',7200,'A long tote with two tall handles that fit over a coat.',bagP)];
+// sale: the new price per article. the old one is kept as `was` and shown struck through
+const SALE={'jacket-sand':3900,'jacket-black':3900,'puffer-blue':5200,'sweat-pink':1700,'sweat-grey':1700,'scarf-tartan':1500,'scarf-mono':1500,'scarf-brown':1900};
+for(const i of items)if(SALE[i.id]){i.was=i.price;i.price=SALE[i.id]}
+const G='https://fonts.googleapis.com/css2?family=';
+window.SITE={id:'blush-sale',name:'Nalar',currency:'฿',main:'buy',actions:['buy','visit','reserve','preorder','notify','trade'],
+ acts:{buy:{label:'Shop everything',short:'Shop'},
+  visit:{label:'Book a store appointment',short:'Appointment',item:'Book a store appointment',title:'Store appointment',intro:'Pick a day and a time, and tell us which pieces you would like to try on.',send:'Ask for this time'},
+  reserve:{label:'Reserve in store',short:'Reserve',item:'Reserve in store',title:'Reserve in store',intro:'Tell us the piece, the size and the day you want to come in and try it on.',fields:['item','options','day','name','phone','note'],send:'Reserve it',done:{title:'Your reservation is in',text:'The shop checks the size and answers in chat. It is kept for you once they confirm.'}},
+  preorder:{intro:'We make this one after you order it. The shop confirms the price and the date in chat.'},
+  trade:{label:'Order for a team',short:'Teams',item:'Order for a team',title:'Order for a team',intro:'For shops, staff and larger orders. We answer with a price in chat.'}},
+ palettes:[{id:'original',name:'Pink panel, ink blue',primary:'#0018a8',accent:'#f0a194',background:'#ffffff',text:'#000000',sale:'#c4122f'},
+  {id:'bs-moss',name:'Moss and Butter',primary:'#2f4a1e',accent:'#eddc8a',background:'#fffefa',text:'#14180f',sale:'#b3361e'},
+  {id:'bs-sky',name:'Sky and Oxblood',primary:'#6d1020',accent:'#a9cfe6',background:'#ffffff',text:'#170a0d',sale:'#a8172b'},
+  {id:'bs-lilac',name:'Lilac and Forest',primary:'#0d4f3c',accent:'#cbb9ee',background:'#fdfcff',text:'#0f1513',sale:'#b3264a'},
+  {id:'bs-clay',name:'Clay and Cream',primary:'#7a2d12',accent:'#e2a06a',background:'#fbf6ee',text:'#22130b',sale:'#a32214'},
+  {id:'bs-night',name:'After Hours',primary:'#f0a194',accent:'#c43f56',background:'#101012',text:'#f3f0ee',sale:'#ff9c93'}],
+ derive:(p,h)=>{const dark=h.contrast(p.background,'#ffffff')>6,tile=h.original?'#f1f1f1':dark?h.mix(p.background,'#ffffff',.88):h.mix(p.background,h.mix(p.accent,p.text,.55),.085),ink=h.readable(tile,p.text,p.background),field=h.original?'#f6f6f6':h.mix(p.background,p.text,dark?.09:.04),deep=h.mix(p.primary,h.contrast(p.primary,'#ffffff')>4?'#000000':'#ffffff',.32);
+  return{tile,'on-tile':ink,'tile-muted':h.fade(ink,tile,.4),field,'field-muted':h.fade(h.readable(field,p.text),field,.4),hair:h.original?'#ededed':h.mix(p.background,p.text,.12),
+   mark:h.readable('#c9c9c9',dark?p.background:p.text,'#000000'),link:h.original?'#0018a8':h.readable(p.background,p.primary,p.accent,p.text),'link-field':h.readable(field,p.primary,p.accent,p.text),deep,'on-deep':h.readable(deep,h.readable(p.primary,p.background))}},
+ fonts:[{id:'original',name:'Round name, plain text',head:"'Urbanist','Avenir Next',sans-serif",body:"'Inter','Helvetica Neue',Arial,sans-serif",href:G+'Inter:wght@400;500&family=Urbanist:wght@600&display=swap'},
+  {id:'press',name:'Newspaper name',head:"'Newsreader','Times New Roman',serif",body:"'Instrument Sans','Helvetica Neue',sans-serif",href:G+'Newsreader:opsz,wght@6..72,500&family=Instrument+Sans:wght@400;500&display=swap'},
+  {id:'loop',name:'Thai ready',head:"'Prompt',sans-serif",body:"'IBM Plex Sans Thai',sans-serif",href:G+'Prompt:wght@600&family=IBM+Plex+Sans+Thai:wght@400;500&display=swap'}],
+ blocks:{top:{name:'Menu bar',layouts:[{id:'original',name:'Name in the middle'},{id:'left',name:'Name on the left'}]},
+  hero:{name:'Opening',layouts:[{id:'original',name:'Two photos, name across'},{id:'one',name:'One wide photo'},{id:'above',name:'Name above the photos'}]},
+  pair:{name:'Two product photos',layouts:[{id:'original',name:'Two halves'},{id:'uneven',name:'Large and small'},{id:'framed',name:'With margins'}]},
+  strip:{name:'Product strip',layouts:[{id:'original',name:'Sideways strip'},{id:'priced',name:'Strip with names and prices'},{id:'grid',name:'Eight in a grid'}]},
+  bag:{name:'One product, full width',layouts:[{id:'original',name:'Full width'},{id:'beside',name:'Photo beside words'},{id:'inset',name:'With margins'}]},
+  sale:{name:'Colour panel',layouts:[{id:'original',name:'Large words, centred'},{id:'left',name:'Words left, button right'},{id:'thing',name:'Words with a product'}]},
+  more:{name:'Discover more',layouts:[{id:'original',name:'Four tiles'},{id:'touch',name:'Four touching tiles'},{id:'lines',name:'Lines of words'}]},
+  news:{name:'News',layouts:[{id:'original',name:'Words and a slider'},{id:'row',name:'Four in a row'},{id:'lines',name:'Lines with small photos'}]},
+  service:{name:'In the shop',layouts:[{id:'original',name:'Words and a small table'},{id:'photo',name:'With a photo'},{id:'panel',name:'On the colour panel'}]},
+  foot:{name:'Bottom of the page',layouts:[{id:'original',name:'Sign-up and links'},{id:'big',name:'With the name full width'}]},
+  head:{name:'Heading',layouts:[]},goods:{name:'Products',layouts:[{id:'original',name:'Four across'},{id:'three',name:'Three across'},{id:'spaced',name:'With space between'}]},
+  detail:{name:'Product',layouts:[{id:'original',name:'Photos left'},{id:'right',name:'Photos right'}]},with:{name:'Goes with',layouts:[]},
+  story:{name:'Our story',layouts:[{id:'original',name:'Photo and words'},{id:'words',name:'Words first'}]},care:{name:'Care',layouts:[]},find:{name:'Visit us',layouts:[]}},
+ items,openDays:[1,2,3,4,5,6],hours:[11,19],actImage:'photos/look-red.webp',ready(K){window.UI&&UI.ready(K)}};
+})();

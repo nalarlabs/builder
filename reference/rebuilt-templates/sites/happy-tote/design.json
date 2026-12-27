@@ -1,0 +1,17 @@
+{
+ "id": "happy-tote",
+ "order": 44,
+ "name": "Happy Tote",
+ "group": "Fashion",
+ "kind": "Bags, pouches and socks in bright prints",
+ "fits": ["tote and canvas bag makers", "phone cases and stickers", "socks and scarves", "children's clothes", "print and pattern designers", "stationery", "umbrellas and rain wear", "gift shops"],
+ "actions": ["buy", "quote", "trade", "visit", "preorder", "notify"],
+ "added": ["Gift card form with print, amount and a line on the card", "Your own print on a bag: ask for a price", "Sell our bags: a form for shops", "Plan a visit to the shop", "Pre-order for the print still being sewn", "Tell me when it's back", "Three short columns on the home page for prints, shops and visits", "Search inside the full list", "How a bag is made, with questions and answers"],
+ "oneLine": "A white page with huge words on bright blocks, bags in loud prints that glide past, and the shop's name filling the whole bottom of the screen.",
+ "style": ["playful", "bright", "bold capitals", "patterns", "edge to edge", "colour blocks", "moving pictures", "tight letters", "white page", "giant name"],
+ "tags": ["bags", "tote", "pouch", "socks", "accessories", "prints", "patterns", "gift card", "colourful", "fun", "custom print", "tas", "tas belanja", "tas kain", "dompet", "kaos kaki", "motif", "kado", "กระเป๋า", "กระเป๋าผ้า", "ถุงผ้า", "ถุงเท้า", "ลายน่ารัก", "ของขวัญ"],
+ "feeling": "Like opening a drawer full of folded prints: cheerful, tidy and a little loud.",
+ "voice": "Short and friendly, with a small joke. Says what the bag holds before how it looks.",
+ "layouts": 29,
+ "fonts": "Original tight grotesque > Inter Tight, bold"
+}

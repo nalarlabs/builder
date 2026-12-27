@@ -1,0 +1,4 @@
+// node gift.mjs : draws the two gift card pictures
+import {createRequire} from 'module';const sharp=createRequire(import.meta.url)('sharp'),D=import.meta.dirname+'/photos/';
+const g=(bg,a,b,ink)=>Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="745"><rect width="1200" height="745" fill="${bg}"/><circle cx="0" cy="0" r="380" fill="${a}"/><circle cx="1200" cy="745" r="380" fill="${a}"/><circle cx="1200" cy="0" r="212" fill="${b}"/><circle cx="0" cy="745" r="212" fill="${b}"/><text x="600" y="420" text-anchor="middle" font-family="Avenir Next" font-weight="300" font-size="140" letter-spacing="6" fill="${ink}">NALAR</text></svg>`);
+await sharp(g('#6487ba','#233735','#ad1723','#ffffff')).webp({quality:88}).toFile(D+'gift-blue.webp');await sharp(g('#ad1723','#7d0a16','#ff965b','#ffffff')).webp({quality:88}).toFile(D+'gift-red.webp');
