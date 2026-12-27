@@ -65,9 +65,9 @@
 .onb-choose-h { text-align: center; }
 .onb-choose-h h1 { font-size: 36px; line-height: 1.2; letter-spacing: -0.8px; font-weight: 700; margin: 0; }
 .onb-choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
-.onb-path { display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--color-surface); border: 1px solid var(--color-border-strong); border-radius: var(--r-card); overflow: hidden; cursor: pointer; transition: border-color var(--base), transform var(--base); }
-.onb-path:hover { border-color: var(--color-primary); transform: translateY(-3px); }
-.onb-path .pic { height: 260px; overflow: hidden; border-bottom: 1px solid var(--color-border); }
+.onb-path { display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--color-surface); border: 0; border-radius: var(--r-card); overflow: hidden; cursor: pointer; transition: box-shadow var(--base), transform var(--base); }
+.onb-path:hover { box-shadow: var(--float-shadow); transform: translateY(-3px); }
+.onb-path .pic { height: 260px; overflow: hidden; }
 .onb-path .txt { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 24px 24px 12px; color: var(--color-text-warm); font-size: 15px; line-height: 1.5; }
 .onb-path .txt b { font-size: 22px; line-height: 1.27; font-weight: 700; letter-spacing: -0.24px; color: var(--text); }
 .onb-path .go { display: flex; align-items: center; gap: 6px; padding: 0 24px 24px; font-weight: 600; color: var(--color-primary); }
@@ -83,6 +83,8 @@
 .onb-pic-fan img:nth-child(2) { left: 48%; }
 .onb-pic-fan img:nth-child(3) { left: 27%; top: 62px; }
 .onb-path:hover .onb-pic-fan img { transform: translateY(-6px); }
+.onb-resume { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 20px; border-top: 1px solid var(--color-border); text-align: center; }
+.onb-resume p { margin: 0; }
 @keyframes onbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes onbFill { to { width: 100%; } }
 @keyframes onbPulse { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.05); opacity: 1; } }

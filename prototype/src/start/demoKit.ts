@@ -1,8 +1,8 @@
-// Interview helpers: demo "Get paid directly" + delivery, and the one-click "Start an interview" reset.
+// Interview helpers: demo "Get paid directly" + delivery, and the reset that runs when a seller signs in.
 // Not part of the product. Uses only existing store actions. V1 rules:
 //  - the account name buyers see is the seller's OWN store name (never a sample name);
 //  - TH: demo PromptPay number; ID: a drawn "QRIS demo" placeholder image + a bank;
-//  - no sample chat contact unless the interviewer switches it on.
+//  - no sample chat contact.
 import { useApp } from '../state/store'
 import { useCart } from '../storefront/cart'
 import { useD } from '../dashboard/dstore'
@@ -11,7 +11,6 @@ import { useShopDetails, EMPTY_DETAILS } from '../dashboard/shopDetails'
 import type { Country } from '../types'
 
 export const DEMO_PROMPTPAY = '0812345678'
-export const SAMPLE_CHAT = { TH: '@demoshop', ID: '+6281234567890' } as const
 
 /** A placeholder QR picture labelled "QRIS demo" (drawn SVG data URL, not a real QRIS code). */
 export function demoQrisImage(): string {
@@ -23,7 +22,7 @@ export function demoQrisImage(): string {
 }
 
 /** Demo "Get paid directly" (PromptPay or QRIS + bank), COD, per-parcel delivery rates, Checkout + chat. No chat contact. */
-export function applyDemoKit(opts: { publish?: boolean } = {}) {
+export function applyDemoKit() {
   const st = useApp.getState()
   const c: Country = st.country
   const shop = st.draft.name.trim() || (c === 'TH' ? 'ร้านของฉัน' : 'Toko Saya')
@@ -46,13 +45,6 @@ export function applyDemoKit(opts: { publish?: boolean } = {}) {
     d.zones.forEach((z) => { if (z.price == null) z.price = z.firstKg })
   })
   st.setOrderingMode('checkout_chat')
-  if (opts.publish && !useApp.getState().live) useApp.getState().publish()
-}
-
-/** Interviewer switch: a sample chat contact on or off. Off by default so the "add your chat" nudge shows. */
-export function setSampleChat(on: boolean) {
-  const st = useApp.getState()
-  st.setChatHandle(on ? SAMPLE_CHAT[st.country] : '')
 }
 
 /** Reset everything, pick the country (screens stay in English unless a local language was chosen), turn on the demo kit (not published), clear the cart. */
@@ -67,18 +59,4 @@ export function startInterview(country: Country) {
   useD.setState({ onboardingStartedAt: undefined, signedIn: false, phone: '', demoKit: true })
   useShopDetails.getState().setDetails(EMPTY_DETAILS)
   applyDemoKit() // onboarding applies it again once the store (and its name) exists
-}
-
-/** "Reset everything": the store, the dashboard state, shop details, onboarding answers and the cart. */
-export function resetEverything() {
-  useApp.getState().resetDemo()
-  useCart.getState().clear()
-  useAnswers.getState().reset()
-  useD.getState().resetDash()
-  useD.setState({ onboardingStartedAt: undefined, signedIn: false, phone: '', demoKit: false })
-  useShopDetails.getState().setDetails(EMPTY_DETAILS)
-}
-
-export function clearInterviewFlag() {
-  useD.setState({ demoKit: false })
 }

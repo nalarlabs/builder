@@ -16,7 +16,7 @@ const rows: Row[] = [
   ['dash.nav.customersShort', 'Customers', 'ลูกค้า', 'Pelanggan'],
   ['dash.nav.settingsShort', 'Settings', 'ตั้งค่า', 'Atur'],
   ['dash.nav.planShort', 'Plan', 'แพ็กเกจ', 'Paket'],
-  ['dash.nav.demoMenu', 'Demo menu', 'เมนูเดโม', 'Menu demo'],
+  ['dash.nav.startOver', 'Start a new store', 'เริ่มร้านใหม่', 'Mulai toko baru'],
   ['dash.badge.live', 'Live', 'เปิดอยู่', 'Aktif'],
   ['dash.badge.draft', 'Draft', 'ฉบับร่าง', 'Draf'],
   ['dash.viewStore', 'View store', 'ดูร้าน', 'Lihat toko'],

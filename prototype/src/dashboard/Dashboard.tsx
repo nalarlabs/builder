@@ -66,7 +66,7 @@ export function Dashboard() {
           ))}
         </nav>
         <div className="d-side-foot">
-          <a className="btn btn-secondary btn-sm" href="#/" style={{ justifyContent: 'flex-start' }}>{t('dash.nav.demoMenu')}</a>
+          <a className="btn btn-secondary btn-sm" href="#/" style={{ justifyContent: 'flex-start' }}>{t('dash.nav.startOver')}</a>
         </div>
       </aside>
 

@@ -79,7 +79,6 @@ export interface AppState {
   setBillingDaysLate: (d: number) => void
   toast: (text: string, action?: Toast['action']) => void
   dismissToast: (id: number) => void
-  resetDemo: () => void
 }
 
 const MAX_UNDO = 100
@@ -256,7 +255,6 @@ export const useApp = create<AppState>()(
       },
       dismissToast: (id) => set((s) => ({ toasts: s.toasts.filter((t) => t.id !== id) })),
 
-      resetDemo: () => set({ ...initial(get().country, get().uiLocale) }),
     }),
     {
       name: 'proseller-prototype-v1.1', // V1 data model: new key so old saved state is not reused

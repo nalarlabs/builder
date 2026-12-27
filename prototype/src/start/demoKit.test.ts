@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { defaultZones } from '../data/sample'
 import { applyDemoKit, DEMO_PROMPTPAY, startInterview } from './demoKit'
+import { useAnswers } from '../onboarding/answers'
+import { useD } from '../dashboard/dstore'
 import { useApp } from '../state/store'
 
 describe('default delivery zones (per parcel)', () => {
@@ -20,6 +22,21 @@ describe('screen language', () => {
     app().setUiLocale('th')
     startInterview('ID')
     expect(app().uiLocale).toBe('id')
+  })
+})
+
+describe('signing in', () => {
+  it('starts clean: no old store, answers or sign-in, and demo payments and delivery are on', () => {
+    useApp.getState().updateDraft((d) => { d.name = 'Old shop' }, { undoable: false })
+    useApp.setState({ onboarded: true })
+    useAnswers.getState().set({ step: 'templates', name: 'Old shop', cats: ['food'] })
+    useD.getState().set({ signedIn: true, phone: '+66812345678' })
+    startInterview('ID')
+    const s = useApp.getState()
+    expect([s.country, s.onboarded, s.draft.name, s.live]).toEqual(['ID', false, 'Toko Saya', null])
+    expect([s.payments.direct, s.delivery.set]).toEqual([true, true])
+    expect([useAnswers.getState().step, useAnswers.getState().name, useAnswers.getState().cats]).toEqual(['welcome', '', []])
+    expect([useD.getState().signedIn, useD.getState().phone, useD.getState().demoKit]).toEqual([false, '', true])
   })
 })
 

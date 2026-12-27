@@ -24,7 +24,6 @@ const S: Record<string, T3> = {
   'sf.frame': ['View', 'มุมมอง', 'Tampilan'],
   'sf.framePhone': ['Phone', 'มือถือ', 'HP'],
   'sf.frameFull': ['Full width', 'เต็มจอ', 'Lebar penuh'],
-  'sf.menuBack': ['Interview menu', 'เมนูสัมภาษณ์', 'Menu wawancara'],
   'sf.added': ['Added to cart', 'ใส่ตะกร้าแล้ว', 'Ditambahkan ke keranjang'],
   'sf.viewCart': ['View cart', 'ดูตะกร้า', 'Lihat keranjang'],
   'sf.chatBuyer': ['Chat buyer', 'ลูกค้าจากแชท', 'Pembeli dari chat'],

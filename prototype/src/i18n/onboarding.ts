@@ -4,6 +4,8 @@ const rows: Row[] = [
   ['onb.demoBadge', 'Demo: nothing here is real', 'เดโม: ทุกอย่างในนี้ไม่ใช่ของจริง', 'Demo: semua di sini bukan sungguhan'],
   ['onb.welcome.h', 'Your own online store, ready today', 'ร้านออนไลน์ของคุณเอง พร้อมเปิดวันนี้', 'Toko online milikmu sendiri, siap hari ini'],
   ['onb.country', 'Country', 'ประเทศ', 'Negara'],
+  ['onb.resume', 'Continue where you left off', 'ทำต่อจากที่ค้างไว้', 'Lanjutkan yang tadi'],
+  ['onb.resumeNote', 'Signing in here starts a new store and clears the one in this browser.', 'ถ้าเข้าสู่ระบบตรงนี้ จะเริ่มร้านใหม่และล้างร้านเดิมในเบราว์เซอร์นี้', 'Masuk dari sini akan memulai toko baru dan menghapus toko yang ada di browser ini.'],
   ['onb.thailand', 'Thailand', 'ไทย', 'Thailand'],
   ['onb.indonesia', 'Indonesia', 'อินโดนีเซีย', 'Indonesia'],
   ['onb.phone', 'Your phone number', 'เบอร์โทรศัพท์ของคุณ', 'Nomor teleponmu'],

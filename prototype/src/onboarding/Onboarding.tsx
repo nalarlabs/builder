@@ -1,10 +1,12 @@
 // Onboarding: sign in, then two big cards. "Describe your business" asks 6 short questions, saves every answer and ends on
 // one recommended template with the rest below it, closest match first. "Pick a template myself" goes straight to the list.
-// Everything is fake: any 6-digit code works.
+// Everything is fake: any 6-digit code works. The page's own address (#/) always opens the sign-in screen; signing in clears
+// what this browser had before, so each interview starts clean. Until then nothing is lost, and a link leads back to it.
 import { useEffect, useRef, useState } from 'react'
 import { ArrowLeft, ArrowRight, Check, Plus, X } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
+import { currentPath, navigate } from '../lib/router'
 import { UiLanguageSelect, Field, Segmented } from '../ui/kit'
 import { CATEGORY_TYPE, type Category } from '../data/sample'
 import type { Country, Locale } from '../types'
@@ -14,6 +16,7 @@ import { normalizePhone } from '../dashboard/SetStore'
 import { templatePicture } from '../gallery/Gallery'
 import { THEMES } from '../themes'
 import { FEELS, hasFeel } from '../themes/match'
+import { startInterview } from '../start/demoKit'
 import { PLACES, useAnswers, type Path, type Step } from './answers'
 import { buildStore, matchesFor } from './build'
 import { Templates } from './Templates'
@@ -25,7 +28,7 @@ const QUESTIONS: Step[] = ['about', 'cat', 'feel', 'where', 'buyers', 'products'
 const CATS: Category[] = ['beauty', 'fashion', 'streetwear', 'home', 'food', 'modest', 'gadgets', 'homewear', 'other']
 const MAX_CATS = 2
 
-export function Onboarding() {
+export function Onboarding({ first }: { first?: boolean }) {
   const t = useT()
   const app = useApp()
   const country = app.country
@@ -34,24 +37,40 @@ export function Onboarding() {
   const setD = useD((d) => d.set)
   // Every answer lives in a saved store, so a closed tab loses nothing.
   const a = useAnswers()
-  const { step, name, about, city, cats, otherText, feel, where, links, handle, noChat, alsoEn, prods } = a
+  const { step: savedStep, name, about, city, cats, otherText, feel, where, links, handle, noChat, alsoEn, prods } = a
+  const signIn = first || savedStep === 'welcome'
+  const [byEmail, setByEmail] = useState(false)
+  const step: Step = signIn ? (byEmail ? 'email' : 'welcome') : savedStep
   const native: Locale = TH ? 'th' : 'id'
   const lang = a.lang ?? native
   const setStep = (s: Step) => a.set({ step: s })
+  // The country on the sign-in screen. It only reaches the store when they sign in: changing it earlier would clear a store that is still there.
+  const [pick, setPick] = useState<Country>(country)
+  const pickTH = pick === 'TH'
   const [phone, setPhone] = useState('')
   const [phoneErr, setPhoneErr] = useState('')
   const [email, setEmail] = useState('')
-  const [channel, setChannel] = useState<Channel>(TH ? 'sms' : 'whatsapp')
+  const [channel, setChannel] = useState<Channel>(pickTH ? 'sms' : 'whatsapp')
   const [nameErr, setNameErr] = useState(false)
 
   useEffect(() => {
-    if (!useD.getState().onboardingStartedAt || step === 'welcome') setD({ onboardingStartedAt: new Date().toISOString() })
     // Opened again after a refresh: the code screen has no phone number any more, and the building screen has no timer.
-    if (step === 'code') setStep('welcome')
-    if (step === 'building') setStep('products')
+    if (savedStep === 'code' || savedStep === 'email') setStep('welcome')
+    if (savedStep === 'building') setStep('products')
   }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [step])
+  useEffect(() => {
+    if (!signIn) return setByEmail(false)
+    // A country tapped here but not signed in with leaves the store as it was, so the screen language goes back with it.
+    const asSaved = () => { const s = useApp.getState(); s.matchUiLocale(s.country); setPick(s.country) }
+    asSaved()
+    return asSaved
+  }, [signIn])
 
+  // Something to go back to: a store that was worked on (also one opened by its address, without these questions), or questions half answered.
+  const answering = savedStep !== 'welcome' && savedStep !== 'code' && savedStep !== 'email'
+  const worked = !!app.live || app.changesSincePublish > 0 || (!app.onboarded && app.products.length > 0)
+  const resume = answering && !worked ? '/onboarding' : app.onboarded || worked ? '/dashboard' : undefined
   const qIndex = QUESTIONS.indexOf(step)
   const rootRef = useRef<HTMLDivElement>(null)
 
@@ -75,24 +94,34 @@ export function Onboarding() {
   }, [step])
 
   function chooseCountry(c: Country) {
-    if (c === country) return
-    app.setCountry(c)
+    if (c === pick) return
+    setPick(c)
     app.matchUiLocale(c)
-    a.set({ lang: null, handle: '', city: '', where: [], links: {} }) // these answers belong to the other country
     setPhone(''); setPhoneErr('')
+  }
+
+  /** Signing in is the start of a new store: everything this browser had before goes. */
+  function begin(c: Country, step: Step, phone = '', message?: string) {
+    startInterview(c)
+    setD({ phone, onboardingStartedAt: new Date().toISOString() })
+    setPick(c)
+    setStep(step)
+    // a message belongs to the page it is first shown on, so it waits for the new page
+    const say = () => { if (message) app.toast(message) }
+    if (currentPath() === '/onboarding') return say()
+    window.addEventListener('hashchange', () => setTimeout(say), { once: true })
+    navigate('/onboarding')
   }
 
   function sendCode() {
     const digits = phone.replace(/\D/g, '')
     if (digits.length < 9 || digits.length > 13) return setPhoneErr(t('onb.phoneErr'))
     // The country follows the phone's country code (AC-ACC-6).
-    const n = normalizePhone(country, phone)
-    if (n.startsWith('+66') && country !== 'TH') chooseCountry('TH')
-    if (n.startsWith('+62') && country !== 'ID') chooseCountry('ID')
-    setD({ phone: n })
+    const n = normalizePhone(pick, phone)
+    const c: Country = n.startsWith('+66') ? 'TH' : n.startsWith('+62') ? 'ID' : pick
     setPhoneErr('')
-    setChannel(n.startsWith('+62') ? 'whatsapp' : n.startsWith('+66') ? 'sms' : TH ? 'sms' : 'whatsapp')
-    setStep('code')
+    setChannel(c === 'TH' ? 'sms' : 'whatsapp')
+    begin(c, 'code', n)
   }
 
   const next = () => (step === 'products' ? finish() : setStep(QUESTIONS[qIndex + 1]))
@@ -135,21 +164,27 @@ export function Onboarding() {
           </div>
           <div className="field">
             <span className="t-label">{t('onb.country')}</span>
-            <Segmented<Country> label={t('onb.country')} value={country} onChange={chooseCountry} options={[{ value: 'TH', label: t('onb.thailand') }, { value: 'ID', label: t('onb.indonesia') }]} />
+            <Segmented<Country> label={t('onb.country')} value={pick} onChange={chooseCountry} options={[{ value: 'TH', label: t('onb.thailand') }, { value: 'ID', label: t('onb.indonesia') }]} />
           </div>
-          <Field label={t('onb.phone')} error={phoneErr} help={t('onb.phoneHelp', { ex: TH ? '081 234 5678 / +66 81 234 5678' : '0812 3456 7890 / +62 812 3456 7890' })}>
-            <input className={`input ${phoneErr ? 'error' : ''}`} style={{ minHeight: 44, fontSize: 16 }} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setPhoneErr('') }} onKeyDown={(e) => e.key === 'Enter' && sendCode()} placeholder={TH ? '081 234 5678' : '0812 3456 7890'} />
+          <Field label={t('onb.phone')} error={phoneErr} help={t('onb.phoneHelp', { ex: pickTH ? '081 234 5678 / +66 81 234 5678' : '0812 3456 7890 / +62 812 3456 7890' })}>
+            <input className={`input ${phoneErr ? 'error' : ''}`} style={{ minHeight: 44, fontSize: 16 }} type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(e) => { setPhone(e.target.value); setPhoneErr('') }} onKeyDown={(e) => e.key === 'Enter' && sendCode()} placeholder={pickTH ? '081 234 5678' : '0812 3456 7890'} />
           </Field>
           <button className="btn btn-primary btn-lg" onClick={sendCode}>{t('onb.sendCode')}</button>
           <div className="row" style={{ justifyContent: 'center' }}>
-            <button className="d-link" onClick={() => setStep('email')}>{t('onb.useEmail')}</button>
+            <button className="d-link" onClick={() => setByEmail(true)}>{t('onb.useEmail')}</button>
           </div>
           <p className="t-helper" style={{ margin: 0, textAlign: 'center' }}>{t('onb.demoNote')}</p>
+          {resume && (
+            <div className="onb-resume">
+              <button className="btn btn-secondary" onClick={() => navigate(resume)}>{t('onb.resume')}</button>
+              <p className="t-helper">{t('onb.resumeNote')}</p>
+            </div>
+          )}
         </>
       )
       break
     case 'code':
-      body = <CodeStep phone={normalizePhone(country, phone)} channel={channel} onChannel={(c) => { setChannel(c); app.toast(t(c === 'sms' ? 'onb.smsSent' : 'onb.waSent')) }} onEmail={() => setStep('email')} onBack={() => setStep('welcome')} onDone={() => setStep('choose')} />
+      body = <CodeStep phone={normalizePhone(country, phone)} channel={channel} onChannel={(c) => { setChannel(c); app.toast(t(c === 'sms' ? 'onb.smsSent' : 'onb.waSent')) }} onEmail={() => { setStep('welcome'); setByEmail(true) }} onBack={() => setStep('welcome')} onDone={() => setStep('choose')} />
       break
     case 'email':
       body = (
@@ -157,9 +192,9 @@ export function Onboarding() {
           <div><h1 className="onb-h">{t('onb.email.h')}</h1><p className="onb-lead">{t('onb.email.lead')}</p></div>
           <Field label={t('onb.email')}><input className="input" style={{ minHeight: 44, fontSize: 16 }} type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@example.com" /></Field>
           <div className="onb-foot">
-            <button className="btn btn-text" onClick={() => setStep('welcome')}>{t('core.back')}</button>
+            <button className="btn btn-text" onClick={() => setByEmail(false)}>{t('core.back')}</button>
             <span className="spacer" />
-            <button className="btn btn-primary" disabled={!/.+@.+\..+/.test(email)} onClick={() => { app.toast(t('onb.linkSent')); setStep('choose') }}>{t('onb.email.send')}</button>
+            <button className="btn btn-primary" disabled={!/.+@.+\..+/.test(email)} onClick={() => begin(pick, 'choose', '', t('onb.linkSent'))}>{t('onb.email.send')}</button>
           </div>
           <p className="t-helper" style={{ margin: 0 }}>{t('onb.email.demo')}</p>
         </>
@@ -350,7 +385,7 @@ export function Onboarding() {
       <header className="onb-top">
         <span className="onb-brand"><span className="onb-mark" aria-hidden>P</span>{t('core.brand')}</span>
         <span className="spacer" />
-        <UiLanguageSelect compact />
+        <UiLanguageSelect compact country={signIn ? pick : undefined} />
       </header>
       <main className="onb-main">
         <div className={`onb-card ${step === 'building' ? 'onb-build' : ''} ${step === 'choose' ? 'onb-bare' : ''}`} key={step}>{body}</div>
