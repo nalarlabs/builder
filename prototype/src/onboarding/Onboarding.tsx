@@ -8,14 +8,15 @@ import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { currentPath, navigate } from '../lib/router'
 import { UiLanguageSelect, Field, Segmented } from '../ui/kit'
-import { CATEGORY_TYPE, type Category } from '../data/sample'
+import type { Category } from '../data/sample'
 import type { Country, Locale } from '../types'
 import { useD } from '../dashboard/dstore'
 import { CITIES } from '../dashboard/SetDelivery'
 import { normalizePhone } from '../dashboard/SetStore'
 import { templatePicture } from '../gallery/Gallery'
 import { THEMES } from '../themes'
-import { FEELS, hasFeel } from '../themes/match'
+import { fontStack, loadFonts } from '../themes/fonts'
+import { FEELS, type Feel } from '../themes/match'
 import { startInterview } from '../start/demoKit'
 import { PLACES, useAnswers, type Path, type Step } from './answers'
 import { buildStore, matchesFor } from './build'
@@ -27,6 +28,7 @@ type Channel = 'whatsapp' | 'sms'
 const QUESTIONS: Step[] = ['about', 'cat', 'feel', 'where', 'buyers', 'products']
 const CATS: Category[] = ['beauty', 'fashion', 'streetwear', 'home', 'food', 'modest', 'gadgets', 'homewear', 'other']
 const MAX_CATS = 2
+const FEEL_FONT: Record<Feel, string> = { calm: 'Cormorant Garamond', bold: 'Kanit', warm: 'Baloo 2' }
 
 export function Onboarding({ first }: { first?: boolean }) {
   const t = useT()
@@ -59,6 +61,7 @@ export function Onboarding({ first }: { first?: boolean }) {
     if (savedStep === 'building') setStep('products')
   }, [])
   useEffect(() => { window.scrollTo(0, 0) }, [step])
+  useEffect(() => { if (step === 'cat' || step === 'feel') loadFonts(Object.values(FEEL_FONT)) }, [step]) // one question early, so the words do not jump
   useEffect(() => {
     if (!signIn) return setByEmail(false)
     // A country tapped here but not signed in with leaves the store as it was, so the screen language goes back with it.
@@ -275,23 +278,22 @@ export function Onboarding({ first }: { first?: boolean }) {
       break
     }
     case 'feel': {
-      // the colours come from the real templates for what they sell
-      const type = CATEGORY_TYPE[cats[0] ?? 'other']
       body = (
         <>
           {progress}
           <div><h1 className="onb-h">{t('onb.feel.h')}</h1><p className="onb-lead">{t('onb.feel.lead')}</p></div>
           <div className="onb-feels" role="group" aria-label={t('onb.feel.h')}>
-            {FEELS.map((f) => {
-              const th = THEMES.find((x) => x.type === type && hasFeel(x.mood, f))!
-              return (
-                <button key={f} className="onb-cat onb-feel" aria-pressed={feel === f} onClick={() => a.set({ feel: feel === f ? null : f })}>
-                  <span className="sw" aria-hidden style={{ background: th.palette.background, color: th.palette.text, fontFamily: th.typography.heading.stack, fontWeight: th.style.heading.weight }}>Aa<i style={{ background: th.palette.primary }} /><i style={{ background: th.palette.accent }} /></span>
-                  <span className="lbl"><b>{t('gal.mood.' + f)}</b><span className="d-sub">{t('onb.feel.' + f)}</span></span>
-                  <span className="ck"><Check size={13} strokeWidth={3} /></span>
-                </button>
-              )
-            })}
+            {FEELS.map((f) => (
+              <button key={f} className="onb-cat onb-feel" aria-pressed={feel === f} onClick={() => a.set({ feel: feel === f ? null : f })}>
+                {/* a tiny shop in that style, with a photo of what they sell: only the feel differs */}
+                <span className={`onb-mini ${f}`} aria-hidden>
+                  <b style={{ fontFamily: fontStack(FEEL_FONT[f]) }}>{t('onb.feel.word')}</b>
+                  <img src={`${import.meta.env.BASE_URL}onboarding/${cats[0] ?? 'home'}.webp`} width={480} height={360} alt="" decoding="async" />
+                </span>
+                <span className="lbl"><b>{t('gal.mood.' + f)}</b><span className="d-sub">{t('onb.feel.' + f)}</span></span>
+                <span className="ck"><Check size={13} strokeWidth={3} /></span>
+              </button>
+            ))}
           </div>
           {saved}
           <div className="onb-foot sticky">{skipBtn(() => a.set({ feel: null, step: 'where' }), t('onb.feel.skip'))}<span className="spacer" /><button className="btn btn-primary btn-lg" disabled={!feel} onClick={next}>{t('core.next')}</button></div>

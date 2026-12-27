@@ -102,6 +102,7 @@ const rows: Row[] = [
   ['onb.feel.calm', 'Quiet colours, lots of space', 'สีเรียบ ๆ เว้นพื้นที่โล่ง', 'Warna tenang, banyak ruang kosong'],
   ['onb.feel.bold', 'Strong colours, big words', 'สีจัด ตัวหนังสือใหญ่', 'Warna kuat, tulisan besar'],
   ['onb.feel.warm', 'Friendly colours, soft shapes', 'สีเป็นมิตร รูปทรงนุ่มนวล', 'Warna ramah, bentuk lembut'],
+  ['onb.feel.word', 'New in', 'มาใหม่', 'Baru'],
   ['onb.feel.skip', 'Choose for me', 'เลือกให้ฉัน', 'Pilihkan untukku'],
   ['onb.where.lead', 'Pick all that apply and paste your shop link. Your store shows it under "Also on". Nothing is connected.', 'เลือกได้หลายข้อ แล้ววางลิงก์ร้าน ร้านของคุณจะแสดงลิงก์ไว้ด้านล่าง ยังไม่มีการเชื่อมต่ออะไร', 'Pilih semua yang sesuai, lalu tempel tautan tokomu. Tautan tampil di bagian bawah toko. Tidak ada yang dihubungkan.'],
   ['onb.where.link', 'Your {place} link (optional)', 'ลิงก์ {place} ของคุณ (ไม่บังคับ)', 'Tautan {place} milikmu (opsional)'],

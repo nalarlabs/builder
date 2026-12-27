@@ -57,9 +57,27 @@
 .onb-langs .onb-radio { align-items: center; padding: 12px 14px; }
 .onb-langs .onb-radio .d-dot { margin-top: 0; }
 .onb-feels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.onb-feel .sw { display: flex; align-items: center; gap: 6px; height: 104px; padding: 0 16px; font-size: 34px; line-height: 1; border-bottom: 1px solid var(--color-border); }
-.onb-feel .sw i { width: 22px; height: 22px; border-radius: 50%; }
-.onb-feel .sw i:first-of-type { margin-left: auto; }
+/* the three feels, drawn as tiny shops. Sizes follow the picture (cqw), so they hold on phones too. */
+.onb-feel .onb-mini { position: relative; display: block; height: 200px; overflow: hidden; container-type: size; }
+.onb-feel .onb-mini b, .onb-feel .onb-mini img { position: absolute; }
+.onb-feel .onb-mini b { line-height: 1.3; white-space: nowrap; }
+.onb-feel .onb-mini img { object-fit: cover; }
+/* calm: pale, small, mostly empty */
+.onb-mini.calm { background: #f4f2ed; color: #4d534f; }
+.onb-mini.calm img { left: 50%; top: 24%; width: 38cqw; height: 34cqh; transform: translateX(-50%); filter: saturate(.7); }
+.onb-mini.calm b { left: 0; right: 0; top: 66%; text-align: center; font-size: 11cqw; font-weight: 600; letter-spacing: .04em; }
+/* bold: one loud colour, the word as wide as the card */
+.onb-mini.bold { background: #e0141c; color: #ffe14a; }
+.onb-mini.bold b { left: 5cqw; bottom: 56%; font-size: 28.5cqw; line-height: 1.3; font-weight: 700; letter-spacing: -.03em; text-transform: uppercase; }
+.onb-mini.bold img { left: 0; bottom: 0; width: 100%; height: 56%; border-top: 5cqw solid #111; filter: contrast(1.15) saturate(1.25); }
+/* warm and playful: round everything */
+.onb-mini.warm { background: #ffe6bf; color: #fff; }
+.onb-mini.warm::before, .onb-mini.warm::after { content: ''; position: absolute; border-radius: 50%; }
+.onb-mini.warm::before { width: 62cqw; height: 62cqw; left: -20cqw; top: -16cqw; background: #ffb37a; }
+.onb-mini.warm::after { width: 34cqw; height: 34cqw; right: -8cqw; bottom: 14cqh; background: #8ccfa8; }
+.onb-mini.warm img { z-index: 1; left: 50%; top: 44%; width: 62cqw; height: 62cqw; transform: translate(-50%, -50%); border-radius: 50%; border: 3cqw solid #fff; }
+.onb-mini.warm b { z-index: 2; left: 50%; bottom: 7cqh; transform: translateX(-50%) rotate(-4deg); padding: 0 8cqw; border-radius: 99px; background: #e8592b; font-size: 15cqw; font-weight: 700; line-height: 1.6; }
+.onb-feel .ck { z-index: 3; box-shadow: 0 0 0 2px #fff; }
 /* two big cards */
 .onb-card.onb-bare { max-width: 960px; background: none; border: 0; padding: 24px 0 0; gap: 32px; }
 .onb-choose-h { text-align: center; }
@@ -114,6 +132,5 @@
   .onb-path .go { padding: 0 16px 16px; }
   .onb-feels { grid-template-columns: minmax(0, 1fr); gap: 8px; }
   .onb-feel { flex-direction: row; align-items: center; }
-  .onb-feel .sw { width: 128px; height: 76px; padding: 0 12px; font-size: 26px; border-bottom: 0; border-right: 1px solid var(--color-border); flex: none; }
-  .onb-feel .sw i { width: 18px; height: 18px; }
+  .onb-feel .onb-mini { width: 136px; height: 136px; flex: none; }
 }
