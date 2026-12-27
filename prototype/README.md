@@ -31,7 +31,7 @@ The language check (`src/i18n/__tests__/untranslated.test.ts`) fails when a Thai
 
 - **Get paid directly:** PromptPay number (TH) or QRIS picture (ID) and bank, buyers see "Paying to <your shop>"; slips, unique amounts, and a demo "Get paid automatically" (Free plan: 1%).
 - **Onboarding starts with two big cards**, after sign-in:
-  - *Describe your business*: 6 short questions. Every answer is saved while typing (`proseller-onboarding-v1`) and copied to the store and to Settings: store name, About text, city, category, chat contact, languages, marketplace links, products. Then one recommended template, running live, with the other 23 below it, closest match first.
+  - *Describe your business*: 6 short questions. Every answer is saved while typing (`proseller-onboarding-v1`) and copied to the store and to Settings: store name, About text, city, category, chat contact, languages, marketplace links, products. Then one recommended template, running live, with the other 23 in a grid below it, closest match first (32 to a page; page buttons show from the 33rd).
   - *Pick a template myself*: all 24 templates with a filter. The store starts with neutral text for that kind of shop.
   - *View demo* opens a template on its own: scroll it on a laptop, on a phone or full screen.
 - No sample products or reviews, optional hidden sections.
@@ -68,7 +68,7 @@ The language check (`src/i18n/__tests__/untranslated.test.ts`) fails when a Thai
 - `src/storefront/`: the one shared store renderer, used by the editor canvas, the preview and the live shop
 - `src/editor/`: editor
 - `src/dashboard/`: dashboard
-- `src/onboarding/`: onboarding. `answers.ts` saves the answers, `build.ts` turns them into a store, `Templates.tsx` is the template page
+- `src/onboarding/`: onboarding. `answers.ts` saves the answers, `build.ts` turns them into a store, `Templates.tsx` is the template page, `PHOTOS.md` credits the Unsplash photos on the "What do you sell?" cards
 - `src/themes/match.ts`: which template fits which answers (what they sell, then their own words, then the feel)
 - `src/state/store.ts`: Zustand store
 - `src/lib/orders.ts`: orders-counted rules

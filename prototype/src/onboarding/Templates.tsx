@@ -100,32 +100,13 @@ function Recommended({ matches, shop, onOpen, onUse }: { matches: ReturnType<typ
   )
 }
 
-/** The other templates in one row, closest match first. "View all" lays them out as a grid. */
+/** Every other template, closest match first. */
 function More({ themes, onOpen }: { themes: Theme[]; onOpen: (id: string) => void }) {
   const t = useT()
-  const [all, setAll] = useState(false)
-  const row = useRef<HTMLUListElement>(null)
-  const [ends, setEnds] = useState({ start: true, end: false })
-  const look = () => {
-    const el = row.current!
-    setEnds({ start: el.scrollLeft < 8, end: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 })
-  }
-  useEffect(look, [all])
-  const move = (d: 1 | -1) => row.current!.scrollBy({ left: d * row.current!.clientWidth * 0.75, behavior: 'smooth' })
   return (
     <section className="tp-more" aria-labelledby="tp-more-h">
-      <div className="tp-more-h">
-        <div><h2 id="tp-more-h">{t('onb.tpl.more')}</h2><p>{t('onb.tpl.moreLine')}</p></div>
-        <span className="spacer" />
-        <button className="btn tp-line" aria-expanded={all} onClick={() => setAll(!all)}>{all ? t('onb.tpl.fewer') : t('onb.tpl.all', { n: themes.length })}</button>
-        {!all && (
-          <>
-            <button className="btn tp-round" aria-label={t('gal.prev')} disabled={ends.start} onClick={() => move(-1)}><ChevronLeft size={18} /></button>
-            <button className="btn tp-round" aria-label={t('gal.next')} disabled={ends.end} onClick={() => move(1)}><ChevronRight size={18} /></button>
-          </>
-        )}
-      </div>
-      <ul ref={row} className={all ? 'tp-grid' : 'tp-row'} onScroll={look}>{themes.map((th) => <Card key={th.id} th={th} onOpen={onOpen} />)}</ul>
+      <div className="tp-more-h"><h2 id="tp-more-h">{t('onb.tpl.more')}</h2><p>{t('onb.tpl.count', { n: themes.length })} · {t('onb.tpl.moreLine')}</p></div>
+      <Pages themes={themes} onOpen={onOpen} />
     </section>
   )
 }
@@ -139,8 +120,31 @@ function All({ onOpen, onDescribe }: { onOpen: (id: string) => void; onDescribe:
       <h1>{t('onb.tpl.pick')}</h1>
       <p className="tp-suits">{t('onb.tpl.pickLine')} <button className="d-link" onClick={onDescribe}>{t('onb.tpl.unsure')}</button></p>
       <div className="gal-chips" role="group" aria-label={t('gal.types')}>{chip('all', t('gal.all'))}{SELLER_TYPES.map((x) => chip(x, t('gal.type.' + x)))}</div>
-      <ul className="tp-grid">{THEMES.filter((th) => type === 'all' || th.type === type).map((th) => <Card key={th.id} th={th} onOpen={onOpen} />)}</ul>
+      <Pages key={type} themes={THEMES.filter((th) => type === 'all' || th.type === type)} onOpen={onOpen} />
     </main>
+  )
+}
+
+const PER_PAGE = 32
+
+/** A grid of templates, 32 to a page. The page buttons only show when there is a second page. */
+function Pages({ themes, onOpen }: { themes: Theme[]; onOpen: (id: string) => void }) {
+  const t = useT()
+  const [page, setPage] = useState(0)
+  const grid = useRef<HTMLUListElement>(null)
+  const pages = Math.ceil(themes.length / PER_PAGE)
+  const go = (n: number) => { setPage(n); grid.current!.scrollIntoView({ block: 'start' }) }
+  return (
+    <>
+      <ul ref={grid} className="tp-grid">{themes.slice(page * PER_PAGE, (page + 1) * PER_PAGE).map((th) => <Card key={th.id} th={th} onOpen={onOpen} />)}</ul>
+      {pages > 1 && (
+        <nav className="tp-pages" aria-label={t('onb.tpl.pages')}>
+          <button className="btn" aria-label={t('onb.tpl.prevPage')} disabled={page === 0} onClick={() => go(page - 1)}><ChevronLeft size={18} /></button>
+          {Array.from({ length: pages }, (_, n) => <button key={n} className="btn" aria-label={t('onb.tpl.page', { n: n + 1 })} aria-current={n === page ? 'page' : undefined} onClick={() => go(n)}>{n + 1}</button>)}
+          <button className="btn" aria-label={t('onb.tpl.nextPage')} disabled={page === pages - 1} onClick={() => go(page + 1)}><ChevronRight size={18} /></button>
+        </nav>
+      )}
+    </>
   )
 }
 

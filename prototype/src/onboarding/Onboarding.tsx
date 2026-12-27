@@ -2,11 +2,10 @@
 // one recommended template with the rest below it, closest match first. "Pick a template myself" goes straight to the list.
 // Everything is fake: any 6-digit code works.
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, Plus, X, Smartphone, Shirt, Sparkles, Watch } from '../ui/icons'
+import { ArrowLeft, ArrowRight, Check, Plus, X } from '../ui/icons'
 import { useApp } from '../state/store'
 import { useT } from '../i18n'
 import { UiLanguageSelect, Field, Segmented } from '../ui/kit'
-import { Art } from '../data/art'
 import { CATEGORY_TYPE, type Category } from '../data/sample'
 import type { Country, Locale } from '../types'
 import { useD } from '../dashboard/dstore'
@@ -25,9 +24,6 @@ type Channel = 'whatsapp' | 'sms'
 const QUESTIONS: Step[] = ['about', 'cat', 'feel', 'where', 'buyers', 'products']
 const CATS: Category[] = ['beauty', 'fashion', 'streetwear', 'home', 'food', 'modest', 'gadgets', 'homewear', 'other']
 const MAX_CATS = 2
-// Only categories with drawn sample art show a picture; the rest show an icon (never another product's photo).
-const CAT_ART: Partial<Record<Category, string>> = { beauty: 'beauty-1', fashion: 'fashion-3', home: 'home-1', food: 'food-1', modest: 'modest-1' }
-const CAT_ICON: Partial<Record<Category, typeof Shirt>> = { streetwear: Watch, gadgets: Smartphone, homewear: Shirt, other: Sparkles }
 
 export function Onboarding() {
   const t = useT()
@@ -224,16 +220,14 @@ export function Onboarding() {
           {progress}
           <div><h1 className="onb-h">{t('onb.cat.h')}</h1><p className="onb-lead">{t('onb.cat.lead')}</p></div>
           <div className="onb-cats" role="group" aria-label={t('onb.cat.h')}>
-            {CATS.map((c) => {
-              const Icon = CAT_ICON[c]
-              return (
-                <button key={c} aria-pressed={cats.includes(c)} className="onb-cat" onClick={() => toggle(c)}>
-                  <span className="pic">{CAT_ART[c] ? <Art k={CAT_ART[c]!} /> : <span className="ico">{Icon && <Icon size={28} strokeWidth={1.5} />}</span>}</span>
-                  <span className="lbl"><b>{t('onb.cat.' + c)}</b><span className="d-sub">{t('onb.cat.' + c + '.eg')}</span></span>
-                  <span className="ck"><Check size={13} strokeWidth={3} /></span>
-                </button>
-              )
-            })}
+            {CATS.map((c) => (
+              <button key={c} aria-pressed={cats.includes(c)} className="onb-cat" onClick={() => toggle(c)}>
+                {/* photo credits: PHOTOS.md */}
+                <img className="pic" src={`${import.meta.env.BASE_URL}onboarding/${c}.webp`} width={480} height={360} alt="" decoding="async" />
+                <span className="lbl"><b>{t('onb.cat.' + c)}</b><span className="d-sub">{t('onb.cat.' + c + '.eg')}</span></span>
+                <span className="ck"><Check size={13} strokeWidth={3} /></span>
+              </button>
+            ))}
           </div>
           {cats.includes('other') && (
             <Field label={t('onb.cat.otherLabel')}><input className="input" style={{ minHeight: 44, fontSize: 16 }} value={otherText} onChange={(e) => a.set({ otherText: e.target.value })} maxLength={40} placeholder={t('onb.cat.otherPh')} /></Field>
