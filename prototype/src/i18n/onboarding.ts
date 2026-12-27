@@ -100,7 +100,7 @@ const rows: Row[] = [
   ['onb.feel.h', 'How should your store feel?', 'อยากให้ร้านมีอารมณ์แบบไหน', 'Suasana toko seperti apa yang kamu mau?'],
   ['onb.feel.lead', 'We use it to choose your template. You can change the look any time.', 'เราใช้ข้อนี้เลือกเทมเพลตให้คุณ เปลี่ยนหน้าตาร้านได้ทุกเมื่อ', 'Kami memakainya untuk memilih template. Tampilan bisa diganti kapan saja.'],
   ['onb.feel.calm', 'Quiet colours, lots of space', 'สีเรียบ ๆ เว้นพื้นที่โล่ง', 'Warna tenang, banyak ruang kosong'],
-  ['onb.feel.bold', 'Strong colours, big words', 'สีจัด ตัวหนังสือใหญ่', 'Warna kuat, tulisan besar'],
+  ['onb.feel.bold', 'Strong contrast, big words', 'ตัดกันชัด ตัวหนังสือใหญ่', 'Kontras kuat, tulisan besar'],
   ['onb.feel.warm', 'Friendly colours, soft shapes', 'สีเป็นมิตร รูปทรงนุ่มนวล', 'Warna ramah, bentuk lembut'],
   ['onb.feel.word', 'New in', 'มาใหม่', 'Baru'],
   ['onb.feel.skip', 'Choose for me', 'เลือกให้ฉัน', 'Pilihkan untukku'],

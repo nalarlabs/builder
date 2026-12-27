@@ -66,10 +66,10 @@
 .onb-mini.calm { background: #f4f2ed; color: #4d534f; }
 .onb-mini.calm img { left: 50%; top: 24%; width: 38cqw; height: 34cqh; transform: translateX(-50%); filter: saturate(.7); }
 .onb-mini.calm b { left: 0; right: 0; top: 66%; text-align: center; font-size: 11cqw; font-weight: 600; letter-spacing: .04em; }
-/* bold: one loud colour, the word as wide as the card */
-.onb-mini.bold { background: #e0141c; color: #ffe14a; }
+/* bold: black and white around a colour photo, the word as wide as the card */
+.onb-mini.bold { background: #000; color: #fff; }
 .onb-mini.bold b { left: 5cqw; bottom: 56%; font-size: 28.5cqw; line-height: 1.3; font-weight: 700; letter-spacing: -.03em; text-transform: uppercase; }
-.onb-mini.bold img { left: 0; bottom: 0; width: 100%; height: 56%; border-top: 5cqw solid #111; filter: contrast(1.15) saturate(1.25); }
+.onb-mini.bold img { left: 0; bottom: 0; width: 100%; height: 56%; }
 /* warm and playful: round everything */
 .onb-mini.warm { background: #ffe6bf; color: #fff; }
 .onb-mini.warm::before, .onb-mini.warm::after { content: ''; position: absolute; border-radius: 50%; }
