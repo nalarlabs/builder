@@ -13,6 +13,7 @@ import { OrdersRoute } from './Orders'
 import { Customers } from './Customers'
 import { SettingsRoute } from './Settings'
 import { PlanBilling } from './Plan'
+import { ServicesNav } from './Services'
 import './dashboard.css'
 
 const NAV = [
@@ -65,6 +66,7 @@ export function Dashboard() {
             </a>
           ))}
         </nav>
+        <ServicesNav />
         <div className="d-side-foot">
           <a className="btn btn-secondary btn-sm" href="#/" style={{ justifyContent: 'flex-start' }}>{t('dash.nav.startOver')}</a>
         </div>
