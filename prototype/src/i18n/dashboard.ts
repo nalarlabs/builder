@@ -18,7 +18,7 @@ const rows: Row[] = [
   ['dash.nav.planShort', 'Plan', 'แพ็กเกจ', 'Paket'],
   ['dash.nav.startOver', 'Start a new store', 'เริ่มร้านใหม่', 'Mulai toko baru'],
   // other ProSeller services (sidebar, contact only)
-  ['dash.svc.label', 'More ProSeller services', 'บริการอื่นของ ProSeller', 'Layanan ProSeller lainnya'],
+  ['dash.svc.title', 'Integration services', 'บริการเชื่อมต่อระบบ', 'Layanan integrasi'],
   ['dash.svc.mkt', 'Connect marketplace', 'เชื่อมต่อมาร์เก็ตเพลส', 'Konektor marketplace'],
   ['dash.svc.mkt.line', 'Connect TikTok Shop, Shopee, Tokopedia and Lazada to one shared stock.', 'เชื่อมต่อ TikTok Shop, Shopee, Tokopedia และ Lazada ให้ใช้สต็อกเดียวกัน', 'Hubungkan TikTok Shop, Shopee, Tokopedia, dan Lazada ke satu stok yang sama.'],
   ['dash.svc.pos', 'Point of Sale', 'ระบบขายหน้าร้าน', 'Kasir toko fisik'],

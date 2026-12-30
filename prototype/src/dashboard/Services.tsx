@@ -26,7 +26,8 @@ export function ServicesNav() {
   const close = useCallback(() => setOpen(null), [])
   return (
     <>
-      <nav className="d-nav d-services" aria-label={t('dash.svc.label')}>
+      <nav className="d-nav d-services" aria-labelledby="d-svc-title">
+        <h2 id="d-svc-title">{t('dash.svc.title')}</h2>
         {SERVICES.map((s) => (
           <button key={s.key} type="button" aria-haspopup="dialog" onClick={() => setOpen(s.key)}>
             <s.icon size={18} />
