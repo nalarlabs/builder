@@ -1,6 +1,6 @@
 // Routes (hash based, so the prototype runs as static files):
-//   #/                      Start: the interviewer's menu (language, country, jump to any step)
-//   #/onboarding            Answers → ready-made store
+//   #/                      The sign-in screen. Signing in starts a new store (a fresh interview)
+//   #/onboarding            Answers → ready-made store; opens where the seller left off
 //   #/editor                Store editor (laptop and phone layouts)
 //   #/preview               Full preview with device switch and share
 //   #/dashboard[/...]       Owner dashboard: home, products, orders, settings, plan
@@ -12,7 +12,6 @@ import { lazy, Suspense, useEffect } from 'react'
 import { useRoute } from './lib/router'
 import { useApp } from './state/store'
 import { Toasts } from './ui/kit'
-import { Start } from './start/Start'
 import { Onboarding } from './onboarding/Onboarding'
 import { Editor } from './editor/Editor'
 import { Preview } from './editor/Preview'
@@ -42,7 +41,7 @@ export function App() {
     case 'chat': page = <ChatSim />; break
     case 'lab': page = <Suspense fallback={null}><Lab /></Suspense>; break
     case 'demo': page = <Suspense fallback={null}><Demo /></Suspense>; break
-    default: page = <Start />
+    default: page = <Onboarding first />
   }
   return (
     <>

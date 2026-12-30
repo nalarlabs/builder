@@ -114,6 +114,7 @@ const id = (p: string) => `${p}${++n}`
 
 export interface GenerateInput {
   storeName: string
+  about?: string // the seller's own words about the shop: the About text, shown in every template
   category: Category
   category2?: Category // optional second choice (ONB-06): adds one collection and its art
   country: Country
@@ -133,6 +134,7 @@ export function generateStore(input: GenerateInput): { doc: StoreDoc; products: 
   n = 0
   const L = input.language
   const C = CONTENT[input.category]
+  const about = input.about?.trim()
   const C2 = input.category2 && input.category2 !== input.category ? CONTENT[input.category2] : undefined
   const themeId = input.themeId ?? CATEGORY_THEME[input.category]
   const theme = themeById(themeId)
@@ -158,7 +160,7 @@ export function generateStore(input: GenerateInput): { doc: StoreDoc; products: 
     'product-grid': () => ({ props: { heading: COMMON.products[L], count: 8, columns: 4 } }),
     'featured-product': () => ({ props: { productId: products[0]?.id } }),
     'collection-list': () => ({ props: { heading: COMMON.shopBy[L] }, items: collections.map((c, i) => ({ id: id('it'), type: 'collection', props: { name: c[L], image: art('', i + 1) } })) }),
-    'image-with-text': () => ({ props: { heading: C.storyHeading[L], text: '', textHint: C.storyText[L], buttonLabel: COMMON.readStory[L], image: hasArt ? `story-${input.category}` : 'story-ph' } }),
+    'image-with-text': () => ({ props: { heading: C.storyHeading[L], ...(about ? { text: about, buttonLabel: '' } : { text: '', textHint: C.storyText[L], buttonLabel: COMMON.readStory[L] }), image: hasArt ? `story-${input.category}` : 'story-ph' } }),
     testimonials: () => ({ props: { heading: COMMON.reviews[L] }, items: [] }), // no invented reviews
     faq: () => ({ props: { heading: COMMON.faq[L] }, items: C.faq.map((f) => ({ id: id('it'), type: 'question', props: faqProps(f, L) })) }),
     'chat-order-banner': () => ({ props: { heading: COMMON.chatHeading[L], text: (chat ? COMMON.chatTextTH : COMMON.chatTextID)[L], buttonLabel: (chat ? COMMON.chatBtnTH : COMMON.chatBtnID)[L] } }),
@@ -172,9 +174,9 @@ export function generateStore(input: GenerateInput): { doc: StoreDoc; products: 
   const home = theme.home.filter((h) => !(OPTIONAL_TYPES as readonly string[]).includes(h.section))
   const sections = home.map((h) => mk(h.section, h.scheme, false))
   // a section a template turned on, not the seller: the next template may turn it off again
-  for (const s of sections) if (SWITCHABLE.includes(s.type)) s.auto = JSON.stringify([s.props, s.items ?? []])
+  for (const s of sections) if (SWITCHABLE.includes(s.type) && !(about && s.type === 'image-with-text')) s.auto = JSON.stringify([s.props, s.items ?? []])
   const off = (Object.keys(content) as SectionType[]).filter((k) => !home.some((h) => h.section === k))
-  const extra = off.map((k) => mk(k, k === 'chat-order-banner' ? 'scheme-3' : 'scheme-1', true))
+  const extra = off.map((k) => mk(k, k === 'chat-order-banner' ? 'scheme-3' : 'scheme-1', !(about && k === 'image-with-text')))
   extra.push(mk('image-with-text', 'scheme-1', true, { props: { heading: COMMON.returnsHeading[L], text: '', textHint: COMMON.returnsHint[L], buttonLabel: '', image: '' } }))
   const footerAt = sections.findIndex((s) => s.type === 'footer')
   sections.splice(footerAt < 0 ? sections.length : footerAt, 0, ...extra)

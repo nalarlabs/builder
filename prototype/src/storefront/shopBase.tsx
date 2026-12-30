@@ -48,7 +48,7 @@ export function PhoneFrame({ children, fab, routeKey }: { children: ReactNode; f
       <div className="shop-toggle" role="group" aria-label={t('sf.frame')}>
         <button aria-pressed={mode === 'phone'} onClick={() => set('phone')}>{t('sf.framePhone')}</button>
         <button aria-pressed={mode === 'full'} onClick={() => set('full')}>{t('sf.frameFull')}</button>
-        <a href="#/">{t('sf.menuBack')}</a>
+        <a href="#/dashboard">{t('sf.backDash')}</a>
       </div>
       {mode === 'phone' ? (
         <div className="shop-phone">

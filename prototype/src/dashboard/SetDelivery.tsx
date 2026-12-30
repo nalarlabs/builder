@@ -11,7 +11,7 @@ import { suggestFreeAbove } from '../storefront/delivery'
 import type { DeliverySettings } from '../types'
 import { MoneyInput } from './MoneyInput'
 
-const CITIES = {
+export const CITIES = {
   TH: ['กรุงเทพมหานคร', 'นนทบุรี', 'เชียงใหม่', 'ภูเก็ต', 'ขอนแก่น', 'ชลบุรี', 'สงขลา'],
   ID: ['Jakarta', 'Bandung', 'Surabaya', 'Medan', 'Yogyakarta', 'Denpasar', 'Makassar'],
 }

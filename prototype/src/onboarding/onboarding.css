@@ -22,8 +22,7 @@
 .onb-cat { border: 1px solid var(--color-border-strong); border-radius: var(--r-card); background: #fff; padding: 0; cursor: pointer; text-align: left; overflow: hidden; position: relative; display: flex; flex-direction: column; }
 .onb-cat:hover { border-color: rgba(0,0,0,0.3); }
 .onb-cat[aria-pressed='true'] { border-color: var(--color-primary); box-shadow: 0 0 0 1px var(--color-primary); }
-.onb-cat .pic { aspect-ratio: 4 / 3; background: var(--color-canvas); }
-.onb-cat .pic .ico { width: 100%; height: 100%; display: grid; place-items: center; color: var(--text-3); }
+.onb-cat .pic { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--color-canvas); }
 .onb-reassure { margin: 0; padding: 10px 12px; border-radius: 10px; background: var(--color-primary-tint); color: #04396b; font-size: 14px; line-height: 1.45; }
 .onb input, .onb button { scroll-margin-bottom: calc(var(--onb-bar-h, 0px) + 24px); }
 .onb-cat .lbl { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; }
@@ -52,18 +51,58 @@
 .onb-orbit { width: 64px; height: 64px; position: relative; }
 .onb-orbit i { position: absolute; inset: 0; border-radius: 16px; background: var(--color-primary-tint); animation: onbPulse 1.4s ease-in-out infinite; }
 .onb-orbit i:nth-child(2) { inset: 12px; background: var(--color-primary); animation-delay: 0.2s; border-radius: 10px; }
-.onb-card.onb-wide { max-width: 760px; }
-.onb-looks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.onb-look { border: 1px solid var(--color-border-strong); border-radius: var(--r-card); background: #fff; padding: 0; cursor: pointer; text-align: left; overflow: hidden; position: relative; display: flex; flex-direction: column; }
-.onb-look:hover { border-color: rgba(0,0,0,0.3); }
-.onb-look[aria-pressed='true'] { border-color: var(--color-primary); box-shadow: 0 0 0 2px var(--color-primary); }
-.onb-look .pic { display: block; aspect-ratio: 340 / 640; overflow: hidden; background: var(--color-canvas); border-bottom: 1px solid var(--color-border); }
-.onb-look .pic img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.onb-look .lbl { padding: 10px 12px 12px; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
-.onb-look .lbl b { font-weight: 600; }
-.onb-look-tag { font-size: 12px; font-weight: 600; color: #04396b; background: var(--color-primary-tint); border-radius: 9999px; padding: 1px 8px; margin-bottom: 4px; }
-.onb-look .ck { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; border-radius: 50%; background: var(--color-primary); color: #fff; display: none; place-items: center; }
-.onb-look[aria-pressed='true'] .ck { display: grid; }
+.onb-in { min-height: 48px; font-size: 16px; }
+.onb-saved { display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: var(--success); }
+.onb-langs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.onb-langs .onb-radio { align-items: center; padding: 12px 14px; }
+.onb-langs .onb-radio .d-dot { margin-top: 0; }
+.onb-feels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+/* the three feels, drawn as tiny shops. Sizes follow the picture (cqw), so they hold on phones too. */
+.onb-feel .onb-mini { position: relative; display: block; height: 200px; overflow: hidden; container-type: size; }
+.onb-feel .onb-mini b, .onb-feel .onb-mini img { position: absolute; }
+.onb-feel .onb-mini b { line-height: 1.3; white-space: nowrap; }
+.onb-feel .onb-mini img { object-fit: cover; }
+/* calm: pale, small, mostly empty */
+.onb-mini.calm { background: #f4f2ed; color: #4d534f; }
+.onb-mini.calm img { left: 50%; top: 24%; width: 38cqw; height: 34cqh; transform: translateX(-50%); filter: saturate(.7); }
+.onb-mini.calm b { left: 0; right: 0; top: 66%; text-align: center; font-size: 11cqw; font-weight: 600; letter-spacing: .04em; }
+/* bold: black and white around a colour photo, the word as wide as the card */
+.onb-mini.bold { background: #000; color: #fff; }
+.onb-mini.bold b { left: 5cqw; bottom: 56%; font-size: 28.5cqw; line-height: 1.3; font-weight: 700; letter-spacing: -.03em; text-transform: uppercase; }
+.onb-mini.bold img { left: 0; bottom: 0; width: 100%; height: 56%; }
+/* warm and playful: round everything */
+.onb-mini.warm { background: #ffe6bf; color: #fff; }
+.onb-mini.warm::before, .onb-mini.warm::after { content: ''; position: absolute; border-radius: 50%; }
+.onb-mini.warm::before { width: 62cqw; height: 62cqw; left: -20cqw; top: -16cqw; background: #ffb37a; }
+.onb-mini.warm::after { width: 34cqw; height: 34cqw; right: -8cqw; bottom: 14cqh; background: #8ccfa8; }
+.onb-mini.warm img { z-index: 1; left: 50%; top: 44%; width: 62cqw; height: 62cqw; transform: translate(-50%, -50%); border-radius: 50%; border: 3cqw solid #fff; }
+.onb-mini.warm b { z-index: 2; left: 50%; bottom: 7cqh; transform: translateX(-50%) rotate(-4deg); padding: 0 8cqw; border-radius: 99px; background: #e8592b; font-size: 15cqw; font-weight: 700; line-height: 1.6; }
+.onb-feel .ck { z-index: 3; box-shadow: 0 0 0 2px #fff; }
+/* two big cards */
+.onb-card.onb-bare { max-width: 960px; background: none; border: 0; padding: 24px 0 0; gap: 32px; }
+.onb-choose-h { text-align: center; }
+.onb-choose-h h1 { font-size: 36px; line-height: 1.2; letter-spacing: -0.8px; font-weight: 700; margin: 0; }
+.onb-choose { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.onb-path { display: flex; flex-direction: column; padding: 0; text-align: left; background: var(--color-surface); border: 0; border-radius: var(--r-card); overflow: hidden; cursor: pointer; transition: box-shadow var(--base), transform var(--base); }
+.onb-path:hover { box-shadow: var(--float-shadow); transform: translateY(-3px); }
+.onb-path .pic { height: 260px; overflow: hidden; }
+.onb-path .txt { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 24px 24px 12px; color: var(--color-text-warm); font-size: 15px; line-height: 1.5; }
+.onb-path .txt b { font-size: 22px; line-height: 1.27; font-weight: 700; letter-spacing: -0.24px; color: var(--text); }
+.onb-path .go { display: flex; align-items: center; gap: 6px; padding: 0 24px 24px; font-weight: 600; color: var(--color-primary); }
+.onb-pic-ask { display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 0 28px; background: var(--color-primary-tint); }
+.onb-pic-ask .q { align-self: flex-start; background: #fff; border-radius: 12px 12px 12px 2px; padding: 10px 14px; font-weight: 600; }
+.onb-pic-ask .q.two { margin-top: 10px; }
+.onb-pic-ask .as { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.onb-pic-ask .as i { font-style: normal; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: var(--r-pill); background: rgba(255,255,255,.6); color: #04396b; }
+.onb-pic-ask .as i.on { background: var(--color-primary); color: #fff; }
+.onb-pic-fan { position: relative; background: #f1ebe3; }
+.onb-pic-fan img { position: absolute; top: 34px; width: 46%; height: auto; border-radius: 8px 8px 0 0; box-shadow: var(--float-shadow); transition: transform var(--base); }
+.onb-pic-fan img:nth-child(1) { left: 6%; }
+.onb-pic-fan img:nth-child(2) { left: 48%; }
+.onb-pic-fan img:nth-child(3) { left: 27%; top: 62px; }
+.onb-path:hover .onb-pic-fan img { transform: translateY(-6px); }
+.onb-resume { display: flex; flex-direction: column; align-items: center; gap: 8px; padding-top: 20px; border-top: 1px solid var(--color-border); text-align: center; }
+.onb-resume p { margin: 0; }
 @keyframes onbIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes onbFill { to { width: 100%; } }
 @keyframes onbPulse { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.05); opacity: 1; } }
@@ -80,11 +119,18 @@
   .onb-prod { grid-template-columns: minmax(0, 1fr) 96px 36px; }
   .onb-foot.sticky { position: fixed; left: 0; right: 0; bottom: 0; background: var(--color-surface); border-top: 1px solid var(--color-border); padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); z-index: 10; margin: 0; }
   .onb-foot.sticky .btn-primary { flex: 1; }
-  /* One row to swipe; the next look peeks in so it is clear there is more. */
-  .onb-looks { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 3px 16px 8px; scroll-padding: 0 16px; }
-  .onb-look { flex: 0 0 66%; scroll-snap-align: center; }
-  .onb-look-foot { flex-wrap: wrap; }
-  .onb-look-foot .spacer { display: none; }
-  .onb-look-foot .btn-primary { order: -1; flex: 1 0 100% !important; }
-  .onb-look-foot .btn-secondary { flex: 1; }
+  .onb-card.onb-bare { padding: 8px 4px 0; gap: 20px; }
+  .onb-choose-h h1 { font-size: 26px; }
+  .onb-choose { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .onb-path .pic { height: 176px; }
+  .onb-pic-ask { gap: 6px; padding: 0 16px; }
+  .onb-pic-ask .q { padding: 7px 12px; font-size: 13px; }
+  .onb-pic-ask .q.two { margin-top: 4px; }
+  .onb-pic-ask .as i { padding: 4px 10px; font-size: 12px; }
+  .onb-path .txt { padding: 16px 16px 8px; }
+  .onb-path .txt b { font-size: 19px; }
+  .onb-path .go { padding: 0 16px 16px; }
+  .onb-feels { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .onb-feel { flex-direction: row; align-items: center; }
+  .onb-feel .onb-mini { width: 136px; height: 136px; flex: none; }
 }

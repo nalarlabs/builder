@@ -10,6 +10,7 @@ import { Segmented, Toggle } from '../ui/kit'
 import { useWinWidth } from '../editor/lib'
 import { useBackCloses } from '../lib/router'
 import { isVisibleProduct } from '../lib/payments'
+import { demoAddress, TemplateFrame } from './Frame'
 import './gallery.css'
 
 export interface GalleryProps {
@@ -237,7 +238,6 @@ function TemplateDemo(p: DemoProps) {
 
 /** The running template. Laptop = a 1280 px page scaled to fit; phone = 390 px; screen = this real phone. */
 function Stage({ id, keep, products, device, name, onEscape }: { id: string; keep: boolean; products: 'own' | 'examples'; device: 'desktop' | 'phone' | 'screen'; name: string; onEscape: () => void }) {
-  const t = useT()
   const ref = useRef<HTMLDivElement>(null)
   const [size, setSize] = useState({ w: 0, h: 0 })
   useLayoutEffect(() => {
@@ -249,24 +249,6 @@ function Stage({ id, keep, products, device, name, onEscape }: { id: string; kee
     return () => ro.disconnect()
   }, [])
 
-  const src = `${location.pathname}#/demo?theme=${id}&keep=${keep ? 1 : 0}&with=${products}`
-  const [ready, setReady] = useState('')
-  const timer = useRef<number>()
-  useEffect(() => () => clearTimeout(timer.current), [])
-  const escape = useRef(onEscape)
-  escape.current = onEscape
-  // "load" fires before the demo page has drawn the store: wait for the first section
-  const onLoad = (frame: HTMLIFrameElement) => {
-    clearTimeout(timer.current)
-    frame.contentWindow?.addEventListener('keydown', (e) => { if (e.key === 'Escape') escape.current() })
-    let tries = 0
-    const check = () => {
-      if (frame.contentDocument?.querySelector('[data-section-id]') || ++tries > 60) setReady(src)
-      else timer.current = window.setTimeout(check, 50)
-    }
-    check()
-  }
-
   const pad = device === 'screen' ? 0 : 20
   const availW = Math.max(0, size.w - pad * 2), availH = Math.max(0, size.h - pad * 2)
   const w = device === 'desktop' ? 1280 : device === 'phone' ? 390 : size.w
@@ -277,17 +259,14 @@ function Stage({ id, keep, products, device, name, onEscape }: { id: string; kee
     <div className={'gal-stage gal-stage-' + device} ref={ref}>
       {size.w > 0 && (
         <div className="gal-frame" style={{ width: w * scale, height: h * scale }}>
-          {/* a new frame per choice: changing only the address would add browser history */}
-          <iframe key={src} src={src} title={t('gal.preview', { name })} onLoad={(e) => onLoad(e.currentTarget)}
-            style={{ width: w, height: h, transform: scale === 1 ? undefined : `scale(${scale})` }} />
-          {ready !== src && <div className="gal-loading" role="status">{t('gal.loading')}</div>}
+          <TemplateFrame src={demoAddress(id, { keep, products })} name={name} width={w} height={h} scale={scale} onEscape={onEscape} />
         </div>
       )}
     </div>
   )
 }
 
-/** Pre-made picture of a template. d = laptop, p = phone. */
-export function templatePicture(id: string, country: string, kind: 'd' | 'p') {
+/** Pre-made picture of a template. d = laptop, p = phone, t = tall laptop page. */
+export function templatePicture(id: string, country: string, kind: 'd' | 'p' | 't') {
   return `${import.meta.env.BASE_URL}templates/${id}-${country === 'ID' ? 'id' : 'th'}-${kind}.webp`
 }

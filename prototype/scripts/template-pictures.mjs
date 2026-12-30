@@ -1,17 +1,19 @@
-// Takes the gallery pictures: every template on a phone and a laptop, in Thai and Indonesian.
+// Takes the gallery pictures: every template on a phone (p), a laptop (d) and a taller laptop page (t), in Thai and Indonesian.
 // Usage (dev server running): node scripts/template-pictures.mjs http://localhost:5190/ [template id...]
-// Writes public/templates/<id>-<th|id>-<p|d>.webp. Uses only our own stand-in products and photos.
+// Only one kind: KIND=t node scripts/template-pictures.mjs ...
+// Writes public/templates/<id>-<th|id>-<p|d|t>.webp. Uses only our own stand-in products and photos.
 import fs from 'node:fs'
 import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { createRequire } from 'node:module'
-const { chromium } = createRequire(import.meta.url)('../../spikes/editor/node_modules/playwright')
-const here = path.dirname(new URL(import.meta.url).pathname)
+const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT ?? '../../node_modules/playwright')
+const here = path.dirname(fileURLToPath(import.meta.url))
 const [base, ...only] = process.argv.slice(2)
 const OUT = path.join(here, '../public/templates'); fs.mkdirSync(OUT, { recursive: true })
 const CAT = { fashion: 'fashion', streetwear: 'streetwear', modest: 'modest', beauty: 'beauty', food: 'food', home: 'home', gadgets: 'gadgets', general: 'other' }
-const SIZE = { p: { w: 390, h: 1170, out: 340 }, d: { w: 1280, h: 1120, out: 720 } }
+const SIZE = { p: { w: 390, h: 1170, out: 340 }, d: { w: 1280, h: 1120, out: 720 }, t: { w: 1280, h: 1600, out: 640 } }
 const data = path.join(here, '../src/themes/data')
-const jobs = fs.readdirSync(data).map((f) => JSON.parse(fs.readFileSync(path.join(data, f)))).filter((t) => !only.length || only.includes(t.id)).flatMap((t) => ['th', 'id'].flatMap((l) => ['p', 'd'].map((d) => ({ t, l, d }))))
+const jobs = fs.readdirSync(data).map((f) => JSON.parse(fs.readFileSync(path.join(data, f)))).filter((t) => !only.length || only.includes(t.id)).flatMap((t) => ['th', 'id'].flatMap((l) => Object.keys(SIZE).filter((d) => !process.env.KIND || d === process.env.KIND).map((d) => ({ t, l, d }))))
 const b = await chromium.launch()
 let bytes = 0
 await Promise.all([0, 1, 2, 3].map(async () => {

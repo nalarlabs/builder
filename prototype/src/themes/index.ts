@@ -65,12 +65,6 @@ const FALLBACK = THEMES.find((t) => t.id === 'soft-glow-beauty') ?? THEMES[0]
 export const themeById = (id: string): Theme => THEMES.find((t) => t.id === id) ?? FALLBACK
 export const themeFonts = (t: Theme) => [t.style.heading.font, t.style.body.font]
 
-/** Three templates that fit what the seller sells. With a second kind of product, the third comes from there. */
-export function suggestedThemes(type: SellerType, second?: SellerType): Theme[] {
-  const own = THEMES.filter((t) => t.type === type)
-  return second && second !== type ? [...own.slice(0, 2), THEMES.find((t) => t.type === second)!] : own
-}
-
 /** Template names and one-line descriptions as UI strings: editor.theme.<id>, editor.suits.<id>. */
 export const themeStrings = (l: Locale) => Object.fromEntries(THEMES.flatMap((t) => [['editor.theme.' + t.id, t.name[l]], ['editor.suits.' + t.id, t.suits[l]]]))
 
